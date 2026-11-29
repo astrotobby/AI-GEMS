@@ -22672,14 +22672,14 @@
         "word_count": 2152,
         "model": "claude-sonnet-5"
       },
-      "status": "rendering",
+      "status": "failed",
       "created_at": "2026-11-27T16:16:37.652627+00:00",
-      "updated_at": "2026-11-29T17:00:02.112572+00:00",
+      "updated_at": "2026-11-29T17:08:20.256030+00:00",
       "failure": {
         "stage": "rendering",
         "type": "RuntimeError",
         "message": "Kaggle rejected this MuseTalk submission because the account already has the maximum of two batch GPU sessions active. Kaggle CLI may exit with code 0 for this rejection, so this notebook was NOT submitted and its status/output must not be polled. Stop or wait for one existing batch GPU session in Kaggle's Active Events/session manager, then start a fresh workflow run. Each run uses a new private kernel slug.",
-        "failed_at": "2026-11-29T16:53:40.024098+00:00"
+        "failed_at": "2026-11-29T17:08:20.255872+00:00"
       }
     },
     "20261205_digital_nomad_1200": {
