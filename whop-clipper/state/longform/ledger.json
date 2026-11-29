@@ -22672,14 +22672,14 @@
         "word_count": 2152,
         "model": "claude-sonnet-5"
       },
-      "status": "rendering",
+      "status": "failed",
       "created_at": "2026-11-27T16:16:37.652627+00:00",
-      "updated_at": "2026-11-29T11:46:31.176870+00:00",
+      "updated_at": "2026-11-29T13:38:22.693618+00:00",
       "failure": {
         "stage": "rendering",
-        "type": "TimeoutError",
-        "message": "MuseTalk GPU kernel did not complete within 120 minutes. No paid GPU or unsynchronized fallback was attempted.",
-        "failed_at": "2026-11-29T11:25:30.684256+00:00"
+        "type": "RuntimeError",
+        "message": "MuseTalk GPU inference completed, but Kaggle rate-limited the output download. The private notebook is preserved at https://www.kaggle.com/code/astrotobby/musetalk-batch-ec2ed71603.",
+        "failed_at": "2026-11-29T13:38:22.693480+00:00"
       }
     },
     "20261205_digital_nomad_1200": {
