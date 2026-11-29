@@ -22672,14 +22672,14 @@
         "word_count": 2152,
         "model": "claude-sonnet-5"
       },
-      "status": "rendering",
+      "status": "failed",
       "created_at": "2026-11-27T16:16:37.652627+00:00",
-      "updated_at": "2026-11-29T16:30:53.860051+00:00",
+      "updated_at": "2026-11-29T16:40:00.637664+00:00",
       "failure": {
         "stage": "rendering",
         "type": "RuntimeError",
-        "message": "MuseTalk GPU inference completed, but Kaggle rate-limited the output download. The private notebook is preserved at https://www.kaggle.com/code/astrotobby/musetalk-batch-95c5f8455e.",
-        "failed_at": "2026-11-29T15:32:48.952450+00:00"
+        "message": "Kaggle rejected this MuseTalk submission because the account already has the maximum of two batch GPU sessions active. Kaggle CLI may exit with code 0 for this rejection, so this notebook was NOT submitted and its status/output must not be polled. Stop or wait for one existing batch GPU session in Kaggle's Active Events/session manager, then start a fresh workflow run. Each run uses a new private kernel slug.",
+        "failed_at": "2026-11-29T16:40:00.637507+00:00"
       }
     },
     "20261205_digital_nomad_1200": {
