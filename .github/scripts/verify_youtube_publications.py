@@ -53,6 +53,60 @@ def same_instant(left: Any, right: Any) -> bool:
     return abs((a - b).total_seconds()) <= 1
 
 
+def verify_video_integrity(
+    job: dict[str, Any],
+    video: dict[str, Any],
+    expected_channel_id: str,
+) -> tuple[str | None, str]:
+    """Fail closed unless YouTube confirms the approved metadata and completed processing."""
+    snippet = video.get("snippet") or {}
+    status = video.get("status") or {}
+    if snippet.get("channelId") != expected_channel_id:
+        return "manual_review", "YouTube video channel ID does not match the scheduled channel"
+
+    package = job.get("package")
+    if not isinstance(package, dict):
+        return "manual_review", "render package metadata is missing from the ledger"
+    expected_title = str(package.get("title") or "").strip()
+    ledger_title = str(job.get("title") or "").strip()
+    if not expected_title or not ledger_title:
+        return "manual_review", "ledger or render package title is missing"
+    if ledger_title != expected_title:
+        return "manual_review", "ledger title and render package title do not match"
+    if str(snippet.get("title") or "").strip() != expected_title[:95]:
+        return "manual_review", "YouTube title does not match the approved render package"
+
+    expected_description = package.get("description")
+    if not isinstance(expected_description, str) or not expected_description.strip():
+        return "manual_review", "render package description is missing"
+    if str(snippet.get("description") or "") != expected_description[:4800]:
+        return "manual_review", "YouTube description does not match the approved render package"
+
+    if job.get("thumbnail_verified") is not True:
+        return "manual_review", "custom thumbnail was not verified before publication"
+    thumbnails = snippet.get("thumbnails") or {}
+    if not isinstance(thumbnails, dict) or not any(
+        isinstance(item, dict) and str(item.get("url") or "").strip()
+        for item in thumbnails.values()
+    ):
+        return "manual_review", "YouTube did not return an attached thumbnail"
+
+    processing = video.get("processingDetails") or {}
+    processing_status = str(processing.get("processingStatus") or "").casefold()
+    upload_status = str(status.get("uploadStatus") or "").casefold()
+    if processing_status in {"failed", "terminated"} or upload_status in {"failed", "rejected", "deleted"}:
+        return "manual_review", (
+            f"YouTube processing/upload failed (processing={processing_status or 'unknown'}, "
+            f"upload={upload_status or 'unknown'})"
+        )
+    if processing_status != "succeeded" or upload_status != "processed":
+        return "wait", (
+            f"YouTube processing is not complete "
+            f"(processing={processing_status or 'unknown'}, upload={upload_status or 'unknown'})"
+        )
+    return None, ""
+
+
 def decide_video_action(
     job: dict[str, Any],
     video: dict[str, Any],
@@ -71,34 +125,25 @@ def decide_video_action(
     if current - expected_publish > MAX_LATE:
         return "manual_review", "release is more than 24 hours overdue; automatic promotion is disabled"
 
-    snippet = video.get("snippet") or {}
-    status = video.get("status") or {}
-    if snippet.get("channelId") != expected_channel_id:
-        return "manual_review", "YouTube video channel ID does not match the scheduled channel"
+    integrity_action, integrity_reason = verify_video_integrity(job, video, expected_channel_id)
+    if integrity_action:
+        return integrity_action, integrity_reason
 
+    status = video.get("status") or {}
     privacy = str(status.get("privacyStatus") or "").casefold()
     if privacy == "public":
-        return "verify_public", "YouTube already reports the video as public"
+        return (
+            "verify_public",
+            "YouTube reports public; channel, title, description, thumbnail and processing verified",
+        )
     if privacy != "private":
         return "manual_review", f"privacyStatus is {privacy or 'missing'}, not private"
 
     if not same_instant(status.get("publishAt"), job.get("publish_at")):
         return "manual_review", "YouTube publishAt does not exactly match the ledger release time"
-
-    processing = video.get("processingDetails") or {}
-    processing_status = str(processing.get("processingStatus") or "").casefold()
-    upload_status = str(status.get("uploadStatus") or "").casefold()
-    if processing_status in {"failed", "terminated"} or upload_status in {"failed", "rejected", "deleted"}:
-        return "manual_review", (
-            f"YouTube processing/upload failed (processing={processing_status or 'unknown'}, "
-            f"upload={upload_status or 'unknown'})"
-        )
-    if processing_status != "succeeded" or upload_status != "processed":
-        return "wait", (
-            f"YouTube processing is not complete "
-            f"(processing={processing_status or 'unknown'}, upload={upload_status or 'unknown'})"
-        )
-    return "promote_public", "channel, publishAt and completed-processing checks all passed"
+    return "promote_public", (
+        "channel, title, description, thumbnail, publishAt and completed-processing checks all passed"
+    )
 
 
 def has_due_jobs(ledger: dict[str, Any], now: datetime) -> bool:
@@ -186,6 +231,34 @@ def set_publication_check(job: dict[str, Any], state: str, checked_at: str, reas
     job["publication_check"] = {"state": state, "checked_at": checked_at, "reason": reason}
 
 
+def duplicate_job_ids(
+    jobs: dict[str, Any],
+    current_job_id: str,
+    current_job: dict[str, Any],
+) -> list[str]:
+    """Find another ledger row reusing this video ID or the same channel/title/release slot."""
+    video_id = str(current_job.get("video_id") or "").strip()
+    channel = str(current_job.get("channel") or "").casefold()
+    title = str(current_job.get("title") or "").strip()
+    matches: list[str] = []
+    for other_id, other in jobs.items():
+        if other_id == current_job_id or not isinstance(other, dict):
+            continue
+        other_video_id = str(other.get("video_id") or "").strip()
+        same_video = bool(video_id) and other_video_id == video_id
+        same_slot = (
+            bool(channel)
+            and str(other.get("channel") or "").casefold() == channel
+            and bool(title)
+            and str(other.get("title") or "").strip() == title
+            and same_instant(other.get("publish_at"), current_job.get("publish_at"))
+            and bool(other_video_id)
+        )
+        if same_video or same_slot:
+            matches.append(str(other_id))
+    return matches
+
+
 def run_verification(
     ledger: dict[str, Any],
     youtube_clients: dict[str, Any],
@@ -234,7 +307,12 @@ def run_verification(
         video_id = str(job["video_id"])
         checked_at = now.astimezone(timezone.utc).isoformat()
         try:
-            if job.get("channel_id") != spec["channel_id"]:
+            duplicates = duplicate_job_ids(jobs, job_id, job)
+            if duplicates:
+                action = "manual_review"
+                reason = "ledger video ID or channel/title/release slot is also assigned to job(s): " + ", ".join(duplicates[:5])
+                video = None
+            elif job.get("channel_id") != spec["channel_id"]:
                 action, reason = "manual_review", "ledger channel_id does not match the configured channel"
                 video = None
             else:
@@ -246,7 +324,14 @@ def run_verification(
                     if actual_channel != spec["channel_id"]:
                         action, reason = "manual_review", "stale video belongs to a different YouTube channel"
                     elif privacy == "public":
-                        action, reason = "stale_public_verified", "older video is already public; read-only audit confirmed it"
+                        integrity_action, integrity_reason = verify_video_integrity(job, video, spec["channel_id"])
+                        if integrity_action:
+                            action, reason = integrity_action, integrity_reason
+                        else:
+                            action, reason = (
+                                "stale_public_verified",
+                                "older video is public; channel, metadata, thumbnail and processing verified",
+                            )
                     elif privacy == "private":
                         action, reason = "stale_private_review", "older video is still private; it was not promoted"
                     else:
@@ -287,11 +372,14 @@ def run_verification(
                 ).execute(num_retries=2)
                 verified = _list_video(youtube, video_id)
                 verified_status = verified.get("status") or {}
-                verified_snippet = verified.get("snippet") or {}
-                if (
-                    verified_snippet.get("channelId") != spec["channel_id"]
-                    or str(verified_status.get("privacyStatus") or "").casefold() != "public"
-                ):
+                integrity_action, integrity_reason = verify_video_integrity(job, verified, spec["channel_id"])
+                if integrity_action == "wait":
+                    set_publication_check(job, "waiting", checked_at, integrity_reason)
+                    counts["waiting"] += 1
+                elif integrity_action:
+                    set_publication_check(job, "manual_review", checked_at, integrity_reason)
+                    counts["manual_review"] += 1
+                elif str(verified_status.get("privacyStatus") or "").casefold() != "public":
                     set_publication_check(
                         job,
                         "verification_pending",
@@ -306,7 +394,7 @@ def run_verification(
                         job,
                         "public_verified",
                         checked_at,
-                        "overdue private video promoted and verified public",
+                        "YouTube confirmed public visibility and matched channel, title, description, thumbnail and completed processing",
                     )
                     counts["promoted_public"] += 1
             elif action == "wait":
