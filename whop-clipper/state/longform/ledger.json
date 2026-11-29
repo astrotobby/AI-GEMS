@@ -22672,14 +22672,14 @@
         "word_count": 2152,
         "model": "claude-sonnet-5"
       },
-      "status": "rendering",
+      "status": "failed",
       "created_at": "2026-11-27T16:16:37.652627+00:00",
-      "updated_at": "2026-11-29T00:53:00.112171+00:00",
+      "updated_at": "2026-11-29T02:33:57.714039+00:00",
       "failure": {
         "stage": "rendering",
-        "type": "HTTPError",
-        "message": "404 Client Error: Not Found for url: https://www.kaggle.com/mcp",
-        "failed_at": "2026-11-27T16:25:10.149272+00:00"
+        "type": "RuntimeError",
+        "message": "MuseTalk GPU inference completed, but Kaggle rate-limited the output download. The private notebook is preserved at https://www.kaggle.com/code/astrotobby/musetalk-batch-cf2ae2d0b4.",
+        "failed_at": "2026-11-29T02:33:57.713895+00:00"
       }
     },
     "20261205_digital_nomad_1200": {
