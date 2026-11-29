@@ -24,6 +24,8 @@ def job(**overrides):
         "publish_at": PUBLISH_AT,
         "video_id": "video123",
         "title": "A scheduled YouTube video",
+        "package": {"title": "A scheduled YouTube video", "description": "Expected description"},
+        "thumbnail_verified": True,
         "status": "scheduled",
     }
     value.update(overrides)
@@ -33,7 +35,12 @@ def job(**overrides):
 def video(**overrides):
     value = {
         "id": "video123",
-        "snippet": {"channelId": CHANNEL_ID, "title": "A scheduled YouTube video"},
+        "snippet": {
+            "channelId": CHANNEL_ID,
+            "title": "A scheduled YouTube video",
+            "description": "Expected description",
+            "thumbnails": {"high": {"url": "https://i.ytimg.com/vi/video123/hqdefault.jpg"}},
+        },
         "status": {
             "privacyStatus": "private",
             "publishAt": PUBLISH_AT,
@@ -84,16 +91,22 @@ class FakeYouTube:
 
 class YouTubePublicationDecisionTests(unittest.TestCase):
     def test_already_public_video_is_only_verified(self):
-        current = video(status={"privacyStatus": "public"})
+        current = video(status={**video()["status"], "privacyStatus": "public"})
         self.assertEqual(
             decide_video_action(job(), current, CHANNEL_ID, NOW),
-            ("verify_public", "YouTube already reports the video as public"),
+            (
+                "verify_public",
+                "YouTube reports public; channel, title, description, thumbnail and processing verified",
+            ),
         )
 
     def test_correct_overdue_private_video_can_be_promoted(self):
         self.assertEqual(
             decide_video_action(job(), video(), CHANNEL_ID, NOW),
-            ("promote_public", "channel, publishAt and completed-processing checks all passed"),
+            (
+                "promote_public",
+                "channel, title, description, thumbnail, publishAt and completed-processing checks all passed",
+            ),
         )
 
     def test_wrong_channel_is_never_promoted(self):
@@ -120,6 +133,49 @@ class YouTubePublicationDecisionTests(unittest.TestCase):
 
     def test_failed_processing_needs_manual_review(self):
         current = video(processingDetails={"processingStatus": "failed"})
+        self.assertEqual(decide_video_action(job(), current, CHANNEL_ID, NOW)[0], "manual_review")
+
+    def test_public_video_with_pending_processing_is_not_verified(self):
+        current = video(
+            status={**video()["status"], "privacyStatus": "public", "uploadStatus": "uploaded"},
+            processingDetails={"processingStatus": "processing"},
+        )
+        action, reason = decide_video_action(job(), current, CHANNEL_ID, NOW)
+        self.assertEqual(action, "wait")
+        self.assertIn("not complete", reason)
+
+    def test_public_video_with_failed_processing_needs_manual_review(self):
+        current = video(
+            status={**video()["status"], "privacyStatus": "public"},
+            processingDetails={"processingStatus": "failed"},
+        )
+        self.assertEqual(decide_video_action(job(), current, CHANNEL_ID, NOW)[0], "manual_review")
+
+    def test_youtube_title_must_match_the_render_package(self):
+        current = video(snippet={**video()["snippet"], "title": "Unexpected title"})
+        action, reason = decide_video_action(job(), current, CHANNEL_ID, NOW)
+        self.assertEqual(action, "manual_review")
+        self.assertIn("title", reason)
+
+    def test_youtube_description_must_match_the_render_package(self):
+        current = video(snippet={**video()["snippet"], "description": "Unexpected description"})
+        action, reason = decide_video_action(job(), current, CHANNEL_ID, NOW)
+        self.assertEqual(action, "manual_review")
+        self.assertIn("description", reason)
+
+    def test_youtube_thumbnail_must_be_attached(self):
+        current = video(snippet={**video()["snippet"], "thumbnails": {}})
+        action, reason = decide_video_action(job(), current, CHANNEL_ID, NOW)
+        self.assertEqual(action, "manual_review")
+        self.assertIn("thumbnail", reason)
+
+    def test_thumbnail_must_be_marked_verified_in_ledger(self):
+        action, reason = decide_video_action(job(thumbnail_verified=False), video(), CHANNEL_ID, NOW)
+        self.assertEqual(action, "manual_review")
+        self.assertIn("thumbnail", reason)
+
+    def test_private_video_metadata_mismatch_is_never_promoted(self):
+        current = video(snippet={**video()["snippet"], "title": "Unexpected title"})
         self.assertEqual(decide_video_action(job(), current, CHANNEL_ID, NOW)[0], "manual_review")
 
     def test_ten_minute_grace_period_is_respected(self):
@@ -160,6 +216,25 @@ class YouTubePublicationExecutionTests(unittest.TestCase):
     def test_due_preflight_finds_overdue_scheduled_video(self):
         self.assertTrue(has_due_jobs({"jobs": {"job123": job()}}, NOW))
 
+    def test_duplicate_video_id_is_quarantined_before_youtube_read(self):
+        duplicate = job(job_id="other", status="published")
+        ledger = {"jobs": {"job123": job(), "other": duplicate}}
+        result = run_verification(ledger, {}, NOW, apply_publication=True)
+
+        self.assertEqual(ledger["jobs"]["job123"]["status"], "scheduled")
+        self.assertEqual(ledger["jobs"]["job123"]["publication_check"]["state"], "manual_review")
+        self.assertIn("also assigned", ledger["jobs"]["job123"]["publication_check"]["reason"])
+        self.assertEqual(result["counts"]["manual_review"], 1)
+
+    def test_duplicate_channel_title_release_slot_is_quarantined(self):
+        duplicate = job(job_id="other", video_id="different-video", status="published")
+        ledger = {"jobs": {"job123": job(), "other": duplicate}}
+        result = run_verification(ledger, {}, NOW, apply_publication=True)
+
+        self.assertEqual(ledger["jobs"]["job123"]["publication_check"]["state"], "manual_review")
+        self.assertIn("release slot", ledger["jobs"]["job123"]["publication_check"]["reason"])
+        self.assertEqual(result["counts"]["manual_review"], 1)
+
     def test_promote_only_after_all_checks_and_verify_public_result(self):
         youtube = FakeYouTube(video())
         ledger = {"jobs": {"job123": job()}}
@@ -182,7 +257,7 @@ class YouTubePublicationExecutionTests(unittest.TestCase):
         self.assertEqual(result["counts"]["would_promote"], 1)
 
     def test_public_video_is_marked_published_without_update(self):
-        youtube = FakeYouTube(video(status={"privacyStatus": "public"}))
+        youtube = FakeYouTube(video(status={**video()["status"], "privacyStatus": "public"}))
         ledger = {"jobs": {"job123": job()}}
         result = run_verification(ledger, {"astrotobby": youtube}, NOW, apply_publication=True)
 
@@ -214,7 +289,7 @@ class YouTubePublicationExecutionTests(unittest.TestCase):
     def test_stale_video_already_public_is_verified_without_promotion(self):
         old = NOW - timedelta(days=2)
         old_job = job(publish_at=old.isoformat())
-        youtube = FakeYouTube(video(status={"privacyStatus": "public"}))
+        youtube = FakeYouTube(video(status={**video()["status"], "privacyStatus": "public"}))
         ledger = {"jobs": {"job123": old_job}}
         result = run_verification(ledger, {"astrotobby": youtube}, NOW, apply_publication=True)
 
