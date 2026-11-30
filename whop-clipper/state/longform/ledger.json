@@ -21967,9 +21967,9 @@
         "word_count": 2004,
         "model": "claude-sonnet-5"
       },
-      "status": "validated",
+      "status": "uploading",
       "created_at": "2026-11-26T17:15:17.176511+00:00",
-      "updated_at": "2026-11-30T00:05:12.157214+00:00",
+      "updated_at": "2026-11-30T00:05:13.617128+00:00",
       "media": {
         "duration_seconds": 805.33,
         "width": 1920,
@@ -22872,7 +22872,8 @@
       ],
       "rendered_at": "2026-11-30T00:05:09.948297+00:00",
       "channel_id": "UCxndvpcFaVhN1bJxgWIjG_A",
-      "validated_at": "2026-11-30T00:05:12.157068+00:00"
+      "validated_at": "2026-11-30T00:05:12.157068+00:00",
+      "upload_started_at": "2026-11-30T00:05:13.616974+00:00"
     },
     "20261129_digital_nomad_1200": {
       "job_id": "20261129_digital_nomad_1200",
