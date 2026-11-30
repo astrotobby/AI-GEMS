@@ -152,8 +152,7 @@ class BackfillExistingReleaseTests(unittest.TestCase):
             )
         self.assertEqual(output["status"], "created")
         self.assertEqual(len(created), 1)
-        self.assertEqual(created[0][:3], ["gh", "release", "create", self.tag][:3])
-        self.assertEqual(created[0][2], self.tag)
+        self.assertEqual(created[0][:4], ["gh", "release", "create", self.tag])
 
 
 if __name__ == "__main__":
