@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import unittest
 
-from inspect_ambiguous_longform_uploads import parse_job_ids, summarize_private_video
+from inspect_ambiguous_longform_uploads import (
+    ROOT, configure_token_directory, parse_job_ids, summarize_private_video
+)
 
 
 class AmbiguousUploadInspectorTests(unittest.TestCase):
@@ -24,6 +26,16 @@ class AmbiguousUploadInspectorTests(unittest.TestCase):
             "processingDetails": {"processingStatus": "succeeded"},
             "contentDetails": {"duration": "PT12M34S"},
         }
+
+    def test_configures_production_token_directory_from_repository_root(self):
+        from clipper import publish
+        previous = publish.TOKEN_DIR
+        try:
+            configured = configure_token_directory()
+            self.assertEqual(configured, ROOT / "whop-clipper" / "work" / "yt_tokens")
+            self.assertEqual(publish.TOKEN_DIR, configured)
+        finally:
+            publish.TOKEN_DIR = previous
 
     def test_returns_only_verified_private_video_metadata(self):
         result = summarize_private_video(
