@@ -1,0 +1,59 @@
+name: Read-only inspect ambiguous long-form uploads
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_ids:
+        description: "Comma-separated ledger job IDs to inspect; no video or ledger changes are made"
+        type: string
+        required: true
+        default: "20261124_astrotobby_1000,20261124_digital_nomad_1200"
+
+permissions:
+  contents: read
+  actions: read
+
+# This read-only inspection does not share or mutate the renderer's visual-history lock.
+concurrency:
+  group: youtube-orphan-read-only-inspection
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout AI-GEMS
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Restore legacy channel-specific YouTube OAuth cache when needed
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            whop-clipper/work
+            ~/.cache/huggingface
+          key: clipper-auth-restore
+          restore-keys: |
+            clipper-
+
+      - name: Restore encrypted YouTube OAuth credentials when configured
+        env:
+          YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+          YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
+        run: python .github/scripts/youtube_oauth_secret_storage.py --restore
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install read-only YouTube API dependencies
+        run: python -m pip install --disable-pip-version-check google-api-python-client google-auth google-auth-httplib2
+
+      - name: Inspect existing private uploads without modifying YouTube
+        env:
+          JOB_IDS: ${{ inputs.job_ids }}
+        run: python .github/scripts/inspect_ambiguous_longform_uploads.py --job-ids "$JOB_IDS"

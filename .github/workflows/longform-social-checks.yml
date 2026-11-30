@@ -6,6 +6,9 @@ on:
     branches: [main]
     paths:
       - scripts/dispatch_due_social.py
+      - .github/scripts/inspect_ambiguous_longform_uploads.py
+      - .github/scripts/test_inspect_ambiguous_longform_uploads.py
+      - .github/workflows/inspect-ambiguous-longform-uploads.yml
       - scripts/backfill_longform_social_handoffs.py
       - scripts/test_backfill_longform_social_handoffs.py
       - .github/workflows/backfill-longform-social-handoffs.yml
@@ -36,11 +39,13 @@ jobs:
           persist-credentials: false
 
       - name: Install dispatcher import dependencies
-        run: python -m pip install --disable-pip-version-check requests PyYAML Pillow
+        run: python -m pip install --disable-pip-version-check requests PyYAML Pillow google-api-python-client google-auth google-auth-httplib2
 
       - name: Compile AI-GEMS dispatcher and shared long-form pipeline
         run: |
           python -m py_compile scripts/dispatch_due_social.py
+          python -m py_compile .github/scripts/inspect_ambiguous_longform_uploads.py
+          python -m unittest discover -s .github/scripts -p 'test_inspect_ambiguous_longform_uploads.py' -v
           python -m py_compile scripts/backfill_longform_social_handoffs.py
           python -m unittest discover -s scripts -p 'test_backfill_longform_social_handoffs.py' -v
           python -m py_compile astro-blog/scripts/longform_pipeline.py
