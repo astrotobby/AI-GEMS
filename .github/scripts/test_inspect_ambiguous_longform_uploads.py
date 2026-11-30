@@ -28,7 +28,7 @@ class AmbiguousUploadInspectorTests(unittest.TestCase):
         }
 
     def test_configures_production_token_directory_from_repository_root(self):
-        import publish
+        from clipper import publish
         previous = publish.TOKEN_DIR
         try:
             configured = configure_token_directory()
