@@ -23147,9 +23147,9 @@
         "word_count": 2416,
         "model": "claude-sonnet-5"
       },
-      "status": "validated",
+      "status": "uploading",
       "created_at": "2026-11-27T07:27:40.117997+00:00",
-      "updated_at": "2026-11-30T02:55:49.163240+00:00",
+      "updated_at": "2026-11-30T02:55:50.550176+00:00",
       "failure": {
         "stage": "rendering",
         "type": "RuntimeError",
@@ -24057,7 +24057,8 @@
       ],
       "rendered_at": "2026-11-30T02:55:47.091712+00:00",
       "channel_id": "UCE_cklDludc6nkU1_4K6JzA",
-      "validated_at": "2026-11-30T02:55:49.163084+00:00"
+      "validated_at": "2026-11-30T02:55:49.163084+00:00",
+      "upload_started_at": "2026-11-30T02:55:50.550010+00:00"
     },
     "20261202_digital_nomad_1200": {
       "job_id": "20261202_digital_nomad_1200",
