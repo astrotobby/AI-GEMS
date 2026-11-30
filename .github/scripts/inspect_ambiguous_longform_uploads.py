@@ -27,6 +27,12 @@ from reconcile_existing_longform_upload import (
     parse_time,
 )
 
+
+def configure_token_directory() -> Path:
+    """Use the same channel-token directory as production when launched from repo root."""
+    publish.TOKEN_DIR = ROOT / "whop-clipper" / "work" / "yt_tokens"
+    return publish.TOKEN_DIR
+
 LEDGER = ROOT / "whop-clipper" / "state" / "longform" / "ledger.json"
 JOB_ID_RE = re.compile(r"^\d{8}_(?:astrotobby|digital_nomad)_\d{4}$")
 
@@ -49,6 +55,7 @@ def load_target(channel_key: str) -> dict:
 
 
 def connect_read_only(channel_key: str):
+    configure_token_directory()
     target = load_target(channel_key)
     creds = publish._yt_creds(target)
     if not creds:
