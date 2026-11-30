@@ -7,6 +7,7 @@ schedule, descriptions, thumbnails, OAuth state, or the production publishing wo
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -138,6 +139,15 @@ def release_manifest(job: dict, job_id: str, run_id: int) -> dict:
     }
 
 
+def sha256_file(path: Path) -> str:
+    """Hash a video in bounded memory so release assets can be compared safely."""
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def create_release(job_id: str, manifest: dict, video: Path, workdir: Path) -> dict:
     tag = f"social-handoff-{job_id}"
     manifest_path = workdir / "manifest.json"
@@ -150,22 +160,86 @@ def create_release(job_id: str, manifest: dict, video: Path, workdir: Path) -> d
         cwd=ROOT, capture_output=True, text=True, check=False,
     )
     if existing.returncode == 0:
+        try:
+            release = json.loads(existing.stdout or "{}")
+        except json.JSONDecodeError as exc:
+            raise RuntimeError(f"{tag}: could not parse existing release metadata") from exc
+
         current_dir = workdir / "existing"
         current_dir.mkdir()
-        check = subprocess.run(
-            ["gh", "release", "download", tag, "--repo", REPO,
-             "--pattern", "manifest.json", "--dir", str(current_dir)],
-            cwd=ROOT, capture_output=True, text=True, check=False,
-        )
+        asset_names = {
+            str(asset.get("name") or "")
+            for asset in (release.get("assets") or [])
+            if isinstance(asset, dict)
+        }
         current_manifest_path = current_dir / "manifest.json"
-        if check.returncode == 0 and current_manifest_path.exists():
-            current = json.loads(current_manifest_path.read_text(encoding="utf-8"))
+
+        if "manifest.json" in asset_names:
+            check = subprocess.run(
+                ["gh", "release", "download", tag, "--repo", REPO,
+                 "--pattern", "manifest.json", "--dir", str(current_dir)],
+                cwd=ROOT, capture_output=True, text=True, check=False,
+            )
+            if check.returncode != 0 or not current_manifest_path.is_file():
+                raise RuntimeError(
+                    f"{tag} already has a manifest asset but it could not be verified; "
+                    "refusing to overwrite or create a replacement release"
+                )
+            try:
+                current = json.loads(current_manifest_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError) as exc:
+                raise RuntimeError(f"{tag} has an unreadable manifest; refusing to overwrite") from exc
             if str(current.get("video_id")) != str(manifest["video_id"]):
                 raise RuntimeError(
                     f"{tag} already points to a different YouTube video; refusing to overwrite"
                 )
             log(f"{job_id}: matching handoff already exists; no duplicate release created")
             return {"job_id": job_id, "tag": tag, "status": "already_exists"}
+
+        # A release may already contain the original MP4 but be missing its
+        # manifest. Attach only the manifest after verifying the existing MP4
+        # is byte-for-byte identical to the original workflow artifact.
+        if "video_16x9.mp4" not in asset_names:
+            raise RuntimeError(
+                f"{tag} exists without manifest.json or video_16x9.mp4; refusing to modify it"
+            )
+        video_check = subprocess.run(
+            ["gh", "release", "download", tag, "--repo", REPO,
+             "--pattern", "video_16x9.mp4", "--dir", str(current_dir)],
+            cwd=ROOT, capture_output=True, text=True, check=False,
+        )
+        existing_video = current_dir / "video_16x9.mp4"
+        if video_check.returncode != 0 or not existing_video.is_file():
+            raise RuntimeError(
+                f"{tag} existing MP4 could not be downloaded for integrity comparison; "
+                "refusing to attach a manifest"
+            )
+        existing_hash = sha256_file(existing_video)
+        original_hash = sha256_file(video)
+        if existing_hash != original_hash:
+            raise RuntimeError(
+                f"{tag} existing MP4 does not match original render artifact "
+                f"(SHA-256 {existing_hash} != {original_hash}); refusing to attach a manifest"
+            )
+
+        run(["gh", "release", "upload", tag, str(manifest_path), "--repo", REPO])
+        log(f"{job_id}: verified existing MP4 SHA-256 and attached missing manifest.json")
+        return {
+            "job_id": job_id,
+            "tag": tag,
+            "status": "manifest_added",
+            "video_id": manifest["video_id"],
+            "publish_at": manifest["publish_at"],
+            "video_bytes": video.stat().st_size,
+            "video_sha256": original_hash,
+        }
+
+    error_text = f"{existing.stderr or ''}\n{existing.stdout or ''}".lower()
+    if "not found" not in error_text and "404" not in error_text:
+        raise RuntimeError(
+            f"Could not safely inspect {tag} before creation: "
+            f"{(existing.stderr or existing.stdout or 'unknown GitHub CLI error')[-400:]}"
+        )
 
     run([
         "gh", "release", "create", tag, str(video), str(manifest_path),
