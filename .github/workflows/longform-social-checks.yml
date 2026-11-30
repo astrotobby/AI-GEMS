@@ -6,6 +6,9 @@ on:
     branches: [main]
     paths:
       - scripts/dispatch_due_social.py
+      - scripts/backfill_longform_social_handoffs.py
+      - scripts/test_backfill_longform_social_handoffs.py
+      - .github/workflows/backfill-longform-social-handoffs.yml
       - .github/workflows/dispatch-published-longform-social.yml
       - .github/workflows/longform-social-checks.yml
 
@@ -38,6 +41,8 @@ jobs:
       - name: Compile AI-GEMS dispatcher and shared long-form pipeline
         run: |
           python -m py_compile scripts/dispatch_due_social.py
+          python -m py_compile scripts/backfill_longform_social_handoffs.py
+          python -m unittest discover -s scripts -p 'test_backfill_longform_social_handoffs.py' -v
           python -m py_compile astro-blog/scripts/longform_pipeline.py
           python -m py_compile astro-blog/scripts/longform_social_relay.py
           python -m py_compile astro-blog/scripts/platforms.py
