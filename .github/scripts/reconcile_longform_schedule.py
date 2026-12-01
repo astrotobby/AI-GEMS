@@ -34,6 +34,19 @@ SLOTS = (
 )
 DONE_STATUSES = {"scheduled", "published"}
 IN_PROGRESS_STATUSES = {"scripted", "rendering", "rendered", "validated"}
+UPLOAD_EVIDENCE_FIELDS = (
+    "upload_started_at",
+    "upload_response_received_at",
+    "video_id",
+    "url",
+    "scheduled_at",
+    "published_verified_at",
+)
+KAGGLE_QUOTA_FAILURE_MARKERS = (
+    "maximum weekly gpu quota",
+    "weekly gpu quota",
+    "gpu quota of",
+)
 
 
 def job_id(target_date: date, channel: str, slot: str) -> str:
@@ -50,6 +63,44 @@ def parse_timestamp(value: str | None) -> datetime | None:
     if parsed.tzinfo is None:
         parsed = parsed.replace(tzinfo=EAT)
     return parsed.astimezone(EAT)
+
+
+
+def job_has_upload_evidence(job: dict) -> bool:
+    """Treat any upload marker as ambiguous, even if a later run marked it failed."""
+    status = str(job.get("status") or "").strip().lower()
+    return status == "uploading" or any(job.get(field) for field in UPLOAD_EVIDENCE_FIELDS)
+
+
+def latest_kaggle_quota_failure(jobs: dict) -> tuple[datetime | None, str] | None:
+    """Return the latest recorded Kaggle weekly GPU quota failure, if any."""
+    failures = []
+    for key, job in jobs.items():
+        failure = job.get("failure") or {}
+        message = str(failure.get("message") or "").casefold()
+        if not any(marker in message for marker in KAGGLE_QUOTA_FAILURE_MARKERS):
+            continue
+        failed_at = parse_timestamp(
+            failure.get("failed_at") or job.get("updated_at") or job.get("created_at")
+        )
+        failures.append((failed_at, str(key)))
+    if not failures:
+        return None
+    return max(
+        failures,
+        key=lambda item: item[0] or datetime.min.replace(tzinfo=EAT),
+    )
+
+
+def has_successful_render_after(jobs: dict, failed_at: datetime | None) -> bool:
+    """Only a later completed render proves that free MuseTalk GPU capacity returned."""
+    if failed_at is None:
+        return False
+    for job in jobs.values():
+        rendered_at = parse_timestamp(job.get("rendered_at"))
+        if rendered_at and rendered_at > failed_at:
+            return True
+    return False
 
 
 def read_ledger(path: Path = LEDGER_PATH) -> dict:
@@ -69,10 +120,14 @@ def select_next_slot(
     target_date: date,
     now: datetime | None = None,
 ) -> dict:
-    """Return dispatch/wait/blocked/complete for the first unfilled target slot."""
+    """Return dispatch/wait/blocked/complete for the first safe unfilled target slot."""
     current = (now or datetime.now(EAT)).astimezone(EAT)
     jobs = ledger.get("jobs") or {}
     blocked_slots: list[dict] = []
+    quota_failure = latest_kaggle_quota_failure(jobs)
+    quota_blocked = bool(
+        quota_failure and not has_successful_render_after(jobs, quota_failure[0])
+    )
 
     for channel, slot in SLOTS:
         key = job_id(target_date, channel, slot)
@@ -82,22 +137,44 @@ def select_next_slot(
         if status in DONE_STATUSES:
             continue
 
-        # An interrupted upload is intentionally not auto-retried. It needs a
-        # manual YouTube check so the recovery service can never duplicate it.
-        if status == "uploading":
-            # Quarantine this one slot, but keep the daily queue moving. Never
-            # retry it automatically; a later safe slot may still be dispatched.
+        # Any upload marker is authoritative, even if a later error handler
+        # changed the job status to "failed". Never auto-retry an ambiguous upload.
+        if job_has_upload_evidence(job):
             blocked_slots.append({
                 "channel": channel,
                 "slot": slot,
                 "job_id": key,
-                "reason": "uploading state is ambiguous; inspect the private YouTube upload before retrying",
+                "reason": "upload evidence exists; inspect the YouTube video before retrying this slot",
             })
             continue
 
+        # A Kaggle weekly quota rejection is an external capacity block, not a
+        # transient code error. Pause all new long-form dispatches until a later
+        # successful MuseTalk render proves free GPU capacity has returned.
+        if quota_blocked:
+            failed_at, failed_job_id = quota_failure
+            blocked_slots.append({
+                "channel": channel,
+                "slot": slot,
+                "job_id": key,
+                "reason": (
+                    f"Kaggle weekly GPU quota exhaustion was recorded for {failed_job_id}; "
+                    "wait for the free quota to reset and confirm a later successful MuseTalk render"
+                ),
+            })
+            return {
+                "action": "blocked",
+                "blocked_slots": blocked_slots,
+                "reason": (
+                    f"automatic dispatch paused after Kaggle weekly GPU quota exhaustion in "
+                    f"{failed_job_id}; no later successful MuseTalk render confirms capacity has returned"
+                ),
+            }
+
         # A recent non-terminal ledger record may belong to a run that has not
-        # appeared in the Actions run list yet, or has just failed. Allow three
-        # hours for the normal renderer; stale records can then be retried.
+        # appeared in the Actions run list yet. Allow three hours for the normal
+        # renderer; stale records can then be retried only after the upload and
+        # external-quota safety checks above pass.
         if status in IN_PROGRESS_STATUSES:
             updated = parse_timestamp(job.get("updated_at") or job.get("created_at"))
             if updated is None or current - updated < STALE_JOB_AFTER:
@@ -122,7 +199,7 @@ def select_next_slot(
         return {
             "action": "blocked",
             "blocked_slots": blocked_slots,
-            "reason": "all remaining incomplete slots are ambiguous uploads and were not retried",
+            "reason": "all remaining incomplete slots have upload evidence and were not retried",
         }
     return {"action": "complete", "reason": "all four next-day slots are already scheduled"}
 
@@ -204,9 +281,10 @@ def main() -> int:
     if decision["action"] == "blocked":
         blocked = decision.get("blocked_slots") or []
         details = "; ".join(f"{row['channel']} {row['slot']} ({row['job_id']})" for row in blocked)
+        suffix = f" Quarantined slot(s): {details}." if details else ""
         write_summary(
-            f"Blocked {len(blocked)} ambiguous upload slot(s) for {target_date}: "
-            f"{details or decision['reason']}. No upload was retried."
+            f"Blocked automatic recovery for {target_date}: "
+            f"{decision['reason'].rstrip('.')}.{suffix} No upload was retried."
         )
         return 0
 
