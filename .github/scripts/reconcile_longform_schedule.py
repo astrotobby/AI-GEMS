@@ -144,7 +144,7 @@ def select_next_slot(
                 "channel": channel,
                 "slot": slot,
                 "job_id": key,
-                "reason": "upload evidence exists; inspect the YouTube video before retrying this slot",
+                "reason": "ambiguous upload evidence exists; inspect the YouTube video before retrying this slot",
             })
             continue
 
@@ -199,7 +199,7 @@ def select_next_slot(
         return {
             "action": "blocked",
             "blocked_slots": blocked_slots,
-            "reason": "all remaining incomplete slots have upload evidence and were not retried",
+            "reason": "all remaining incomplete slots are ambiguous uploads (upload evidence present) and were not retried",
         }
     return {"action": "complete", "reason": "all four next-day slots are already scheduled"}
 
