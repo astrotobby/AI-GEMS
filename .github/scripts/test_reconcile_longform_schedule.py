@@ -125,6 +125,88 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         self.assertEqual(len(result["blocked_slots"]), 4)
         self.assertIn("ambiguous uploads", result["reason"])
 
+    def test_failed_job_with_upload_started_at_is_quarantined(self):
+        key = self.key("astrotobby", "10:00")
+        ledger = {
+            "jobs": {
+                key: {
+                    "status": "failed",
+                    "upload_started_at": self.now.isoformat(),
+                }
+            }
+        }
+        result = select_next_slot(ledger, self.target, self.now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("digital_nomad", "12:00"))
+        self.assertEqual(result["blocked_slots"][0]["job_id"], key)
+        self.assertIn("upload evidence", result["blocked_slots"][0]["reason"])
+
+    def test_failed_job_with_video_id_is_quarantined(self):
+        key = self.key("astrotobby", "10:00")
+        ledger = {"jobs": {key: {"status": "failed", "video_id": "existing-video-id"}}}
+        result = select_next_slot(ledger, self.target, self.now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual(result["blocked_slots"][0]["job_id"], key)
+        self.assertNotEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
+
+    def test_failed_job_without_upload_evidence_can_be_retried(self):
+        key = self.key("astrotobby", "10:00")
+        ledger = {
+            "jobs": {
+                key: {
+                    "status": "failed",
+                    "failure": {"message": "MuseTalk kernel timed out before upload"},
+                }
+            }
+        }
+        result = select_next_slot(ledger, self.target, self.now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
+
+    def test_weekly_kaggle_quota_failure_blocks_new_dispatches(self):
+        key = self.key("astrotobby", "10:00")
+        failed_at = self.now - timedelta(minutes=5)
+        ledger = {
+            "jobs": {
+                key: {
+                    "status": "failed",
+                    "updated_at": failed_at.isoformat(),
+                    "failure": {
+                        "failed_at": failed_at.isoformat(),
+                        "message": "Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.",
+                    },
+                }
+            }
+        }
+        result = select_next_slot(ledger, self.target, self.now)
+        self.assertEqual(result["action"], "blocked")
+        self.assertIn("Kaggle weekly GPU quota exhaustion", result["reason"])
+        self.assertEqual(result["blocked_slots"][0]["job_id"], key)
+
+    def test_quota_block_clears_only_after_a_later_successful_render(self):
+        quota_failed_at = self.now - timedelta(hours=2)
+        prior_day = self.target - timedelta(days=1)
+        failed_key = self.key("astrotobby", "10:00")
+        successful_key = job_id(prior_day, "digital_nomad", "12:00")
+        ledger = {
+            "jobs": {
+                failed_key: {
+                    "status": "failed",
+                    "failure": {
+                        "failed_at": quota_failed_at.isoformat(),
+                        "message": "Maximum weekly GPU quota reached",
+                    },
+                },
+                successful_key: {
+                    "status": "published",
+                    "rendered_at": (quota_failed_at + timedelta(minutes=30)).isoformat(),
+                },
+            }
+        }
+        result = select_next_slot(ledger, self.target, self.now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
+
     def test_dry_run_record_is_not_mistaken_for_a_live_schedule(self):
         ledger = {
             "jobs": {
