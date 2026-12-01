@@ -28,6 +28,14 @@ jobs:
           restore-keys: |
             clipper-
 
+      # Durable per-channel OAuth secrets are authoritative; restore them after
+      # the legacy cache so stale bootstrap tokens cannot cause false failures.
+      - name: Restore permanent encrypted YouTube OAuth secrets when configured
+        env:
+          YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+          YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
+        run: python .github/scripts/youtube_oauth_secret_storage.py --restore
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
