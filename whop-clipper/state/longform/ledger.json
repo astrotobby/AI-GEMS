@@ -24286,14 +24286,14 @@
         "word_count": 2027,
         "model": "claude-sonnet-5"
       },
-      "status": "rendering",
+      "status": "failed",
       "created_at": "2026-11-27T08:39:57.629402+00:00",
-      "updated_at": "2026-12-02T00:11:59.827214+00:00",
+      "updated_at": "2026-12-02T00:21:58.829758+00:00",
       "failure": {
         "stage": "rendering",
         "type": "RuntimeError",
-        "message": "Kaggle kernel status request failed: Cannot access kernel 'astrotobby/musetalk-batch-70303a3f6a' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.",
-        "failed_at": "2026-11-27T08:48:47.431354+00:00"
+        "message": "Kaggle CLI returned without confirming that the MuseTalk notebook was pushed successfully. Refusing to query this kernel's session or download outputs because submission is unconfirmed. Response: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.",
+        "failed_at": "2026-12-02T00:21:58.829590+00:00"
       }
     },
     "20261128_digital_nomad_1200": {
