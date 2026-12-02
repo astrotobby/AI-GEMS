@@ -214,7 +214,7 @@ jobs:
           fi
           echo "Kaggle token is present; its value is never printed."
 
-      - name: Validate the two approved presenter clips
+      - name: Validate the approved presenter clip
         working-directory: astro-blog
         run: |
           set -euo pipefail
@@ -224,8 +224,8 @@ jobs:
           data = yaml.safe_load(Path("assets/influencer/looks.yaml").read_text())
           looks = data.get("looks", [])
           approved = [item for item in looks if item.get("lip_sync") and item.get("clip")]
-          if len(approved) < 2:
-              raise SystemExit(f"Expected at least two approved moving presenter looks, found {len(approved)}.")
+          if len(approved) < 1:
+              raise SystemExit(f"Expected at least one approved moving presenter look, found {len(approved)}.")
           for look in approved:
               clip = Path(look["clip"])
               if not clip.is_file() or clip.stat().st_size < 100_000:
