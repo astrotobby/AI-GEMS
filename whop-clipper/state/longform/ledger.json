@@ -27016,7 +27016,7 @@
         "word_count": 1918,
         "model": "claude-sonnet-5"
       },
-      "status": "scheduled",
+      "status": "published",
       "created_at": "2026-11-30T21:37:09.917809+00:00",
       "updated_at": "2026-11-30T23:38:24.585194+00:00",
       "media": {
@@ -27913,7 +27913,13 @@
       "upload_response_received_at": "2026-11-30T23:38:13.341863+00:00",
       "thumbnail_verified": true,
       "thumbnail_verified_at": "2026-11-30T23:38:17.314848+00:00",
-      "scheduled_at": "2026-11-30T23:38:24.585031+00:00"
+      "scheduled_at": "2026-11-30T23:38:24.585031+00:00",
+      "published_verified_at": "2026-12-02T14:13:50.651543+00:00",
+      "publication_check": {
+        "state": "public_verified",
+        "checked_at": "2026-12-02T14:13:50.651543+00:00",
+        "reason": "YouTube reports public; channel, title, description, thumbnail and processing verified"
+      }
     },
     "20261202_astrotobby_1000": {
       "job_id": "20261202_astrotobby_1000",
