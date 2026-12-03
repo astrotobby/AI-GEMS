@@ -103,6 +103,43 @@ def has_successful_render_after(jobs: dict, failed_at: datetime | None) -> bool:
     return False
 
 
+def kaggle_quota_block_reason(
+    ledger: dict,
+    confirmed_reset_at: str | None = None,
+) -> str | None:
+    """Fail closed after a weekly-quota rejection until reset is owner-confirmed.
+
+    The confirmation is an Actions repository variable containing an ISO-8601
+    timestamp observed after Kaggle's quota reset. An old confirmation cannot
+    release a newer quota-failure quarantine.
+    """
+    jobs = ledger.get("jobs") or {}
+    failure = latest_kaggle_quota_failure(jobs)
+    if not failure:
+        return None
+
+    failed_at, failed_job_id = failure
+    if has_successful_render_after(jobs, failed_at):
+        return None
+
+    confirmation_value = (
+        confirmed_reset_at
+        if confirmed_reset_at is not None
+        else os.environ.get("MUSE_TALK_GPU_QUOTA_RESET_AT", "")
+    )
+    confirmed_at = parse_timestamp(confirmation_value)
+    if failed_at and confirmed_at and confirmed_at > failed_at:
+        return None
+
+    return (
+        f"Kaggle weekly GPU quota exhaustion was recorded for {failed_job_id}; "
+        "no later successful MuseTalk render or newer owner-confirmed quota-reset timestamp "
+        "has been recorded. Verify available free GPU quota in Kaggle, then set the AI-GEMS "
+        "Actions repository variable MUSE_TALK_GPU_QUOTA_RESET_AT to the observed reset "
+        "time in ISO-8601 format before allowing another MuseTalk dispatch."
+    )
+
+
 def read_ledger(path: Path = LEDGER_PATH) -> dict:
     if not path.exists():
         raise RuntimeError("Long-form ledger is missing; refusing automatic dispatch")
@@ -124,10 +161,8 @@ def select_next_slot(
     current = (now or datetime.now(EAT)).astimezone(EAT)
     jobs = ledger.get("jobs") or {}
     blocked_slots: list[dict] = []
-    quota_failure = latest_kaggle_quota_failure(jobs)
-    quota_blocked = bool(
-        quota_failure and not has_successful_render_after(jobs, quota_failure[0])
-    )
+    quota_block_reason = kaggle_quota_block_reason(ledger)
+    quota_blocked = quota_block_reason is not None
 
     for channel, slot in SLOTS:
         key = job_id(target_date, channel, slot)
@@ -152,23 +187,16 @@ def select_next_slot(
         # transient code error. Pause all new long-form dispatches until a later
         # successful MuseTalk render proves free GPU capacity has returned.
         if quota_blocked:
-            failed_at, failed_job_id = quota_failure
             blocked_slots.append({
                 "channel": channel,
                 "slot": slot,
                 "job_id": key,
-                "reason": (
-                    f"Kaggle weekly GPU quota exhaustion was recorded for {failed_job_id}; "
-                    "wait for the free quota to reset and confirm a later successful MuseTalk render"
-                ),
+                "reason": quota_block_reason,
             })
             return {
                 "action": "blocked",
                 "blocked_slots": blocked_slots,
-                "reason": (
-                    f"automatic dispatch paused after Kaggle weekly GPU quota exhaustion in "
-                    f"{failed_job_id}; no later successful MuseTalk render confirms capacity has returned"
-                ),
+                "reason": f"automatic dispatch paused: {quota_block_reason}",
             }
 
         # A recent non-terminal ledger record may belong to a run that has not
