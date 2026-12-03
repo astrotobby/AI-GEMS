@@ -80,11 +80,11 @@ def main() -> int:
 
     requested_channel = os.environ.get("YOUTUBE_CHANNEL", "").strip()
     if requested_channel:
-        requested_slug = requested_channel.casefold().replace("-", "_")
+        requested_slug = publish._slug({"channel": requested_channel})
         targets = [
             target
             for target in targets
-            if publish._slug(target).casefold() == requested_slug
+            if publish._slug(target) == requested_slug
             or str(target.get("channel") or "").strip().casefold() == requested_channel.casefold()
         ]
         if not targets:
