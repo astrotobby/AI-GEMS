@@ -183,9 +183,9 @@ def select_next_slot(
             })
             continue
 
-        # A Kaggle weekly quota rejection is an external capacity block, not a
-        # transient code error. Pause all new long-form dispatches until a later
-        # successful MuseTalk render proves free GPU capacity has returned.
+        # A weekly quota rejection is an external capacity block, not a code
+        # retry. Pause all new dispatches until a later successful render or
+        # a newer owner-confirmed quota-reset timestamp is recorded.
         if quota_blocked:
             blocked_slots.append({
                 "channel": channel,
