@@ -208,7 +208,7 @@ jobs:
           python -m pip install --disable-pip-version-check -r astro-blog/requirements-longform.txt
           # MuseTalk's Kaggle fallback invokes the Kaggle CLI directly. Keep this
           # explicit because the renderer repository does not own the runner setup.
-          python -m pip install --disable-pip-version-check kaggle
+          python -m pip install --disable-pip-version-check kaggle six
           kaggle --version
 
       # Use Kaggle's free NVIDIA T4 pool; do not route long-form renders to paid Sync Labs.
