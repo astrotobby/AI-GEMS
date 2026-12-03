@@ -4,6 +4,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -11,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from reconcile_longform_schedule import (  # noqa: E402
     EAT,
     job_id,
+    kaggle_quota_block_reason,
     live_publishing_enabled,
     read_ledger,
     select_next_slot,
@@ -204,6 +206,65 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
             }
         }
         result = select_next_slot(ledger, self.target, self.now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
+
+    def test_quota_block_requires_newer_owner_confirmed_reset_timestamp(self):
+        failed_at = self.now - timedelta(minutes=5)
+        key = self.key("astrotobby", "10:00")
+        ledger = {
+            "jobs": {
+                key: {
+                    "status": "failed",
+                    "updated_at": failed_at.isoformat(),
+                    "failure": {
+                        "failed_at": failed_at.isoformat(),
+                        "message": "Maximum weekly GPU quota of 30.00 hours reached",
+                    },
+                }
+            }
+        }
+        self.assertIsNotNone(kaggle_quota_block_reason(ledger, None))
+        self.assertIsNone(
+            kaggle_quota_block_reason(
+                ledger, (self.now + timedelta(minutes=1)).isoformat()
+            )
+        )
+
+    def test_owner_reset_timestamp_older_than_failure_does_not_release_lock(self):
+        failed_at = self.now - timedelta(minutes=5)
+        key = self.key("astrotobby", "10:00")
+        ledger = {
+            "jobs": {
+                key: {
+                    "status": "failed",
+                    "failure": {
+                        "failed_at": failed_at.isoformat(),
+                        "message": "Maximum weekly GPU quota reached",
+                    },
+                }
+            }
+        }
+        stale_confirmation = (failed_at - timedelta(minutes=1)).isoformat()
+        self.assertIsNotNone(kaggle_quota_block_reason(ledger, stale_confirmation))
+
+    def test_owner_confirmed_reset_allows_scheduler_after_quota_block(self):
+        failed_at = self.now - timedelta(minutes=5)
+        key = self.key("astrotobby", "10:00")
+        ledger = {
+            "jobs": {
+                key: {
+                    "status": "failed",
+                    "failure": {
+                        "failed_at": failed_at.isoformat(),
+                        "message": "Maximum weekly GPU quota reached",
+                    },
+                }
+            }
+        }
+        confirmation = (self.now + timedelta(minutes=1)).isoformat()
+        with patch.dict("os.environ", {"MUSE_TALK_GPU_QUOTA_RESET_AT": confirmation}):
+            result = select_next_slot(ledger, self.target, self.now)
         self.assertEqual(result["action"], "dispatch")
         self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
 
