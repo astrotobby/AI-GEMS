@@ -91,8 +91,19 @@ jobs:
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
       OPENCODE_FALLBACK_MODELS: ${{ vars.OPENCODE_FALLBACK_MODELS || 'opencode/nemotron-3.5-lightning-free,opencode/deepseek-v4.1-flash-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-super-vl-free,opencode/beam-free,opencode/big-pickle' }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      SYNC_API_KEY: ${{ secrets.SYNC_API_KEY }}
-      SYNC_LABS_MAX_SPEND_USD_PER_RUN: ${{ vars.SYNC_LABS_MAX_SPEND_USD_PER_RUN || '0' }}
+      # Kaggle free-GPU credential pool. Each token is paired with the same-index account username.
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_API_TOKEN_2: ${{ secrets.KAGGLE_API_TOKEN_2 }}
+      KAGGLE_USERNAME_2: ${{ secrets.KAGGLE_USERNAME_2 }}
+      KAGGLE_API_TOKEN_3: ${{ secrets.KAGGLE_API_TOKEN_3 }}
+      KAGGLE_USERNAME_3: ${{ secrets.KAGGLE_USERNAME_3 }}
+      KAGGLE_API_TOKEN_4: ${{ secrets.KAGGLE_API_TOKEN_4 }}
+      KAGGLE_USERNAME_4: ${{ secrets.KAGGLE_USERNAME_4 }}
+      KAGGLE_API_TOKEN_5: ${{ secrets.KAGGLE_API_TOKEN_5 }}
+      KAGGLE_USERNAME_5: ${{ secrets.KAGGLE_USERNAME_5 }}
+      KAGGLE_API_TOKEN_6: ${{ secrets.KAGGLE_API_TOKEN_6 }}
+      KAGGLE_USERNAME_6: ${{ secrets.KAGGLE_USERNAME_6 }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
@@ -195,25 +206,29 @@ jobs:
       - name: Install long-form Python dependencies
         run: python -m pip install --disable-pip-version-check -r astro-blog/requirements-longform.txt
 
-      # Sync-3 runs on Sync Labs' hosted infrastructure; no Kaggle GPU is needed.
-      - name: Require Sync Labs credentials and an explicit run budget
-        env:
-          SYNC_API_KEY: ${{ secrets.SYNC_API_KEY }}
-          SYNC_LABS_MAX_SPEND_USD_PER_RUN: ${{ vars.SYNC_LABS_MAX_SPEND_USD_PER_RUN || '0' }}
+      # Use Kaggle's free NVIDIA T4 pool; do not route long-form renders to paid Sync Labs.
+      - name: Verify authorized Kaggle credential pool
         shell: bash
         run: |
           set -euo pipefail
-          if [ -z "${SYNC_API_KEY:-}" ]; then
-            echo "::error::Missing SYNC_API_KEY in astrotobby/AI-GEMS Actions secrets."
-            echo "Add the Sync Labs API key under Settings > Secrets and variables > Actions."
-            exit 1
-          fi
-          if ! python -c 'import os; value=float(os.environ["SYNC_LABS_MAX_SPEND_USD_PER_RUN"]); assert value > 0' ; then
-            echo "::error::SYNC_LABS_MAX_SPEND_USD_PER_RUN must be a positive repository variable."
-            echo "No Sync Labs generation request will be submitted until a run ceiling is approved."
-            exit 1
-          fi
-          echo "Sync Labs credentials are present and the run budget is positive; secret value is never printed."
+          python - <<'PY'
+          import os
+          profiles = []
+          for slot in range(1, 7):
+              token_name = "KAGGLE_API_TOKEN" if slot == 1 else f"KAGGLE_API_TOKEN_{slot}"
+              username_name = "KAGGLE_USERNAME" if slot == 1 else f"KAGGLE_USERNAME_{slot}"
+              token = os.environ.get(token_name, "").strip()
+              username = os.environ.get(username_name, "").strip()
+              if token and (slot == 1 or username):
+                  profiles.append(slot)
+          if not profiles:
+              raise SystemExit(
+                  "No usable Kaggle token/account pair is configured. Add KAGGLE_API_TOKEN "
+                  "and KAGGLE_USERNAME, or matching numbered token/username secrets."
+              )
+          print(f"Authorized Kaggle credential pool detected: {len(profiles)} profile(s).")
+          print("The render runner will round-robin profiles and fail over on auth, quota, capacity, or transport errors.")
+          PY
 
       - name: Validate the approved presenter clip
         working-directory: astro-blog
