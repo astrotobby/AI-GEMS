@@ -1,0 +1,29 @@
+name: YouTube channel validator tests
+
+on:
+  pull_request:
+    paths:
+      - "whop-clipper/validate_youtube_channels.py"
+      - "whop-clipper/test_validate_youtube_channels.py"
+      - ".github/workflows/youtube-validator-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "whop-clipper/validate_youtube_channels.py"
+      - "whop-clipper/test_validate_youtube_channels.py"
+      - ".github/workflows/youtube-validator-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  channel-validator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test scheduler channel aliases without credentials or network access
+        run: python -m unittest discover -s whop-clipper -p "test_validate_youtube_channels.py" -v
