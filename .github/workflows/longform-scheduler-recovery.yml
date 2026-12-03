@@ -30,4 +30,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           LONGFORM_LIVE_ENABLED: ${{ vars.LONGFORM_LIVE_ENABLED }}
+          MUSE_TALK_GPU_QUOTA_RESET_AT: ${{ vars.MUSE_TALK_GPU_QUOTA_RESET_AT }}
         run: python3 .github/scripts/reconcile_longform_schedule.py

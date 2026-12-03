@@ -19,6 +19,26 @@ OWNER_BY_CHANNEL = {
     "DIJITOL_NOMAD": "chanzera3@gmail.com",
 }
 
+# The scheduler uses stable internal keys; config.toml stores display names.
+# Normalize both to the same canonical key before filtering, so the scheduled
+# DIJITOL NOMAD run validates the correct channel instead of failing preflight.
+CHANNEL_ALIASES = {
+    "ASTROTOBBY": "ASTROTOBBY",
+    "DIGITALNOMAD": "DIJITOLNOMAD",
+    "DIJITOLNOMAD": "DIJITOLNOMAD",
+}
+
+
+def select_channel_targets(targets: list[dict], requested_channel: str) -> list[dict]:
+    """Return only the configured target for a display name or scheduler key."""
+    requested_key = publish._norm(requested_channel)
+    canonical_key = CHANNEL_ALIASES.get(requested_key, requested_key)
+    return [
+        target
+        for target in targets
+        if publish._norm(target.get("channel") or "") == canonical_key
+    ]
+
 
 MANAGEMENT_SCOPES = {
     "https://www.googleapis.com/auth/youtube",
@@ -80,15 +100,7 @@ def main() -> int:
 
     requested_channel = os.environ.get("YOUTUBE_CHANNEL", "").strip()
     if requested_channel:
-        requested_slug = publish._slug({"channel": requested_channel})
-        requested_key = requested_slug.replace("_", "")
-        targets = [
-            target
-            for target in targets
-            if publish._slug(target) == requested_slug
-            or publish._slug(target).replace("_", "") == requested_key
-            or str(target.get("channel") or "").strip().casefold() == requested_channel.casefold()
-        ]
+        targets = select_channel_targets(targets, requested_channel)
         if not targets:
             raise SystemExit(f"No YouTube target matches requested channel {requested_channel!r}")
 

@@ -173,6 +173,11 @@ jobs:
             printf '{"items":[]}\n' > astro-blog/.pipeline/state/footage_history.json
           fi
 
+      - name: Block MuseTalk dispatch until Kaggle quota reset is confirmed
+        env:
+          MUSE_TALK_GPU_QUOTA_RESET_AT: ${{ vars.MUSE_TALK_GPU_QUOTA_RESET_AT }}
+        run: python .github/scripts/check_musetalk_quota_guard.py
+
       - name: Seed duplicate-scene exclusions and verify visual history
         working-directory: astro-blog
         run: python scripts/seed_footage_history.py --ledger ../whop-clipper/state/longform/ledger.json
