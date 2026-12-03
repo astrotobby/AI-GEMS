@@ -180,7 +180,8 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
                 }
             }
         }
-        result = select_next_slot(ledger, self.target, self.now)
+        with patch.dict("os.environ", {"MUSE_TALK_GPU_QUOTA_RESET_AT": ""}):
+            result = select_next_slot(ledger, self.target, self.now)
         self.assertEqual(result["action"], "blocked")
         self.assertIn("Kaggle weekly GPU quota exhaustion", result["reason"])
         self.assertEqual(result["blocked_slots"][0]["job_id"], key)
@@ -224,7 +225,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
                 }
             }
         }
-        self.assertIsNotNone(kaggle_quota_block_reason(ledger, None))
+        self.assertIsNotNone(kaggle_quota_block_reason(ledger, ""))
         self.assertIsNone(
             kaggle_quota_block_reason(
                 ledger, (self.now + timedelta(minutes=1)).isoformat()
