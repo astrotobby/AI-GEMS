@@ -6,6 +6,7 @@ Run from the whop-clipper directory so clipper.publish can read work/yt_tokens/*
 from __future__ import annotations
 
 import json
+import os
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -76,6 +77,18 @@ def main() -> int:
     targets = [target for target in cfg.get("targets", []) if target.get("platform") == "youtube"]
     if not targets:
         raise SystemExit("No YouTube targets are configured in config.toml")
+
+    requested_channel = os.environ.get("YOUTUBE_CHANNEL", "").strip()
+    if requested_channel:
+        requested_slug = requested_channel.casefold().replace("-", "_")
+        targets = [
+            target
+            for target in targets
+            if publish._slug(target).casefold() == requested_slug
+            or str(target.get("channel") or "").strip().casefold() == requested_channel.casefold()
+        ]
+        if not targets:
+            raise SystemExit(f"No YouTube target matches requested channel {requested_channel!r}")
 
     failures = 0
     for target in targets:

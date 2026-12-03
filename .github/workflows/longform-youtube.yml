@@ -233,9 +233,26 @@ jobs:
               print(f"Presenter look ready: {look['id']} ({clip.stat().st_size:,} bytes)")
           PY
 
-      - name: Validate both YouTube channel credentials before rendering
+      - name: Validate selected YouTube channel credentials before rendering
         working-directory: whop-clipper
-        run: python validate_youtube_channels.py
+        env:
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+          INPUT_CHANNEL: ${{ inputs.channel || github.event.inputs.channel }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            case "$SCHEDULE_CRON" in
+              "17 3 * * *"|"29 8 * * *") CHANNEL="astrotobby" ;;
+              "23 5 * * *"|"37 11 * * *") CHANNEL="digital_nomad" ;;
+              *) echo "Unknown scheduled trigger: $SCHEDULE_CRON" >&2; exit 1 ;;
+            esac
+          else
+            CHANNEL="$INPUT_CHANNEL"
+          fi
+          [ -n "$CHANNEL" ] || { echo "YouTube destination is missing" >&2; exit 1; }
+          echo "Validating only the selected YouTube destination: $CHANNEL"
+          YOUTUBE_CHANNEL="$CHANNEL" python validate_youtube_channels.py
 
       - name: Verify visual no-repeat guard before rendering
         working-directory: astro-blog
