@@ -1,17 +1,31 @@
 #!/usr/bin/env python3
-"""Fail closed before long-form MuseTalk dispatch while a Kaggle quota lock remains."""
+"""Fail closed before long-form MuseTalk dispatch while a Kaggle GPU lock remains."""
 from __future__ import annotations
 
+from kaggle_gpu_quarantine import (
+    ensure_state_file,
+    quarantine_block_reason,
+)
 from reconcile_longform_schedule import kaggle_quota_block_reason, read_ledger
 
 
 def main() -> int:
-    ledger = read_ledger()
-    reason = kaggle_quota_block_reason(ledger)
-    if reason:
-        print(f"BLOCKED: {reason}")
+    ensure_state_file()
+    gpu_reason = quarantine_block_reason()
+    if gpu_reason:
+        print(f"BLOCKED: {gpu_reason}")
         return 1
-    print("MuseTalk quota guard clear: no outstanding weekly-quota lock or a newer owner-confirmed reset is recorded.")
+
+    ledger = read_ledger()
+    quota_reason = kaggle_quota_block_reason(ledger)
+    if quota_reason:
+        print(f"BLOCKED: {quota_reason}")
+        return 1
+
+    print(
+        "MuseTalk quota guard clear: no active Kaggle GPU quarantine, "
+        "weekly-quota lock, or stale owner-confirmed reset."
+    )
     return 0
 
 
