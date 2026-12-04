@@ -16,7 +16,14 @@ class KaggleCredentialWiringTests(unittest.TestCase):
             token = "KAGGLE_API_TOKEN" if slot == 1 else f"KAGGLE_API_TOKEN_{slot}"
             username = "KAGGLE_USERNAME" if slot == 1 else f"KAGGLE_USERNAME_{slot}"
             token_mapping = f"{token}: $" + "{{ secrets." + token + " }}"
-            username_mapping = f"{username}: $" + "{{ secrets." + username + " }}"
+            if slot >= 7:
+                # Older account secrets were saved with USER_NAME rather than USERNAME.
+                username_mapping = (
+                    f"{username}: $" + "{{ secrets." + username
+                    + " || secrets.KAGGLE_USER_NAME_" + str(slot) + " }}"
+                )
+            else:
+                username_mapping = f"{username}: $" + "{{ secrets." + username + " }}"
             self.assertIn(token_mapping, workflow, f"Missing token mapping for slot {slot}")
             self.assertIn(username_mapping, workflow, f"Missing username mapping for slot {slot}")
 
