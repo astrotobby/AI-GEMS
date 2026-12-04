@@ -141,6 +141,14 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Restore Kaggle GPU allocation cooldown state
+        uses: actions/cache/restore@v4
+        with:
+          path: whop-clipper/state/longform/gpu-quarantine.json
+          key: kaggle-gpu-quarantine-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            kaggle-gpu-quarantine-${{ github.ref_name }}-
+
       - name: Restore legacy YouTube OAuth cache (temporary fallback)
         uses: actions/cache/restore@v4
         with:
@@ -417,6 +425,23 @@ jobs:
           if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
           if [ "$PUBLISH_NOW" = "true" ]; then ARGS+=(--publish-now); fi
           python ../astro-blog/scripts/longform_pipeline.py "${ARGS[@]}" 2>&1 | tee "$RUNNER_TEMP/longform-result.txt"
+
+      - name: Record pool-wide Kaggle GPU allocation failure
+        if: failure()
+        env:
+          KAGGLE_GPU_QUARANTINE_RUN_ID: ${{ github.run_id }}
+          KAGGLE_GPU_QUARANTINE_LOG: ${{ runner.temp }}/longform-result.txt
+        run: >-
+          python .github/scripts/kaggle_gpu_quarantine.py record
+          --log "$KAGGLE_GPU_QUARANTINE_LOG"
+          --run-id "$KAGGLE_GPU_QUARANTINE_RUN_ID"
+
+      - name: Persist Kaggle GPU allocation cooldown
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: whop-clipper/state/longform/gpu-quarantine.json
+          key: kaggle-gpu-quarantine-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Create public handoff asset for Facebook and manual Rumble handoff
         if: success() && steps.slot.outputs.dry_run != 'true'
