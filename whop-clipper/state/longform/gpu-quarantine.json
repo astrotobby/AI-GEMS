@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "status": "cooldown",
+  "failed_at": "2026-12-04T09:42:37Z",
+  "retry_after": "2026-12-05T00:00:00Z",
+  "reason": "Confirmed run #214 exhausted the configured Kaggle credential pool after Kaggle failed to mount an NVIDIA device. No CPU or paid GPU fallback was used.",
+  "run_id": "47292450878"
+}
