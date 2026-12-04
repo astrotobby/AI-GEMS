@@ -392,7 +392,7 @@ def main() -> int:
         )
         return 0
 
-    target_date = decision["target_date"]
+    target_date = date.fromisoformat(decision["target_date"])
     dispatch_path = f"/repos/{REPOSITORY}/actions/workflows/{MAIN_WORKFLOW_ID}/dispatches"
     api_request(
         "POST",
