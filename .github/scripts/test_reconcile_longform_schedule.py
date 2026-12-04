@@ -175,7 +175,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
                     "updated_at": failed_at.isoformat(),
                     "failure": {
                         "failed_at": failed_at.isoformat(),
-                        "message": "Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.",
+                        "message": "All configured Kaggle credential slots failed: slot 2: Maximum weekly GPU quota reached | slot 3: Maximum weekly GPU quota reached",
                     },
                 }
             }
@@ -185,6 +185,29 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         self.assertEqual(result["action"], "blocked")
         self.assertIn("Kaggle weekly GPU quota exhaustion", result["reason"])
         self.assertEqual(result["blocked_slots"][0]["job_id"], key)
+
+    def test_single_profile_quota_failure_allows_remaining_pool_to_fail_over(self):
+        key = self.key("astrotobby", "10:00")
+        failed_at = self.now - timedelta(minutes=5)
+        ledger = {
+            "jobs": {
+                key: {
+                    "status": "failed",
+                    "updated_at": failed_at.isoformat(),
+                    "failure": {
+                        "failed_at": failed_at.isoformat(),
+                        "message": (
+                            "Kaggle MuseTalk attempt on credential slot 1 failed: "
+                            "Maximum weekly GPU quota of 30.00 hours reached."
+                        ),
+                    },
+                }
+            }
+        }
+        with patch.dict("os.environ", {"MUSE_TALK_GPU_QUOTA_RESET_AT": ""}):
+            result = select_next_slot(ledger, self.target, self.now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
 
     def test_quota_block_clears_only_after_a_later_successful_render(self):
         quota_failed_at = self.now - timedelta(hours=2)
@@ -197,7 +220,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
                     "status": "failed",
                     "failure": {
                         "failed_at": quota_failed_at.isoformat(),
-                        "message": "Maximum weekly GPU quota reached",
+                        "message": "All configured Kaggle credential slots failed: slot 2: Maximum weekly GPU quota reached",
                     },
                 },
                 successful_key: {
@@ -220,7 +243,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
                     "updated_at": failed_at.isoformat(),
                     "failure": {
                         "failed_at": failed_at.isoformat(),
-                        "message": "Maximum weekly GPU quota of 30.00 hours reached",
+                        "message": "All configured Kaggle credential slots failed: slot 2: Maximum weekly GPU quota of 30.00 hours reached",
                     },
                 }
             }
