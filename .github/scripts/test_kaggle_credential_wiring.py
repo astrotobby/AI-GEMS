@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github" / "workflows" / "longform-youtube.yml"
 RENDERER = ROOT / "astro-blog" / "scripts" / "longform_pipeline.py"
 
