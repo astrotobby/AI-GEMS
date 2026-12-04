@@ -6,6 +6,7 @@ on:
       - ".github/scripts/reconcile_longform_schedule.py"
       - ".github/scripts/check_musetalk_quota_guard.py"
       - ".github/scripts/test_reconcile_longform_schedule.py"
+      - ".github/scripts/test_kaggle_credential_wiring.py"
       - ".github/workflows/longform-scheduler-recovery.yml"
       - ".github/workflows/longform-youtube.yml"
       - ".github/workflows/longform-scheduler-recovery-tests.yml"
@@ -15,6 +16,7 @@ on:
       - ".github/scripts/reconcile_longform_schedule.py"
       - ".github/scripts/check_musetalk_quota_guard.py"
       - ".github/scripts/test_reconcile_longform_schedule.py"
+      - ".github/scripts/test_kaggle_credential_wiring.py"
       - ".github/workflows/longform-scheduler-recovery.yml"
       - ".github/workflows/longform-youtube.yml"
       - ".github/workflows/longform-scheduler-recovery-tests.yml"
@@ -27,8 +29,17 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Checkout astro-blog renderer for cross-repository wiring checks
+        uses: actions/checkout@v4
+        with:
+          repository: astrotobby/astro-blog
+          ref: main
+          path: astro-blog
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Run long-form scheduler recovery regression tests
         run: python .github/scripts/test_reconcile_longform_schedule.py
+      - name: Verify twelve-profile Kaggle credential wiring
+        run: python .github/scripts/test_kaggle_credential_wiring.py

@@ -236,7 +236,7 @@ jobs:
           python - <<'PY'
           import os
           profiles = []
-          for slot in range(1, 7):
+          for slot in range(1, 13):
               token_name = "KAGGLE_API_TOKEN" if slot == 1 else f"KAGGLE_API_TOKEN_{slot}"
               username_name = "KAGGLE_USERNAME" if slot == 1 else f"KAGGLE_USERNAME_{slot}"
               token = os.environ.get(token_name, "").strip()
