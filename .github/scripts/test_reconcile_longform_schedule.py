@@ -35,6 +35,15 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
     def key(self, channel, slot):
         return job_id(self.target, channel, slot)
 
+    def test_active_persisted_gpu_quarantine_blocks_hourly_recovery_dispatch(self):
+        with patch(
+            "reconcile_longform_schedule.kaggle_gpu_quarantine_block_reason",
+            return_value="Kaggle free GPU cooldown is active",
+        ):
+            result = select_next_slot({"jobs": {}}, self.target, self.now)
+        self.assertEqual(result["action"], "blocked")
+        self.assertIn("Kaggle free GPU cooldown is active", result["reason"])
+
     def test_empty_ledger_dispatches_first_slot(self):
         result = select_next_slot({"jobs": {}}, self.target, self.now)
         self.assertEqual(result["action"], "dispatch")
