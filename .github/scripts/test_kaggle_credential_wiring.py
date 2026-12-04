@@ -27,6 +27,15 @@ class KaggleCredentialWiringTests(unittest.TestCase):
             self.assertIn(token_mapping, workflow, f"Missing token mapping for slot {slot}")
             self.assertIn(username_mapping, workflow, f"Missing username mapping for slot {slot}")
 
+    def test_workflow_prioritizes_owner_confirmed_verified_kaggle_username(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn(
+            "KAGGLE_PREFERRED_USERNAME: ${{ vars.KAGGLE_PREFERRED_USERNAME || 'tobbygee' }}",
+            workflow,
+        )
+        renderer = RENDERER.read_text(encoding="utf-8")
+        self.assertIn('os.environ.get("KAGGLE_PREFERRED_USERNAME", "")', renderer)
+
     def test_workflow_preflight_counts_the_full_twelve_profile_pool(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("for slot in range(1, 13):", workflow)
