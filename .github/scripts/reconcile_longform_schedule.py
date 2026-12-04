@@ -28,6 +28,7 @@ LEDGER_PATH = Path(
 )
 EAT = ZoneInfo("Africa/Nairobi")
 STALE_JOB_AFTER = timedelta(hours=3)
+MIN_SLOT_LEAD_TIME = timedelta(hours=2)
 SLOTS = (
     ("astrotobby", "10:00"),
     ("digital_nomad", "12:00"),
@@ -168,7 +169,7 @@ def select_next_slot(
     target_date: date,
     now: datetime | None = None,
 ) -> dict:
-    """Return dispatch/wait/blocked/complete for the first safe unfilled target slot."""
+    """Return the first safe slot on one date, skipping slots too close to publish time."""
     current = (now or datetime.now(EAT)).astimezone(EAT)
     jobs = ledger.get("jobs") or {}
     blocked_slots: list[dict] = []
@@ -202,9 +203,31 @@ def select_next_slot(
             })
             continue
 
-        # A weekly quota rejection is an external capacity block, not a code
-        # retry. Pause all new dispatches until a later successful render or
-        # a newer owner-confirmed quota-reset timestamp is recorded.
+        # A recent non-terminal ledger record may belong to a still-running job.
+        # Wait rather than start another render for the same channel slot.
+        if status in IN_PROGRESS_STATUSES:
+            updated = parse_timestamp(job.get("updated_at") or job.get("created_at"))
+            if updated is None or current - updated < STALE_JOB_AFTER:
+                return {
+                    "action": "wait",
+                    "channel": channel,
+                    "slot": slot,
+                    "job_id": key,
+                    "target_date": target_date.isoformat(),
+                    "reason": f"ledger status is {status}; waiting for the active render window",
+                    "blocked_slots": blocked_slots,
+                }
+
+        # Recover today's missed slots only while there is still a safe window
+        # for research, rendering, upload processing, and scheduled publication.
+        # Slots within two hours of publish time are skipped, not published late.
+        publish_at = datetime.fromisoformat(
+            f"{target_date.isoformat()}T{slot}"
+        ).replace(tzinfo=EAT)
+        if publish_at <= current + MIN_SLOT_LEAD_TIME:
+            continue
+
+        # A weekly quota failure is an external capacity block, not a code retry.
         if quota_blocked:
             blocked_slots.append({
                 "channel": channel,
@@ -218,27 +241,12 @@ def select_next_slot(
                 "reason": f"automatic dispatch paused: {quota_block_reason}",
             }
 
-        # A recent non-terminal ledger record may belong to a run that has not
-        # appeared in the Actions run list yet. Allow three hours for the normal
-        # renderer; stale records can then be retried only after the upload and
-        # external-quota safety checks above pass.
-        if status in IN_PROGRESS_STATUSES:
-            updated = parse_timestamp(job.get("updated_at") or job.get("created_at"))
-            if updated is None or current - updated < STALE_JOB_AFTER:
-                return {
-                    "action": "wait",
-                    "channel": channel,
-                    "slot": slot,
-                    "job_id": key,
-                    "reason": f"ledger status is {status}; waiting for the active render window",
-                    "blocked_slots": blocked_slots,
-                }
-
         return {
             "action": "dispatch",
             "channel": channel,
             "slot": slot,
             "job_id": key,
+            "target_date": target_date.isoformat(),
             "blocked_slots": blocked_slots,
         }
 
@@ -246,9 +254,51 @@ def select_next_slot(
         return {
             "action": "blocked",
             "blocked_slots": blocked_slots,
-            "reason": "all remaining incomplete slots are ambiguous uploads (upload evidence present) and were not retried",
+            "reason": "remaining incomplete slots have ambiguous upload evidence and were not retried",
         }
-    return {"action": "complete", "reason": "all four next-day slots are already scheduled"}
+    return {
+        "action": "complete",
+        "blocked_slots": [],
+        "reason": "all slots are complete or too close to their publication time to render safely",
+    }
+
+
+def select_recovery_slot(
+    ledger: dict,
+    now: datetime | None = None,
+) -> dict:
+    """Prefer safe unfilled slots today, then tomorrow; never retry ambiguous uploads."""
+    current = (now or datetime.now(EAT)).astimezone(EAT)
+    deferred_ambiguous: list[dict] = []
+
+    for target_date in (current.date(), current.date() + timedelta(days=1)):
+        decision = select_next_slot(ledger, target_date, current)
+
+        if decision["action"] == "complete":
+            continue
+
+        # An ambiguous upload on an older/current date must stay quarantined,
+        # but it must not prevent a safe next-day slot from being produced.
+        if decision["action"] == "blocked" and decision.get("blocked_slots"):
+            deferred_ambiguous.extend(decision["blocked_slots"])
+            continue
+
+        if deferred_ambiguous:
+            decision["blocked_slots"] = deferred_ambiguous + decision.get("blocked_slots", [])
+        return decision
+
+    if deferred_ambiguous:
+        return {
+            "action": "blocked",
+            "blocked_slots": deferred_ambiguous,
+            "reason": "ambiguous uploads remain quarantined; no safe current-day or next-day slot is available",
+        }
+
+    return {
+        "action": "complete",
+        "reason": "all current-day and next-day slots are complete or too close to their publication time",
+        "blocked_slots": [],
+    }
 
 
 def api_request(method: str, path: str, token: str, payload: dict | None = None) -> dict | None:
@@ -313,21 +363,28 @@ def main() -> int:
         write_summary(f"No action: main long-form workflow already has an active or queued run ({ids}).")
         return 0
 
-    target_date = datetime.now(EAT).date() + timedelta(days=1)
-    decision = select_next_slot(read_ledger(), target_date)
+    current = datetime.now(EAT)
+    decision = select_recovery_slot(read_ledger(), current)
 
     if decision["action"] == "complete":
-        write_summary(f"No action for {target_date}: {decision['reason']}.")
+        write_summary(
+            f"No action for {current.date()} or {current.date() + timedelta(days=1)}: "
+            f"{decision['reason']}."
+        )
         return 0
     if decision["action"] == "wait":
+        target_date = decision["target_date"]
         write_summary(
             f"Waiting on {decision['channel']} {decision['slot']} for {target_date}: "
             f"{decision['reason']}."
         )
         return 0
     if decision["action"] == "blocked":
+        target_date = decision.get("target_date") or current.date().isoformat()
         blocked = decision.get("blocked_slots") or []
-        details = "; ".join(f"{row['channel']} {row['slot']} ({row['job_id']})" for row in blocked)
+        details = "; ".join(
+            f"{row['channel']} {row['slot']} ({row['job_id']})" for row in blocked
+        )
         suffix = f" Quarantined slot(s): {details}." if details else ""
         write_summary(
             f"Blocked automatic recovery for {target_date}: "
@@ -335,6 +392,7 @@ def main() -> int:
         )
         return 0
 
+    target_date = decision["target_date"]
     dispatch_path = f"/repos/{REPOSITORY}/actions/workflows/{MAIN_WORKFLOW_ID}/dispatches"
     api_request(
         "POST",
