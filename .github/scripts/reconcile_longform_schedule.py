@@ -122,6 +122,15 @@ def kaggle_quota_block_reason(
     if has_successful_render_after(jobs, failed_at):
         return None
 
+    # A legacy single-account quota failure is not a pool-wide outage. The
+    # current renderer can quarantine that account and retry the remaining
+    # independently authorized Kaggle profiles. Lock the scheduler only when
+    # the latest batch explicitly reports that every configured profile failed.
+    failed_job = jobs.get(failed_job_id) or {}
+    failure_message = str((failed_job.get("failure") or {}).get("message") or "").casefold()
+    if "all configured kaggle credential slots failed" not in failure_message:
+        return None
+
     confirmation_value = (
         confirmed_reset_at
         if confirmed_reset_at is not None
