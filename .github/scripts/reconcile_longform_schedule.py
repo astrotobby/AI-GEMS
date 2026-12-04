@@ -254,7 +254,7 @@ def select_next_slot(
         return {
             "action": "blocked",
             "blocked_slots": blocked_slots,
-            "reason": "remaining incomplete slots have ambiguous upload evidence and were not retried",
+            "reason": "all remaining dispatchable slots are ambiguous uploads (upload evidence present) and were not retried",
         }
     return {
         "action": "complete",
