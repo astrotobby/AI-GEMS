@@ -16,6 +16,7 @@ from reconcile_longform_schedule import (  # noqa: E402
     live_publishing_enabled,
     read_ledger,
     select_next_slot,
+    select_recovery_slot,
 )
 
 
@@ -31,6 +32,14 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
     def setUp(self):
         self.target = date(2026, 11, 23)
         self.now = datetime(2026, 11, 22, 16, 0, tzinfo=EAT)
+        # Tests must not inherit the live, repository-persisted GPU cooldown.
+        # Individual quarantine tests install their own explicit mock.
+        self.quarantine_patcher = patch(
+            "reconcile_longform_schedule.kaggle_gpu_quarantine_block_reason",
+            return_value=None,
+        )
+        self.quarantine_patcher.start()
+        self.addCleanup(self.quarantine_patcher.stop)
 
     def key(self, channel, slot):
         return job_id(self.target, channel, slot)
@@ -312,6 +321,63 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         }
         result = select_next_slot(ledger, self.target, self.now)
         self.assertEqual(result["action"], "dispatch")
+
+    def test_recovery_dispatches_failed_current_day_slot_before_tomorrow(self):
+        now = datetime(2026, 11, 23, 4, 0, tzinfo=EAT)
+        key = job_id(now.date(), "astrotobby", "10:00")
+        ledger = {
+            "jobs": {
+                key: {
+                    "status": "failed",
+                    "failure": {"message": "MuseTalk render failed before upload"},
+                }
+            }
+        }
+
+        result = select_recovery_slot(ledger, now)
+
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual(result["target_date"], now.date().isoformat())
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
+
+    def test_recovery_skips_current_day_slots_without_two_hour_render_window(self):
+        now = datetime(2026, 11, 23, 17, 0, tzinfo=EAT)
+
+        result = select_recovery_slot({"jobs": {}}, now)
+
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual(result["target_date"], (now.date() + timedelta(days=1)).isoformat())
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
+
+    def test_ambiguous_current_day_upload_does_not_block_tomorrow(self):
+        now = datetime(2026, 11, 23, 16, 0, tzinfo=EAT)
+        key = job_id(now.date(), "astrotobby", "10:00")
+        ledger = {
+            "jobs": {
+                key: {
+                    "status": "failed",
+                    "video_id": "existing-video-id",
+                }
+            }
+        }
+
+        result = select_recovery_slot(ledger, now)
+
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual(result["target_date"], (now.date() + timedelta(days=1)).isoformat())
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
+        self.assertEqual(result["blocked_slots"][0]["job_id"], key)
+
+    def test_gpu_quarantine_blocks_today_and_tomorrow_recovery(self):
+        now = datetime(2026, 11, 23, 4, 0, tzinfo=EAT)
+        with patch(
+            "reconcile_longform_schedule.kaggle_gpu_quarantine_block_reason",
+            return_value="Kaggle free GPU cooldown is active",
+        ):
+            result = select_recovery_slot({"jobs": {}}, now)
+
+        self.assertEqual(result["action"], "blocked")
+        self.assertIn("Kaggle free GPU cooldown is active", result["reason"])
 
     def test_missing_ledger_fails_closed(self):
         with tempfile.TemporaryDirectory() as directory:
