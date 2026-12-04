@@ -264,7 +264,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
                     "status": "failed",
                     "failure": {
                         "failed_at": failed_at.isoformat(),
-                        "message": "Maximum weekly GPU quota reached",
+                        "message": "All configured Kaggle credential slots failed: slot 2: Maximum weekly GPU quota reached",
                     },
                 }
             }
