@@ -17,6 +17,8 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from kaggle_gpu_quarantine import quarantine_block_reason as kaggle_gpu_quarantine_block_reason
+
 REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "astrotobby/AI-GEMS")
 MAIN_WORKFLOW_ID = os.environ.get("LONGFORM_WORKFLOW_ID", "422299065")
 DEFAULT_BRANCH = "main"
@@ -170,6 +172,14 @@ def select_next_slot(
     current = (now or datetime.now(EAT)).astimezone(EAT)
     jobs = ledger.get("jobs") or {}
     blocked_slots: list[dict] = []
+
+    gpu_quarantine_reason = kaggle_gpu_quarantine_block_reason(now=current)
+    if gpu_quarantine_reason:
+        return {
+            "action": "blocked",
+            "blocked_slots": [],
+            "reason": f"automatic dispatch paused: {gpu_quarantine_reason}",
+        }
     quota_block_reason = kaggle_quota_block_reason(ledger)
     quota_blocked = quota_block_reason is not None
 
