@@ -92,6 +92,8 @@ jobs:
       OPENCODE_FALLBACK_MODELS: ${{ vars.OPENCODE_FALLBACK_MODELS || 'opencode/nemotron-3.5-lightning-free,opencode/deepseek-v4.1-flash-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-super-vl-free,opencode/beam-free,opencode/big-pickle' }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       # Kaggle free-GPU credential pool. Each token is paired with the same-index account username.
+      # Start with the owner-confirmed phone-verified account, then rotate through the full pool.
+      KAGGLE_PREFERRED_USERNAME: ${{ vars.KAGGLE_PREFERRED_USERNAME || 'tobbygee' }}
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_API_TOKEN_2: ${{ secrets.KAGGLE_API_TOKEN_2 }}
