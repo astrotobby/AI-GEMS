@@ -7,8 +7,6 @@ on:
       - ".github/scripts/check_musetalk_quota_guard.py"
       - ".github/scripts/kaggle_gpu_quarantine.py"
       - ".github/scripts/test_kaggle_gpu_quarantine.py"
-      - ".github/scripts/kaggle_gpu_quarantine.py"
-      - ".github/scripts/test_kaggle_gpu_quarantine.py"
       - ".github/scripts/test_reconcile_longform_schedule.py"
       - ".github/scripts/test_kaggle_credential_wiring.py"
       - ".github/workflows/longform-scheduler-recovery.yml"
@@ -19,6 +17,8 @@ on:
     paths:
       - ".github/scripts/reconcile_longform_schedule.py"
       - ".github/scripts/check_musetalk_quota_guard.py"
+      - ".github/scripts/kaggle_gpu_quarantine.py"
+      - ".github/scripts/test_kaggle_gpu_quarantine.py"
       - ".github/scripts/test_reconcile_longform_schedule.py"
       - ".github/scripts/test_kaggle_credential_wiring.py"
       - ".github/workflows/longform-scheduler-recovery.yml"
