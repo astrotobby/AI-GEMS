@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Static guards for the production long-form Kaggle credential pool."""
+from pathlib import Path
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOW = ROOT / ".github" / "workflows" / "longform-youtube.yml"
+RENDERER = ROOT / "astro-blog" / "scripts" / "longform_pipeline.py"
+
+
+class KaggleCredentialWiringTests(unittest.TestCase):
+    def test_production_workflow_maps_all_twelve_token_username_pairs(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        for slot in range(1, 13):
+            token = "KAGGLE_API_TOKEN" if slot == 1 else f"KAGGLE_API_TOKEN_{slot}"
+            username = "KAGGLE_USERNAME" if slot == 1 else f"KAGGLE_USERNAME_{slot}"
+            token_mapping = f"{token}: $" + "{{ secrets." + token + " }}"
+            username_mapping = f"{username}: $" + "{{ secrets." + username + " }}"
+            self.assertIn(token_mapping, workflow, f"Missing token mapping for slot {slot}")
+            self.assertIn(username_mapping, workflow, f"Missing username mapping for slot {slot}")
+
+    def test_workflow_preflight_counts_the_full_twelve_profile_pool(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("for slot in range(1, 13):", workflow)
+
+    def test_renderer_checks_the_full_twelve_profile_pool(self):
+        renderer = RENDERER.read_text(encoding="utf-8")
+        self.assertIn("for slot in range(1, 13):", renderer)
+        self.assertIn("KAGGLE_API_TOKEN_{slot}", renderer)
+        self.assertIn("KAGGLE_USERNAME_{slot}", renderer)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
