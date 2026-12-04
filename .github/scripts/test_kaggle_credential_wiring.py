@@ -7,6 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github" / "workflows" / "longform-youtube.yml"
 RENDERER = ROOT / "astro-blog" / "scripts" / "longform_pipeline.py"
+KAGGLE_RUNNER = ROOT / "astro-blog" / "scripts" / "musetalk_kaggle_batch.py"
 
 
 class KaggleCredentialWiringTests(unittest.TestCase):
@@ -33,7 +34,7 @@ class KaggleCredentialWiringTests(unittest.TestCase):
             "KAGGLE_PREFERRED_USERNAME: ${{ vars.KAGGLE_PREFERRED_USERNAME || 'tobbygee' }}",
             workflow,
         )
-        renderer = RENDERER.read_text(encoding="utf-8")
+        renderer = KAGGLE_RUNNER.read_text(encoding="utf-8")
         self.assertIn('os.environ.get("KAGGLE_PREFERRED_USERNAME", "")', renderer)
 
     def test_workflow_preflight_counts_the_full_twelve_profile_pool(self):
