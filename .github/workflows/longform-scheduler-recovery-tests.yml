@@ -16,6 +16,7 @@ on:
       - ".github/scripts/reconcile_longform_schedule.py"
       - ".github/scripts/check_musetalk_quota_guard.py"
       - ".github/scripts/test_reconcile_longform_schedule.py"
+      - ".github/scripts/test_kaggle_credential_wiring.py"
       - ".github/workflows/longform-scheduler-recovery.yml"
       - ".github/workflows/longform-youtube.yml"
       - ".github/workflows/longform-scheduler-recovery-tests.yml"
