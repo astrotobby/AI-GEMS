@@ -30,10 +30,10 @@ class KaggleCredentialWiringTests(unittest.TestCase):
 
     def test_workflow_prioritizes_owner_confirmed_verified_kaggle_username(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn(
-            "KAGGLE_PREFERRED_USERNAME: ${{ vars.KAGGLE_PREFERRED_USERNAME || 'tobbygee' }}",
-            workflow,
-        )
+        self.assertIn("KAGGLE_PREFERRED_USERNAME: tobbygee", workflow)
+        self.assertNotIn("vars.KAGGLE_PREFERRED_USERNAME", workflow)
+        self.assertIn("preferred_slots", workflow)
+        self.assertIn("Owner-confirmed verified Kaggle account matched credential slot", workflow)
         renderer = KAGGLE_RUNNER.read_text(encoding="utf-8")
         self.assertIn('os.environ.get("KAGGLE_PREFERRED_USERNAME", "")', renderer)
 
