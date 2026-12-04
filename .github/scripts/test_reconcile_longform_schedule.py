@@ -32,6 +32,14 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
     def setUp(self):
         self.target = date(2026, 11, 23)
         self.now = datetime(2026, 11, 22, 16, 0, tzinfo=EAT)
+        # Tests must not inherit the live, repository-persisted GPU cooldown.
+        # Individual quarantine tests install their own explicit mock.
+        self.quarantine_patcher = patch(
+            "reconcile_longform_schedule.kaggle_gpu_quarantine_block_reason",
+            return_value=None,
+        )
+        self.quarantine_patcher.start()
+        self.addCleanup(self.quarantine_patcher.stop)
 
     def key(self, channel, slot):
         return job_id(self.target, channel, slot)
