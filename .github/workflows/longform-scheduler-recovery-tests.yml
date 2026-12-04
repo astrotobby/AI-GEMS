@@ -28,6 +28,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Checkout astro-blog renderer for cross-repository wiring checks
+        uses: actions/checkout@v4
+        with:
+          repository: astrotobby/astro-blog
+          ref: main
+          path: astro-blog
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
