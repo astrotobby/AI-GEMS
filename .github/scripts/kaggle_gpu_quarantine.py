@@ -107,8 +107,15 @@ def quarantine_block_reason(
     *,
     now: datetime | None = None,
     clear_expired: bool = True,
+    confirmed_reset_at: str | None = None,
 ) -> str | None:
-    """Return a blocking reason while the cooldown is active; fail closed on corrupt state."""
+    """Fail closed until an owner confirms a post-failure quota reset.
+
+    The Saturday timestamp is only a retry boundary, not evidence that Kaggle
+    has restored free GPU access. Release requires MUSE_TALK_GPU_QUOTA_RESET_AT
+    (or an explicit argument in tests) to contain an observed reset time that
+    is later than this quarantine's failure time and is not in the future.
+    """
     if not state_path.exists():
         return None
     try:
@@ -127,23 +134,53 @@ def quarantine_block_reason(
 
     retry_text = state.get("retry_after")
     try:
-        retry_after = datetime.fromisoformat(str(retry_text).replace("Z", "+00:00"))
-        retry_after = as_utc(retry_after)
+        retry_after = as_utc(datetime.fromisoformat(str(retry_text).replace("Z", "+00:00")))
     except (TypeError, ValueError):
         return "Kaggle GPU quarantine has no valid retry time; refusing another GPU dispatch."
 
+    failed_text = state.get("failed_at")
+    try:
+        failed_at = as_utc(datetime.fromisoformat(str(failed_text).replace("Z", "+00:00")))
+    except (TypeError, ValueError):
+        return "Kaggle GPU quarantine has no valid failure timestamp; refusing another GPU dispatch."
+
     current = as_utc(now)
-    if current >= retry_after:
+    confirmation_text = (
+        confirmed_reset_at
+        if confirmed_reset_at is not None
+        else os.environ.get("MUSE_TALK_GPU_QUOTA_RESET_AT", "")
+    ).strip()
+    confirmed_at = None
+    if confirmation_text:
+        try:
+            confirmed_at = as_utc(
+                datetime.fromisoformat(confirmation_text.replace("Z", "+00:00"))
+            )
+        except ValueError:
+            confirmed_at = None
+
+    if confirmed_at is not None and failed_at < confirmed_at <= current:
         if clear_expired:
             state["status"] = "clear"
             state["cleared_at"] = current.isoformat().replace("+00:00", "Z")
+            state["owner_confirmed_reset_at"] = confirmed_at.isoformat().replace("+00:00", "Z")
             _write_state(state_path, state)
         return None
 
+    boundary = retry_after.isoformat().replace("+00:00", "Z")
+    if current >= retry_after:
+        return (
+            "Kaggle's estimated weekly reset boundary has passed, but the pool-wide NVIDIA "
+            "GPU quarantine remains active. A calendar boundary does not confirm free GPU "
+            "availability. Verify quota in Kaggle and set MUSE_TALK_GPU_QUOTA_RESET_AT to "
+            "the observed reset time later than the recorded failure before another dispatch."
+        )
+
     return (
         "Kaggle's free GPU pool is quarantined after a pool-wide NVIDIA device allocation "
-        f"failure until {retry_after.isoformat().replace('+00:00', 'Z')} (UTC). "
-        "The hourly recovery dispatcher will resume after that reset boundary."
+        f"failure until the estimated boundary {boundary} (UTC). This boundary alone does "
+        "not authorize a retry; an owner-confirmed reset timestamp after the recorded "
+        "failure is still required."
     )
 
 
