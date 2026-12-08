@@ -94,6 +94,7 @@ class KaggleGpuQuarantineTests(unittest.TestCase):
                 json.dumps({
                     "schema_version": 1,
                     "status": "cooldown",
+                    "failed_at": "2026-12-04T11:18:00Z",
                     "retry_after": "2026-12-05T00:00:00Z",
                 }),
                 encoding="utf-8",
