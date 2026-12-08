@@ -94,6 +94,7 @@ class KaggleGpuQuarantineTests(unittest.TestCase):
                 json.dumps({
                     "schema_version": 1,
                     "status": "cooldown",
+                    "failed_at": "2026-12-04T11:18:00Z",
                     "retry_after": "2026-12-05T00:00:00Z",
                 }),
                 encoding="utf-8",
@@ -105,7 +106,77 @@ class KaggleGpuQuarantineTests(unittest.TestCase):
             self.assertIsNotNone(reason)
             self.assertIn("2026-12-05T00:00:00Z", reason)
 
-    def test_expired_quarantine_is_cleared_and_allows_retry(self):
+    def test_expired_quarantine_remains_blocked_without_owner_confirmation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            state_path = Path(folder) / "state.json"
+            state_path.write_text(
+                json.dumps({
+                    "schema_version": 1,
+                    "status": "cooldown",
+                    "failed_at": "2026-12-04T11:18:00Z",
+                    "retry_after": "2026-12-05T00:00:00Z",
+                }),
+                encoding="utf-8",
+            )
+            reason = quarantine_block_reason(
+                state_path,
+                now=datetime(2026, 12, 5, 0, 0, tzinfo=timezone.utc),
+                confirmed_reset_at="",
+            )
+            self.assertIsNotNone(reason)
+            self.assertIn("calendar boundary does not confirm", reason)
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            self.assertEqual(state["status"], "cooldown")
+            self.assertNotIn("cleared_at", state)
+
+    def test_owner_confirmed_reset_after_failure_releases_quarantine(self):
+        with tempfile.TemporaryDirectory() as folder:
+            state_path = Path(folder) / "state.json"
+            state_path.write_text(
+                json.dumps({
+                    "schema_version": 1,
+                    "status": "cooldown",
+                    "failed_at": "2026-12-04T11:18:00Z",
+                    "retry_after": "2026-12-05T00:00:00Z",
+                }),
+                encoding="utf-8",
+            )
+            reason = quarantine_block_reason(
+                state_path,
+                now=datetime(2026, 12, 5, 0, 5, tzinfo=timezone.utc),
+                confirmed_reset_at="2026-12-05T00:00:00Z",
+            )
+            self.assertIsNone(reason)
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            self.assertEqual(state["status"], "clear")
+            self.assertEqual(state["cleared_at"], "2026-12-05T00:05:00Z")
+            self.assertEqual(state["owner_confirmed_reset_at"], "2026-12-05T00:00:00Z")
+
+    def test_stale_or_future_owner_confirmation_does_not_release_quarantine(self):
+        with tempfile.TemporaryDirectory() as folder:
+            state_path = Path(folder) / "state.json"
+            state_path.write_text(
+                json.dumps({
+                    "schema_version": 1,
+                    "status": "cooldown",
+                    "failed_at": "2026-12-04T11:18:00Z",
+                    "retry_after": "2026-12-05T00:00:00Z",
+                }),
+                encoding="utf-8",
+            )
+            now = datetime(2026, 12, 5, 0, 5, tzinfo=timezone.utc)
+            for confirmation in ("2026-12-04T11:17:00Z", "2026-12-05T00:06:00Z", "not-a-date"):
+                with self.subTest(confirmation=confirmation):
+                    reason = quarantine_block_reason(
+                        state_path,
+                        now=now,
+                        confirmed_reset_at=confirmation,
+                    )
+                    self.assertIsNotNone(reason)
+                    self.assertIn("quarantine remains active", reason)
+            self.assertEqual(json.loads(state_path.read_text(encoding="utf-8"))["status"], "cooldown")
+
+    def test_missing_failure_timestamp_fails_closed_even_after_retry_boundary(self):
         with tempfile.TemporaryDirectory() as folder:
             state_path = Path(folder) / "state.json"
             state_path.write_text(
@@ -118,12 +189,11 @@ class KaggleGpuQuarantineTests(unittest.TestCase):
             )
             reason = quarantine_block_reason(
                 state_path,
-                now=datetime(2026, 12, 5, 0, 0, tzinfo=timezone.utc),
+                now=datetime(2026, 12, 6, 0, 0, tzinfo=timezone.utc),
+                confirmed_reset_at="2026-12-05T00:00:00Z",
             )
-            self.assertIsNone(reason)
-            state = json.loads(state_path.read_text(encoding="utf-8"))
-            self.assertEqual(state["status"], "clear")
-            self.assertEqual(state["cleared_at"], "2026-12-05T00:00:00Z")
+            self.assertIsNotNone(reason)
+            self.assertIn("no valid failure timestamp", reason)
 
     def test_corrupt_state_fails_closed(self):
         with tempfile.TemporaryDirectory() as folder:
