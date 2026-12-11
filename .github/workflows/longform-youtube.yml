@@ -417,6 +417,12 @@ jobs:
           TARGET_DATE: ${{ steps.slot.outputs.target_date }}
           DRY_RUN: ${{ steps.slot.outputs.dry_run }}
           PUBLISH_NOW: ${{ steps.slot.outputs.publish_now }}
+          AI_GEMS_LONGFORM_SDCPP_ENABLED: ${{ vars.AI_GEMS_LONGFORM_SDCPP_ENABLED }}
+          AI_GEMS_LONGFORM_SDCPP_BINARY: ${{ vars.AI_GEMS_LONGFORM_SDCPP_BINARY }}
+          AI_GEMS_LONGFORM_SDCPP_MODEL: ${{ vars.AI_GEMS_LONGFORM_SDCPP_MODEL }}
+          AI_GEMS_LONGFORM_SDCPP_MAX_DIMENSION: ${{ vars.AI_GEMS_LONGFORM_SDCPP_MAX_DIMENSION }}
+          AI_GEMS_LONGFORM_SDCPP_STEPS: ${{ vars.AI_GEMS_LONGFORM_SDCPP_STEPS }}
+          AI_GEMS_LONGFORM_SDCPP_TIMEOUT_SECONDS: ${{ vars.AI_GEMS_LONGFORM_SDCPP_TIMEOUT_SECONDS }}
         shell: bash
         run: |
           set -euo pipefail
