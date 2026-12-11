@@ -43,7 +43,7 @@ class KaggleCredentialWiringTests(unittest.TestCase):
 
     def test_kaggle_batch_runner_checks_the_full_twelve_profile_pool(self):
         runner = KAGGLE_RUNNER.read_text(encoding="utf-8")
-        self.assertIn("for slot in range(1, 13):", runner)
+        self.assertIn("for slot in range(1, 13)", runner)
         self.assertIn("KAGGLE_API_TOKEN_{slot}", runner)
         self.assertIn("KAGGLE_USERNAME_{slot}", runner)
 
