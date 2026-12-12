@@ -212,6 +212,33 @@ jobs:
           cache: pip
           cache-dependency-path: astro-blog/requirements-longform.txt
 
+      - name: Test shared local image adapter in isolation
+        working-directory: astro-blog
+        run: |
+          python -m pip install --disable-pip-version-check pillow
+          bash -n scripts/prepare_local_image_backend.sh
+          python -m py_compile scripts/generate_video.py scripts/local_image_backend.py scripts/longform_pipeline.py
+          python scripts/test_local_image_backend.py
+
+      - name: Restore optional long-form sd.cpp model cache
+        if: vars.AI_GEMS_LONGFORM_SDCPP_ENABLED == 'true'
+        uses: actions/cache@v4
+        with:
+          path: astro-blog/.cache/sd-cpp
+          key: sd-cpp-cpu-master-1043-dreamshaper-lcm-q4-0-8b080d29432a3185
+
+      - name: Prepare optional long-form sd.cpp engine and model
+        id: prepare-sdcpp
+        if: vars.AI_GEMS_LONGFORM_SDCPP_ENABLED == 'true'
+        continue-on-error: true
+        working-directory: astro-blog
+        env:
+          AI_GEMS_LONGFORM_SDCPP_BINARY: ${{ vars.AI_GEMS_LONGFORM_SDCPP_BINARY }}
+          AI_GEMS_LONGFORM_SDCPP_MODEL: ${{ vars.AI_GEMS_LONGFORM_SDCPP_MODEL }}
+          SDCPP_CACHE_DIR: .cache/sd-cpp
+        run: bash scripts/prepare_local_image_backend.sh AI_GEMS_LONGFORM
+
+
       - name: Install OpenCode CLI for free-model fallback
         if: env.OPENCODE_API_KEY != ''
         shell: bash
@@ -417,6 +444,15 @@ jobs:
           TARGET_DATE: ${{ steps.slot.outputs.target_date }}
           DRY_RUN: ${{ steps.slot.outputs.dry_run }}
           PUBLISH_NOW: ${{ steps.slot.outputs.publish_now }}
+          AI_GEMS_LONGFORM_SDCPP_ENABLED: ${{ vars.AI_GEMS_LONGFORM_SDCPP_ENABLED || 'false' }}
+          AI_GEMS_LONGFORM_SDCPP_BINARY: ${{ steps.prepare-sdcpp.outputs.binary || vars.AI_GEMS_LONGFORM_SDCPP_BINARY }}
+          AI_GEMS_LONGFORM_SDCPP_MODEL: ${{ steps.prepare-sdcpp.outputs.model || vars.AI_GEMS_LONGFORM_SDCPP_MODEL }}
+          AI_GEMS_LONGFORM_SDCPP_MAX_DIMENSION: ${{ vars.AI_GEMS_LONGFORM_SDCPP_MAX_DIMENSION || '512' }}
+          AI_GEMS_LONGFORM_SDCPP_STEPS: ${{ vars.AI_GEMS_LONGFORM_SDCPP_STEPS || '6' }}
+          AI_GEMS_LONGFORM_SDCPP_CFG_SCALE: ${{ vars.AI_GEMS_LONGFORM_SDCPP_CFG_SCALE || '1.5' }}
+          AI_GEMS_LONGFORM_SDCPP_SAMPLING_METHOD: ${{ vars.AI_GEMS_LONGFORM_SDCPP_SAMPLING_METHOD || 'lcm' }}
+          AI_GEMS_LONGFORM_SDCPP_SCHEDULER: ${{ vars.AI_GEMS_LONGFORM_SDCPP_SCHEDULER || 'lcm' }}
+          AI_GEMS_LONGFORM_SDCPP_TIMEOUT_SECONDS: ${{ vars.AI_GEMS_LONGFORM_SDCPP_TIMEOUT_SECONDS || '300' }}
         shell: bash
         run: |
           set -euo pipefail

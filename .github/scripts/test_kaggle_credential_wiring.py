@@ -41,11 +41,11 @@ class KaggleCredentialWiringTests(unittest.TestCase):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("for slot in range(1, 13):", workflow)
 
-    def test_renderer_checks_the_full_twelve_profile_pool(self):
-        renderer = RENDERER.read_text(encoding="utf-8")
-        self.assertIn("for slot in range(1, 13):", renderer)
-        self.assertIn("KAGGLE_API_TOKEN_{slot}", renderer)
-        self.assertIn("KAGGLE_USERNAME_{slot}", renderer)
+    def test_kaggle_batch_runner_checks_the_full_twelve_profile_pool(self):
+        runner = KAGGLE_RUNNER.read_text(encoding="utf-8")
+        self.assertIn("for slot in range(1, 13)", runner)
+        self.assertIn("KAGGLE_API_TOKEN_{slot}", runner)
+        self.assertIn("KAGGLE_USERNAME_{slot}", runner)
 
 
 if __name__ == "__main__":
