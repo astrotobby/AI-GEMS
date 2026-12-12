@@ -28743,14 +28743,14 @@
         "word_count": 2418,
         "model": "claude-sonnet-5"
       },
-      "status": "rendering",
+      "status": "failed",
       "created_at": "2026-12-12T00:34:18.064581+00:00",
-      "updated_at": "2026-12-12T06:29:59.239595+00:00",
+      "updated_at": "2026-12-12T06:38:18.636551+00:00",
       "failure": {
         "stage": "rendering",
         "type": "RuntimeError",
         "message": "Kaggle MuseTalk attempt on credential slot 2 failed: Kaggle command failed (exit 1): kaggle datasets create — ccount/login\n\nRecommended: log in with OAuth via a web-based authorization flow.\nNo token to manage; credentials are cached locally for you.\n    kaggle auth login\n\nIf you'd rather not use OAuth, generate an API token at\n  https://www.kaggle.com/settings/api  (click \"Generate New Token\" under \"API\")\nand supply it to the CLI in one of these ways:\n\n  Option A: Environment variable\n    expor",
-        "failed_at": "2026-12-12T06:24:30.414364+00:00"
+        "failed_at": "2026-12-12T06:38:18.636427+00:00"
       }
     },
     "20261213_digital_nomad_1800": {
