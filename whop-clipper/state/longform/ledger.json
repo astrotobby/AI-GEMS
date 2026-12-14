@@ -29383,9 +29383,9 @@
         "word_count": 1975,
         "model": "claude-sonnet-5"
       },
-      "status": "scripted",
+      "status": "rendering",
       "created_at": "2026-12-14T02:41:10.990374+00:00",
-      "updated_at": "2026-12-14T02:41:10.990525+00:00"
+      "updated_at": "2026-12-14T02:41:13.148606+00:00"
     }
   },
   "recent_topics": [
