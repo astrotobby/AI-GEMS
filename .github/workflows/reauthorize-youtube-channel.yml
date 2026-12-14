@@ -1,0 +1,41 @@
+name: Re-authorize a YouTube channel securely
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Channel being re-authorized
+        type: choice
+        required: true
+        options: [astrotobby, digital_nomad]
+      authorization_code:
+        description: One-time code from the Google localhost callback URL (never paste a client secret or refresh token)
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: youtube-oauth-reauthorization
+  cancel-in-progress: false
+
+jobs:
+  reauthorize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install encryption dependency
+        run: python -m pip install --disable-pip-version-check pynacl
+      - name: Exchange code, verify channel ownership and store encrypted refresh token
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          GOOGLE_AUTH_CODE: ${{ inputs.authorization_code }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_SECRETS_MIGRATION_TOKEN: ${{ secrets.YOUTUBE_SECRETS_MIGRATION_TOKEN }}
+        run: python .github/scripts/reauthorize_youtube_channel.py
