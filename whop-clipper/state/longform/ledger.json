@@ -29383,9 +29383,15 @@
         "word_count": 1975,
         "model": "claude-sonnet-5"
       },
-      "status": "rendering",
+      "status": "failed",
       "created_at": "2026-12-14T02:41:10.990374+00:00",
-      "updated_at": "2026-12-14T02:41:13.148606+00:00"
+      "updated_at": "2026-12-14T02:48:01.596914+00:00",
+      "failure": {
+        "stage": "rendering",
+        "type": "RuntimeError",
+        "message": "Kaggle MuseTalk attempt on credential slot 2 failed: MuseTalk production lip-sync is selected, but KAGGLE_API_TOKEN is missing. Add the same Kaggle token as an Actions secret in the repository running this workflow (Settings → Secrets and variables → Actions). Do not paste it into chat. The pipeline will not silently fall back to unsynchronized or Wav2Lip footage.",
+        "failed_at": "2026-12-14T02:48:01.596756+00:00"
+      }
     }
   },
   "recent_topics": [
