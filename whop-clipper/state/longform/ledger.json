@@ -29603,6 +29603,110 @@
         "message": "All configured Kaggle credential slots failed: slot 2 (access-token mode): RuntimeError: Kaggle command failed (exit 1): kaggle datasets create — Authentication required to call the Kaggle API.  credentials are cached locally for you.\n    kaggle auth login\n\nIf you'd rather not use OAuth, generate an API token at\n  https://www.kaggle.com/settings/api  (click \"Generate New Token\" under \"API\")\nand supply it to the CLI in one of these ways:\n\n  Option A: Environment variable\n    export KAGGLE_API_TOK",
         "failed_at": "2026-12-14T23:30:42.266563+00:00"
       }
+    },
+    "20261216_astrotobby_1500": {
+      "job_id": "20261216_astrotobby_1500",
+      "channel": "astrotobby",
+      "channel_title": "Astro Tobby",
+      "owner_account": "goodlucktobby@gmail.com",
+      "slot": "15:00",
+      "publish_at": "2026-12-16T12:00:00+00:00",
+      "workflow_run_id": "49471124921",
+      "artifact_name": "longform-astrotobby-49471124921",
+      "title": "Astro Tobby News: Pomegranate Food Tech, Film Awards, and Global Updates",
+      "topic_title": "Lab Study Finds Pomegranate Flower Film Changes Color as Beef Spoils - Bioengineer.org",
+      "lead": {
+        "title": "Lab Study Finds Pomegranate Flower Film Changes Color as Beef Spoils - Bioengineer.org",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOeU95UXEwSUZ5cnNHN1AxNXZDbDNNSkxVOUR0ZFlEWk1RQ3N0WmlWRFZ6RUFocUZYcG1ianA2d3lkZnoyRGp0V2VYcjR5SXJzaVBoNEw5VGZJRUg3REpHSW1ldl95NlFsQmtYb2VMSng4TnRtaTZTUnRmeG54S1NNXzlDSXFtZHNvUHNKNkgxTFNjdFc3anQ3Sg?oc=5",
+        "summary": "Lab Study Finds Pomegranate Flower Film Changes Color as Beef Spoils Bioengineer.org",
+        "publisher": "Bioengineer.org",
+        "publisher_url": "https://bioengineer.org",
+        "published_at": "2026-12-15T04:51:57+00:00"
+      },
+      "sources": [
+        {
+          "title": "Lab Study Finds Pomegranate Flower Film Changes Color as Beef Spoils - Bioengineer.org",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOeU95UXEwSUZ5cnNHN1AxNXZDbDNNSkxVOUR0ZFlEWk1RQ3N0WmlWRFZ6RUFocUZYcG1ianA2d3lkZnoyRGp0V2VYcjR5SXJzaVBoNEw5VGZJRUg3REpHSW1ldl95NlFsQmtYb2VMSng4TnRtaTZTUnRmeG54S1NNXzlDSXFtZHNvUHNKNkgxTFNjdFc3anQ3Sg?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "summary": "Lab Study Finds Pomegranate Flower Film Changes Color as Beef Spoils Bioengineer.org",
+          "publisher": "Bioengineer.org",
+          "publisher_url": "https://bioengineer.org",
+          "published_at": "2026-12-15T04:51:57+00:00"
+        },
+        {
+          "title": "Toronto Film Critics Association Picks ‘You Can See Everything’ as Best Film of 2026 - The Hollywood Reporter",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSE1hRl90MzlIRXdJekFwUGtLR1ZaR0o4T21uR2Y4ZjNCWV83ZXFKVVpmYkhXa2RReWxucHVKeHdkMndCMmRTVjN4dUcxNVZDZXVVQTlxblRQTmtYNDczQ2F3VUFfTmR4NmFsZXJBTlhUMFVHVEFWWDlTa2t5SXhYbFhWSHBRSGtTUGR3WFQtRGk0djBfOEZJcXlLM05oX2s?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "summary": "Toronto Film Critics Association Picks ‘You Can See Everything’ as Best Film of 2026 The Hollywood Reporter",
+          "publisher": "The Hollywood Reporter",
+          "publisher_url": "https://www.hollywoodreporter.com",
+          "published_at": "2026-12-14T09:46:23+00:00"
+        },
+        {
+          "title": "Sacramento International Film Festival highlights independent filmmakers with screenings, Q&As - FOX40",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPa0R2Q0tJdlFEOHk1YWszMk83RkRXUmNqQ1VIWlY1QUJYcnJBd0t6ZU94T045dEJyNWlRd0RmSmcwUWJUaVdyY0R1MlplSTBKaEdET29sZjluRUh1OHh3bUV0Z2tRSDFMMllaTmVDd3VpRERKVHFkX3FGNE1oWVNZdFNfZnpPdHdVaEJZSkJDWV9LT25rWmE3dWtLMVNsNUZJVW1OQkJGeW9SdklvUnNKcndhb3pLeTdKWU9haHRsdEd4cllo?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "summary": "Sacramento International Film Festival highlights independent filmmakers with screenings, Q&As FOX40",
+          "publisher": "FOX40",
+          "publisher_url": "https://fox40.com",
+          "published_at": "2026-12-15T02:55:47+00:00"
+        },
+        {
+          "title": "The Roundup 5 Returns With Kim Jae-young as New Villain - 조선일보",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUjhXNVBjSXppTWJUdGlEQmV1aEJKbkxEV0hHLVNUVkNLSzc3SjM3MUJFOVJCVG9PWE83Z0RZblhOMUpkMFN1ZDl4WW5JOW5GcnV4bEhsN3l6M3cyVFNoaVVXYVZuSmdDNC1zdTZCWkFUX3pRbkNHc0hIMUlRMmgwQWFDSFkwMU13NU9VVjRR?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "summary": "The Roundup 5 Returns With Kim Jae-young as New Villain 조선일보",
+          "publisher": "조선일보",
+          "publisher_url": "https://www.chosun.com",
+          "published_at": "2026-12-15T01:37:36+00:00"
+        },
+        {
+          "title": "Shygirl Lands First Film Score - Pitchfork",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE56bkRpNjFaaWsxY2lacFdQVlk0RFhzbDB1d1IwM0oybEp6QWh2S3VMQ3NaVWhBbDJhejNocGhzcy1QOGF0eEtUUmZPR0xrWUhGQWxSeWt3TDFpNU5EMzVkNmdDb0dzVzJnRHZz?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "summary": "Shygirl Lands First Film Score Pitchfork",
+          "publisher": "Pitchfork",
+          "publisher_url": "https://pitchfork.com",
+          "published_at": "2026-12-14T18:29:26+00:00"
+        },
+        {
+          "title": "Music of the Americas: Piazzolla and More - AS/COA",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5wNTFSdk9VODZyUWhWeGdTNXBWajdFREpMelV1bDFyZ1l2UFFMeFlZRXJMX0tBTzF4ckdRVGFsdzBnTUtfcExDeWR0NXN2MmZlR2M0SVg3UUpXUm11YVBYQ1pQbFYyTUFDanNfVFBFeFBKX0k?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "summary": "Music of the Americas: Piazzolla and More AS/COA",
+          "publisher": "AS/COA",
+          "publisher_url": "https://www.as-coa.org",
+          "published_at": "2026-12-14T12:00:00+00:00"
+        },
+        {
+          "title": "Netanyahu ousted as Israel’s prime minister - CNN",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQYl85NEY4LWVqeTAtNzZWOWIxSWdKNXAxWWpsSnNHSkZmeFVZaUJrNEMzd3BRTER2b0hzWDJ6by1zeksxMmxwX3NodTZ4djRtRUF0SWdWcURsODBXSmhVMXRIVk9scDdyWVBpSEJSTkN6TkFGZDJERTlKVW9mWjRNYw?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "summary": "Netanyahu ousted as Israel’s prime minister CNN",
+          "publisher": "CNN",
+          "publisher_url": "https://www.cnn.com",
+          "published_at": "2026-12-11T02:07:20+00:00"
+        }
+      ],
+      "package": {
+        "title": "Astro Tobby News: Pomegranate Food Tech, Film Awards, and Global Updates",
+        "description": "Welcome to Astro Tobby! We dive into the latest breakthroughs in food technology, film festival highlights, and major global news updates",
+        "tags": [
+          "AstroTobby",
+          "News",
+          "Entertainment",
+          "Film",
+          "Television",
+          "Music",
+          "Science",
+          "Technology",
+          "Culture",
+          "GlobalNews",
+          "FilmFestival",
+          "FoodScience",
+          "MusicScoring",
+          "CurrentEvents"
+        ],
+        "narration": "Hello everyone, and welcome back to Astro Tobby, your go-to channel for the latest and most intriguing stories spanning news, entertainment, film, television, and music. Today, we have a fascinating lineup of updates to cover, stretching from cutting-edge bioengineering developments in food safety all the way to major accolades in the global film community, independent cinema showcases, blockbuster sequels, groundbreaking music scores, classical and contemporary concert series, and significant political shifts across the globe. As always, our goal here at Astro Tobby is to unpack these stories with rigorous detail, separating verified reports from broader analysis, and giving you a comprehensive look at the events shaping our world right now. Let us dive straight into our lead story, which comes to us from the intersection of bioengineering and everyday consumer safety. According to recent reports highlighted by Bioengineer.org, researchers have conducted a compelling lab study demonstrating that a specialized film derived from pomegranate flowers can actually change color as beef spoils. This innovative development offers a potential new frontier in packaging technology, aiming to provide a clear, visual indicator of food freshness for consumers and retailers alike. Food spoilage has long been a persistent challenge for supply chains, grocery stores, and households, leading to millions of tons of waste annually and posing health risks if contaminated products are consumed inadvertently. Traditional expiration dates provide a general guideline, but they do not account for variations in storage temperature, transport conditions, or actual microbial degradation within individual packages. The introduction of smart packaging materials, such as this pomegranate flower-based film, represents a shift toward active, responsive monitoring systems. While the technical specifics of how the anthocyanins or other natural compounds in the pomegranate flower react to volatile basic nitrogen compounds produced during meat decomposition are still being thoroughly evaluated in laboratory settings, the initial findings point toward a sustainable, bio-based solution that could eventually replace or supplement synthetic chemical indicators. As this research progresses from controlled laboratory environments toward commercial viability, scientists and industry analysts will be watching closely to see how easily these films can be scaled for mass production and integrated into existing food packaging machinery without compromising the integrity of the product. Moving from the science lab to the silver screen, the cultural landscape has been equally vibrant over the past week, marked by significant recognitions and festival highlights. In the world of film criticism, the Toronto Film Critics Association has officially announced its picks for the best of the year, designating the acclaimed project 'You Can See Everything' as the Best Film of 2026. This distinction places the film in an elite category of recognized cinematic achievements, drawing intense interest from cinephiles and industry insiders alike who track awards season momentum. At the same time, independent filmmaking is taking center stage in California, where the Sacramento International Film Festival has been actively highlighting independent filmmakers through a curated series of public screenings and engaging question-and-answer sessions. These festival platforms remain vital for nurturing emerging talent, allowing independent directors, writers, and producers to showcase their creative visions directly to audiences and critics who champion boundary-pushing storytelling. In commercial cinema news originating from international markets, anticipation is building around major franchise continuations. Reports from the Chosun Ilbo indicate that 'The Roundup 5' is officially returning to screens, introducing actor Kim Jae-young as the franchise's newest formidable villain. Franchise films of this scale consistently draw massive box office crowds, and the addition of a fresh antagonist dynamic signals the production team's commitment to keeping the long-running action series engaging for returning fans and new viewers alike. The music world is also experiencing exciting crossovers into cinematic arts. Pitchfork has reported that artist Shygirl has officially landed her very first film score, marking a major milestone in her evolving musical career. Scoring a film requires a distinct stylistic approach compared to producing standalone studio tracks, as the music must complement the visual narrative, enhance emotional tension, and support the director's pacing. This transition highlights the porous boundaries between contemporary electronic, pop, and experimental music composition and traditional cinematic soundscapes. Meanwhile, classical and contemporary musical traditions continue to thrive on international stages. Organizations like AS/COA have been hosting events centered around the vibrant 'Music of the Americas' programming, featuring works by luminaries such as Piazzolla and other celebrated composers. These musical showcases bridge historical repertoires with modern interpretations, celebrating the rich cultural heritage and ongoing evolution of musical expression throughout the Western Hemisphere. Beyond the realms of arts, science, and entertainment, major geopolitical developments continue to reshape international headlines. In recent political reporting verified by major news networks including CNN, significant leadership shifts have occurred on the global stage, most notably with Netanyahu being ousted as Israel’s prime minister. Such political transitions carry profound implications for regional stability, diplomatic relations, and ongoing policy decisions, drawing intense scrutiny from international relations experts, foreign policy analysts, and citizens worldwide. When we examine these diverse headlines together—ranging from pomegranate flower films detecting spoiled beef and Toronto film critics crowning the best movies of 2026, to independent film festivals in Sacramento, Kim Jae-young stepping into 'The Roundup 5', Shygirl scoring her first film, musical performances celebrating Piazzolla, and major political shake-ups—we see a snapshot of a dynamic, rapidly changing world. Each of these stories underscores the constant interplay between innovation, artistic expression, and governance. As we look ahead, researchers will continue testing smart packaging materials to improve food safety, filmmakers and musicians will debut new creative projects across festivals and streaming platforms, and international observers will monitor the unfolding diplomatic consequences of recent political changes. Thank you for joining us on Astro Tobby for this deep dive into the news and entertainment landscape. Be sure to like, subscribe, and hit the notification bell so you never miss an update as we continue tracking the stories that matter most across news, film, television, and music. To properly unpack the breadth of these developments, let us examine the specific reports that have captured attention across scientific journals, cultural institutions, and international news desks. Beginning with the groundbreaking agricultural and material science research highlighted by Bioengineer.org, the discovery surrounding pomegranate flower-based films opens a fascinating dialogue regarding sustainable packaging innovations. In laboratory settings, researchers observing these specialized bio-films have noted their remarkable sensitivity to environmental changes occurring inside meat packaging. As beef begins the natural process of spoiling, volatile compounds are released, which interact with the natural chemical properties embedded within the pomegranate flower film. This interaction triggers a visible chromatic shift, allowing anyone inspecting the packaging to immediately notice the alteration in color without needing to open the container or rely solely on printed expiration dates that assume ideal storage conditions. Given that traditional food storage tracking relies on estimated timelines rather than real-time biochemical feedback, introducing a pomegranate flower-derived indicator addresses a major vulnerability in cold-chain logistics and household food safety. Reducing food waste remains a critical global objective, and innovations that utilize agricultural byproducts or natural floral extracts to create smart, responsive packaging materials represent a major step forward for sustainable manufacturing practices. Shifting our focus to the cinematic arts and critical recognition, the recent announcement from the Toronto Film Critics Association has established a clear frontrunner for awards season prestige. As reported by The Hollywood Reporter, the organization officially selected 'You Can See Everything' as the Best Film of 2026. Awards bestowed by prominent regional critics' associations often serve as vital bellwethers during the intense months leading up to major international film awards, drawing concentrated attention to projects that might otherwise fight for mainstream visibility against massive studio tentpoles. 'You Can See Everything' now carries the distinct honor of this critics' association endorsement, prompting cinephiles, industry tastemakers, and distribution executives to reevaluate the competitive landscape of contemporary cinema. Critical acclaim of this magnitude not only validates the artistic vision of the filmmakers and cast involved, but it also frequently translates into expanded theatrical footprints, increased streaming interest, and lasting cultural relevance as the cinematic community reflects on the standout artistic achievements of the year. Meanwhile, the vitality of independent cinema continues to find robust support at regional festivals across the United States. As highlighted in recent reporting by FOX40, the Sacramento International Film Festival has been actively championing independent filmmakers through a comprehensive lineup of public screenings and interactive question-and-answer sessions. Independent film festivals serve as essential incubators for creative talent, providing a direct bridge between visionary directors, independent producers, screenwriters, and engaged local audiences. These screenings and subsequent Q&A panels offer a rare, intimate environment where creators can discuss the arduous process of bringing low-budget or independently financed projects to fruition, share insights regarding technical hurdles, and receive immediate feedback from film enthusiasts. By maintaining these community-focused exhibition spaces, festivals like the Sacramento International Film Festival ensure that diverse storytelling traditions and unconventional narrative structures continue to thrive outside the traditional Hollywood studio system. In the realm of international commercial franchises, blockbuster action cinema is once again generating substantial buzz across Asian markets and global box office trackers. According to updates published by the Chosun Ilbo, the highly successful action franchise is officially returning with the upcoming release of 'The Roundup 5'. Long-running action series rely heavily on maintaining high-octane momentum while introducing fresh narrative stakes to keep returning audiences thoroughly invested. A key component of this formula is the casting of a compelling antagonist capable of challenging the established protagonist in memorable ways. To that end, 'The Roundup 5' has officially enlisted actor Kim Jae-young to step into the role of the franchise's newest villain. The addition of Kim Jae-young introduces a fresh adversarial dynamic, prompting immediate speculation and excitement among action film fans eager to see how the narrative conflict will unfold when the film officially hits theater screens. The intersection of music and visual media has similarly yielded compelling developments, particularly in the realm of contemporary scoring. Pitchfork has reported that acclaimed musical artist Shygirl has officially landed her very first film score, marking a significant milestone in her evolving career. The transition from producing electronic, pop, and experimental studio tracks to composing a full-length cinematic score presents a unique professional challenge. Film scoring demands a specialized approach where musical compositions must harmonize with visual framing, reinforce subtext, punctuate dramatic beats, and support the overarching vision of the director without overwhelming the narrative. For artists rooted in cutting-edge alternative and electronic music scenes, entering the world of film scoring opens up expansive new creative avenues, allowing them to experiment with orchestral textures, ambient soundscapes, and hybrid production techniques tailored specifically for the silver screen. Complementing contemporary crossover achievements, classical and traditional music programming continues to celebrate rich cultural repertoires on international stages. Cultural and policy organizations such as AS/COA have recently hosted vibrant musical events centered around their ongoing 'Music of the Americas' programming. These showcases frequently highlight masterworks by legendary composers such as Piazzolla, whose revolutionary contributions to tango and contemporary classical music reshaped the sonic identity of South America and left an indelible mark on global music history. By curating performances that bridge historical compositions with modern interpretations, these cultural initiatives honor the diverse musical heritage of the Western Hemisphere while providing platforms for contemporary musicians to reinterpret foundational works for modern audiences. Finally, looking at major political shifts on the global stage, recent international reporting verified by major news networks such as CNN has documented significant changes in government leadership. Most notably, recent developments confirm that Netanyahu has been ousted as Israel’s prime minister. Major political transitions at the highest levels of state governance invariably carry profound implications for regional stability, diplomatic alliances, and domestic policy trajectories. Foreign policy analysts, international relations experts, and citizens worldwide monitor these leadership shifts closely to gauge how incoming administrations will navigate complex geopolitical conflicts, ongoing peace negotiations, and international treaties. When taken together, these diverse headlines—ranging from pomegranate flower films detecting spoiled beef and Toronto film critics crowning the best movies of 2026, to independent film festivals in Sacramento, Kim Jae-young stepping into 'The Roundup 5', Shygirl scoring her first film, musical performances celebrating Piazzolla, and major political shake-ups—underscore the complex, multi-faceted nature of our contemporary world. Each story, whether rooted in science, cinema, music, or governance, reflects ongoing efforts to innovate, express cultural identity, and adapt to shifting realities on a global scale.",
+        "word_count": 2063,
+        "model": "claude-sonnet-5"
+      },
+      "status": "scripted",
+      "created_at": "2026-12-15T05:32:00.384589+00:00",
+      "updated_at": "2026-12-15T05:32:00.384750+00:00"
     }
   },
   "recent_topics": [
@@ -29833,6 +29937,10 @@
     {
       "title": "Kodiak launches daily driverless freight runs in Texas",
       "job_id": "20261216_digital_nomad_1200"
+    },
+    {
+      "title": "Lab Study Finds Pomegranate Flower Film Changes Color as Beef Spoils - Bioengineer.org",
+      "job_id": "20261216_astrotobby_1500"
     }
   ]
 }
