@@ -30031,14 +30031,14 @@
         "word_count": 2074,
         "model": "claude-sonnet-5"
       },
-      "status": "rendering",
+      "status": "failed",
       "created_at": "2026-12-15T23:09:48.769027+00:00",
-      "updated_at": "2026-12-16T17:15:53.515817+00:00",
+      "updated_at": "2026-12-16T17:16:31.691411+00:00",
       "failure": {
         "stage": "rendering",
         "type": "RuntimeError",
         "message": "Scene 5 has no unique visual after 5 attempts (last duplicate: openverse:73ceb7b5-c53d-4014-a1a5-8098e45a2690); refusing to publish repeated footage.",
-        "failed_at": "2026-12-16T14:26:39.052443+00:00"
+        "failed_at": "2026-12-16T17:16:31.691239+00:00"
       }
     },
     "20261217_digital_nomad_1200": {
