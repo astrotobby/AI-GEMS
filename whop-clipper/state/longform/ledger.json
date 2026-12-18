@@ -30617,14 +30617,14 @@
         "word_count": 1890,
         "model": "claude-sonnet-5"
       },
-      "status": "rendering",
+      "status": "failed",
       "created_at": "2026-12-17T15:49:11.417383+00:00",
-      "updated_at": "2026-12-18T08:00:10.968159+00:00",
+      "updated_at": "2026-12-18T08:25:53.688010+00:00",
       "failure": {
         "stage": "rendering",
         "type": "RuntimeError",
-        "message": "Scene 20 has no unique visual after 5 attempts (last duplicate: original-editorial:268315c7a7efcf88e25dfdbe); refusing to publish repeated footage.",
-        "failed_at": "2026-12-18T07:46:06.429479+00:00"
+        "message": "All configured Kaggle credential slots failed: slot 2 (access-token mode): RuntimeError: Kaggle command failed (exit 1): kaggle datasets create — Authentication required to call the Kaggle API.  credentials are cached locally for you.\n    kaggle auth login\n\nIf you'd rather not use OAuth, generate an API token at\n  https://www.kaggle.com/settings/api  (click \"Generate New Token\" under \"API\")\nand supply it to the CLI in one of these ways:\n\n  Option A: Environment variable\n    export KAGGLE_API_TOK",
+        "failed_at": "2026-12-18T08:25:53.687844+00:00"
       }
     },
     "20261218_digital_nomad_1800": {
