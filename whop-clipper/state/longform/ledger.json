@@ -31556,9 +31556,15 @@
         "word_count": 2068,
         "model": "claude-sonnet-5"
       },
-      "status": "rendering",
+      "status": "failed",
       "created_at": "2026-12-19T16:06:44.733838+00:00",
-      "updated_at": "2026-12-19T16:06:46.683414+00:00"
+      "updated_at": "2026-12-19T16:37:04.030061+00:00",
+      "failure": {
+        "stage": "rendering",
+        "type": "RuntimeError",
+        "message": "All configured Kaggle credential slots failed: slot 2 (access-token mode): RuntimeError: Kaggle command failed (exit 1): kaggle datasets create — Authentication required to call the Kaggle API.  credentials are cached locally for you.\n    kaggle auth login\n\nIf you'd rather not use OAuth, generate an API token at\n  https://www.kaggle.com/settings/api  (click \"Generate New Token\" under \"API\")\nand supply it to the CLI in one of these ways:\n\n  Option A: Environment variable\n    export KAGGLE_API_TOK",
+        "failed_at": "2026-12-19T16:37:04.029939+00:00"
+      }
     }
   },
   "recent_topics": [
