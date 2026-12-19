@@ -204,7 +204,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         self.assertIn("Kaggle weekly GPU quota exhaustion", result["reason"])
         self.assertEqual(result["blocked_slots"][0]["job_id"], key)
 
-    def test_single_profile_quota_failure_allows_remaining_pool_to_fail_over(self):
+    def test_single_profile_weekly_quota_failure_also_blocks_new_dispatches(self):
         key = self.key("astrotobby", "10:00")
         failed_at = self.now - timedelta(minutes=5)
         ledger = {
@@ -224,8 +224,9 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         }
         with patch.dict("os.environ", {"MUSE_TALK_GPU_QUOTA_RESET_AT": ""}):
             result = select_next_slot(ledger, self.target, self.now)
-        self.assertEqual(result["action"], "dispatch")
-        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
+        self.assertEqual(result["action"], "blocked")
+        self.assertIn("Kaggle weekly GPU quota exhaustion", result["reason"])
+        self.assertEqual(result["blocked_slots"][0]["job_id"], key)
 
     def test_quota_block_clears_only_after_a_later_successful_render(self):
         quota_failed_at = self.now - timedelta(hours=2)
