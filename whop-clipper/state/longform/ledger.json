@@ -31229,14 +31229,14 @@
         "word_count": 1991,
         "model": "claude-sonnet-5"
       },
-      "status": "rendering",
+      "status": "failed",
       "created_at": "2026-12-19T09:45:19.290954+00:00",
-      "updated_at": "2026-12-19T23:14:51.345267+00:00",
+      "updated_at": "2026-12-19T23:15:07.427917+00:00",
       "failure": {
         "stage": "rendering",
         "type": "RuntimeError",
-        "message": "Scene 3 has no unique visual after 5 attempts (last duplicate: original-editorial:ac80587001b55670a458db40); refusing to publish repeated footage.",
-        "failed_at": "2026-12-19T23:00:18.411432+00:00"
+        "message": "Scene 3 has no unique visual after 5 attempts (last duplicate: original-editorial:196fd453fcfbca89bafade6d); refusing to publish repeated footage.",
+        "failed_at": "2026-12-19T23:15:07.427735+00:00"
       }
     },
     "20261220_digital_nomad_1200": {
