@@ -31337,9 +31337,9 @@
         "word_count": 2480,
         "model": "claude-sonnet-5"
       },
-      "status": "failed",
+      "status": "rendering",
       "created_at": "2026-12-19T11:03:08.896335+00:00",
-      "updated_at": "2026-12-20T06:31:56.200977+00:00",
+      "updated_at": "2026-12-20T06:45:06.646828+00:00",
       "failure": {
         "stage": "rendering",
         "type": "RuntimeError",
