@@ -31337,14 +31337,14 @@
         "word_count": 2480,
         "model": "claude-sonnet-5"
       },
-      "status": "rendering",
+      "status": "failed",
       "created_at": "2026-12-19T11:03:08.896335+00:00",
-      "updated_at": "2026-12-20T06:45:06.646828+00:00",
+      "updated_at": "2026-12-20T06:46:15.035697+00:00",
       "failure": {
         "stage": "rendering",
         "type": "RuntimeError",
-        "message": "Scene 15 has no unique visual after 5 attempts (last duplicate: original-editorial:60628a0b6a0e22812c1c0733); refusing to publish repeated footage.",
-        "failed_at": "2026-12-20T06:31:56.200805+00:00"
+        "message": "Scene 23 has no unique visual after 5 attempts (last duplicate: original-editorial:35a43ff21a77639e50eaae67); refusing to publish repeated footage.",
+        "failed_at": "2026-12-20T06:46:15.035542+00:00"
       }
     },
     "20261220_astrotobby_1500": {
