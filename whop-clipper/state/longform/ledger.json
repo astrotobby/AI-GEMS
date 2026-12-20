@@ -31640,14 +31640,14 @@
         "word_count": 2025,
         "model": "claude-sonnet-5"
       },
-      "status": "rendering",
+      "status": "failed",
       "created_at": "2026-12-20T09:27:49.790231+00:00",
-      "updated_at": "2026-12-20T14:01:06.217574+00:00",
+      "updated_at": "2026-12-20T14:02:25.196315+00:00",
       "failure": {
         "stage": "rendering",
         "type": "RuntimeError",
-        "message": "Scene 14 has no unique visual after 5 attempts (last duplicate: original-editorial:537966228370be27bb074bf2); refusing to publish repeated footage.",
-        "failed_at": "2026-12-20T09:29:06.686214+00:00"
+        "message": "Scene 17 has no unique visual after 5 attempts (last duplicate: original-editorial:2af7eb90563cd95defa166d7); refusing to publish repeated footage.",
+        "failed_at": "2026-12-20T14:02:25.196148+00:00"
       }
     }
   },
