@@ -31767,7 +31767,7 @@
       "channel_title": "Astro Tobby",
       "owner_account": "goodlucktobby@gmail.com",
       "slot": "16:00",
-      "publish_at": "2026-12-22T13:00:00+00:00",
+      "publish_at": "2026-12-22T13:00:00Z",
       "workflow_run_id": "51028209408",
       "artifact_name": "longform-astrotobby-51028209408",
       "title": "Wilderness Songs by Justin Anderson — and a Day of Music News",
@@ -31918,9 +31918,9 @@
         "word_count": 1629,
         "model": "claude-sonnet-5"
       },
-      "status": "uploading",
+      "status": "scheduled",
       "created_at": "2026-12-22T10:01:50.317452+00:00",
-      "updated_at": "2026-12-22T10:38:55.631728+00:00",
+      "updated_at": "2026-12-22T10:39:03.206528+00:00",
       "media": {
         "duration_seconds": 753.4,
         "width": 1920,
@@ -32824,7 +32824,8 @@
       "url": "https://youtu.be/fUff6vBZf2A",
       "upload_response_received_at": "2026-12-22T10:38:50.604536+00:00",
       "thumbnail_verified": true,
-      "thumbnail_verified_at": "2026-12-22T10:38:55.631542+00:00"
+      "thumbnail_verified_at": "2026-12-22T10:38:55.631542+00:00",
+      "scheduled_at": "2026-12-22T10:39:03.206357+00:00"
     }
   },
   "recent_topics": [
