@@ -2,6 +2,8 @@ name: validate-youtube-channels
 
 # Manual, read-only channel credential check. This workflow never uploads videos.
 on:
+  schedule:
+    - cron: "15 2 * * *" # Daily 05:15 East Africa Time; read-only token refresh/validation
   workflow_dispatch:
 
 permissions:
