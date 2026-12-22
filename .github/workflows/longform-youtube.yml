@@ -103,7 +103,7 @@ jobs:
       AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
       AGNES_API_BASE: 'https://apihub.agnes-ai.com'
       AGNES_VIDEO_MODEL: 'agnes-video-2.5-flash'
-      AGNES_VIDEO_ENABLED: ${{ vars.AGNES_VIDEO_ENABLED || 'false' }}
+      AGNES_VIDEO_ENABLED: ${{ vars.AGNES_VIDEO_ENABLED || (secrets.AGNES_API_KEY != '' && 'true') || 'false' }}
       AGNES_VIDEO_MAX_PER_EPISODE: '16'
       AGNES_VIDEO_MAX_WAIT_SECONDS: '180'
       AGNES_VIDEO_POLL_INTERVAL_SECONDS: '10'
