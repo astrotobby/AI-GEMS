@@ -78,13 +78,7 @@ on:
         type: boolean
         required: false
         default: false
-  workflow_run:
-    workflows: ["Daily long-form YouTube"]
-    types: [completed]
-    branches: [main]
-
 permissions:
-  actions: write
   contents: write
 
 concurrency:
@@ -97,7 +91,7 @@ jobs:
   render-and-publish:
     # The owner-approved LONGFORM_LIVE_ENABLED repository variable is the single live-publishing master switch.
     # Scheduled runs fail closed while it is unset or anything other than the literal string 'true'.
-    if: ${{ github.event_name != 'workflow_run' && (github.event_name != 'schedule' || vars.LONGFORM_LIVE_ENABLED == 'true') }}
+    if: ${{ github.event_name != 'schedule' || vars.LONGFORM_LIVE_ENABLED == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
@@ -665,72 +659,3 @@ jobs:
       - name: Stop and remove temporary FreeLLMAPI sidecar
         if: always()
         run: python scripts/freellmapi_sidecar.py --cleanup
-
-  dispatch-dijitol-qa:
-    # One-shot handoff pinned to the first Astro QA run. A later DIJITOL
-    # completion or a scheduled run can never dispatch another copy.
-    if: >-
-      ${{ github.event_name == 'workflow_run' &&
-          github.event.workflow_run.id == 51053995048 &&
-          github.event.workflow_run.conclusion == 'success' &&
-          github.event.workflow_run.head_branch == 'main' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Verify Astro private QA upload before chaining
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPOSITORY: ${{ github.repository }}
-          UPSTREAM_RUN_ID: ${{ github.event.workflow_run.id }}
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          expected_artifact="longform-astrotobby-${UPSTREAM_RUN_ID}"
-          artifact_name="$(gh api "repos/${REPOSITORY}/actions/runs/${UPSTREAM_RUN_ID}/artifacts" \
-            --jq ".artifacts[] | select(.name == \"${expected_artifact}\" and .expired == false) | .name" | head -n 1)"
-          if [ "${artifact_name}" != "${expected_artifact}" ]; then
-            echo "Expected Astro MP4/manifest artifact is missing or expired." >&2
-            exit 1
-          fi
-
-          gh run view "${UPSTREAM_RUN_ID}" --repo "${REPOSITORY}" --log > "${RUNNER_TEMP}/astro-qa.log"
-
-          grep -Fq 'Quality-check upload verified PRIVATE and UNSCHEDULED:' "${RUNNER_TEMP}/astro-qa.log" || {
-            echo "Upstream run did not confirm a private, unscheduled QA upload." >&2
-            exit 1
-          }
-          grep -Fq '"quality_check_only": true' "${RUNNER_TEMP}/astro-qa.log"
-          grep -Fq '"privacy_status": "private"' "${RUNNER_TEMP}/astro-qa.log"
-          grep -Fq '"publish_at": null' "${RUNNER_TEMP}/astro-qa.log"
-          grep -Eq '"video_id": "[A-Za-z0-9_-]{11}"' "${RUNNER_TEMP}/astro-qa.log"
-
-          echo "Verified Astro QA artifact and private-unscheduled upload. DIJITOL may now be queued."
-
-      - name: Queue DIJITOL as a private, unscheduled QA upload
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPOSITORY: ${{ github.repository }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          payload="$(jq -n '{
-            ref: "main",
-            inputs: {
-              channel: "digital_nomad",
-              slot: "14:20",
-              target_date: "2026-12-24",
-              dry_run: "false",
-              publish_now: "false",
-              quality_check_only: "true"
-            }
-          }')"
-          curl --fail --silent --show-error \
-            --request POST \
-            --header "Authorization: Bearer ${GH_TOKEN}" \
-            --header "Accept: application/vnd.github+json" \
-            --header "X-GitHub-Api-Version: 2022-11-28" \
-            --header "Content-Type: application/json" \
-            --data "${payload}" \
-            "https://api.github.com/repos/${REPOSITORY}/actions/workflows/longform-youtube.yml/dispatches"
-          echo "DIJITOL private QA run dispatched. Global visual-history concurrency keeps it behind Astro."
