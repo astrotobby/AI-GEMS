@@ -17,7 +17,6 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from kaggle_gpu_quarantine import quarantine_block_reason as kaggle_gpu_quarantine_block_reason
 
 REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "astrotobby/AI-GEMS")
 MAIN_WORKFLOW_ID = os.environ.get("LONGFORM_WORKFLOW_ID", "422299065")
@@ -51,12 +50,6 @@ UPLOAD_EVIDENCE_FIELDS = (
     "scheduled_at",
     "published_verified_at",
 )
-KAGGLE_QUOTA_FAILURE_MARKERS = (
-    "maximum weekly gpu quota",
-    "weekly gpu quota",
-    "gpu quota of",
-)
-
 
 def job_id(target_date: date, channel: str, slot: str) -> str:
     return f"{target_date:%Y%m%d}_{channel}_{slot.replace(':', '')}"
@@ -81,83 +74,6 @@ def job_has_upload_evidence(job: dict) -> bool:
     return status == "uploading" or any(job.get(field) for field in UPLOAD_EVIDENCE_FIELDS)
 
 
-def latest_kaggle_quota_failure(jobs: dict) -> tuple[datetime | None, str] | None:
-    """Return the latest recorded Kaggle weekly GPU quota failure, if any."""
-    failures = []
-    for key, job in jobs.items():
-        failure = job.get("failure") or {}
-        message = str(failure.get("message") or "").casefold()
-        if not any(marker in message for marker in KAGGLE_QUOTA_FAILURE_MARKERS):
-            continue
-        failed_at = parse_timestamp(
-            failure.get("failed_at") or job.get("updated_at") or job.get("created_at")
-        )
-        failures.append((failed_at, str(key)))
-    if not failures:
-        return None
-    return max(
-        failures,
-        key=lambda item: item[0] or datetime.min.replace(tzinfo=EAT),
-    )
-
-
-def has_successful_render_after(jobs: dict, failed_at: datetime | None) -> bool:
-    """Only a later completed render proves that free MuseTalk GPU capacity returned."""
-    if failed_at is None:
-        return False
-    for job in jobs.values():
-        rendered_at = parse_timestamp(job.get("rendered_at"))
-        if rendered_at and rendered_at > failed_at:
-            return True
-    return False
-
-
-def kaggle_quota_block_reason(
-    ledger: dict,
-    confirmed_reset_at: str | None = None,
-) -> str | None:
-    """Fail closed after a weekly-quota rejection until reset is owner-confirmed.
-
-    The confirmation is an Actions repository variable containing an ISO-8601
-    timestamp observed after Kaggle's quota reset. An old confirmation cannot
-    release a newer quota-failure quarantine.
-    """
-    jobs = ledger.get("jobs") or {}
-    failure = latest_kaggle_quota_failure(jobs)
-    if not failure:
-        return None
-
-    failed_at, failed_job_id = failure
-    if has_successful_render_after(jobs, failed_at):
-        return None
-
-    # A legacy single-account quota failure is not a pool-wide outage. The
-    # current renderer can quarantine that account and retry the remaining
-    # independently authorized Kaggle profiles. Lock the scheduler only when
-    # the latest batch explicitly reports that every configured profile failed.
-    failed_job = jobs.get(failed_job_id) or {}
-    failure_message = str((failed_job.get("failure") or {}).get("message") or "").casefold()
-    if "all configured kaggle credential slots failed" not in failure_message:
-        return None
-
-    confirmation_value = (
-        confirmed_reset_at
-        if confirmed_reset_at is not None
-        else os.environ.get("MUSE_TALK_GPU_QUOTA_RESET_AT", "")
-    )
-    confirmed_at = parse_timestamp(confirmation_value)
-    if failed_at and confirmed_at and confirmed_at > failed_at:
-        return None
-
-    return (
-        f"Kaggle weekly GPU quota exhaustion was recorded for {failed_job_id}; "
-        "no later successful MuseTalk render or newer owner-confirmed quota-reset timestamp "
-        "has been recorded. Verify available free GPU quota in Kaggle, then set the AI-GEMS "
-        "Actions repository variable MUSE_TALK_GPU_QUOTA_RESET_AT to the observed reset "
-        "time in ISO-8601 format before allowing another MuseTalk dispatch."
-    )
-
-
 def read_ledger(path: Path = LEDGER_PATH) -> dict:
     if not path.exists():
         raise RuntimeError("Long-form ledger is missing; refusing automatic dispatch")
@@ -179,16 +95,6 @@ def select_next_slot(
     current = (now or datetime.now(EAT)).astimezone(EAT)
     jobs = ledger.get("jobs") or {}
     blocked_slots: list[dict] = []
-
-    gpu_quarantine_reason = kaggle_gpu_quarantine_block_reason(now=current)
-    if gpu_quarantine_reason:
-        return {
-            "action": "blocked",
-            "blocked_slots": [],
-            "reason": f"automatic dispatch paused: {gpu_quarantine_reason}",
-        }
-    quota_block_reason = kaggle_quota_block_reason(ledger)
-    quota_blocked = quota_block_reason is not None
 
     for channel, slot in SLOTS:
         key = job_id(target_date, channel, slot)
@@ -232,20 +138,6 @@ def select_next_slot(
         ).replace(tzinfo=EAT)
         if publish_at <= current + MIN_SLOT_LEAD_TIME:
             continue
-
-        # A weekly quota failure is an external capacity block, not a code retry.
-        if quota_blocked:
-            blocked_slots.append({
-                "channel": channel,
-                "slot": slot,
-                "job_id": key,
-                "reason": quota_block_reason,
-            })
-            return {
-                "action": "blocked",
-                "blocked_slots": blocked_slots,
-                "reason": f"automatic dispatch paused: {quota_block_reason}",
-            }
 
         return {
             "action": "dispatch",
