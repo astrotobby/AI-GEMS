@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Regression guards for the zero-GPU long-form production path."""
+from pathlib import Path
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[2]
+WORKFLOW = ROOT / ".github" / "workflows" / "longform-youtube.yml"
+PIPELINE = ROOT / "astro-blog" / "scripts" / "longform_pipeline.py"
+
+
+class LongformNoGpuPolicyTests(unittest.TestCase):
+    def test_workflow_has_no_external_gpu_or_lipsync_credentials(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        for forbidden in (
+            "KAGGLE_API_TOKEN",
+            "KAGGLE_GPU_QUARANTINE",
+            "MUSE_TALK_GPU_QUOTA_RESET_AT",
+            "MuseTalk",
+            "musetalk",
+            "SYNC_LABS_API_KEY",
+            "AGNES_API_KEY",
+        ):
+            self.assertNotIn(forbidden, workflow, f"Long-form workflow must not depend on {forbidden}")
+
+    def test_pipeline_forces_voiceover_montage_without_external_presenter(self):
+        pipeline = PIPELINE.read_text(encoding="utf-8")
+        self.assertIn("def configure_reliable_longform_render(cfg):", pipeline)
+        self.assertIn('influencer["enabled"] = False', pipeline)
+        self.assertIn('influencer["require_lipsync"] = False', pipeline)
+        self.assertIn('influencer["lipsync_backend"] = "disabled"', pipeline)
+        self.assertIn('cfg.setdefault("avatar", {})["enabled"] = False', pipeline)
+        self.assertIn("cfg=configure_reliable_longform_render(load_config())", pipeline)
+
+    def test_pipeline_does_not_raise_on_missing_kaggle_tokens(self):
+        pipeline = PIPELINE.read_text(encoding="utf-8")
+        self.assertNotIn("MuseTalk production requires", pipeline)
+        self.assertNotIn("KAGGLE_API_TOKEN", pipeline)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
