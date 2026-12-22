@@ -235,8 +235,10 @@ jobs:
           set -euo pipefail
           python - <<'PY'
           import json
+          import sys
           import tempfile
           from pathlib import Path
+          sys.path.insert(0, str(Path.cwd() / "scripts"))
           from PIL import Image
           from local_image_backend import generate_scene_image
 
