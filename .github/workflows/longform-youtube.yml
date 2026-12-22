@@ -406,7 +406,7 @@ jobs:
       - name: Verify visual no-repeat guard before rendering
         working-directory: astro-blog
         run: |
-          python -m py_compile scripts/generate_video.py scripts/build_script.py scripts/seed_footage_history.py
+          python -m py_compile scripts/generate_video.py scripts/build_script.py scripts/seed_footage_history.py scripts/longform_pipeline.py scripts/motion_cards.py scripts/repair_longform_visuals.py
           python scripts/test_video_pipeline.py VisualDuplicateGuardTests
 
       - name: Resolve the channel and publication slot
