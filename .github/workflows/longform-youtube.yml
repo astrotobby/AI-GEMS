@@ -97,6 +97,8 @@ jobs:
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
       OPENCODE_FALLBACK_MODELS: ${{ vars.OPENCODE_FALLBACK_MODELS || 'opencode/nemotron-3.5-lightning-free,opencode/deepseek-v4.1-flash-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-super-vl-free,opencode/beam-free,opencode/big-pickle' }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ALLOW_PAID_ANTHROPIC_FALLBACK: 'false'
+      ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK: 'false'
       # Kaggle free-GPU credential pool. Each token is paired with the same-index account username.
       # Start with the owner-confirmed phone-verified account, then rotate through the full pool.
       # Owner-confirmed phone-verified Kaggle account; do not let a stale repo variable override it.
