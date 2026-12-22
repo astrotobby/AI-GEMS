@@ -309,11 +309,22 @@ jobs:
           echo "No configured free OpenCode model responded to the smoke request." >&2
           exit 1
 
+      - name: Restore cached FFmpeg packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/ffmpeg-apt-cache
+          key: ${{ runner.os }}-ubuntu-24.04-ffmpeg-6.1.1-v1
+
       - name: Install FFmpeg
         timeout-minutes: 15
         shell: bash
         run: |
           set -euo pipefail
+          sudo mkdir -p /var/cache/apt/archives
+          if compgen -G "$RUNNER_TEMP/ffmpeg-apt-cache/*.deb" >/dev/null; then
+            sudo cp "$RUNNER_TEMP"/ffmpeg-apt-cache/*.deb /var/cache/apt/archives/
+            echo "Restored cached FFmpeg and dependency packages."
+          fi
           if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
             sudo timeout --signal=TERM 210s apt-get update -qq \
               -o Acquire::Retries=2 \
@@ -324,7 +335,9 @@ jobs:
           fi
           ffmpeg -version >/dev/null
           ffprobe -version >/dev/null
-          echo "Verified FFmpeg and ffprobe are available."
+          mkdir -p "$RUNNER_TEMP/ffmpeg-apt-cache"
+          sudo cp -n /var/cache/apt/archives/*.deb "$RUNNER_TEMP/ffmpeg-apt-cache/" 2>/dev/null || true
+          echo "Verified FFmpeg and ffprobe are available; package cache staged."
 
       - name: Install long-form Python dependencies
         run: |
