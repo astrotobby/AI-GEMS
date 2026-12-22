@@ -88,7 +88,8 @@ jobs:
     env:
       LONGFORM_STATE_DIR: ${{ github.workspace }}/whop-clipper/state/longform
       LONGFORM_MODEL: ${{ vars.LONGFORM_MODEL || 'claude-sonnet-5' }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY: ''
+      ALLOW_GEMINI_API: 'false'
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
       GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.7-flash' }}
       NVIDIA_API_KEY: ''
@@ -441,13 +442,17 @@ jobs:
         working-directory: whop-clipper
         env:
           CHANNEL: ${{ steps.slot.outputs.channel }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          OPENCODE_FALLBACK_MODELS: ${{ vars.OPENCODE_FALLBACK_MODELS || 'opencode/nemotron-3.5-lightning-free,opencode/deepseek-v4.1-flash-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-super-vl-free,opencode/beam-free' }}
         run: |
           python - <<'PY'
           import os, tomllib
           from pathlib import Path
-          if not os.environ.get("GEMINI_API_KEY"):
-              raise SystemExit("Missing GEMINI_API_KEY secret in AI-GEMS. Add the existing Gemini key from astro-blog to this repository's Actions secrets.")
+          if not os.environ.get("OPENCODE_API_KEY"):
+              raise SystemExit("Missing OPENCODE_API_KEY for the zero-cost text-generation route.")
+          free_models = [item.strip() for item in os.environ.get("OPENCODE_FALLBACK_MODELS", "").split(",") if item.strip().casefold().endswith("-free")]
+          if not free_models:
+              raise SystemExit("No explicitly free OpenCode model configured; refusing to start production.")
           channel = os.environ["CHANNEL"]
           expected = {"astrotobby": ("Astro Tobby", "goodlucktobby@gmail.com"),
                       "digital_nomad": ("DIJITOL NOMAD", "chanzera3@gmail.com")}
