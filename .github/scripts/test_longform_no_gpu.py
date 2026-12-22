@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Regression guards for the zero-GPU long-form production path."""
 from pathlib import Path
+import json
 import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github" / "workflows" / "longform-youtube.yml"
 PIPELINE = ROOT / "astro-blog" / "scripts" / "longform_pipeline.py"
+OPENCODE_CONFIG = ROOT / "whop-clipper" / "opencode.json"
 
 
 class LongformNoGpuPolicyTests(unittest.TestCase):
@@ -32,6 +34,10 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         self.assertIn('cfg.setdefault("avatar", {})["enabled"] = False', pipeline)
         self.assertIn("cfg=configure_reliable_longform_render(load_config())", pipeline)
 
+    def test_free_opencode_runner_disables_external_web_search(self):
+        config = json.loads(OPENCODE_CONFIG.read_text(encoding="utf-8"))
+        self.assertIs(config.get("websearch"), False)
+        self.assertIn('"websearch": false', OPENCODE_CONFIG.read_text(encoding="utf-8"))
     def test_pipeline_does_not_raise_on_missing_kaggle_tokens(self):
         pipeline = PIPELINE.read_text(encoding="utf-8")
         self.assertNotIn("MuseTalk production requires", pipeline)
