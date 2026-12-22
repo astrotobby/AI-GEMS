@@ -91,14 +91,17 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
       GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.7-flash' }}
-      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      NVIDIA_API_KEY: ''
+      ALLOW_PAID_NVIDIA_TTS: 'false'
+      ALLOW_PAID_ELEVENLABS_TTS: 'false'
       NVIDIA_TTS_FUNCTION_ID: ${{ vars.NVIDIA_TTS_FUNCTION_ID || '877104f7-e885-42b9-8de8-f6e4c6303969' }}
       NVIDIA_TTS_VOICE: ${{ vars.NVIDIA_TTS_VOICE || 'Magpie-Multilingual.EN-US.Jason' }}
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
-      OPENCODE_FALLBACK_MODELS: ${{ vars.OPENCODE_FALLBACK_MODELS || 'opencode/nemotron-3.5-lightning-free,opencode/deepseek-v4.1-flash-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-super-vl-free,opencode/beam-free,opencode/big-pickle' }}
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENCODE_FALLBACK_MODELS: ${{ vars.OPENCODE_FALLBACK_MODELS || 'opencode/nemotron-3.5-lightning-free,opencode/deepseek-v4.1-flash-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-super-vl-free,opencode/beam-free' }}
+      ANTHROPIC_API_KEY: ''
       ALLOW_PAID_ANTHROPIC_FALLBACK: 'false'
       ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK: 'false'
+      FREELLMAPI_API_KEY: ''
       # Kaggle free-GPU credential pool. Each token is paired with the same-index account username.
       # Start with the owner-confirmed phone-verified account, then rotate through the full pool.
       # Owner-confirmed phone-verified Kaggle account; do not let a stale repo variable override it.
@@ -127,8 +130,8 @@ jobs:
       KAGGLE_USERNAME_11: ${{ secrets.KAGGLE_USERNAME_11 || secrets.KAGGLE_USER_NAME_11 }}
       KAGGLE_API_TOKEN_12: ${{ secrets.KAGGLE_API_TOKEN_12 }}
       KAGGLE_USERNAME_12: ${{ secrets.KAGGLE_USERNAME_12 || secrets.KAGGLE_USER_NAME_12 }}
-      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+      ELEVENLABS_API_KEY: ''
+      ELEVENLABS_VOICE_ID: ''
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
