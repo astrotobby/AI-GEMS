@@ -235,7 +235,8 @@ jobs:
           set -euo pipefail
           # This is a fast readiness probe; production scenes keep full resolution
           # and the configured six-step quality setting.
-          AI_GEMS_LONGFORM_SDCPP_STEPS=4 python - <<'PY'
+          AI_GEMS_LONGFORM_SDCPP_STEPS=4 \
+          AI_GEMS_LONGFORM_SDCPP_MAX_DIMENSION=512 python - <<'PY'
           import json
           import sys
           import tempfile
@@ -249,7 +250,7 @@ jobs:
               "Photorealistic editorial documentary photograph of an AI researcher "
               "examining a real computer server rack in a modern data centre, "
               "natural practical lighting, realistic camera, no text or logos.",
-              output, 512, 512, seed=6202212, pipeline="ai_gems_longform",
+              output, 512, 288, seed=6202212, pipeline="ai_gems_longform",
           )
           if not result:
               raise SystemExit("The local long-form image backend is disabled.")
