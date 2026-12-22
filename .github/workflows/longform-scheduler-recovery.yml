@@ -26,17 +26,8 @@ jobs:
           ref: main
           fetch-depth: 1
 
-      - name: Restore Kaggle GPU allocation cooldown state
-        uses: actions/cache/restore@v4
-        with:
-          path: whop-clipper/state/longform/gpu-quarantine.json
-          key: kaggle-gpu-quarantine-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            kaggle-gpu-quarantine-${{ github.ref_name }}-
-
       - name: Recover one missing next-day publication slot
         env:
           GH_TOKEN: ${{ github.token }}
           LONGFORM_LIVE_ENABLED: ${{ vars.LONGFORM_LIVE_ENABLED }}
-          MUSE_TALK_GPU_QUOTA_RESET_AT: ${{ vars.MUSE_TALK_GPU_QUOTA_RESET_AT }}
         run: python3 .github/scripts/reconcile_longform_schedule.py
