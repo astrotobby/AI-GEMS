@@ -29,16 +29,10 @@ EAT = ZoneInfo("Africa/Nairobi")
 STALE_JOB_AFTER = timedelta(hours=3)
 MIN_SLOT_LEAD_TIME = timedelta(hours=2)
 SLOTS = (
-    ("astrotobby", "06:00"),
-    ("digital_nomad", "07:40"),
-    ("astrotobby", "09:20"),
-    ("digital_nomad", "11:00"),
-    ("astrotobby", "12:40"),
-    ("digital_nomad", "14:20"),
-    ("astrotobby", "16:00"),
-    ("digital_nomad", "17:40"),
-    ("astrotobby", "19:20"),
-    ("digital_nomad", "21:00"),
+    ("astrotobby", "10:00"),
+    ("digital_nomad", "12:00"),
+    ("astrotobby", "15:00"),
+    ("digital_nomad", "18:00"),
 )
 DONE_STATUSES = {"scheduled", "published", "quality_check_private"}
 IN_PROGRESS_STATUSES = {"scripted", "rendering", "rendered", "validated"}
