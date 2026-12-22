@@ -12,7 +12,6 @@ sys.path.insert(0, str(Path(__file__).parent))
 from reconcile_longform_schedule import (  # noqa: E402
     EAT,
     job_id,
-    kaggle_quota_block_reason,
     live_publishing_enabled,
     read_ledger,
     SLOTS,
@@ -50,26 +49,9 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
     def setUp(self):
         self.target = date(2026, 11, 23)
         self.now = datetime(2026, 11, 22, 16, 0, tzinfo=EAT)
-        # Tests must not inherit the live, repository-persisted GPU cooldown.
-        # Individual quarantine tests install their own explicit mock.
-        self.quarantine_patcher = patch(
-            "reconcile_longform_schedule.kaggle_gpu_quarantine_block_reason",
-            return_value=None,
-        )
-        self.quarantine_patcher.start()
-        self.addCleanup(self.quarantine_patcher.stop)
 
     def key(self, channel, slot):
         return job_id(self.target, channel, slot)
-
-    def test_active_persisted_gpu_quarantine_blocks_hourly_recovery_dispatch(self):
-        with patch(
-            "reconcile_longform_schedule.kaggle_gpu_quarantine_block_reason",
-            return_value="Kaggle free GPU cooldown is active",
-        ):
-            result = select_next_slot({"jobs": {}}, self.target, self.now)
-        self.assertEqual(result["action"], "blocked")
-        self.assertIn("Kaggle free GPU cooldown is active", result["reason"])
 
     def test_empty_ledger_dispatches_first_slot(self):
         result = select_next_slot({"jobs": {}}, self.target, self.now)
@@ -183,138 +165,11 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
             "jobs": {
                 key: {
                     "status": "failed",
-                    "failure": {"message": "MuseTalk kernel timed out before upload"},
+                    "failure": {"message": "render failed before upload"},
                 }
             }
         }
         result = select_next_slot(ledger, self.target, self.now)
-        self.assertEqual(result["action"], "dispatch")
-        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "06:00"))
-
-    def test_weekly_kaggle_quota_failure_blocks_new_dispatches(self):
-        key = self.key("astrotobby", "06:00")
-        failed_at = self.now - timedelta(minutes=5)
-        ledger = {
-            "jobs": {
-                key: {
-                    "status": "failed",
-                    "updated_at": failed_at.isoformat(),
-                    "failure": {
-                        "failed_at": failed_at.isoformat(),
-                        "message": "All configured Kaggle credential slots failed: slot 2: Maximum weekly GPU quota reached | slot 3: Maximum weekly GPU quota reached",
-                    },
-                }
-            }
-        }
-        with patch.dict("os.environ", {"MUSE_TALK_GPU_QUOTA_RESET_AT": ""}):
-            result = select_next_slot(ledger, self.target, self.now)
-        self.assertEqual(result["action"], "blocked")
-        self.assertIn("Kaggle weekly GPU quota exhaustion", result["reason"])
-        self.assertEqual(result["blocked_slots"][0]["job_id"], key)
-
-    def test_single_profile_quota_failure_allows_remaining_pool_to_fail_over(self):
-        key = self.key("astrotobby", "06:00")
-        failed_at = self.now - timedelta(minutes=5)
-        ledger = {
-            "jobs": {
-                key: {
-                    "status": "failed",
-                    "updated_at": failed_at.isoformat(),
-                    "failure": {
-                        "failed_at": failed_at.isoformat(),
-                        "message": (
-                            "Kaggle MuseTalk attempt on credential slot 1 failed: "
-                            "Maximum weekly GPU quota of 30.00 hours reached."
-                        ),
-                    },
-                }
-            }
-        }
-        with patch.dict("os.environ", {"MUSE_TALK_GPU_QUOTA_RESET_AT": ""}):
-            result = select_next_slot(ledger, self.target, self.now)
-        self.assertEqual(result["action"], "dispatch")
-        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "06:00"))
-
-    def test_quota_block_clears_only_after_a_later_successful_render(self):
-        quota_failed_at = self.now - timedelta(hours=2)
-        prior_day = self.target - timedelta(days=1)
-        failed_key = self.key("astrotobby", "06:00")
-        successful_key = job_id(prior_day, "digital_nomad", "07:40")
-        ledger = {
-            "jobs": {
-                failed_key: {
-                    "status": "failed",
-                    "failure": {
-                        "failed_at": quota_failed_at.isoformat(),
-                        "message": "All configured Kaggle credential slots failed: slot 2: Maximum weekly GPU quota reached",
-                    },
-                },
-                successful_key: {
-                    "status": "published",
-                    "rendered_at": (quota_failed_at + timedelta(minutes=30)).isoformat(),
-                },
-            }
-        }
-        result = select_next_slot(ledger, self.target, self.now)
-        self.assertEqual(result["action"], "dispatch")
-        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "06:00"))
-
-    def test_quota_block_requires_newer_owner_confirmed_reset_timestamp(self):
-        failed_at = self.now - timedelta(minutes=5)
-        key = self.key("astrotobby", "06:00")
-        ledger = {
-            "jobs": {
-                key: {
-                    "status": "failed",
-                    "updated_at": failed_at.isoformat(),
-                    "failure": {
-                        "failed_at": failed_at.isoformat(),
-                        "message": "All configured Kaggle credential slots failed: slot 2: Maximum weekly GPU quota of 30.00 hours reached",
-                    },
-                }
-            }
-        }
-        self.assertIsNotNone(kaggle_quota_block_reason(ledger, ""))
-        self.assertIsNone(
-            kaggle_quota_block_reason(
-                ledger, (self.now + timedelta(minutes=1)).isoformat()
-            )
-        )
-
-    def test_owner_reset_timestamp_older_than_failure_does_not_release_lock(self):
-        failed_at = self.now - timedelta(minutes=5)
-        key = self.key("astrotobby", "06:00")
-        ledger = {
-            "jobs": {
-                key: {
-                    "status": "failed",
-                    "failure": {
-                        "failed_at": failed_at.isoformat(),
-                        "message": "All configured Kaggle credential slots failed: slot 2: Maximum weekly GPU quota reached",
-                    },
-                }
-            }
-        }
-        stale_confirmation = (failed_at - timedelta(minutes=1)).isoformat()
-        self.assertIsNotNone(kaggle_quota_block_reason(ledger, stale_confirmation))
-
-    def test_owner_confirmed_reset_allows_scheduler_after_quota_block(self):
-        failed_at = self.now - timedelta(minutes=5)
-        key = self.key("astrotobby", "06:00")
-        ledger = {
-            "jobs": {
-                key: {
-                    "status": "failed",
-                    "failure": {
-                        "failed_at": failed_at.isoformat(),
-                        "message": "Maximum weekly GPU quota reached",
-                    },
-                }
-            }
-        }
-        confirmation = (self.now + timedelta(minutes=1)).isoformat()
-        with patch.dict("os.environ", {"MUSE_TALK_GPU_QUOTA_RESET_AT": confirmation}):
-            result = select_next_slot(ledger, self.target, self.now)
         self.assertEqual(result["action"], "dispatch")
         self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "06:00"))
 
@@ -337,7 +192,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
             "jobs": {
                 key: {
                     "status": "failed",
-                    "failure": {"message": "MuseTalk render failed before upload"},
+                    "failure": {"message": "render failed before upload"},
                 }
             }
         }
@@ -375,17 +230,6 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         self.assertEqual(result["target_date"], (now.date() + timedelta(days=1)).isoformat())
         self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "06:00"))
         self.assertEqual(result["blocked_slots"][0]["job_id"], key)
-
-    def test_gpu_quarantine_blocks_today_and_tomorrow_recovery(self):
-        now = datetime(2026, 11, 23, 4, 0, tzinfo=EAT)
-        with patch(
-            "reconcile_longform_schedule.kaggle_gpu_quarantine_block_reason",
-            return_value="Kaggle free GPU cooldown is active",
-        ):
-            result = select_recovery_slot({"jobs": {}}, now)
-
-        self.assertEqual(result["action"], "blocked")
-        self.assertIn("Kaggle free GPU cooldown is active", result["reason"])
 
     def test_missing_ledger_fails_closed(self):
         with tempfile.TemporaryDirectory() as directory:
