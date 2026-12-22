@@ -159,9 +159,18 @@ jobs:
           if processing_status and processing_status not in ("succeeded",):
               raise SystemExit(f"Video processing is not complete (processingStatus={processing_status}).")
 
+          print("BEFORE_STATUS=" + json.dumps({
+              "privacyStatus": old_status.get("privacyStatus"),
+              "publishAt": old_status.get("publishAt"),
+              "uploadStatus": old_status.get("uploadStatus"),
+              "license": old_status.get("license"),
+              "embeddable": old_status.get("embeddable"),
+              "publicStatsViewable": old_status.get("publicStatsViewable"),
+              "selfDeclaredMadeForKids": old_status.get("selfDeclaredMadeForKids"),
+              "containsSyntheticMedia": old_status.get("containsSyntheticMedia"),
+          }, sort_keys=True))
+
           if old_status.get("privacyStatus") != "public" or old_status.get("publishAt"):
-              # Preserve existing writable status flags; omit publishAt so this becomes
-              # an immediate public release instead of retaining a scheduled/private state.
               new_status = {"privacyStatus": "public"}
               for field in (
                   "license",
@@ -173,14 +182,27 @@ jobs:
                   if field in old_status:
                       new_status[field] = old_status[field]
 
-              api("PUT", "videos?" + urllib.parse.urlencode({"part": "status"}), {
+              update_result = api("PUT", "videos?" + urllib.parse.urlencode({"part": "status"}), {
                   "id": video_id,
                   "status": new_status,
               })
+              print("UPDATE_RESPONSE=" + json.dumps(update_result.get("status") or {}, sort_keys=True))
 
-          verified = api("GET", "videos?" + urllib.parse.urlencode({
-              "part": "snippet,status", "id": video_id
-          })).get("items") or []
+          verified = []
+          for attempt in range(1, 7):
+              verified = api("GET", "videos?" + urllib.parse.urlencode({
+                  "part": "snippet,status", "id": video_id
+              })).get("items") or []
+              observed = ((verified[0].get("status") or {}) if verified else {})
+              print("VERIFY_ATTEMPT=" + str(attempt) + " " + json.dumps({
+                  "privacyStatus": observed.get("privacyStatus"),
+                  "publishAt": observed.get("publishAt"),
+                  "uploadStatus": observed.get("uploadStatus"),
+              }, sort_keys=True))
+              if observed.get("privacyStatus") == "public" and not observed.get("publishAt"):
+                  break
+              import time
+              time.sleep(4)
           if not verified:
               raise SystemExit("YouTube did not return the video after the privacy update.")
           final_item = verified[0]
