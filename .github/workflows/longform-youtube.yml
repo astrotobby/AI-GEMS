@@ -105,34 +105,6 @@ jobs:
       ALLOW_PAID_ANTHROPIC_FALLBACK: 'false'
       ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK: 'false'
       FREELLMAPI_API_KEY: ''
-      # Kaggle free-GPU credential pool. Each token is paired with the same-index account username.
-      # Start with the owner-confirmed phone-verified account, then rotate through the full pool.
-      # Owner-confirmed phone-verified Kaggle account; do not let a stale repo variable override it.
-      KAGGLE_PREFERRED_USERNAME: tobbygee
-      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-      KAGGLE_API_TOKEN_2: ${{ secrets.KAGGLE_API_TOKEN_2 }}
-      KAGGLE_USERNAME_2: ${{ secrets.KAGGLE_USERNAME_2 }}
-      KAGGLE_API_TOKEN_3: ${{ secrets.KAGGLE_API_TOKEN_3 }}
-      KAGGLE_USERNAME_3: ${{ secrets.KAGGLE_USERNAME_3 }}
-      KAGGLE_API_TOKEN_4: ${{ secrets.KAGGLE_API_TOKEN_4 }}
-      KAGGLE_USERNAME_4: ${{ secrets.KAGGLE_USERNAME_4 }}
-      KAGGLE_API_TOKEN_5: ${{ secrets.KAGGLE_API_TOKEN_5 }}
-      KAGGLE_USERNAME_5: ${{ secrets.KAGGLE_USERNAME_5 }}
-      KAGGLE_API_TOKEN_6: ${{ secrets.KAGGLE_API_TOKEN_6 }}
-      KAGGLE_USERNAME_6: ${{ secrets.KAGGLE_USERNAME_6 }}
-      KAGGLE_API_TOKEN_7: ${{ secrets.KAGGLE_API_TOKEN_7 }}
-      KAGGLE_USERNAME_7: ${{ secrets.KAGGLE_USERNAME_7 || secrets.KAGGLE_USER_NAME_7 }}
-      KAGGLE_API_TOKEN_8: ${{ secrets.KAGGLE_API_TOKEN_8 }}
-      KAGGLE_USERNAME_8: ${{ secrets.KAGGLE_USERNAME_8 || secrets.KAGGLE_USER_NAME_8 }}
-      KAGGLE_API_TOKEN_9: ${{ secrets.KAGGLE_API_TOKEN_9 }}
-      KAGGLE_USERNAME_9: ${{ secrets.KAGGLE_USERNAME_9 || secrets.KAGGLE_USER_NAME_9 }}
-      KAGGLE_API_TOKEN_10: ${{ secrets.KAGGLE_API_TOKEN_10 }}
-      KAGGLE_USERNAME_10: ${{ secrets.KAGGLE_USERNAME_10 || secrets.KAGGLE_USER_NAME_10 }}
-      KAGGLE_API_TOKEN_11: ${{ secrets.KAGGLE_API_TOKEN_11 }}
-      KAGGLE_USERNAME_11: ${{ secrets.KAGGLE_USERNAME_11 || secrets.KAGGLE_USER_NAME_11 }}
-      KAGGLE_API_TOKEN_12: ${{ secrets.KAGGLE_API_TOKEN_12 }}
-      KAGGLE_USERNAME_12: ${{ secrets.KAGGLE_USERNAME_12 || secrets.KAGGLE_USER_NAME_12 }}
       ELEVENLABS_API_KEY: ''
       ELEVENLABS_VOICE_ID: ''
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
@@ -154,14 +126,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Restore Kaggle GPU allocation cooldown state
-        uses: actions/cache/restore@v4
-        with:
-          path: whop-clipper/state/longform/gpu-quarantine.json
-          key: kaggle-gpu-quarantine-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            kaggle-gpu-quarantine-${{ github.ref_name }}-
 
       - name: Restore permanent encrypted YouTube OAuth secrets when configured
         env:
@@ -199,11 +163,6 @@ jobs:
           elif [ ! -f astro-blog/.pipeline/state/footage_history.json ]; then
             printf '{"items":[]}\n' > astro-blog/.pipeline/state/footage_history.json
           fi
-
-      - name: Block MuseTalk dispatch until Kaggle quota reset is confirmed
-        env:
-          MUSE_TALK_GPU_QUOTA_RESET_AT: ${{ vars.MUSE_TALK_GPU_QUOTA_RESET_AT }}
-        run: python .github/scripts/check_musetalk_quota_guard.py
 
       - name: Seed duplicate-scene exclusions and verify visual history
         working-directory: astro-blog
@@ -300,10 +259,6 @@ jobs:
       - name: Install long-form Python dependencies
         run: |
           python -m pip install --disable-pip-version-check -r astro-blog/requirements-longform.txt
-          # MuseTalk's Kaggle fallback invokes the Kaggle CLI directly. Keep this
-          # explicit because the renderer repository does not own the runner setup.
-          python -m pip install --disable-pip-version-check kaggle six
-          kaggle --version
 
       - name: Test zero-cost LLM and narration provider policy
         working-directory: astro-blog
@@ -317,63 +272,8 @@ jobs:
           ANTHROPIC_API_KEY: ''
         run: python tests/test_longform_free_provider_policy.py
 
-      # Use Kaggle's free NVIDIA T4 pool; do not route long-form renders to paid Sync Labs.
-      - name: Verify authorized Kaggle credential pool
-        shell: bash
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import os
-          profiles = []
-          preferred = os.environ.get("KAGGLE_PREFERRED_USERNAME", "").strip().casefold()
-          preferred_slots = []
-          for slot in range(1, 13):
-              token_name = "KAGGLE_API_TOKEN" if slot == 1 else f"KAGGLE_API_TOKEN_{slot}"
-              username_name = "KAGGLE_USERNAME" if slot == 1 else f"KAGGLE_USERNAME_{slot}"
-              token = os.environ.get(token_name, "").strip()
-              username = os.environ.get(username_name, "").strip()
-              if token and (slot == 1 or username):
-                  profiles.append(slot)
-                  if preferred and username.casefold() == preferred:
-                      preferred_slots.append(slot)
-          if not profiles:
-              raise SystemExit(
-                  "No usable Kaggle token/account pair is configured. Add KAGGLE_API_TOKEN "
-                  "and KAGGLE_USERNAME, or matching numbered token/username secrets."
-              )
-          print(f"Authorized Kaggle credential pool detected: {len(profiles)} profile(s).")
-          if preferred_slots:
-              print(
-                  f"Owner-confirmed verified Kaggle account matched credential slot "
-                  f"{preferred_slots[0]}; the renderer will attempt it first."
-              )
-          else:
-              print(
-                  "WARNING: the owner-confirmed preferred Kaggle username is not present "
-                  "in the configured token/username pairs; check the KAGGLE_USERNAME_N "
-                  "secret paired with that account's token."
-              )
-          print("The render runner will fail over across configured profiles on auth, quota, capacity, or transport errors.")
-          PY
-
-      - name: Validate the approved presenter clip
-        working-directory: astro-blog
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          from pathlib import Path
-          import yaml
-          data = yaml.safe_load(Path("assets/influencer/looks.yaml").read_text())
-          looks = data.get("looks", [])
-          approved = [item for item in looks if item.get("lip_sync") and item.get("clip")]
-          if len(approved) < 1:
-              raise SystemExit(f"Expected at least one approved moving presenter look, found {len(approved)}.")
-          for look in approved:
-              clip = Path(look["clip"])
-              if not clip.is_file() or clip.stat().st_size < 100_000:
-                  raise SystemExit(f"Approved presenter clip is missing or too small: {clip}")
-              print(f"Presenter look ready: {look['id']} ({clip.stat().st_size:,} bytes)")
-          PY
+      - name: Test long-form no-GPU production policy
+        run: python .github/scripts/test_longform_no_gpu.py
 
       - name: Validate selected YouTube channel credentials before rendering
         working-directory: whop-clipper
@@ -518,23 +418,6 @@ jobs:
           if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
           if [ "$PUBLISH_NOW" = "true" ]; then ARGS+=(--publish-now); fi
           python ../astro-blog/scripts/longform_pipeline.py "${ARGS[@]}" 2>&1 | tee "$RUNNER_TEMP/longform-result.txt"
-
-      - name: Record pool-wide Kaggle GPU allocation failure
-        if: failure()
-        env:
-          KAGGLE_GPU_QUARANTINE_RUN_ID: ${{ github.run_id }}
-          KAGGLE_GPU_QUARANTINE_LOG: ${{ runner.temp }}/longform-result.txt
-        run: >-
-          python .github/scripts/kaggle_gpu_quarantine.py record
-          --log "$KAGGLE_GPU_QUARANTINE_LOG"
-          --run-id "$KAGGLE_GPU_QUARANTINE_RUN_ID"
-
-      - name: Persist Kaggle GPU allocation cooldown
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: whop-clipper/state/longform/gpu-quarantine.json
-          key: kaggle-gpu-quarantine-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Create public handoff asset for Facebook and manual Rumble handoff
         if: success() && steps.slot.outputs.dry_run != 'true'
