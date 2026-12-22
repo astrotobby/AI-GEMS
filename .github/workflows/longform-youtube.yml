@@ -100,14 +100,14 @@ jobs:
       LONGFORM_STATE_DIR: ${{ github.workspace }}/whop-clipper/state/longform
       AI_GEMS_LONGFORM_REQUIRE_REAL_VISUALS: 'true'
       AI_GEMS_LONGFORM_REQUIRE_MOTION: 'true'
-      AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
-      AGNES_API_BASE: 'https://apihub.agnes-ai.com'
-      AGNES_VIDEO_MODEL: 'agnes-video-2.5-flash'
-      AGNES_VIDEO_ENABLED: ${{ vars.AGNES_VIDEO_ENABLED || (secrets.AGNES_API_KEY != '' && 'true') || 'false' }}
-      AGNES_VIDEO_MAX_PER_EPISODE: '16'
-      AGNES_VIDEO_MAX_WAIT_SECONDS: '180'
-      AGNES_VIDEO_POLL_INTERVAL_SECONDS: '10'
-      AGNES_VIDEO_STATE_FILE: ${{ github.workspace }}/whop-clipper/state/longform/agnes_video_tasks.json
+      MANUS_API_KEY_1: ${{ secrets.MANUS_API_KEY_1 }}
+      MANUS_API_KEY_2: ${{ secrets.MANUS_API_KEY_2 }}
+      MANUS_API_KEY_3: ${{ secrets.MANUS_API_KEY_3 }}
+      MANUS_API_KEY_4: ${{ secrets.MANUS_API_KEY_4 }}
+      MANUS_STATE_FILE: ${{ github.workspace }}/whop-clipper/state/longform/manus_tasks.json
+      MANUS_TASK_TIMEOUT_SECONDS: '420'
+      MANUS_POLL_INTERVAL_SECONDS: '6'
+      MANUS_MIN_REMAINING_CREDITS: '25'
       LONGFORM_MODEL: ${{ vars.LONGFORM_MODEL || 'claude-sonnet-5' }}
       GEMINI_API_KEY: ''
       ALLOW_GEMINI_API: 'false'
@@ -411,15 +411,28 @@ jobs:
           CHANNEL: ${{ steps.slot.outputs.channel }}
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
           OPENCODE_FALLBACK_MODELS: ${{ vars.OPENCODE_FALLBACK_MODELS || 'opencode/deepseek-v4.1-flash-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/subq-savant-1.4-free,opencode/hy4-flash-free,opencode/iceman-free,opencode/flint-v1.1-free' }}
+          MANUS_API_KEY_1: ${{ secrets.MANUS_API_KEY_1 }}
+          MANUS_API_KEY_2: ${{ secrets.MANUS_API_KEY_2 }}
+          MANUS_API_KEY_3: ${{ secrets.MANUS_API_KEY_3 }}
+          MANUS_API_KEY_4: ${{ secrets.MANUS_API_KEY_4 }}
         run: |
           python - <<'PY'
           import os, tomllib
           from pathlib import Path
-          if not os.environ.get("OPENCODE_API_KEY"):
-              raise SystemExit("Missing OPENCODE_API_KEY for the zero-cost text-generation route.")
-          free_models = [item.strip() for item in os.environ.get("OPENCODE_FALLBACK_MODELS", "").split(",") if item.strip().casefold().endswith("-free")]
-          if not free_models:
-              raise SystemExit("No explicitly free OpenCode model configured; refusing to start production.")
+          manus_ready = all(os.environ.get(f"MANUS_API_KEY_{index}") for index in range(1, 5))
+          opencode_ready = bool(os.environ.get("OPENCODE_API_KEY"))
+          free_models = [
+              item.strip() for item in os.environ.get("OPENCODE_FALLBACK_MODELS", "").split(",")
+              if item.strip().casefold().endswith("-free")
+          ]
+          if not manus_ready and not (opencode_ready and free_models):
+              raise SystemExit(
+                  "Configure all four Manus API keys or the existing zero-cost OpenCode fallback."
+              )
+          if manus_ready:
+              print("Four-account Manus Lite pool available for the long-form editorial workflow.")
+          if opencode_ready and free_models:
+              print("Zero-cost OpenCode fallback remains available.")
           channel = os.environ["CHANNEL"]
           expected = {"astrotobby": ("Astro Tobby", "goodlucktobby@gmail.com"),
                       "digital_nomad": ("DIJITOL NOMAD", "chanzera3@gmail.com")}
@@ -433,16 +446,23 @@ jobs:
           print(f"Destination configured: {name}; owner mapping: {account}; channel ID: {target.get('channel_id', 'not set')}")
           PY
 
-      - name: Report optional Agnes moving-video fallback readiness
+      - name: Report four-account Manus Lite pool readiness
         shell: bash
+        env:
+          MANUS_API_KEY_1: ${{ secrets.MANUS_API_KEY_1 }}
+          MANUS_API_KEY_2: ${{ secrets.MANUS_API_KEY_2 }}
+          MANUS_API_KEY_3: ${{ secrets.MANUS_API_KEY_3 }}
+          MANUS_API_KEY_4: ${{ secrets.MANUS_API_KEY_4 }}
         run: |
           set -euo pipefail
-          if [ "$AGNES_VIDEO_ENABLED" = "true" ] && [ -n "${AGNES_API_KEY:-}" ]; then
-            echo "Agnes Video 2.5 Flash fallback is enabled; the per-episode cap is $AGNES_VIDEO_MAX_PER_EPISODE clips."
-          elif [ "$AGNES_VIDEO_ENABLED" = "true" ]; then
-            echo "::warning::Agnes fallback is enabled but AGNES_API_KEY is missing; stock footage remains the only available scene source."
+          configured=0
+          for key in "$MANUS_API_KEY_1" "$MANUS_API_KEY_2" "$MANUS_API_KEY_3" "$MANUS_API_KEY_4"; do
+            [ -n "$key" ] && configured=$((configured + 1))
+          done
+          if [ "$configured" -eq 4 ]; then
+            echo "Four-account Manus Lite ensemble is configured: source audit, story outline, script draft, and retention/fact review."
           else
-            echo "Agnes Video 2.5 Flash fallback is disabled. Stock footage remains first-choice; missing scenes will fail closed."
+            echo "::notice::Manus pool is not fully configured ($configured/4 API keys); the pipeline will use its existing free text provider."
           fi
 
       - name: Run end-to-end long-form pipeline
@@ -585,6 +605,7 @@ jobs:
             astro-blog/.pipeline/out/repair-*-thumbnail.jpg
             astro-blog/.pipeline/out/longform_*.json
             whop-clipper/state/longform/ledger.json
+            whop-clipper/state/longform/manus_tasks.json
             whop-clipper/state/longform/agnes_video_tasks.json
           if-no-files-found: ignore
           retention-days: 7
