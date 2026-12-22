@@ -1,0 +1,204 @@
+name: Set Existing YouTube Video Public
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "The channel that owns the existing upload"
+        type: choice
+        required: true
+        default: astrotobby
+        options:
+          - astrotobby
+          - digital_nomad
+      video_id:
+        description: "Existing YouTube video ID"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: youtube-privacy-${{ inputs.video_id }}
+  cancel-in-progress: false
+
+jobs:
+  publish-existing-video:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+      YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
+      YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY }}
+      YOUTUBE_REFRESH_TOKEN_DIJITOL_NOMAD: ${{ secrets.YOUTUBE_REFRESH_TOKEN_DIJITOL_NOMAD }}
+      REFRESHTOKEN_DIJITOLNOMAD: ${{ secrets.REFRESHTOKEN_DIJITOLNOMAD }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      CLIENT_ID: ${{ secrets.CLIENT_ID }}
+      CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+      YOUTUBECLIENT_ID: ${{ secrets.YOUTUBECLIENT_ID }}
+      YOUTUBECLIENT_SECTRET: ${{ secrets.YOUTUBECLIENT_SECTRET }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore encrypted YouTube OAuth credentials
+        env:
+          YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+          YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
+        run: python .github/scripts/youtube_oauth_secret_storage.py --restore
+
+      - name: Verify channel ownership and set the requested video public
+        working-directory: whop-clipper
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          VIDEO_ID: ${{ inputs.video_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          import tomllib
+          import urllib.parse
+          import urllib.request
+          from pathlib import Path
+
+          from clipper import publish
+
+          channels = {
+              "astrotobby": {
+                  "title": "Astro Tobby",
+                  "id": "UCxndvpcFaVhN1bJxgWIjG_A",
+                  "expected_title_fragment": "Wilderness Songs by Justin Anderson",
+              },
+              "digital_nomad": {
+                  "title": "DIJITOL NOMAD",
+                  "id": "UCE_cklDludc6nkU1_4K6JzA",
+                  "expected_title_fragment": None,
+              },
+          }
+
+          channel_key = os.environ["CHANNEL"].strip()
+          video_id = os.environ["VIDEO_ID"].strip()
+          if channel_key not in channels:
+              raise SystemExit("Unsupported channel selection.")
+          if not video_id or len(video_id) != 11 or any(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" for c in video_id):
+              raise SystemExit("Invalid YouTube video ID.")
+
+          expected = channels[channel_key]
+          config = tomllib.loads(Path("config.toml").read_text(encoding="utf-8"))
+          target = next(
+              (item for item in config.get("targets", [])
+               if item.get("platform") == "youtube"
+               and str(item.get("channel") or "").casefold() == expected["title"].casefold()),
+              None,
+          )
+          if not target:
+              raise SystemExit("Configured YouTube destination was not found.")
+
+          credentials = publish._yt_creds(target)
+          if not credentials:
+              raise SystemExit("No OAuth credentials were restored for the selected channel.")
+          access_token = publish._yt_access_token(credentials)
+
+          def api(method, path, payload=None):
+              url = "https://www.googleapis.com/youtube/v3/" + path
+              data = None if payload is None else json.dumps(payload).encode("utf-8")
+              request = urllib.request.Request(
+                  url,
+                  data=data,
+                  method=method,
+                  headers={
+                      "Authorization": "Bearer " + access_token,
+                      "Accept": "application/json",
+                      "Content-Type": "application/json",
+                  },
+              )
+              with urllib.request.urlopen(request, timeout=60) as response:
+                  raw = response.read()
+              return json.loads(raw) if raw else {}
+
+          identity = api("GET", "channels?" + urllib.parse.urlencode({
+              "part": "id,snippet", "mine": "true"
+          }))
+          mine = identity.get("items") or []
+          if not mine or mine[0].get("id") != expected["id"]:
+              actual = (mine[0].get("snippet") or {}).get("title") if mine else "no channel"
+              raise SystemExit(
+                  f"Safety stop: OAuth belongs to {actual!r}, not {expected['title']!r}."
+              )
+
+          result = api("GET", "videos?" + urllib.parse.urlencode({
+              "part": "snippet,status,processingDetails", "id": video_id
+          }))
+          items = result.get("items") or []
+          if not items:
+              raise SystemExit("YouTube could not find this video under the authenticated account.")
+          item = items[0]
+          snippet = item.get("snippet") or {}
+          if snippet.get("channelId") != expected["id"]:
+              raise SystemExit("Safety stop: the selected video belongs to a different YouTube channel.")
+          title = str(snippet.get("title") or "")
+          required_fragment = expected["expected_title_fragment"]
+          if required_fragment and required_fragment not in title:
+              raise SystemExit("Safety stop: the video title does not match the intended Astro Tobby upload.")
+
+          old_status = item.get("status") or {}
+          upload_status = old_status.get("uploadStatus")
+          processing_status = (item.get("processingDetails") or {}).get("processingStatus")
+          if upload_status and upload_status != "processed":
+              raise SystemExit(f"Video is not ready for viewing yet (uploadStatus={upload_status}).")
+          if processing_status and processing_status not in ("succeeded",):
+              raise SystemExit(f"Video processing is not complete (processingStatus={processing_status}).")
+
+          if old_status.get("privacyStatus") != "public" or old_status.get("publishAt"):
+              # Preserve existing writable status flags; omit publishAt so this becomes
+              # an immediate public release instead of retaining a scheduled/private state.
+              new_status = {"privacyStatus": "public"}
+              for field in (
+                  "license",
+                  "embeddable",
+                  "publicStatsViewable",
+                  "selfDeclaredMadeForKids",
+                  "containsSyntheticMedia",
+              ):
+                  if field in old_status:
+                      new_status[field] = old_status[field]
+
+              api("PUT", "videos?" + urllib.parse.urlencode({"part": "status"}), {
+                  "id": video_id,
+                  "status": new_status,
+              })
+
+          verified = api("GET", "videos?" + urllib.parse.urlencode({
+              "part": "snippet,status", "id": video_id
+          })).get("items") or []
+          if not verified:
+              raise SystemExit("YouTube did not return the video after the privacy update.")
+          final_item = verified[0]
+          final_snippet = final_item.get("snippet") or {}
+          final_status = final_item.get("status") or {}
+          if final_snippet.get("channelId") != expected["id"]:
+              raise SystemExit("Post-update channel ownership verification failed.")
+          if final_status.get("privacyStatus") != "public" or final_status.get("publishAt"):
+              raise SystemExit(
+                  "YouTube did not confirm immediate public visibility; "
+                  f"privacyStatus={final_status.get('privacyStatus')!r}, "
+                  f"publishAt={final_status.get('publishAt')!r}."
+              )
+
+          print("PUBLICATION_CONFIRMED")
+          print("channel=" + expected["title"])
+          print("video_id=" + video_id)
+          print("title=" + title)
+          print("privacyStatus=public")
+          print("watch_url=https://youtu.be/" + video_id)
+          PY
