@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import tempfile
 from pathlib import Path
 
+import imageio_ffmpeg
 import requests
 
 API_URL = "https://api.coverr.co/videos"
@@ -51,6 +53,7 @@ def _search_account(label: str, api_key: str):
 
 
 def _verify_download(item, video_url) -> None:
+    ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     with tempfile.TemporaryDirectory(prefix="coverr-api-smoke-") as temp_dir:
         video_path = Path(temp_dir) / "coverr-smoke.mp4"
         download = requests.get(video_url, stream=True, timeout=(5, 45))
@@ -63,23 +66,34 @@ def _verify_download(item, video_url) -> None:
         if video_path.stat().st_size < 10_000:
             raise RuntimeError("Coverr MP4 download was empty or truncated.")
 
+        # The imageio-ffmpeg wheel provides a pinned FFmpeg binary. This avoids
+        # apt-get update on a disposable runner and removes the smoke test's
+        # dependency on a system ffprobe installation.
         probe = subprocess.run(
-            [
-                "ffprobe", "-v", "error", "-show_entries", "format=duration",
-                "-of", "default=noprint_wrappers=1:nokey=1", str(video_path),
-            ],
-            check=True,
+            [ffmpeg, "-hide_banner", "-i", str(video_path)],
             capture_output=True,
             text=True,
             timeout=30,
         )
-        try:
-            duration = float(probe.stdout.strip())
-        except ValueError as exc:
-            raise RuntimeError("Coverr MP4 did not return a valid duration.") from exc
+        metadata = probe.stderr or ""
+        match = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", metadata)
+        if "Video:" not in metadata or not match:
+            raise RuntimeError("Coverr MP4 did not contain a readable video stream and duration.")
+        hours, minutes, seconds = match.groups()
+        duration = int(hours) * 3600 + int(minutes) * 60 + float(seconds)
         if duration < 0.25:
             raise RuntimeError(f"Coverr MP4 duration was invalid ({duration:.2f}s).")
-    print(f"Coverr MP4 download and ffprobe passed ({duration:.1f}s; item {item.get('id', 'id unavailable')}).")
+
+        # Decode a real frame, so metadata alone cannot make a corrupt file pass.
+        decode = subprocess.run(
+            [ffmpeg, "-v", "error", "-i", str(video_path), "-frames:v", "1", "-f", "null", "-"],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        if decode.returncode != 0:
+            raise RuntimeError("Coverr MP4 could not decode its first video frame.")
+    print(f"Coverr MP4 download and FFmpeg decode passed ({duration:.1f}s; item {item.get('id', 'id unavailable')}).")
 
 
 def main() -> int:
@@ -87,25 +101,45 @@ def main() -> int:
         ("account-1", os.environ.get("COVERR_API_KEY", "").strip()),
         ("account-2", (os.environ.get("COVERR_API_KEY_2") or os.environ.get("COVERR_API_KEY2") or "").strip()),
     ]
-    missing = [label for label, key in accounts if not key]
-    if missing:
-        raise SystemExit(
-            "Missing Coverr secret(s): " + ", ".join(missing)
-            + ". Configure COVERR_API_KEY and COVERR_API_KEY_2 in AI-GEMS."
-        )
+    configured = [(label, key) for label, key in accounts if key]
+    if not configured:
+        raise SystemExit("No Coverr API credentials configured; add at least one Coverr account secret.")
 
+    # Account 2 is an optional capacity/failover addition. One healthy account
+    # must keep production available even when the optional key is absent,
+    # expired, or rate-limited.
     verified = []
-    for label, key in accounts:
+    failures = []
+    for label, key in configured:
         try:
             verified.append((label, key, *_search_account(label, key)))
         except Exception as exc:
             # Do not print response bodies or secret values.
-            raise SystemExit(f"Coverr {label} verification failed: {type(exc).__name__}: {str(exc)[:220]}") from exc
+            message = f"{label}: {type(exc).__name__}: {str(exc)[:220]}"
+            failures.append(message)
+            print(f"WARNING: Coverr {message}; continuing with any other configured account.")
 
-    # Both accounts were authenticated independently. One representative MP4 is
-    # downloaded and probed so the check does not waste both accounts' quotas.
-    _verify_download(verified[0][2], verified[0][3])
-    print("Both Coverr API accounts are verified and available for round-robin use.")
+    if not verified:
+        raise SystemExit("No configured Coverr account passed authentication and free-video search. " + "; ".join(failures))
+
+    # Download from the first healthy account, then fail over to the other
+    # verified account if its returned MP4 URL is unavailable or corrupt.
+    download_source = None
+    download_failures = []
+    for label, _key, item, video_url in verified:
+        try:
+            _verify_download(item, video_url)
+            download_source = label
+            break
+        except Exception as exc:
+            download_failures.append(f"{label}: {type(exc).__name__}: {str(exc)[:220]}")
+            print(f"WARNING: Coverr MP4 from {label} failed verification; trying the next healthy account.")
+
+    if not download_source:
+        raise SystemExit("No healthy Coverr account produced a decodable MP4. " + "; ".join(download_failures))
+
+    healthy = ", ".join(label for label, *_rest in verified)
+    print(f"Coverr ready: healthy account(s): {healthy}; verified MP4 source: {download_source}.")
     return 0
 
 
