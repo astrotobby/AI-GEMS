@@ -275,7 +275,7 @@ jobs:
             code=$?
             set -e
             if [ "$code" -eq 0 ] && [ -n "${output//[[:space:]]/}" ]; then
-              printf 'OPENCODE_PRODUCTION_MODEL=%s\\n' "$model" >> "$GITHUB_ENV"
+              printf 'OPENCODE_PRODUCTION_MODEL=%s\n' "$model" >> "$GITHUB_ENV"
               echo "Selected responding free model: $model"
               rm -f "$log_file"
               exit 0
