@@ -100,7 +100,7 @@ jobs:
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
       OPENCODE_REQUEST_TIMEOUT: '240'
       OPENCODE_MAX_FREE_MODEL_ATTEMPTS: '3'
-      OPENCODE_FALLBACK_MODELS: ${{ vars.OPENCODE_FALLBACK_MODELS || 'opencode/deepseek-v4.1-flash-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/subq-savant-1.4-free,opencode/hy4-flash-free,opencode/iceman-free,opencode/flint-v1.1-free' }}
+      OPENCODE_FALLBACK_MODELS: 'opencode/hy4-flash-free,opencode/deepseek-v4.1-flash-free,opencode/subq-savant-1.4-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/iceman-free,opencode/flint-v1.1-free'
       ANTHROPIC_API_KEY: ''
       ALLOW_PAID_ANTHROPIC_FALLBACK: 'false'
       ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK: 'false'
@@ -254,7 +254,7 @@ jobs:
       - name: Probe and select a responding free OpenCode model
         shell: bash
         env:
-          OPENCODE_FALLBACK_MODELS: ${{ vars.OPENCODE_FALLBACK_MODELS || 'opencode/hy4-flash-free,opencode/subq-savant-1.4-free,opencode/iceman-free,opencode/flint-v1.1-free,opencode/deepseek-v4.1-flash-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free' }}
+          OPENCODE_FALLBACK_MODELS: 'opencode/hy4-flash-free,opencode/deepseek-v4.1-flash-free,opencode/subq-savant-1.4-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/iceman-free,opencode/flint-v1.1-free'
         run: |
           set -euo pipefail
           if [ -z "${OPENCODE_API_KEY:-}" ]; then
