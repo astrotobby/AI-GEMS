@@ -33140,6 +33140,71 @@
       "status": "rendering",
       "created_at": "2026-12-22T12:22:06.870288+00:00",
       "updated_at": "2026-12-22T12:22:09.163335+00:00"
+    },
+    "20261223_digital_nomad_1800": {
+      "job_id": "20261223_digital_nomad_1800",
+      "channel": "digital_nomad",
+      "channel_title": "DIJITOL NOMAD",
+      "owner_account": "chanzera3@gmail.com",
+      "slot": "18:00",
+      "publish_at": "2026-12-23T15:00:00+00:00",
+      "workflow_run_id": "51101508087",
+      "artifact_name": "longform-digital_nomad-51101508087",
+      "title": "FTC Sues Roblox and Its CEO Over 'Empty Promises' on Child Safety",
+      "topic_title": "FTC sues Roblox for allegedly misleading parents about child safety",
+      "lead": {
+        "title": "FTC sues Roblox for allegedly misleading parents about child safety",
+        "url": "https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit",
+        "summary": "The FTC filed a lawsuit with Pennsylvania and Utah on Monday against Roblox and its CEO, David Baszucki, for allegedly engaging in deceptive trade practices, deceiving parents about its safety features, and failing to protect kids' and teens' personal information, Reuters reports. The lawsuit says Roblox's advertised safety protections, like chat filters and COPPA compliance, […]",
+        "publisher": "The Verge",
+        "publisher_url": "",
+        "published_at": "2026-12-22T15:19:40+00:00"
+      },
+      "sources": [
+        {
+          "title": "FTC sues Roblox for allegedly misleading parents about child safety",
+          "url": "https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit",
+          "summary": "The FTC filed a lawsuit with Pennsylvania and Utah on Monday against Roblox and its CEO, David Baszucki, for allegedly engaging in deceptive trade practices, deceiving parents about its safety features, and failing to protect kids' and teens' personal information, Reuters reports. The lawsuit says Roblox's advertised safety protections, like chat filters and COPPA compliance, […]",
+          "publisher": "The Verge",
+          "publisher_url": "",
+          "published_at": "2026-12-22T15:19:40+00:00"
+        },
+        {
+          "title": "FTC sues Roblox and its CEO for 'empty promises' over child safety claims",
+          "url": "https://www.bbc.co.uk/news/articles/c6zxxg4n80wvo?at_medium=RSS&at_campaign=rss",
+          "summary": "The US federal agency is accusing the gaming platform of prioritising revenue over child safety.",
+          "publisher": "BBC Technology",
+          "publisher_url": "",
+          "published_at": "2026-12-22T11:56:42+00:00"
+        }
+      ],
+      "package": {
+        "title": "FTC Sues Roblox and Its CEO Over 'Empty Promises' on Child Safety",
+        "description": "The FTC and two states allege Roblox misled parents about chat filters, age checks and kids' privacy. Roblox calls the claims flawed and points to its age-verification rollout",
+        "tags": [
+          "FTC",
+          "Roblox",
+          "childsafety",
+          "COPPA",
+          "DavidBaszucki",
+          "onlineprivacy",
+          "gamingplatform",
+          "ageverification",
+          "chatfilters",
+          "techpolicy",
+          "parentalcontrols",
+          "Utah",
+          "Pennsylvania",
+          "childonlinesafety",
+          "platformregulation"
+        ],
+        "narration": "Sexual exploitation, grooming and kidnapping. That is what the Federal Trade Commission says children and teens suffered on Roblox. On Monday, the agency sued Roblox and its CEO, David Baszucki, alongside the states of Pennsylvania and Utah, alleging deceptive trade practices, deceiving parents about safety features, and failures to protect kids' and teens' personal information. The complaint calls Roblox's advertised protections \"empty promises\" with \"devastating\" consequences, and accuses the company and its CEO of \"deliberate design choices that prioritized user interaction and revenue over child safety.\" The FTC alleges those harms flowed from the site's \"unlawful conduct.\" The claim is not that Roblox has no safety tools. It is that the protections sold to parents were not the protections children actually got. Roblox is not one game with one rating. Users can create their own games or play games made by others, in an open-world format where players interact with each other. Creators must supply a game description and a content maturity label indicating the appropriate age range. That label is a signal about what a child should see and do in a space, written by whoever built the space. A parent is not picking a rated game off a shelf. They are handing a child a key to a sprawling, constantly changing social world, and trusting that the controls around it hold. That design puts the scale of Roblox in a different light. In its end-of-year overview, the company claimed more than 130 million daily active users in 2026, spending over 90 billion hours on the platform. It is popular with children, and built around unscripted interaction with strangers. At that size, a buried setting or an unreliable filter stops being a minor usability complaint. It shapes what millions of kids can say, hear and share before a parent knows the setting exists. The most specific allegation is about voice. The FTC says Roblox violated the Children's Online Privacy Protection Act, or COPPA, by allowing children under 13 to publicly share personal information in chat, including voice chat, without first getting parental consent. In its press release, the agency says parental controls and account deletion options were made difficult to find, and that the accuracy of chat filters was misrepresented. Unfiltered chat, the FTC says, let kids share personal information without their parents' consent. Deletion matters because it concerns a family's ability to leave the platform, not just to manage settings. A filter is a promise about what a child will not encounter. Account deletion is a promise about what a family can still do once that trust is gone. Roblox has said its text filters block users from sharing personal information, including phone numbers and addresses, regardless of age. But the government's allegation names voice chat specifically, and centers on consent before a child under 13 shares personal information publicly. That is the gap the suit is built around: Roblox points to what its text filters block, while the FTC alleges what voice chat allowed through. A filter built for text does not answer an allegation about a child speaking out loud. None of this is happening to a company that has stood still. Over the past two years, Roblox cracked down on sexual content, announced improvements to parental controls, and began sorting users into age brackets. In January, it fully rolled out mandatory age checks as part of an expansion of its safety measures, meaning children could no longer chat with adult strangers on the site. Why would regulators sue a company that says it just built the checks they wanted? Because the FTC's case is about what those measures failed to deliver, and what the company told families about them. The pressure had been building long before Monday. The platform has faced claims of young people being exposed to explicit or harmful content. In May, children's advocacy groups Fairplay and the National Center on Sexual Exploitation asked the FTC to investigate Roblox's child safety claims and design features. Roblox faces more than 200 lawsuits in the United States, including separate cases brought by several states alleging that the platform exposes children to grooming and contact from adult predators. Numerous states have sued over alleged child safety issues, and Roblox has settled some of those lawsuits. Monday's filing turned that request into a federal case, invoking COPPA and its implementing rule, the FTC Act, the Pennsylvania Unfair Trade Practices and Consumer Protection Law, and the Utah Consumer Sales Practices Act. Roblox rejects the FTC's account. A spokesperson called the claims \"flawed\" and pointed to the company's certification by an FTC-approved programme focused on children's online privacy. Roblox also said it was \"one of the first in the industry to require a real age check before users can chat, implementing the very technology the FTC has praised,\" and said it will keep adding protections for younger users. Behind the legal language is a practical question for families: how much supervision does the platform expect from parents? In March, an independent game developer told BBC Radio 5 Live that parents should monitor their children on Roblox \"24/7,\" adding: \"if that's not possible then they shouldn't be playing Roblox.\" The developer spoke on condition that the BBC not name them. That is not a description of a settings menu. It is a full-time job. Fairplay's policy counsel, Haley Hinkle, welcomed the suit as an \"important step\" toward \"accountability for one of the online platforms that has done the most to harm kids.\" \"Roblox may present itself as nothing more than a simple gaming platform, but in truth, it's a reckless business that has chosen to prioritise profits over children's safety at every turn,\" she said. Set that beside the allegations about buried controls and unreliable filters, and a burden comes into focus: a maturity label written by a game creator cannot carry the job of keeping a child safe on its own. This case reaches past one company because it tests what a safety claim is worth in law. Under the FTC's COPPA allegation, the bright line is parental consent before children under 13 publicly share personal information. The agency is not simply asking whether a filter exists; its claim is that the depiction of those filters deceived parents, which is why the suit is framed as deceptive trade practices as well as a children's privacy violation. If the government can show that chat, including voice chat, exposed that information while Roblox advertised filters and compliance, then its safety messaging becomes a consumer-protection claim with consequences. And given a service of that size, changing its defaults would ripple across families, creators, and the businesses built around the platform. The complaint is partially redacted, and the reporting establishes no court timetable, no specific penalty sought and no eventual outcome; these are allegations a court will have to test. What remains for a court to separate is unglamorous but consequential: which parts of Roblox's safety system genuinely protected kids, and which parts only looked like protection on a safety page. Until then, the most practical thing in this reporting is also the least comforting: controls that are hard to find and filters that are imperfect are not the same as safety. For an industry that puts \"child-safe\" in its marketing, the message is now explicit. That phrase is a claim that can be sued over.",
+        "word_count": 1224,
+        "model": "claude-sonnet-5"
+      },
+      "status": "scripted",
+      "created_at": "2026-12-22T16:04:14.639523+00:00",
+      "updated_at": "2026-12-22T16:04:14.639698+00:00"
     }
   },
   "recent_topics": [
@@ -33466,6 +33531,10 @@
     {
       "title": "The smart home in 2026 was all talk",
       "job_id": "20261222_digital_nomad_1740"
+    },
+    {
+      "title": "FTC sues Roblox for allegedly misleading parents about child safety",
+      "job_id": "20261223_digital_nomad_1800"
     }
   ]
 }
