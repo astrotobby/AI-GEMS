@@ -35,6 +35,11 @@ on:
         type: boolean
         required: false
         default: false
+      quality_check_only:
+        description: "Upload a finished QA video as private and unscheduled; never publish or schedule it"
+        type: boolean
+        required: false
+        default: false
       cancel_stale_run:
         description: "Explicit recovery only: cancel an older run holding the shared visual-history lock."
         type: boolean
@@ -65,6 +70,11 @@ on:
         default: true
       publish_now:
         description: "Publish this run's newly rendered video immediately after processing and thumbnail QA"
+        type: boolean
+        required: false
+        default: false
+      quality_check_only:
+        description: "Upload a finished QA video as private and unscheduled; never publish or schedule it"
         type: boolean
         required: false
         default: false
@@ -382,25 +392,29 @@ jobs:
             TARGET_DATE="$(TZ=Africa/Nairobi date -d tomorrow +%F)"
             DRY_RUN="false"
             PUBLISH_NOW="false"
+            QUALITY_CHECK_ONLY="false"
           else
             CHANNEL="${{ inputs.channel || github.event.inputs.channel }}"
             SLOT="${{ inputs.slot || github.event.inputs.slot }}"
             TARGET_DATE="${{ inputs.target_date || github.event.inputs.target_date }}"
             DRY_RUN="${{ inputs.dry_run || github.event.inputs.dry_run }}"
             PUBLISH_NOW="${{ inputs.publish_now || github.event.inputs.publish_now || 'false' }}"
+            QUALITY_CHECK_ONLY="${{ inputs.quality_check_only || github.event.inputs.quality_check_only || 'false' }}"
           fi
           echo "channel=$CHANNEL" >> "$GITHUB_OUTPUT"
           echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
           echo "target_date=$TARGET_DATE" >> "$GITHUB_OUTPUT"
           echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
           echo "publish_now=$PUBLISH_NOW" >> "$GITHUB_OUTPUT"
-          echo "Selected $CHANNEL / $SLOT EAT / target date ${TARGET_DATE:-next future slot} / dry-run=$DRY_RUN / publish-now=$PUBLISH_NOW"
+          echo "quality_check_only=$QUALITY_CHECK_ONLY" >> "$GITHUB_OUTPUT"
+          echo "Selected $CHANNEL / $SLOT EAT / target date ${TARGET_DATE:-next future slot} / dry-run=$DRY_RUN / publish-now=$PUBLISH_NOW / quality-check-only=$QUALITY_CHECK_ONLY"
 
       - name: Require explicit approval for any live publication
         shell: bash
         env:
           DRY_RUN: ${{ steps.slot.outputs.dry_run }}
           PUBLISH_NOW: ${{ steps.slot.outputs.publish_now }}
+          QUALITY_CHECK_ONLY: ${{ steps.slot.outputs.quality_check_only }}
           LONGFORM_LIVE_ENABLED: ${{ vars.LONGFORM_LIVE_ENABLED }}
         run: |
           set -euo pipefail
@@ -408,11 +422,15 @@ jobs:
             echo "Immediate publication cannot run in dry-run mode."
             exit 1
           fi
-          if [ "$DRY_RUN" != "true" ] && [ "$LONGFORM_LIVE_ENABLED" != "true" ]; then
+          if [ "$QUALITY_CHECK_ONLY" = "true" ] && { [ "$DRY_RUN" = "true" ] || [ "$PUBLISH_NOW" = "true" ]; }; then
+            echo "Private quality-check mode requires upload mode and cannot publish immediately."
+            exit 1
+          fi
+          if [ "$DRY_RUN" != "true" ] && [ "$QUALITY_CHECK_ONLY" != "true" ] && [ "$LONGFORM_LIVE_ENABLED" != "true" ]; then
             echo "Live publishing blocked: set the LONGFORM_LIVE_ENABLED repository variable to the literal string true."
             exit 1
           fi
-          echo "Live publishing master switch verified (or dry-run mode selected)."
+          echo "Publication safety verified (scheduled release, private QA upload, or dry-run)."
 
       - name: Verify expected account routing before research
         working-directory: whop-clipper
@@ -450,6 +468,7 @@ jobs:
           TARGET_DATE: ${{ steps.slot.outputs.target_date }}
           DRY_RUN: ${{ steps.slot.outputs.dry_run }}
           PUBLISH_NOW: ${{ steps.slot.outputs.publish_now }}
+          QUALITY_CHECK_ONLY: ${{ steps.slot.outputs.quality_check_only }}
 
         shell: bash
         run: |
@@ -458,10 +477,11 @@ jobs:
           if [ -n "$TARGET_DATE" ]; then ARGS+=(--target-date "$TARGET_DATE"); fi
           if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
           if [ "$PUBLISH_NOW" = "true" ]; then ARGS+=(--publish-now); fi
+          if [ "$QUALITY_CHECK_ONLY" = "true" ]; then ARGS+=(--quality-check-only); fi
           python ../astro-blog/scripts/longform_pipeline.py "${ARGS[@]}" 2>&1 | tee "$RUNNER_TEMP/longform-result.txt"
 
       - name: Create public handoff asset for Facebook and manual Rumble handoff
-        if: success() && steps.slot.outputs.dry_run != 'true'
+        if: success() && steps.slot.outputs.dry_run != 'true' && steps.slot.outputs.quality_check_only != 'true'
         continue-on-error: true
         working-directory: whop-clipper
         env:
@@ -578,6 +598,7 @@ jobs:
           SLOT: ${{ steps.slot.outputs.slot }}
           TARGET_DATE: ${{ steps.slot.outputs.target_date }}
           DRY_RUN: ${{ steps.slot.outputs.dry_run }}
+          QUALITY_CHECK_ONLY: ${{ steps.slot.outputs.quality_check_only }}
         run: |
           {
             echo "## Long-form YouTube job"
@@ -585,6 +606,7 @@ jobs:
             printf "%s\\n" "- Channel: ${CHANNEL}"
             printf "%s\\n" "- Publication slot: ${SLOT} Kenya time"
             printf "%s\\n" "- Target date: ${TARGET_DATE:-next future slot}"
+            printf "%s\\n" "- Private quality-check only: ${QUALITY_CHECK_ONLY}"
             printf "%s\\n" "- Dry run: ${DRY_RUN}"
             echo ""
             if [ -f "$RUNNER_TEMP/longform-result.txt" ]; then
