@@ -161,16 +161,6 @@ jobs:
           restore-keys: |
             kaggle-gpu-quarantine-${{ github.ref_name }}-
 
-      - name: Restore legacy YouTube OAuth cache (temporary fallback)
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            whop-clipper/work
-            ~/.cache/huggingface
-          key: longform-yt-${{ github.run_id }}
-          restore-keys: |
-            clipper-auth-
-
       - name: Restore permanent encrypted YouTube OAuth secrets when configured
         env:
           YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
