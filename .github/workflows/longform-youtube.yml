@@ -176,6 +176,14 @@ jobs:
           restore-keys: |
             visual-assets-${{ github.ref_name }}-
 
+      - name: Restore resumable Manus task state
+        uses: actions/cache/restore@v4
+        with:
+          path: whop-clipper/state/longform/manus_tasks.json
+          key: manus-tasks-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            manus-tasks-${{ github.ref_name }}-
+
       - name: Restore canonical cross-channel visual registry
         shell: bash
         run: |
@@ -595,6 +603,13 @@ jobs:
             astro-blog/.pipeline/state/footage_history.json
             astro-blog/.pipeline/state/footage_search_cache.json
           key: visual-assets-${{ github.ref_name }}-${{ github.run_id }}
+
+      - name: Persist resumable Manus task state
+        if: always() && hashFiles('whop-clipper/state/longform/manus_tasks.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: whop-clipper/state/longform/manus_tasks.json
+          key: manus-tasks-${{ github.ref_name }}-${{ github.run_id }}
 
       - name: Preserve rendered video and job result
         if: always()
