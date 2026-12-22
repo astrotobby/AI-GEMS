@@ -24,7 +24,7 @@ from reconcile_longform_schedule import (  # noqa: E402
 class LongformScheduleRecoveryTests(unittest.TestCase):
     def test_schedule_matches_ten_production_slots(self):
         self.assertEqual(
-            SLOTS,
+            list(SLOTS),
             [
                 ("astrotobby", "06:00"),
                 ("digital_nomad", "07:40"),
@@ -150,7 +150,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         }
         result = select_next_slot(ledger, self.target, self.now)
         self.assertEqual(result["action"], "blocked")
-        self.assertEqual(len(result["blocked_slots"]), 4)
+        self.assertEqual(len(result["blocked_slots"]), len(SLOTS))
         self.assertIn("ambiguous uploads", result["reason"])
 
     def test_failed_job_with_upload_started_at_is_quarantined(self):
