@@ -40,7 +40,7 @@ SLOTS = (
     ("astrotobby", "19:20"),
     ("digital_nomad", "21:00"),
 )
-DONE_STATUSES = {"scheduled", "published"}
+DONE_STATUSES = {"scheduled", "published", "quality_check_private"}
 IN_PROGRESS_STATUSES = {"scripted", "rendering", "rendered", "validated"}
 UPLOAD_EVIDENCE_FIELDS = (
     "upload_started_at",
