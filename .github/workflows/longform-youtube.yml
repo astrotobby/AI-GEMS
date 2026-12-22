@@ -277,6 +277,18 @@ jobs:
           python -m pip install --disable-pip-version-check kaggle six
           kaggle --version
 
+      - name: Test zero-cost LLM and narration provider policy
+        working-directory: astro-blog
+        env:
+          ALLOW_PAID_ELEVENLABS_TTS: 'false'
+          ALLOW_PAID_NVIDIA_TTS: 'false'
+          ALLOW_PAID_ANTHROPIC_FALLBACK: 'false'
+          ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK: 'false'
+          ELEVENLABS_API_KEY: ''
+          NVIDIA_API_KEY: ''
+          ANTHROPIC_API_KEY: ''
+        run: python tests/test_longform_free_provider_policy.py
+
       # Use Kaggle's free NVIDIA T4 pool; do not route long-form renders to paid Sync Labs.
       - name: Verify authorized Kaggle credential pool
         shell: bash
