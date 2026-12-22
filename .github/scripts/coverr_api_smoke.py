@@ -104,7 +104,7 @@ def main() -> int:
 
     # Both accounts were authenticated independently. One representative MP4 is
     # downloaded and probed so the check does not waste both accounts' quotas.
-    _verify_download(verified[0][3], verified[0][4])
+    _verify_download(verified[0][2], verified[0][3])
     print("Both Coverr API accounts are verified and available for round-robin use.")
     return 0
 
