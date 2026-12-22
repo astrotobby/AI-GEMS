@@ -21,20 +21,14 @@ from reconcile_longform_schedule import (  # noqa: E402
 
 
 class LongformScheduleRecoveryTests(unittest.TestCase):
-    def test_schedule_matches_ten_production_slots(self):
+    def test_schedule_matches_four_production_slots(self):
         self.assertEqual(
             list(SLOTS),
             [
-                ("astrotobby", "06:00"),
-                ("digital_nomad", "07:40"),
-                ("astrotobby", "09:20"),
-                ("digital_nomad", "11:00"),
-                ("astrotobby", "12:40"),
-                ("digital_nomad", "14:20"),
-                ("astrotobby", "16:00"),
-                ("digital_nomad", "17:40"),
-                ("astrotobby", "19:20"),
-                ("digital_nomad", "21:00"),
+                ("astrotobby", "10:00"),
+                ("digital_nomad", "12:00"),
+                ("astrotobby", "15:00"),
+                ("digital_nomad", "18:00"),
             ],
         )
 
@@ -56,23 +50,23 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
     def test_empty_ledger_dispatches_first_slot(self):
         result = select_next_slot({"jobs": {}}, self.target, self.now)
         self.assertEqual(result["action"], "dispatch")
-        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "06:00"))
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
 
     def test_skips_slots_already_scheduled_or_published(self):
         ledger = {
             "jobs": {
-                self.key("astrotobby", "06:00"): {"status": "scheduled"},
-                self.key("digital_nomad", "07:40"): {"status": "published"},
+                self.key("astrotobby", "10:00"): {"status": "scheduled"},
+                self.key("digital_nomad", "12:00"): {"status": "published"},
             }
         }
         result = select_next_slot(ledger, self.target, self.now)
         self.assertEqual(result["action"], "dispatch")
-        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "09:20"))
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "15:00"))
 
     def test_private_quality_check_upload_reserves_its_slot(self):
         ledger = {
             "jobs": {
-                self.key("astrotobby", "06:00"): {
+                self.key("astrotobby", "10:00"): {
                     "status": "quality_check_private",
                     "video_id": "private-qa-video",
                     "upload_started_at": "2026-11-22T16:05:00+00:00",
@@ -81,9 +75,9 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         }
         result = select_next_slot(ledger, self.target, self.now)
         self.assertEqual(result["action"], "dispatch")
-        self.assertEqual((result["channel"], result["slot"]), ("digital_nomad", "07:40"))
+        self.assertEqual((result["channel"], result["slot"]), ("digital_nomad", "12:00"))
 
-    def test_all_ten_completed_returns_complete(self):
+    def test_all_four_completed_returns_complete(self):
         ledger = {
             "jobs": {
                 self.key(channel, slot): {"status": "scheduled"}
@@ -95,7 +89,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
     def test_recent_render_state_waits_instead_of_dispatching_duplicate(self):
         ledger = {
             "jobs": {
-                self.key("astrotobby", "06:00"): {
+                self.key("astrotobby", "10:00"): {
                     "status": "rendering",
                     "updated_at": (self.now - timedelta(minutes=20)).isoformat(),
                 }
@@ -103,12 +97,12 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         }
         result = select_next_slot(ledger, self.target, self.now)
         self.assertEqual(result["action"], "wait")
-        self.assertEqual(result["job_id"], self.key("astrotobby", "06:00"))
+        self.assertEqual(result["job_id"], self.key("astrotobby", "10:00"))
 
     def test_stale_render_state_can_be_retried(self):
         ledger = {
             "jobs": {
-                self.key("astrotobby", "06:00"): {
+                self.key("astrotobby", "10:00"): {
                     "status": "rendering",
                     "updated_at": (self.now - timedelta(hours=4)).isoformat(),
                 }
@@ -116,12 +110,12 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         }
         result = select_next_slot(ledger, self.target, self.now)
         self.assertEqual(result["action"], "dispatch")
-        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "06:00"))
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
 
     def test_ambiguous_upload_is_quarantined_while_later_slot_can_run(self):
         ledger = {
             "jobs": {
-                self.key("astrotobby", "06:00"): {
+                self.key("astrotobby", "10:00"): {
                     "status": "uploading",
                     "updated_at": (self.now - timedelta(hours=4)).isoformat(),
                 }
@@ -129,9 +123,9 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         }
         result = select_next_slot(ledger, self.target, self.now)
         self.assertEqual(result["action"], "dispatch")
-        self.assertEqual((result["channel"], result["slot"]), ("digital_nomad", "07:40"))
+        self.assertEqual((result["channel"], result["slot"]), ("digital_nomad", "12:00"))
         self.assertEqual(len(result["blocked_slots"]), 1)
-        self.assertEqual(result["blocked_slots"][0]["job_id"], self.key("astrotobby", "06:00"))
+        self.assertEqual(result["blocked_slots"][0]["job_id"], self.key("astrotobby", "10:00"))
         self.assertIn("ambiguous", result["blocked_slots"][0]["reason"])
 
     def test_all_ambiguous_uploads_are_blocked_without_dispatch(self):
@@ -150,7 +144,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         self.assertIn("ambiguous uploads", result["reason"])
 
     def test_failed_job_with_upload_started_at_is_quarantined(self):
-        key = self.key("astrotobby", "06:00")
+        key = self.key("astrotobby", "10:00")
         ledger = {
             "jobs": {
                 key: {
@@ -161,20 +155,20 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         }
         result = select_next_slot(ledger, self.target, self.now)
         self.assertEqual(result["action"], "dispatch")
-        self.assertEqual((result["channel"], result["slot"]), ("digital_nomad", "07:40"))
+        self.assertEqual((result["channel"], result["slot"]), ("digital_nomad", "12:00"))
         self.assertEqual(result["blocked_slots"][0]["job_id"], key)
         self.assertIn("upload evidence", result["blocked_slots"][0]["reason"])
 
     def test_failed_job_with_video_id_is_quarantined(self):
-        key = self.key("astrotobby", "06:00")
+        key = self.key("astrotobby", "10:00")
         ledger = {"jobs": {key: {"status": "failed", "video_id": "existing-video-id"}}}
         result = select_next_slot(ledger, self.target, self.now)
         self.assertEqual(result["action"], "dispatch")
         self.assertEqual(result["blocked_slots"][0]["job_id"], key)
-        self.assertNotEqual((result["channel"], result["slot"]), ("astrotobby", "06:00"))
+        self.assertNotEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
 
     def test_failed_job_without_upload_evidence_can_be_retried(self):
-        key = self.key("astrotobby", "06:00")
+        key = self.key("astrotobby", "10:00")
         ledger = {
             "jobs": {
                 key: {
@@ -185,12 +179,12 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         }
         result = select_next_slot(ledger, self.target, self.now)
         self.assertEqual(result["action"], "dispatch")
-        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "06:00"))
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
 
     def test_dry_run_record_is_not_mistaken_for_a_live_schedule(self):
         ledger = {
             "jobs": {
-                self.key("astrotobby", "06:00"): {
+                self.key("astrotobby", "10:00"): {
                     "status": "dry_run_complete",
                     "updated_at": self.now.isoformat(),
                 }
@@ -201,7 +195,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
 
     def test_recovery_dispatches_failed_current_day_slot_before_tomorrow(self):
         now = datetime(2026, 11, 23, 3, 30, tzinfo=EAT)
-        key = job_id(now.date(), "astrotobby", "06:00")
+        key = job_id(now.date(), "astrotobby", "10:00")
         ledger = {
             "jobs": {
                 key: {
@@ -215,7 +209,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
 
         self.assertEqual(result["action"], "dispatch")
         self.assertEqual(result["target_date"], now.date().isoformat())
-        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "06:00"))
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
 
     def test_recovery_skips_current_day_slots_without_two_hour_render_window(self):
         now = datetime(2026, 11, 23, 19, 10, tzinfo=EAT)
@@ -224,11 +218,11 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
 
         self.assertEqual(result["action"], "dispatch")
         self.assertEqual(result["target_date"], (now.date() + timedelta(days=1)).isoformat())
-        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "06:00"))
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
 
     def test_ambiguous_current_day_upload_does_not_block_tomorrow(self):
         now = datetime(2026, 11, 23, 19, 10, tzinfo=EAT)
-        key = job_id(now.date(), "astrotobby", "06:00")
+        key = job_id(now.date(), "astrotobby", "10:00")
         ledger = {
             "jobs": {
                 key: {
@@ -242,7 +236,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
 
         self.assertEqual(result["action"], "dispatch")
         self.assertEqual(result["target_date"], (now.date() + timedelta(days=1)).isoformat())
-        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "06:00"))
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
         self.assertEqual(result["blocked_slots"][0]["job_id"], key)
 
     def test_missing_ledger_fails_closed(self):
