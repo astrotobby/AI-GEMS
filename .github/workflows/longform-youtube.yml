@@ -39,6 +39,10 @@ on:
         type: boolean
         required: false
         default: false
+      repair_job_ids:
+        description: "Re-render saved narration/topic and safely replace existing video IDs from the long-form ledger."
+        type: string
+        required: false
   workflow_dispatch:
     inputs:
       channel:
@@ -72,6 +76,10 @@ on:
         type: boolean
         required: false
         default: false
+      repair_job_ids:
+        description: "Re-render saved narration/topic and safely replace existing video IDs from the long-form ledger."
+        type: string
+        required: false
 permissions:
   contents: write
 
@@ -419,6 +427,7 @@ jobs:
             DRY_RUN="false"
             PUBLISH_NOW="false"
             QUALITY_CHECK_ONLY="false"
+            REPAIR_JOB_IDS=""
           else
             CHANNEL="${{ inputs.channel || github.event.inputs.channel }}"
             SLOT="${{ inputs.slot || github.event.inputs.slot }}"
@@ -426,6 +435,7 @@ jobs:
             DRY_RUN="${{ inputs.dry_run || github.event.inputs.dry_run }}"
             PUBLISH_NOW="${{ inputs.publish_now || github.event.inputs.publish_now || 'false' }}"
             QUALITY_CHECK_ONLY="${{ inputs.quality_check_only || github.event.inputs.quality_check_only || 'false' }}"
+            REPAIR_JOB_IDS="${{ inputs.repair_job_ids || github.event.inputs.repair_job_ids }}"
           fi
           echo "channel=$CHANNEL" >> "$GITHUB_OUTPUT"
           echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
@@ -433,7 +443,8 @@ jobs:
           echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
           echo "publish_now=$PUBLISH_NOW" >> "$GITHUB_OUTPUT"
           echo "quality_check_only=$QUALITY_CHECK_ONLY" >> "$GITHUB_OUTPUT"
-          echo "Selected $CHANNEL / $SLOT EAT / target date ${TARGET_DATE:-next future slot} / dry-run=$DRY_RUN / publish-now=$PUBLISH_NOW / quality-check-only=$QUALITY_CHECK_ONLY"
+          echo "repair_job_ids=$REPAIR_JOB_IDS" >> "$GITHUB_OUTPUT"
+          echo "Selected $CHANNEL / $SLOT EAT / target date ${TARGET_DATE:-next future slot} / dry-run=$DRY_RUN / publish-now=$PUBLISH_NOW / quality-check-only=$QUALITY_CHECK_ONLY / repair-job-ids=${REPAIR_JOB_IDS:-none}"
 
       - name: Require explicit approval for any live publication
         shell: bash
@@ -487,6 +498,7 @@ jobs:
           PY
 
       - name: Run end-to-end long-form pipeline
+        if: steps.slot.outputs.repair_job_ids == ''
         working-directory: whop-clipper
         env:
           CHANNEL: ${{ steps.slot.outputs.channel }}
@@ -506,8 +518,18 @@ jobs:
           if [ "$QUALITY_CHECK_ONLY" = "true" ]; then ARGS+=(--quality-check-only); fi
           python ../astro-blog/scripts/longform_pipeline.py "${ARGS[@]}" 2>&1 | tee "$RUNNER_TEMP/longform-result.txt"
 
+      - name: Repair existing video using its saved topic and narration
+        if: steps.slot.outputs.repair_job_ids != ''
+        working-directory: whop-clipper
+        env:
+          REPAIR_JOB_IDS: ${{ steps.slot.outputs.repair_job_ids }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python ../astro-blog/scripts/repair_longform_visuals.py --job-ids "$REPAIR_JOB_IDS" 2>&1 | tee "$RUNNER_TEMP/longform-result.txt"
+
       - name: Create public handoff asset for Facebook and manual Rumble handoff
-        if: success() && steps.slot.outputs.dry_run != 'true' && steps.slot.outputs.quality_check_only != 'true'
+        if: success() && steps.slot.outputs.repair_job_ids == '' && steps.slot.outputs.dry_run != 'true' && steps.slot.outputs.quality_check_only != 'true'
         continue-on-error: true
         working-directory: whop-clipper
         env:
@@ -612,6 +634,7 @@ jobs:
           path: |
             astro-blog/.pipeline/out/video_16x9.mp4
             astro-blog/.pipeline/out/thumb-*.jpg
+            astro-blog/.pipeline/out/repair-*-thumbnail.jpg
             astro-blog/.pipeline/out/longform_*.json
             whop-clipper/state/longform/ledger.json
           if-no-files-found: ignore
@@ -625,6 +648,7 @@ jobs:
           TARGET_DATE: ${{ steps.slot.outputs.target_date }}
           DRY_RUN: ${{ steps.slot.outputs.dry_run }}
           QUALITY_CHECK_ONLY: ${{ steps.slot.outputs.quality_check_only }}
+          REPAIR_JOB_IDS: ${{ steps.slot.outputs.repair_job_ids }}
         run: |
           {
             echo "## Long-form YouTube job"
@@ -633,6 +657,7 @@ jobs:
             printf "%s\\n" "- Publication slot: ${SLOT} Kenya time"
             printf "%s\\n" "- Target date: ${TARGET_DATE:-next future slot}"
             printf "%s\\n" "- Private quality-check only: ${QUALITY_CHECK_ONLY}"
+            printf "%s\\n" "- Same-topic repair job IDs: ${REPAIR_JOB_IDS:-none}"
             printf "%s\\n" "- Dry run: ${DRY_RUN}"
             echo ""
             if [ -f "$RUNNER_TEMP/longform-result.txt" ]; then
