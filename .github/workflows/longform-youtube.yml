@@ -211,6 +211,9 @@ jobs:
           opencode --version
 
       - name: Probe and select a responding free OpenCode model
+        # Manus is the primary text path when all four Free accounts are configured.
+        # Do not block a valid Manus run on an unrelated exhausted OpenCode quota.
+        if: env.MANUS_API_KEY_1 == '' || env.MANUS_API_KEY_2 == '' || env.MANUS_API_KEY_3 == '' || env.MANUS_API_KEY_4 == ''
         shell: bash
         env:
           OPENCODE_FALLBACK_MODELS: 'opencode/hy4-flash-free,opencode/deepseek-v4.1-flash-free,opencode/subq-savant-1.4-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/iceman-free,opencode/flint-v1.1-free'
