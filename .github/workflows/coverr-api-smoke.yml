@@ -23,11 +23,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install requests and FFmpeg
-        run: |
-          python -m pip install --disable-pip-version-check requests
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Install requests and bundled FFmpeg
+        run: python -m pip install --disable-pip-version-check requests imageio-ffmpeg
       - name: Verify Coverr credentials, free filters and MP4 download
         env:
           COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
