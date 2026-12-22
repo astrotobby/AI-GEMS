@@ -30,5 +30,6 @@ jobs:
           sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Verify Coverr credentials, free filters and MP4 download
         env:
-          COVERR_API_KEY: \${{ secrets.COVERR_API_KEY }}
+          COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
+          COVERR_API_KEY_2: ${{ secrets.COVERR_API_KEY_2 || secrets.COVERR_API_KEY2 }}
         run: python .github/scripts/coverr_api_smoke.py

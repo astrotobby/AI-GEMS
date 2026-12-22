@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify Coverr Demo API credentials and download one free, real MP4 clip."""
+"""Verify both Coverr accounts and download one free, real MP4 clip."""
 from __future__ import annotations
 
 import os
@@ -12,11 +12,7 @@ import requests
 API_URL = "https://api.coverr.co/videos"
 
 
-def main() -> int:
-    api_key = os.environ.get("COVERR_API_KEY", "").strip()
-    if not api_key:
-        raise SystemExit("COVERR_API_KEY is missing from AI-GEMS repository secrets.")
-
+def _search_account(label: str, api_key: str):
     response = requests.get(
         API_URL,
         headers={"x-api-key": api_key},
@@ -30,12 +26,12 @@ def main() -> int:
         timeout=(5, 20),
     )
     if response.status_code != 200:
-        raise SystemExit(f"Coverr API credential/preflight failed (HTTP {response.status_code}).")
+        raise RuntimeError(f"Coverr {label} API request failed (HTTP {response.status_code}).")
 
     try:
         hits = response.json().get("hits") or []
     except (TypeError, ValueError) as exc:
-        raise SystemExit(f"Coverr API returned malformed JSON ({type(exc).__name__}).") from exc
+        raise RuntimeError(f"Coverr {label} returned malformed JSON.") from exc
 
     eligible = []
     for item in hits:
@@ -49,21 +45,23 @@ def main() -> int:
             eligible.append((item, video_url))
 
     if not eligible:
-        raise SystemExit("Coverr returned no eligible free, non-AI MP4 in its preflight results.")
+        raise RuntimeError(f"Coverr {label} returned no eligible free, non-AI MP4.")
+    print(f"Coverr {label}: authenticated search returned {len(eligible)} eligible free MP4 candidate(s).")
+    return eligible[0]
 
-    item, video_url = eligible[0]
+
+def _verify_download(item, video_url) -> None:
     with tempfile.TemporaryDirectory(prefix="coverr-api-smoke-") as temp_dir:
         video_path = Path(temp_dir) / "coverr-smoke.mp4"
         download = requests.get(video_url, stream=True, timeout=(5, 45))
         if download.status_code != 200:
-            raise SystemExit(f"Coverr MP4 download failed (HTTP {download.status_code}).")
+            raise RuntimeError(f"Coverr MP4 download failed (HTTP {download.status_code}).")
         with video_path.open("wb") as output:
             for chunk in download.iter_content(chunk_size=1024 * 256):
                 if chunk:
                     output.write(chunk)
-
         if video_path.stat().st_size < 10_000:
-            raise SystemExit("Coverr MP4 download was empty or truncated.")
+            raise RuntimeError("Coverr MP4 download was empty or truncated.")
 
         probe = subprocess.run(
             [
@@ -78,14 +76,36 @@ def main() -> int:
         try:
             duration = float(probe.stdout.strip())
         except ValueError as exc:
-            raise SystemExit("Coverr MP4 did not return a valid duration.") from exc
+            raise RuntimeError("Coverr MP4 did not return a valid duration.") from exc
         if duration < 0.25:
-            raise SystemExit(f"Coverr MP4 duration was invalid ({duration:.2f}s).")
+            raise RuntimeError(f"Coverr MP4 duration was invalid ({duration:.2f}s).")
+    print(f"Coverr MP4 download and ffprobe passed ({duration:.1f}s; item {item.get('id', 'id unavailable')}).")
 
-    print(
-        "Coverr verified: authenticated free/non-AI search and real MP4 download "
-        f"succeeded ({duration:.1f}s; item {item.get('id', 'id unavailable')})."
-    )
+
+def main() -> int:
+    accounts = [
+        ("account-1", os.environ.get("COVERR_API_KEY", "").strip()),
+        ("account-2", (os.environ.get("COVERR_API_KEY_2") or os.environ.get("COVERR_API_KEY2") or "").strip()),
+    ]
+    missing = [label for label, key in accounts if not key]
+    if missing:
+        raise SystemExit(
+            "Missing Coverr secret(s): " + ", ".join(missing)
+            + ". Configure COVERR_API_KEY and COVERR_API_KEY_2 in AI-GEMS."
+        )
+
+    verified = []
+    for label, key in accounts:
+        try:
+            verified.append((label, key, *_search_account(label, key)))
+        except Exception as exc:
+            # Do not print response bodies or secret values.
+            raise SystemExit(f"Coverr {label} verification failed: {type(exc).__name__}: {str(exc)[:220]}") from exc
+
+    # Both accounts were authenticated independently. One representative MP4 is
+    # downloaded and probed so the check does not waste both accounts' quotas.
+    _verify_download(verified[0][2], verified[0][3])
+    print("Both Coverr API accounts are verified and available for round-robin use.")
     return 0
 
 
