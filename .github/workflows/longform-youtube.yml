@@ -523,6 +523,7 @@ jobs:
         working-directory: whop-clipper
         env:
           REPAIR_JOB_IDS: ${{ steps.slot.outputs.repair_job_ids }}
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
