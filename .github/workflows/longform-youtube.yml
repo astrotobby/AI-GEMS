@@ -2,10 +2,16 @@ name: Daily long-form YouTube
 
 on:
   schedule:
-    - cron: "17 3 * * *"  # 06:17 EAT start -> next-day Astro Tobby 10:00 EAT release
-    - cron: "23 5 * * *"  # 08:23 EAT start -> next-day DIJITOL NOMAD 12:00 EAT release
-    - cron: "29 8 * * *"  # 11:29 EAT start -> next-day Astro Tobby 15:00 EAT release
-    - cron: "37 11 * * *" # 14:37 EAT start -> next-day DIJITOL NOMAD 18:00 EAT release
+    - cron: "15 0 * * *"  # Astro Tobby generation; next-day 06:00 EAT release
+    - cron: "55 1 * * *"  # DIJITOL NOMAD generation; next-day 07:40 EAT release
+    - cron: "35 3 * * *"  # Astro Tobby generation; next-day 09:20 EAT release
+    - cron: "15 5 * * *"  # DIJITOL NOMAD generation; next-day 11:00 EAT release
+    - cron: "55 6 * * *"  # Astro Tobby generation; next-day 12:40 EAT release
+    - cron: "35 8 * * *"  # DIJITOL NOMAD generation; next-day 14:20 EAT release
+    - cron: "15 10 * * *"  # Astro Tobby generation; next-day 16:00 EAT release
+    - cron: "55 11 * * *"  # DIJITOL NOMAD generation; next-day 17:40 EAT release
+    - cron: "35 13 * * *"  # Astro Tobby generation; next-day 19:20 EAT release
+    - cron: "15 15 * * *"  # DIJITOL NOMAD generation; next-day 21:00 EAT release
   workflow_call:
     inputs:
       channel:
@@ -46,8 +52,8 @@ on:
         description: "Kenya publication time"
         type: choice
         required: true
-        default: "10:00"
-        options: ["10:00", "12:00", "15:00", "18:00"]
+        default: "06:00"
+        options: ["06:00", "07:40", "09:20", "11:00", "12:40", "14:20", "16:00", "17:40", "19:20", "21:00"]
       target_date:
         description: "Optional Kenya date (YYYY-MM-DD); blank means next future matching slot"
         type: string
@@ -67,7 +73,7 @@ permissions:
   contents: write
 
 concurrency:
-  # All four slots share one visual-history cache. Serialize them so two
+  # All ten slots share one visual-history cache. Serialize them so two
   # fresh runners can never restore the same old history and overwrite each other.
   group: longform-global-visual-history
   cancel-in-progress: ${{ inputs.cancel_stale_run == true }}
@@ -334,8 +340,16 @@ jobs:
           set -euo pipefail
           if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
             case "$SCHEDULE_CRON" in
-              "17 3 * * *"|"29 8 * * *") CHANNEL="astrotobby" ;;
-              "23 5 * * *"|"37 11 * * *") CHANNEL="digital_nomad" ;;
+              "15 0 * * *") CHANNEL="astrotobby" ;;
+              "55 1 * * *") CHANNEL="digital_nomad" ;;
+              "35 3 * * *") CHANNEL="astrotobby" ;;
+              "15 5 * * *") CHANNEL="digital_nomad" ;;
+              "55 6 * * *") CHANNEL="astrotobby" ;;
+              "35 8 * * *") CHANNEL="digital_nomad" ;;
+              "15 10 * * *") CHANNEL="astrotobby" ;;
+              "55 11 * * *") CHANNEL="digital_nomad" ;;
+              "35 13 * * *") CHANNEL="astrotobby" ;;
+              "15 15 * * *") CHANNEL="digital_nomad" ;;
               *) echo "Unknown scheduled trigger: $SCHEDULE_CRON" >&2; exit 1 ;;
             esac
           else
@@ -359,10 +373,16 @@ jobs:
         run: |
           if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
             case "$SCHEDULE_CRON" in
-              "17 3 * * *") CHANNEL="astrotobby"; SLOT="10:00" ;;
-              "23 5 * * *") CHANNEL="digital_nomad"; SLOT="12:00" ;;
-              "29 8 * * *") CHANNEL="astrotobby"; SLOT="15:00" ;;
-              "37 11 * * *") CHANNEL="digital_nomad"; SLOT="18:00" ;;
+              "15 0 * * *") CHANNEL="astrotobby"; SLOT="06:00" ;;
+              "55 1 * * *") CHANNEL="digital_nomad"; SLOT="07:40" ;;
+              "35 3 * * *") CHANNEL="astrotobby"; SLOT="09:20" ;;
+              "15 5 * * *") CHANNEL="digital_nomad"; SLOT="11:00" ;;
+              "55 6 * * *") CHANNEL="astrotobby"; SLOT="12:40" ;;
+              "35 8 * * *") CHANNEL="digital_nomad"; SLOT="14:20" ;;
+              "15 10 * * *") CHANNEL="astrotobby"; SLOT="16:00" ;;
+              "55 11 * * *") CHANNEL="digital_nomad"; SLOT="17:40" ;;
+              "35 13 * * *") CHANNEL="astrotobby"; SLOT="19:20" ;;
+              "15 15 * * *") CHANNEL="digital_nomad"; SLOT="21:00" ;;
               *) echo "Unknown scheduled trigger: $GITHUB_EVENT_SCHEDULE" >&2; exit 1 ;;
             esac
             TARGET_DATE="$(TZ=Africa/Nairobi date -d tomorrow +%F)"
