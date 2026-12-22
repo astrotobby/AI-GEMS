@@ -69,6 +69,20 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         self.assertEqual(result["action"], "dispatch")
         self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "09:20"))
 
+    def test_private_quality_check_upload_reserves_its_slot(self):
+        ledger = {
+            "jobs": {
+                self.key("astrotobby", "06:00"): {
+                    "status": "quality_check_private",
+                    "video_id": "private-qa-video",
+                    "upload_started_at": "2026-11-22T16:05:00+00:00",
+                },
+            }
+        }
+        result = select_next_slot(ledger, self.target, self.now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("digital_nomad", "07:40"))
+
     def test_all_ten_completed_returns_complete(self):
         ledger = {
             "jobs": {
