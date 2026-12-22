@@ -339,8 +339,7 @@ jobs:
       - name: Verify visual no-repeat guard before rendering
         working-directory: astro-blog
         run: |
-          python -m py_compile scripts/generate_video.py scripts/agnes_video.py scripts/build_script.py scripts/seed_footage_history.py scripts/longform_pipeline.py scripts/motion_cards.py scripts/repair_longform_visuals.py
-          python scripts/test_agnes_video.py
+          python -m py_compile scripts/generate_video.py scripts/build_script.py scripts/seed_footage_history.py scripts/longform_pipeline.py scripts/motion_cards.py scripts/repair_longform_visuals.py
           python scripts/test_video_pipeline.py VisualDuplicateGuardTests
           python scripts/test_video_pipeline.py NoLoopRealFootageTests
           python scripts/test_video_pipeline.py LongformDurationGateTests
@@ -606,7 +605,6 @@ jobs:
             astro-blog/.pipeline/out/longform_*.json
             whop-clipper/state/longform/ledger.json
             whop-clipper/state/longform/manus_tasks.json
-            whop-clipper/state/longform/agnes_video_tasks.json
           if-no-files-found: ignore
           retention-days: 7
 
