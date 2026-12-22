@@ -31918,9 +31918,9 @@
         "word_count": 1629,
         "model": "claude-sonnet-5"
       },
-      "status": "scripted",
+      "status": "rendering",
       "created_at": "2026-12-22T10:01:50.317452+00:00",
-      "updated_at": "2026-12-22T10:01:50.317595+00:00"
+      "updated_at": "2026-12-22T10:01:52.451278+00:00"
     }
   },
   "recent_topics": [
