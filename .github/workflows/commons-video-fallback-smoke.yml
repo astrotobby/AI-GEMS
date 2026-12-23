@@ -1,0 +1,38 @@
+name: Wikimedia Commons moving-video fallback smoke
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  commons-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout AI-GEMS
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Checkout astro-blog video renderer
+        uses: actions/checkout@v4
+        with:
+          repository: astrotobby/astro-blog
+          ref: main
+          path: astro-blog
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Commons smoke-test dependencies
+        run: python -m pip install --disable-pip-version-check requests imageio-ffmpeg
+
+      - name: Search, download, decode and motion-check a licensed Commons video
+        run: python .github/scripts/commons_video_smoke.py
+        working-directory: .
