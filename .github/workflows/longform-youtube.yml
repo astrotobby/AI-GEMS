@@ -314,6 +314,8 @@ jobs:
               "15 5 * * *") CHANNEL="digital_nomad" ;;
               *) echo "Unknown scheduled trigger: $SCHEDULE_CRON" >&2; exit 1 ;;
             esac
+          elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            CHANNEL="astrotobby"
           else
             CHANNEL="$INPUT_CHANNEL"
           fi
