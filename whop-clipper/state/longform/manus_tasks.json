@@ -15,11 +15,11 @@
       "total_credits": 5
     },
     "account-3": {
-      "checked_at": 1798019159,
+      "checked_at": 1798021144,
       "max_refresh_credits": 0,
       "next_refresh_time": 0,
-      "refresh_credits": 195,
-      "total_credits": 195
+      "refresh_credits": 187,
+      "total_credits": 187
     }
   },
   "schema": 1,
@@ -4845,6 +4845,101 @@
       "task_id": "mSrBPSabjXJdzfSHDUBxW2",
       "title": "Longform source audit | Clint Eastwood Was the Rare Hollywood Bipartisan — Until He Wasn’t"
     },
+    "astrotobby:9945340dc6996c7cf9f31f11:source-audit:v6": {
+      "account": 3,
+      "balance_after": 190,
+      "balance_before": 195,
+      "completed_at": 1798021078,
+      "created_at": 1798021032,
+      "credit_usage": 5,
+      "profile": "lite",
+      "refresh_after": 190,
+      "refresh_before": 195,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "The Hollywood Reporter’s excerpt describes a scene a little after 9 p.m., minutes after news of Eastwood’s death had emerged: at a small Brooklyn venue, a singer dedicated a song to Eastwood, then mimed an empty chair and impersonated “Mr. Obama.” The excerpt does not give the scene’s calendar date. [S3]",
+          "The same excerpt refers to “that ignoble 2012,” but cuts off before explaining what happened in 2012 or how it relates to the Brooklyn scene. Do not treat the scene itself as a 2012 event. [S3]",
+          "Deadline and The Hollywood Reporter reported Eastwood’s death at age 96. Their article publication dates are December 23, 2026; these timestamps do not establish when he died. [S1; S3]",
+          "The supplied reports were published on December 23, 2026: Deadline at 02:50 UTC, Variety at 05:53 UTC, and The Hollywood Reporter at 08:00 UTC. These are publication times, not event times. [S1; S2; S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "The excerpts do not provide conflicting ages: both Deadline and The Hollywood Reporter say Eastwood died at 96. They do not establish his precise death time, location, or cause. [S1; S3]",
+          "The supplied text does not establish what Eastwood’s political views were at different points, what made him a “bipartisan,” or what specific change the phrase “until he wasn’t” refers to. That wording appears in The Hollywood Reporter’s headline, but its supporting argument is absent from the excerpt. [S3]",
+          "The 2012 reference is incomplete. The excerpt does not identify the event it calls “ignoble,” establish its relationship to the Brooklyn performance, or say whether Eastwood responded. [S3]",
+          "The Brooklyn scene’s exact date, the singer’s identity, the song, the audience’s reaction, and the singer’s intent are not provided. The excerpt does not establish whether the impersonation was criticism, homage, or satire. [S3]",
+          "Deadline’s excerpt is truncated during the death announcement. Although its headline names Steven Spielberg, Hilary Swank, Morgan Freeman, and Arnold Schwarzenegger, the supplied article text does not provide their actual tribute statements. [S1]",
+          "The evidence is too limited to support six distinct core-story facts from three publishers. S1 and S2 provide no substantive political chronology in the supplied excerpts; the relevant scene and political framing are principally supported by S3. [S1; S2; S3]"
+        ],
+        "core_story_facts": [
+          "Deadline’s excerpt reports Eastwood’s death at age 96; The Hollywood Reporter’s headline also describes him as having died at 96. The supplied material does not establish a more precise death date or circumstance. [S1; S3]",
+          "The Hollywood Reporter describes a singer at a small Brooklyn venue dedicating a song to Eastwood shortly after news of his death emerged, then miming an empty chair and impersonating Barack Obama. The excerpt documents the scene but does not establish what the singer meant by it. [S3]"
+        ],
+        "critical_context": [
+          "The lead headline’s “rare Hollywood bipartisan — until he wasn’t” is The Hollywood Reporter’s framing, not a conclusion independently demonstrated by the supplied excerpts. [S3]",
+          "The excerpt’s “a little after 9 p.m.” is a time of the Brooklyn scene, not a stated time of death. The text says the scene occurred minutes after news of the death emerged, but does not provide a calendar date for the scene. [S3]",
+          "The reference to “that ignoble 2012” appears at the end of a cut-off sentence. Do not conflate it with the Brooklyn venue scene or supply missing details about the 2012 event. [S3]",
+          "Variety’s excerpt describes Eastwood as a movie star who became a filmmaker, but supplies no evidence about his political affiliations or a political turning point. [S2]",
+          "Deadline’s supplied text supports the death report; the named tributes appear in its headline, but no substantive tribute content is included in the excerpt. [S1]"
+        ],
+        "supported_facts": [
+          "Deadline’s report is dated December 23, 2026, at 02:50 UTC, and its excerpt says Eastwood died at 96. [S1]",
+          "Variety’s report is dated December 23, 2026, at 05:53 UTC; its excerpt characterizes Eastwood as a movie star who became a filmmaker. [S2]",
+          "The Hollywood Reporter’s report is dated December 23, 2026, at 08:00 UTC. Its headline presents Eastwood as a rare Hollywood bipartisan, while the supplied excerpt offers a Brooklyn scene and an incomplete reference to 2012 rather than the article’s full supporting argument. [S3]",
+          "Deadline’s headline names Steven Spielberg, Hilary Swank, Morgan Freeman, and Arnold Schwarzenegger in its coverage of tributes, but the supplied excerpt does not include their statements. [S1]",
+          "The Hollywood Reporter excerpt identifies the venue as small and in Brooklyn, describes the band as Gen Z, and reports the singer’s empty-chair mime and Obama impersonation. It does not identify the singer or establish the performance’s intent. [S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798021033,
+      "task_id": "VMpEK3S8Kfy7WBCjMmWyT4",
+      "title": "Longform source audit | Clint Eastwood Was the Rare Hollywood Bipartisan — Until He Wasn’t"
+    },
+    "astrotobby:9945340dc6996c7cf9f31f11:source-audit:v6:fact-recovery": {
+      "account": 3,
+      "balance_after": 187,
+      "balance_before": 189,
+      "completed_at": 1798021144,
+      "created_at": 1798021105,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 187,
+      "refresh_before": 189,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Eastwood had a brief alternate career in politics; the excerpt recalls his 2012 Republican National Convention appearance, where he addressed an empty chair in an impersonation of President Obama. [S3]",
+          "After news of Eastwood's death emerged, a singer at a Brooklyn venue dedicated a song to him and reenacted the empty-chair routine. [S3]",
+          "Eastwood's representative announced that he died at 96 of natural causes at his ranch in Carmel, California. [S1]"
+        ],
+        "conflicts_or_unknowns": [
+          "The supplied excerpt from the story-bearing article is incomplete. It does not establish what Eastwood's political views were over time, how or when they changed, or what the headline means by “rare Hollywood bipartisan — until he wasn’t.”",
+          "Only S3 provides substantive reporting directly about Eastwood's political image. S1 and S2 excerpts focus on his death, tributes and broader film legacy, so the excerpts do not support six distinct core facts from at least three publishers without padding."
+        ],
+        "core_story_facts": [
+          "Eastwood had a brief alternate career in politics. [S3]",
+          "The excerpt identifies his 2012 Republican National Convention appearance as a memorable political moment and describes an empty-chair impersonation of President Obama. [S3]",
+          "A singer at a Brooklyn venue dedicated a song to Eastwood after news of his death and reenacted the empty-chair routine. [S3]",
+          "The article's writer argues that the convention episode should not define Eastwood's legacy or his film canon, including Dirty Harry. [S3]",
+          "The writer says the convention moment may have become defining for the young musician who reenacted it. [S3]"
+        ],
+        "critical_context": [
+          "The political story in the supplied excerpts centers on Eastwood's 2012 convention moment and the contrast between that episode and his wider artistic legacy; the excerpts do not provide enough detail to establish a broader political trajectory. [S3]",
+          "Eastwood was also a director and filmmaking artist, as well as a movie star. [S2]"
+        ],
+        "supported_facts": [
+          "Clint Eastwood died at age 96 of natural causes, according to a representative, at his ranch in Carmel, California. [S1]",
+          "Steven Spielberg, Hilary Swank, Morgan Freeman and Arnold Schwarzenegger were among the figures named in coverage of tributes following Eastwood's death. [S1]",
+          "Variety describes Eastwood as a movie star, icon, hero and antihero, as well as a director and independent outsider. [S2]",
+          "Variety says Eastwood arrived as the studio system was fading and helped sustain the Old Hollywood dream. [S2]",
+          "Dirty Harry is cited as part of Eastwood's film canon. [S1; S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798021106,
+      "task_id": "Z6d6m3n9qqHeVyaWEsomvn",
+      "title": "Longform source-audit recovery | Clint Eastwood Was the Rare Hollywood Bipartisan — Until He Wasn’t"
+    },
     "astrotobby:9945340dc6996c7cf9f31f11:story-outline:v4": {
       "account": 3,
       "balance_before": 195,
@@ -4872,6 +4967,39 @@
       "submitted_at": 1798019174,
       "task_id": "iUfa4i9pTi9sWbGFz6tmSb",
       "title": "Longform story outline | Clint Eastwood Was the Rare Hollywood Bipartisan — Until He Wasn’t (inline-text retry)"
+    },
+    "astrotobby:9945340dc6996c7cf9f31f11:story-outline:v6": {
+      "account": 3,
+      "balance_after": 189,
+      "balance_before": 190,
+      "completed_at": 1798021105,
+      "created_at": 1798021078,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 189,
+      "refresh_before": 190,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the framing that Eastwood was a rare Hollywood bipartisan in every movement; establish it once, then test what that label means.",
+          "Do not treat conservative politics, political independence, and cross-party popularity as interchangeable.",
+          "Do not claim a specific turning point, audience reaction, or reason for a shift without source evidence."
+        ],
+        "central_question": "What made Clint Eastwood seem like a rare figure who could cross Hollywood’s political divide, and what changed when that shared image no longer held?",
+        "hook": "Clint Eastwood was framed as a Hollywood rarity: a figure with conservative credibility who could still be embraced across the industry’s political divide. The story begins with the puzzle of how that reputation was possible—and whether it was ever as secure as it looked.",
+        "movements": [
+          "1. Establish the paradox. Introduce the source’s characterization of Eastwood as a rare Hollywood bipartisan. Define the distinction between having a political identity and being accepted by people with different politics. The available source text does not provide examples or evidence for this characterization, so those details remain unknown.",
+          "2. Examine the ingredients of the reputation. Use source-supported examples, if available, to show how Eastwood’s public persona, screen work, and political identity interacted. Do not assume that audiences admired him for the same reasons or that they separated his roles from his politics; the source details are unknown.",
+          "3. Locate the shift. Identify the specific event, statement, or change in public reception that supports the title’s “Until He Wasn’t” claim. Establish what happened and when before describing its consequences. The available text does not identify a turning point, so its details remain unknown.",
+          "4. Test the change rather than presume it. Compare the evidence for Eastwood’s earlier cross-party reputation with evidence that the reputation weakened or ended. If the source documents differing reactions, present them; otherwise, do not claim a universal break or assign a cause. The comparison is unknown from the available text.",
+          "5. Pay off the larger idea. If the source supports a before-and-after change, use Eastwood’s story to examine how difficult it became for a Hollywood figure to remain culturally shared across political lines. If it does not, conclude more narrowly: the “bipartisan” label raises that question, but the available evidence does not establish when or why it stopped fitting."
+        ],
+        "payoff": "The supported payoff should be a distinction, not an invented verdict: Eastwood’s story can show either how a cross-party Hollywood reputation broke down, if the source documents that change, or how the label itself needs scrutiny. The available source text does not provide the evidence needed to determine which conclusion is warranted."
+      },
+      "status": "completed",
+      "submitted_at": 1798021079,
+      "task_id": "HrtbqRNqVja2qqNvAdLEGu",
+      "title": "Longform story outline | Clint Eastwood Was the Rare Hollywood Bipartisan — Until He Wasn’t"
     },
     "astrotobby:9edfa0f15fc714bdc50aa7e5:source-audit:v5": {
       "account": 3,
