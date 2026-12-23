@@ -108,6 +108,7 @@ jobs:
                       print(
                           f"Account {number} recent task: id={recent_id}; "
                           f"status={recent_status}; title={recent_title}; "
+                          f"created_at={recent.get('created_at')}; updated_at={recent.get('updated_at')}; "
                           f"background_jobs={bool(recent.get('has_running_background_jobs'))}"
                       )
                       if recent_id:
