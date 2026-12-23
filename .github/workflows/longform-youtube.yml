@@ -107,7 +107,8 @@ jobs:
       MANUS_STATE_FILE: ${{ github.workspace }}/whop-clipper/state/longform/manus_tasks.json
       MANUS_TASK_TIMEOUT_SECONDS: '420'
       MANUS_POLL_INTERVAL_SECONDS: '6'
-      MANUS_MIN_REMAINING_CREDITS: '25'
+      # Manus API reports the true spendable wallet; keep 5 credits unspent per account.
+      MANUS_MIN_REMAINING_CREDITS: '5'
       LONGFORM_MODEL: ${{ vars.LONGFORM_MODEL || 'claude-sonnet-5' }}
       GEMINI_API_KEY: ''
       ALLOW_GEMINI_API: 'false'
@@ -474,6 +475,91 @@ jobs:
           else
             echo "::notice::Manus pool is not fully configured ($configured/4 API keys); the pipeline will use its existing free text provider."
           fi
+
+      - name: Verify Manus API authentication, credits, and idle accounts
+        shell: bash
+        env:
+          MANUS_API_KEY_1: ${{ secrets.MANUS_API_KEY_1 }}
+          MANUS_API_KEY_2: ${{ secrets.MANUS_API_KEY_2 }}
+          MANUS_API_KEY_3: ${{ secrets.MANUS_API_KEY_3 }}
+          MANUS_API_KEY_4: ${{ secrets.MANUS_API_KEY_4 }}
+          MANUS_MIN_REMAINING_CREDITS: '5'
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os
+          import requests
+
+          reserve = int(os.environ.get("MANUS_MIN_REMAINING_CREDITS", "5"))
+          eligible = []
+          configured = 0
+          for number in range(1, 5):
+              key = str(os.environ.get(f"MANUS_API_KEY_{number}") or "").strip()
+              if not key:
+                  print(f"Manus account-{number}: API key missing")
+                  continue
+              configured += 1
+              headers = {
+                  "x-manus-api-key": key,
+                  "Accept": "application/json",
+                  "Content-Type": "application/json",
+              }
+              try:
+                  credits_response = requests.get(
+                      "https://api.manus.ai/v2/usage.availableCredits",
+                      headers=headers,
+                      timeout=(10, 25),
+                  )
+                  if not credits_response.ok:
+                      print(f"Manus account-{number}: credit endpoint HTTP {credits_response.status_code}")
+                      continue
+                  credits = credits_response.json()
+                  if credits.get("ok") is not True:
+                      print(f"Manus account-{number}: credit endpoint rejected authentication/request")
+                      continue
+                  total = int(credits.get("total_credits") or 0)
+
+                  tasks_response = requests.get(
+                      "https://api.manus.ai/v2/task.list",
+                      params={"order": "desc", "limit": 30},
+                      headers=headers,
+                      timeout=(10, 25),
+                  )
+                  if not tasks_response.ok:
+                      print(f"Manus account-{number}: task-list endpoint HTTP {tasks_response.status_code}")
+                      continue
+                  tasks_payload = tasks_response.json()
+                  if tasks_payload.get("ok") is False:
+                      print(f"Manus account-{number}: task-list endpoint rejected request")
+                      continue
+                  active = []
+                  for task in tasks_payload.get("data") or []:
+                      status = str(task.get("status") or "").casefold()
+                      background = bool(task.get("has_running_background_jobs"))
+                      if status in {"running", "queued", "pending"} or background:
+                          active.append(status or "background")
+                  idle = not active
+                  can_run = total > reserve and idle
+                  print(
+                      f"Manus account-{number}: {total} spendable credits; "
+                      f"{'idle' if idle else 'busy'}; "
+                      f"{'eligible' if can_run else 'not eligible'} "
+                      f"(reserve={reserve})"
+                  )
+                  if can_run:
+                      eligible.append(number)
+              except (requests.RequestException, ValueError, TypeError) as exc:
+                  print(f"Manus account-{number}: API preflight failed ({type(exc).__name__})")
+
+          print(f"Manus API keys configured: {configured}/4; eligible idle accounts: {len(eligible)}")
+          if configured != 4:
+              raise SystemExit("Manus setup requires all four API keys to be configured.")
+          if not eligible:
+              raise SystemExit(
+                  f"No idle Manus account has more than the {reserve}-credit reserve; "
+                  "refusing to fall back to an exhausted writer."
+              )
+          PY
 
       - name: Run end-to-end long-form pipeline
         if: steps.slot.outputs.repair_job_ids == ''
