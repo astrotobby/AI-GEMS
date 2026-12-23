@@ -2,6 +2,9 @@ name: Manus account health check
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/manus-account-health.yml"
 
 permissions:
   contents: read
@@ -65,14 +68,15 @@ jobs:
                       f"account-{number}: total={credits.get('total_credits')} "
                       f"refresh={credits.get('refresh_credits')} "
                       f"refresh_cap={credits.get('max_refresh_credits')} "
-                      f"active_tasks={len(active)}"
+                      f"active_tasks={len(active)} recent_tasks={min(len(rows), 20)}"
                   )
-                  for task in active:
+                  # Include recent terminal tasks as well as active work. This is
+                  # read-only and avoids mistaking "no active task" for "no work".
+                  for task in rows[:20]:
                       title = str(task.get("title") or task.get("name") or "Untitled")[:120]
-                      task_id = str(task.get("id") or task.get("task_id") or "unknown")
                       status = str(task.get("status") or "unknown")
                       print(
-                          f"  active id={task_id} status={status} "
+                          f"  task status={status} "
                           f"background={bool(task.get('has_running_background_jobs'))} "
                           f"title={title}"
                       )
