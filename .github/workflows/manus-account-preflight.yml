@@ -138,7 +138,7 @@ jobs:
                                           "Structured result event: "
                                           f"success={result.get('success')}; "
                                           f"error={str(result.get('error') or '')[:240]}; "
-                                          f"value_type={type(result.get('value')).__name__}"
+                                          f"value_type={type(result.get('value')).__name__}; value_keys={list((result.get('value') or {}).keys()) if isinstance(result.get('value'), dict) else []}"
                                       )
                               assistant_texts = []
                               for row in message_rows:
@@ -150,7 +150,7 @@ jobs:
                               if assistant_texts:
                                   final_text = assistant_texts[-1]
                                   print("Final assistant response length=" + str(len(final_text)))
-                                  print("Final assistant response preview=" + final_text[:1600].replace("\\n", " "))
+                                  print("Final assistant response preview=" + final_text[:9000].replace("\\n", " "))
                       except (requests.RequestException, ValueError, TypeError) as exc:
                           print(f"Inspected task details unavailable ({type(exc).__name__})")
 
