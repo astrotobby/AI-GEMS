@@ -1,0 +1,114 @@
+name: Manus API account preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      account:
+        description: "Manus account to check"
+        type: choice
+        required: true
+        default: "1"
+        options: ["1", "2", "3", "4", "all"]
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install HTTP client
+        run: python -m pip install --disable-pip-version-check requests
+
+      - name: Check selected Manus account without creating tasks
+        env:
+          MANUS_CHECK_ACCOUNT: ${{ inputs.account }}
+          MANUS_API_KEY_1: ${{ secrets.MANUS_API_KEY_1 }}
+          MANUS_API_KEY_2: ${{ secrets.MANUS_API_KEY_2 }}
+          MANUS_API_KEY_3: ${{ secrets.MANUS_API_KEY_3 }}
+          MANUS_API_KEY_4: ${{ secrets.MANUS_API_KEY_4 }}
+        run: |
+          python - <<'PY'
+          import os
+          import requests
+
+          selected = os.environ.get("MANUS_CHECK_ACCOUNT", "1").strip()
+          numbers = range(1, 5) if selected == "all" else [int(selected)]
+          reserve = 5
+          failures = 0
+
+          for number in numbers:
+              key = str(os.environ.get(f"MANUS_API_KEY_{number}") or "").strip()
+              if not key:
+                  print(f"Account {number}: API key missing")
+                  failures += 1
+                  continue
+
+              headers = {
+                  "x-manus-api-key": key,
+                  "Accept": "application/json",
+                  "Content-Type": "application/json",
+              }
+              try:
+                  credits_response = requests.get(
+                      "https://api.manus.ai/v2/usage.availableCredits",
+                      headers=headers,
+                      timeout=(10, 25),
+                  )
+                  if not credits_response.ok:
+                      print(f"Account {number}: credit endpoint HTTP {credits_response.status_code}")
+                      failures += 1
+                      continue
+
+                  credits = credits_response.json()
+                  if credits.get("ok") is not True:
+                      print(f"Account {number}: credit endpoint rejected authentication/request")
+                      failures += 1
+                      continue
+
+                  tasks_response = requests.get(
+                      "https://api.manus.ai/v2/task.list",
+                      params={"order": "desc", "limit": 30},
+                      headers=headers,
+                      timeout=(10, 25),
+                  )
+                  if not tasks_response.ok:
+                      print(f"Account {number}: task-list endpoint HTTP {tasks_response.status_code}")
+                      failures += 1
+                      continue
+
+                  tasks_payload = tasks_response.json()
+                  if tasks_payload.get("ok") is False:
+                      print(f"Account {number}: task-list endpoint rejected request")
+                      failures += 1
+                      continue
+
+                  active = [
+                      task for task in (tasks_payload.get("data") or [])
+                      if str(task.get("status") or "").casefold() in {"running", "queued", "pending"}
+                      or bool(task.get("has_running_background_jobs"))
+                  ]
+                  total = int(credits.get("total_credits") or 0)
+                  refresh = int(credits.get("refresh_credits") or 0)
+                  idle = not active
+                  eligible = total > reserve and idle
+                  print(
+                      f"Account {number}: AUTHENTICATED; credits={total}; "
+                      f"refresh={refresh}; active_tasks={len(active)}; "
+                      f"state={'IDLE' if idle else 'BUSY'}; "
+                      f"generation_eligible={'yes' if eligible else 'no'} "
+                      f"(reserve={reserve})"
+                  )
+              except (requests.RequestException, ValueError, TypeError) as exc:
+                  print(f"Account {number}: API preflight failed ({type(exc).__name__})")
+                  failures += 1
+
+          if failures:
+              raise SystemExit(1)
+          PY
