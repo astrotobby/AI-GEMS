@@ -126,7 +126,7 @@ def main() -> int:
                 if item["url"] in seen:
                     continue
                 seen.add(item["url"])
-                path = Path(tmp) / f"candidate-{len(seen)}{Path(item["title"]).suffix.lower()}"
+                path = Path(tmp) / f"candidate-{len(seen)}{Path(item['title']).suffix.lower()}"
                 try:
                     with session.get(item["url"], stream=True, timeout=(5, 45)) as download:
                         download.raise_for_status()
@@ -144,11 +144,11 @@ def main() -> int:
                     score = motion_score(ffmpeg, path, duration)
                     if score < MIN_MOTION_SCORE:
                         raise RuntimeError(f"insufficient visible motion ({score:.2f} < {MIN_MOTION_SCORE:.2f})")
-                    print(f"Commons fallback ready: {item["title"]}; {item["license"]}; {duration:.1f}s; motion={score:.2f}.")
-                    print(f"Source: {item["source"]}")
+                    print(f"Commons fallback ready: {item['title']}; {item['license']}; {duration:.1f}s; motion={score:.2f}.")
+                    print(f"Source: {item['source']}")
                     return 0
                 except Exception as exc:
-                    errors.append(f"{item["title"]}: {type(exc).__name__}: {str(exc)[:140]}")
+                    errors.append(f"{item['title']}: {type(exc).__name__}: {str(exc)[:140]}")
                     path.unlink(missing_ok=True)
     print("No Commons video passed licence, download, decode and motion checks.")
     for error in errors[-8:]:
