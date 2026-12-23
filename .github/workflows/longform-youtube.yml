@@ -367,7 +367,6 @@ jobs:
           DRY_RUN: ${{ steps.slot.outputs.dry_run }}
           PUBLISH_NOW: ${{ steps.slot.outputs.publish_now }}
           QUALITY_CHECK_ONLY: ${{ steps.slot.outputs.quality_check_only }}
-          GEMINI_API_KEY: ${{ vars.ALLOW_GEMINI_API == 'true' && secrets.GEMINI_API_KEY || '' }}
           LONGFORM_LIVE_ENABLED: ${{ vars.LONGFORM_LIVE_ENABLED }}
         run: |
           set -euo pipefail
@@ -648,6 +647,7 @@ jobs:
           DRY_RUN: ${{ steps.slot.outputs.dry_run }}
           PUBLISH_NOW: ${{ steps.slot.outputs.publish_now }}
           QUALITY_CHECK_ONLY: ${{ steps.slot.outputs.quality_check_only }}
+          GEMINI_API_KEY: ${{ vars.ALLOW_GEMINI_API == 'true' && secrets.GEMINI_API_KEY || '' }}
 
         shell: bash
         run: |
