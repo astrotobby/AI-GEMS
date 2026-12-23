@@ -1,0 +1,20 @@
+name: Immediate Astro Tobby long-form production
+
+on:
+  push:
+    paths:
+      - ".github/workflows/trigger-live-astrotobby.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    uses: ./.github/workflows/longform-youtube.yml
+    with:
+      channel: astrotobby
+      slot: "10:00"
+      dry_run: false
+      publish_now: true
+      quality_check_only: false
+    secrets: inherit
