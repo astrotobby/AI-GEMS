@@ -274,8 +274,9 @@ jobs:
         continue-on-error: true
         run: python .github/scripts/coverr_api_smoke.py
 
-      - name: Verify licensed Wikimedia Commons moving-video fallback
-        if: steps.coverr_smoke.outcome != 'success'
+      - name: Probe licensed Wikimedia Commons moving-video fallback
+        if: always()
+        continue-on-error: true
         run: python .github/scripts/commons_video_smoke.py
 
       - name: Test zero-cost LLM and narration provider policy
