@@ -559,7 +559,11 @@ jobs:
               rm -f "$log_file"
               exit 0
             fi
-            echo "Free model probe did not complete (exit $code); trying next free candidate."
+            detail="$(tail -n 2 "$log_file" 2>/dev/null | tr '\r\n' ' ' | sed -E 's/(Bearer[[:space:]]+)[^[:space:]]+/\1[REDACTED]/Ig; s/(sk-|opk_)[A-Za-z0-9_-]{12,}/[REDACTED]/g' | cut -c1-300)"
+            if [ -z "$detail" ]; then
+              detail="$(printf '%s' "$output" | tr '\r\n' ' ' | cut -c1-300)"
+            fi
+            echo "Free model probe did not complete (exit $code). Provider detail: $detail"
             rm -f "$log_file"
           done
           echo "No configured free OpenCode model responded; stopping before research to avoid a predictably failed render." >&2
