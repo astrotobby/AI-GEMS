@@ -34,7 +34,10 @@ def _search_account(label: str, api_key: str):
             timeout=(5, 20),
         )
         if response.status_code != 200:
-            raise RuntimeError(f"Coverr {label} API search failed (HTTP {response.status_code}).")
+            detail = str(getattr(response, "text", "") or "").replace(api_key, "[REDACTED]").strip()
+            raise RuntimeError(
+                f"Coverr {label} API search failed (HTTP {response.status_code}): {detail[:220]}"
+            )
         try:
             hits = response.json().get("hits") or []
         except (TypeError, ValueError) as exc:
@@ -51,13 +54,11 @@ def _search_account(label: str, api_key: str):
             if video_url:
                 eligible.append((item, video_url))
         print(f"Coverr {label}: query {query!r} returned {len(eligible)} eligible free MP4 candidate(s).")
-        if eligible and best is None:
-            best = (query, eligible[0])
-
-    if best:
-        query, result = best
-        print(f"Coverr {label}: verified a searchable B-roll term ({query!r}).")
-        return result
+        if eligible:
+            # One real MP4 is enough for this health check. Production performs
+            # its own topic-specific searches; do not spend the demo quota here.
+            print(f"Coverr {label}: verified a searchable B-roll term ({query!r}).")
+            return eligible[0]
 
     # Preserve the authentication/download smoke check even if searched terms
     # have no match; production still fails closed on visual relevance.
@@ -74,7 +75,10 @@ def _search_account(label: str, api_key: str):
         timeout=(5, 20),
     )
     if response.status_code != 200:
-        raise RuntimeError(f"Coverr {label} API listing failed (HTTP {response.status_code}).")
+        detail = str(getattr(response, "text", "") or "").replace(api_key, "[REDACTED]").strip()
+        raise RuntimeError(
+            f"Coverr {label} API listing failed (HTTP {response.status_code}): {detail[:220]}"
+        )
     try:
         hits = response.json().get("hits") or []
     except (TypeError, ValueError) as exc:
