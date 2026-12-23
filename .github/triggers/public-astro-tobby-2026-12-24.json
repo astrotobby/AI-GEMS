@@ -1,0 +1,10 @@
+{
+  "purpose": "One-use public long-form production trigger",
+  "channel": "astrotobby",
+  "target_date": "2026-12-24",
+  "slot": "10:00",
+  "dry_run": false,
+  "publish_now": true,
+  "quality_check_only": false,
+  "request_id": "astro-tobby-public-run-848"
+}
