@@ -110,10 +110,11 @@ jobs:
       # Manus API reports the true spendable wallet; keep 5 credits unspent per account.
       MANUS_MIN_REMAINING_CREDITS: '5'
       LONGFORM_MODEL: ${{ vars.LONGFORM_MODEL || 'claude-sonnet-5' }}
-      GEMINI_API_KEY: ''
-      ALLOW_GEMINI_API: 'false'
-      GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
-      GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.7-flash' }}
+      # The key remains unused unless ALLOW_GEMINI_API=true; confirm the AI Studio project is unbilled first.
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ALLOW_GEMINI_API: ${{ vars.ALLOW_GEMINI_API || 'false' }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+      GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS || 'gemini-3.1-flash-lite,gemini-3.8-flash,gemini-3.7-flash' }}
       NVIDIA_API_KEY: ''
       ALLOW_PAID_NVIDIA_TTS: 'false'
       ALLOW_PAID_ELEVENLABS_TTS: 'false'
@@ -122,7 +123,7 @@ jobs:
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
       OPENCODE_REQUEST_TIMEOUT: '240'
       OPENCODE_MAX_FREE_MODEL_ATTEMPTS: '5'
-      OPENCODE_FALLBACK_MODELS: 'opencode/hy4-flash-free,opencode/deepseek-v4.1-flash-free,opencode/subq-savant-1.4-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/iceman-free,opencode/flint-v1.1-free'
+      OPENCODE_FALLBACK_MODELS: 'opencode/deepseek-v4.1-flash-free,opencode/hy4-flash-free,opencode/big-pickle,opencode/mimo-v2.6-flash-free,opencode/tidepool-alpha-free,opencode/muse-ember-1.1-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/subq-savant-1.4-free,opencode/iceman-free,opencode/flint-v1.1-free'
       ANTHROPIC_API_KEY: ''
       ALLOW_PAID_ANTHROPIC_FALLBACK: 'false'
       ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK: 'false'
@@ -529,8 +530,65 @@ jobs:
               raise SystemExit(0)
           PY
 
+      - name: Probe explicitly enabled Gemini Free Tier route
+        id: gemini_preflight
+        if: steps.manus_preflight.outputs.ready != 'true' && env.ALLOW_GEMINI_API == 'true'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${GEMINI_API_KEY:-}" ]; then
+            echo "ALLOW_GEMINI_API is true but GEMINI_API_KEY is missing." >&2
+            exit 1
+          fi
+          python - <<'PY'
+          import os
+          import requests
+
+          key = os.environ["GEMINI_API_KEY"]
+          model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+          response = requests.post(
+              "https://generativelanguage.googleapis.com/v1beta/interactions",
+              headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+              json={
+                  "model": model,
+                  "input": "Return exactly READY.",
+                  "system_instruction": "You are a short provider connectivity check. Return exactly READY.",
+                  "store": False,
+                  "generation_config": {"max_output_tokens": 8, "thinking_level": "low"},
+              },
+              timeout=(10, 30),
+          )
+          if not response.ok:
+              try:
+                  payload = response.json()
+                  detail = str((payload.get("error") or {}).get("message") or payload)[:280]
+              except ValueError:
+                  detail = response.text[:280]
+              detail = detail.replace(key, "[REDACTED]")
+              raise SystemExit(f"Gemini Free Tier preflight failed: HTTP {response.status_code}: {detail}")
+          payload = response.json()
+          output_parts = []
+          for step in payload.get("steps", []):
+              if step.get("type") == "model_output":
+                  output_parts.extend(
+                      part.get("text", "")
+                      for part in step.get("content", [])
+                      if part.get("type") == "text"
+                  )
+          if not output_parts:
+              output_parts.extend(
+                  part.get("text", "")
+                  for part in payload.get("outputs", [])
+                  if part.get("type") == "text"
+              )
+          if not "".join(output_parts).strip():
+              raise SystemExit("Gemini Free Tier preflight returned no text output.")
+          print(f"Gemini text inference smoke test passed on {model}.")
+          PY
+
       - name: Probe and select a responding free OpenCode model
-        if: steps.manus_preflight.outputs.ready != 'true'
+        if: steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success'
         shell: bash
         env:
           OPENCODE_FALLBACK_MODELS: 'opencode/hy4-flash-free,opencode/deepseek-v4.1-flash-free,opencode/subq-savant-1.4-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/iceman-free,opencode/flint-v1.1-free'
@@ -544,8 +602,8 @@ jobs:
           for model in "${configured[@]}"; do
             model="$(printf '%s' "$model" | xargs)"
             case "$model" in
-              *-free) ;;
-              *) echo "Skipping non-free model identifier: $model"; continue ;;
+              opencode/big-pickle|opencode/*-free) ;;
+              *) echo "Skipping non-free or unverified model identifier: $model"; continue ;;
             esac
             echo "Probing free model $model with a short smoke request."
             log_file="$(mktemp)"
