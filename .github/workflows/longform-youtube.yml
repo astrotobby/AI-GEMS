@@ -180,7 +180,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: whop-clipper/state/longform/manus_tasks.json
-          key: manus-tasks-${{ github.ref_name }}-${{ github.run_id }}
+          key: manus-tasks-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             manus-tasks-${{ github.ref_name }}-
 
@@ -609,7 +609,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: whop-clipper/state/longform/manus_tasks.json
-          key: manus-tasks-${{ github.ref_name }}-${{ github.run_id }}
+          key: manus-tasks-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Preserve rendered video and job result
         if: always()
