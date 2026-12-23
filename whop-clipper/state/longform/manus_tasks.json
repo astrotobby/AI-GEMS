@@ -15,11 +15,11 @@
       "total_credits": 5
     },
     "account-3": {
-      "checked_at": 1798021144,
+      "checked_at": 1798023349,
       "max_refresh_credits": 0,
       "next_refresh_time": 0,
-      "refresh_credits": 187,
-      "total_credits": 187
+      "refresh_credits": 177,
+      "total_credits": 177
     }
   },
   "schema": 1,
@@ -325,6 +325,100 @@
       "submitted_at": 1798018321,
       "task_id": "EzQMoXSaCB9jcCNrNyvDe8",
       "title": "Longform story outline | Lily Collins hints Emily in Paris could return after final series"
+    },
+    "astrotobby:12b7943b6211828d782d3bd0:source-audit:v6": {
+      "account": 3,
+      "balance_after": 182,
+      "balance_before": 187,
+      "completed_at": 1798023114,
+      "created_at": 1798023067,
+      "credit_usage": 5,
+      "profile": "lite",
+      "refresh_after": 182,
+      "refresh_before": 187,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "1981: The Blue Nile was formed in Glasgow by Robert Bell, Paul Buchanan, and Paul Joseph “PJ” Moore, according to The Herald; The Sun also reports the 1981 formation year. [S4; S9]",
+          "2016: Irish music journalist Ken Sweeney made a radio documentary about The Blue Nile, according to the BBC. [S7]",
+          "In the days before the reports: Bell died. The supplied reports do not establish an exact date; Ken Sweeney’s reported wording says he died “in recent days.” [S9; S10]",
+          "After Bell’s death became known: The BBC says Sweeney broke the news on X; reports describe tributes from fans and fellow musicians. [S7]",
+          "22–23 December 2026: The supplied outlets published reports about Bell’s death. These are publication dates, not a confirmed date of death. [S1–S10]"
+        ],
+        "conflicts_or_unknowns": [
+          "No exact date or location of death is supplied. “In recent days” is the closest reported timing; publication dates should not be mistaken for the event date. [S9; S10]",
+          "The cause of death is unknown in the supplied material. Daily Star explicitly says it had not been made public. [S10]",
+          "ScottishNews.com says Bell died “peacefully,” citing music industry sources; that wording is not independently corroborated in the other supplied excerpts and should be attributed. [S5]",
+          "The excerpts do not include a statement from Bell’s family, estate, The Blue Nile, Buchanan, Moore, or an official representative. The BBC reports Sweeney’s announcement, but the supplied material does not establish a separate official confirmation. [S5; S7; S9; S10]",
+          "Reports use both “founder” and “founding member.” “Founding member” is the more consistently supported description. [S4; S6; S7; S10]",
+          "Reports name songs associated with The Blue Nile, but do not establish Bell’s individual writing, performance, or production contribution to each named song. [S6; S9; S10]",
+          "The Sun excerpt cuts off during a tribute attributed to Ron Todd, so its full wording cannot be established. [S9]",
+          "The BBC Entertainment & Arts and BBC entries have the same timestamp and substantially identical text; treat them as one underlying report, not independent corroboration. [S7; S8]",
+          "The Daily Mail excerpt consists largely of unrelated headlines and does not provide usable substantive reporting on Bell’s death or the tributes. [S1]"
+        ],
+        "core_story_facts": [
+          "Robert Bell, a founding member and bassist of The Blue Nile, has died. The BBC, The Herald, and ScottishNews.com identify him as a founding member; the BBC also calls him a bassist. [S4; S5; S7]",
+          "Bell was 74, according to the London Evening Standard and The Sun. [S6; S9]",
+          "The reports place Bell’s death in the days before publication but do not give an exact date. Sweeney’s reported wording refers to his passing “in recent days.” [S9; S10]",
+          "Irish music journalist Ken Sweeney broke the news on X, according to the BBC. The supplied excerpts do not provide the full post. [S7]",
+          "The Blue Nile formed in Glasgow in 1981. The Herald names Bell, Paul Buchanan, and Paul Joseph “PJ” Moore as the founding trio; The Sun independently reports the formation year. [S4; S9]",
+          "Bell’s reported role in the group included bass and co-writing. Noise11 describes him as founding bassist and co-writer; ScottishNews.com describes him as a bassist and producer. [S2; S5]",
+          "Tributes followed: the BBC reports that fans and fellow musicians described Bell as “an amazing talent”; the London Evening Standard also reports tributes from the music world. [S6; S7]",
+          "The London Evening Standard and The Sun name “The Downtown Lights” and “Saturday Night” among songs associated with The Blue Nile. The reports do not specify Bell’s individual contribution to those tracks. [S6; S9]"
+        ],
+        "critical_context": [
+          "The strongest supplied evidence for the death and its aftermath comes from substantive excerpts in the BBC, The Herald, ScottishNews.com, the London Evening Standard, The Sun, and Daily Star. The BBC’s two listed versions are duplicates, not separate publishers. [S4–S10]",
+          "ScottishNews.com attributes its report of a peaceful death to music industry sources, but the excerpt does not identify them. Avoid presenting that description as independently confirmed. [S5]",
+          "The BBC identifies Sweeney as the person who broke the news on X. That is not the same as evidence of a family or band statement. [S7]",
+          "The London Evening Standard and The Sun report Bell’s age as 74; no contrary age appears in the supplied excerpts. [S6; S9]",
+          "Noise11 says the band made four albums in 23 years. This is background about the group’s release history, not a consequence of Bell’s death. [S2]",
+          "The Herald says the founding trio were University of Glasgow graduates and had cycled through earlier bands and names before forming The Blue Nile. This is formation context, not a reported development following Bell’s death. [S4]",
+          "ScottishNews.com characterizes the band as having an international following and influencing generations of musicians; the excerpt supplies no quantified measure of that influence. [S5]",
+          "Noise11 says the album Hats was later referenced by Taylor Swift and championed by Matty Healy. This is contextual coverage, not a tribute or response to Bell’s death. [S2]"
+        ],
+        "supported_facts": [
+          "The Blue Nile is described as a Glasgow or Scottish band. [S4; S5; S7]",
+          "The Herald says Bell, Buchanan, and Moore were University of Glasgow graduates and that they had been involved in earlier bands and names before forming The Blue Nile. [S4]",
+          "Noise11 describes The Blue Nile as making four albums over 23 years. [S2]",
+          "ScottishNews.com describes Bell as a bassist and producer; Noise11 describes him as a bassist and co-writer. The supplied excerpts do not detail specific credits. [S2; S5]",
+          "The BBC says Ken Sweeney made a radio documentary about The Blue Nile in 2016. [S7]",
+          "ScottishNews.com says the band developed a devoted international following and influenced generations of musicians; this is the outlet’s characterization. [S5]",
+          "Noise11 says Hats was later referenced by Taylor Swift and championed by Matty Healy. [S2]",
+          "The Sun excerpt indicates that Ron Todd, identified as Universal Music Group International’s senior director, offered a tribute, but the excerpt truncates the quotation. [S9]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798023069,
+      "task_id": "i3y4Y4Y3bRQS9oZspsXB3f",
+      "title": "Longform source audit | Tributes paid after death of Robert Bell, founding member of The Blue Nile"
+    },
+    "astrotobby:12b7943b6211828d782d3bd0:story-outline:v6": {
+      "account": 3,
+      "balance_before": 182,
+      "created_at": 1798023114,
+      "last_checked_at": 1798023128,
+      "last_error": "account-3: Manus structured output failed: The message contains a reference to a saved attachment, but no article text is visible here. I have not accessed the attachment, so I cannot build the requested evidence-led out",
+      "profile": "lite",
+      "refresh_before": 182,
+      "rejection_history": [],
+      "status": "submitted",
+      "submitted_at": 1798023116,
+      "task_id": "bgvK2cw7EL3v86gYeomazQ",
+      "title": "Longform story outline | Tributes paid after death of Robert Bell, founding member of The Blue Nile"
+    },
+    "astrotobby:12b7943b6211828d782d3bd0:story-outline:v6:inline-evidence-retry": {
+      "account": 3,
+      "balance_before": 182,
+      "created_at": 1798023129,
+      "last_checked_at": 1798023155,
+      "last_error": "account-3: Manus structured output failed: The visible message contains the lead-story description but not the source reports themselves; it points to pasted material that is not present as readable text here. This outli",
+      "profile": "lite",
+      "refresh_before": 182,
+      "rejection_history": [],
+      "status": "submitted",
+      "submitted_at": 1798023129,
+      "task_id": "8qY2yhYrKsEpBT95KUhBD3",
+      "title": "Longform story outline | Tributes paid after death of Robert Bell, founding member of The Blue Nile (inline-text retry)"
     },
     "astrotobby:186d877300504993de6dcb52:engagement-expansion:1:1": {
       "account": 2,
@@ -1100,6 +1194,93 @@
       "submitted_at": 1798017379,
       "task_id": "HHdDjpshrkYHrmxLUyL789",
       "title": "Longform story outline | Clint Eastwood Was the Rare Hollywood Bipartisan — Until He Wasn’t (inline-text retry)"
+    },
+    "astrotobby:31228e73c3b85b65f8df0a69:source-audit:v6": {
+      "account": 3,
+      "balance_after": 177,
+      "balance_before": 181,
+      "completed_at": 1798023349,
+      "created_at": 1798023310,
+      "credit_usage": 4,
+      "profile": "lite",
+      "refresh_after": 177,
+      "refresh_before": 181,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "1981: The Herald and The Sun report that The Blue Nile formed in Glasgow, with Bell, Paul Buchanan, and Paul Joseph “PJ” Moore as its founders. [S4; S10]",
+          "2016: Ken Sweeney made a radio documentary about The Blue Nile, according to the BBC and Noise11. [S2; S8]",
+          "In the days before the reports appeared on 22–23 December 2026: Sweeney announced Bell’s death on X; the announcement is described as saying Bell had died “in recent days.” No exact death date is given. [S8; S10]",
+          "22 December 2026: The Herald, ScottishNews.com, The Sun, and The Mirror published reports about Bell’s death. [S4; S5; S6; S10]",
+          "23 December 2026: The BBC, Noise11, and the London Evening Standard published reports about Bell’s death and the tributes. [S2; S7; S8]"
+        ],
+        "conflicts_or_unknowns": [
+          "The exact date of death is not provided. Sweeney’s announcement is quoted as saying “in recent days”; ScottishNews.com says “in the last few days.” These descriptions do not establish a specific date. [S5; S8; S10]",
+          "The cause of death is unknown in this bundle. The Mirror explicitly says it had not been reported, and no supplied excerpt gives a cause. [S6]",
+          "ScottishNews.com says Bell “passed away peacefully,” attributing this to music-industry sources. The other supplied excerpts do not corroborate that description. [S5]",
+          "The BBC attributes the announcement to Ken Sweeney on X; ScottishNews.com attributes confirmation to music-industry sources. The supplied excerpts contain no direct statement from Bell’s family, Buchanan, Moore, or an official band representative. [S5; S8]",
+          "The reports do not establish Bell’s place of death, whether he had been ill, or whether the surviving band members issued personal statements. [S4; S5; S6; S8]",
+          "S8 and S9 are the same BBC report, with the same timestamp, headline, URL path, and substantially identical excerpt; they are not independent corroboration. [S8; S9]",
+          "The Daily Mail and Clash excerpts provide no substantive article text about the death, so their headlines alone are not used as evidence. [S1; S3]"
+        ],
+        "core_story_facts": [
+          "Robert Bell, a founding member and bassist of The Blue Nile, has died; this is reported in substantive excerpts by the BBC, The Herald, ScottishNews.com, The Mirror, the London Evening Standard, The Sun, and Noise11. [S2; S4; S5; S6; S7; S8; S10]",
+          "The London Evening Standard and The Sun report that Bell was 74. [S7; S10]",
+          "The Herald and The Sun say The Blue Nile formed in Glasgow in 1981; The Herald names Bell, Paul Buchanan, and Paul Joseph “PJ” Moore as the founding trio. [S4; S10]",
+          "The BBC reports that Ken Sweeney broke news of Bell’s death on X; Noise11 also identifies Sweeney as the person who shared the news. [S2; S8]",
+          "The timing attributed to Sweeney’s announcement is “in recent days,” not a specific date. The Sun quotes that wording, and the BBC also attributes the announcement to Sweeney. [S8; S10]",
+          "The BBC reports that fans and fellow musicians described Bell as “an amazing talent,” establishing that tributes followed his death. [S8]",
+          "ScottishNews.com reports that Bell died in the last few days and describes the death as peaceful, attributing that account to music-industry sources; the peaceful characterization is not corroborated by the other supplied excerpts. [S5]",
+          "The Mirror says Bell’s cause of death had not been reported. [S6]",
+          "The reports identify “The Downtown Lights,” “Tinseltown in the Rain,” and “Saturday Night” among songs associated with The Blue Nile. [S6; S7; S10]"
+        ],
+        "critical_context": [
+          "The bundle supports the death report and the existence of tributes, but gives no exact death date or cause. Avoid turning “in recent days” into a calendar date or suggesting a cause. [S5; S6; S8; S10]",
+          "Treat “passed away peacefully” as a ScottishNews.com account attributed to music-industry sources, not as a statement independently confirmed across the reports. [S5]",
+          "The announcement and broad descriptions of tributes are documented, but the excerpts do not identify all people who paid tribute. [S8; S10]",
+          "The BBC appears twice in the source bundle as S8 and S9; count it as one publisher’s report, not two independent sources. [S8; S9]",
+          "Noise11’s discussion of the band’s albums and later recognition for Hats is background, not evidence about the circumstances of Bell’s death or a response to it. [S2]"
+        ],
+        "supported_facts": [
+          "The BBC and The Herald describe Bell and the other founding members as connected to the University of Glasgow; The Herald says the trio were graduates, and the BBC calls them friends. [S4; S8]",
+          "Noise11 describes Bell as a bassist and co-writer and says the band made four albums over 23 years. [S2]",
+          "ScottishNews.com describes The Blue Nile as having a devoted international following and says Bell was a bassist and producer. [S5]",
+          "The BBC says Sweeney made a radio documentary about the band in 2016; Noise11 identifies him as its producer. [S2; S8]",
+          "Noise11 says Taylor Swift later referenced the album Hats and Matty Healy championed it. This is contextual material, not a development in the death story. [S2]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798023311,
+      "task_id": "QGqUNSuak2CvDZ3WFYjpMB",
+      "title": "Longform source audit | Tributes paid after death of Robert Bell, founding member of The Blue Nile"
+    },
+    "astrotobby:31228e73c3b85b65f8df0a69:story-outline:v6": {
+      "account": 3,
+      "balance_before": 177,
+      "created_at": 1798023350,
+      "last_checked_at": 1798023364,
+      "last_error": "account-3: Manus structured output failed: The source text is not visible in the message received; only the lead story and a notice referring to an attachment are present. I did not access the attachment or use external ",
+      "profile": "lite",
+      "refresh_before": 177,
+      "rejection_history": [],
+      "status": "submitted",
+      "submitted_at": 1798023351,
+      "task_id": "nNXdzcYuaz9ELf8j8krkxU",
+      "title": "Longform story outline | Tributes paid after death of Robert Bell, founding member of The Blue Nile"
+    },
+    "astrotobby:31228e73c3b85b65f8df0a69:story-outline:v6:inline-evidence-retry": {
+      "account": 3,
+      "balance_before": 177,
+      "created_at": 1798023364,
+      "last_checked_at": 1798023384,
+      "last_error": "account-3: Manus structured output failed: The message contains the assignment brief and lead story, but not the source reports themselves; it refers to an attachment that I cannot access under the instruction to analyze",
+      "profile": "lite",
+      "refresh_before": 177,
+      "rejection_history": [],
+      "status": "submitted",
+      "submitted_at": 1798023365,
+      "task_id": "fffwhjANRkwZg6PyBdqFMb",
+      "title": "Longform story outline | Tributes paid after death of Robert Bell, founding member of The Blue Nile (inline-text retry)"
     },
     "astrotobby:3e0a3f3524a2da1b877499e0:source-audit:v4": {
       "account": 2,
