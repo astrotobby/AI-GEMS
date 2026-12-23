@@ -549,7 +549,9 @@ jobs:
             exit 1
           fi
           python - <<'PY'
+          import json
           import os
+          import sys
           import requests
 
           key = os.environ["GEMINI_API_KEY"]
@@ -569,31 +571,51 @@ jobs:
               },
               timeout=(10, 30),
           )
+          try:
+              payload = response.json()
+          except ValueError:
+              payload = {"raw_response": response.text[:280]}
           if not response.ok:
-              try:
-                  payload = response.json()
-                  detail = str((payload.get("error") or {}).get("message") or payload)[:280]
-              except ValueError:
-                  detail = response.text[:280]
-              detail = detail.replace(key, "[REDACTED]")
-              raise SystemExit(f"Gemini Free Tier preflight failed: HTTP {response.status_code}: {detail}")
-          payload = response.json()
-          output_parts = []
-          for step in payload.get("steps", []):
-              if step.get("type") == "model_output":
-                  output_parts.extend(
-                      part.get("text", "")
-                      for part in step.get("content", [])
-                      if part.get("type") == "text"
-                  )
-          if not output_parts:
-              output_parts.extend(
-                  part.get("text", "")
-                  for part in payload.get("outputs", [])
-                  if part.get("type") == "text"
+              if isinstance(payload, dict):
+                  error = payload.get("error")
+                  if isinstance(error, dict):
+                      detail = error.get("message") or error.get("status") or error
+                  else:
+                      detail = payload
+              else:
+                  detail = payload
+              detail = str(detail).replace(key, "[REDACTED]")
+              print(
+                  f"Gemini Free Tier preflight failed: HTTP {response.status_code}: {detail[:280]}",
+                  file=sys.stderr,
               )
+              raise SystemExit(1)
+
+          output_parts = []
+          steps = payload.get("steps", []) if isinstance(payload, dict) else (
+              payload if isinstance(payload, list) else []
+          )
+          for step in steps:
+              if not isinstance(step, dict) or step.get("type") != "model_output":
+                  continue
+              content = step.get("content")
+              if isinstance(content, list):
+                  output_parts.extend(
+                      str(part.get("text") or "")
+                      for part in content
+                      if isinstance(part, dict) and part.get("type") == "text"
+                  )
+          if not output_parts and isinstance(payload, dict):
+              outputs = payload.get("outputs")
+              if isinstance(outputs, list):
+                  output_parts.extend(
+                      str(part.get("text") or "")
+                      for part in outputs
+                      if isinstance(part, dict) and part.get("type") == "text"
+                  )
           if not "".join(output_parts).strip():
-              raise SystemExit("Gemini Free Tier preflight returned no text output.")
+              shape = list(payload.keys()) if isinstance(payload, dict) else type(payload).__name__
+              raise SystemExit(f"Gemini Free Tier preflight returned no text output; response shape={shape}.")
           print(f"Gemini text inference smoke test passed on {model}.")
           PY
 
