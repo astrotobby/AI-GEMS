@@ -107,8 +107,8 @@ jobs:
       MANUS_STATE_FILE: ${{ github.workspace }}/whop-clipper/state/longform/manus_tasks.json
       MANUS_TASK_TIMEOUT_SECONDS: '420'
       MANUS_POLL_INTERVAL_SECONDS: '6'
-      # Manus API reports the true spendable wallet; keep 5 credits unspent per account.
-      MANUS_MIN_REMAINING_CREDITS: '5'
+      # Keep one credit unspent per Manus account; share the remaining existing credits across the four editorial roles.
+      MANUS_MIN_REMAINING_CREDITS: '1'
       LONGFORM_MODEL: ${{ vars.LONGFORM_MODEL || 'claude-sonnet-5' }}
       # The key remains unused unless ALLOW_GEMINI_API=true; confirm the AI Studio project is unbilled first.
       ALLOW_GEMINI_API: ${{ vars.ALLOW_GEMINI_API || 'false' }}
@@ -447,7 +447,7 @@ jobs:
           MANUS_API_KEY_2: ${{ secrets.MANUS_API_KEY_2 }}
           MANUS_API_KEY_3: ${{ secrets.MANUS_API_KEY_3 }}
           MANUS_API_KEY_4: ${{ secrets.MANUS_API_KEY_4 }}
-          MANUS_MIN_REMAINING_CREDITS: '5'
+          MANUS_MIN_REMAINING_CREDITS: '1'
         run: |
           set -euo pipefail
           python - <<'PY'
