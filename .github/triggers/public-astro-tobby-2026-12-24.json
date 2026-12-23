@@ -6,6 +6,7 @@
   "dry_run": false,
   "publish_now": true,
   "quality_check_only": false,
-  "request_id": "astro-tobby-public-run-849",
-  "retry_of": "51385444628"
+  "request_id": "astro-tobby-public-run-850",
+  "retry_of": "51385967388",
+  "writer_prompt_revision": "compact-v9-under-8500-chars"
 }
