@@ -113,7 +113,7 @@ jobs:
       # The key remains unused unless ALLOW_GEMINI_API=true; confirm the AI Studio project is unbilled first.
       ALLOW_GEMINI_API: ${{ vars.ALLOW_GEMINI_API || 'false' }}
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
-      GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS || 'gemini-3.1-flash-lite,gemini-3.8-flash,gemini-3.7-flash' }}
+      GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS || 'gemini-3.1-flash-lite' }}
       NVIDIA_API_KEY: ''
       ALLOW_PAID_NVIDIA_TTS: 'false'
       ALLOW_PAID_ELEVENLABS_TTS: 'false'
@@ -549,6 +549,9 @@ jobs:
 
           key = os.environ["GEMINI_API_KEY"]
           model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+          allowed_models = {"gemini-3.5-flash-lite", "gemini-3.1-flash-lite"}
+          if model not in allowed_models:
+              raise SystemExit(f"Refusing non-Free-Tier Gemini model in preflight: {model}")
           response = requests.post(
               "https://generativelanguage.googleapis.com/v1beta/interactions",
               headers={"x-goog-api-key": key, "Content-Type": "application/json"},
