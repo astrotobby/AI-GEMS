@@ -2,6 +2,12 @@ name: Manus account health check
 
 on:
   workflow_dispatch:
+    inputs:
+      stop_stale_task_ids:
+        description: "Comma-separated IDs of this pipeline's orphaned long-form source-audit tasks to stop"
+        type: string
+        required: false
+        default: ""
   push:
     paths:
       - ".github/workflows/manus-account-health.yml"
@@ -25,6 +31,7 @@ jobs:
           MANUS_API_KEY_2: ${{ secrets.MANUS_API_KEY_2 }}
           MANUS_API_KEY_3: ${{ secrets.MANUS_API_KEY_3 }}
           MANUS_API_KEY_4: ${{ secrets.MANUS_API_KEY_4 }}
+          STOP_STALE_MANUS_TASK_IDS: ${{ inputs.stop_stale_task_ids || github.event.inputs.stop_stale_task_ids || '' }}
         run: |
           python -m pip install --disable-pip-version-check requests
           python - <<'PY'
@@ -73,6 +80,11 @@ jobs:
                   )
                   # Include recent terminal tasks as well as active work. This is
                   # read-only and avoids mistaking "no active task" for "no work".
+                  stop_ids = {
+                      value.strip()
+                      for value in os.environ.get("STOP_STALE_MANUS_TASK_IDS", "").split(",")
+                      if value.strip()
+                  }
                   for task in rows[:20]:
                       title = str(task.get("title") or task.get("name") or "Untitled")[:120]
                       status = str(task.get("status") or "unknown")
@@ -82,6 +94,34 @@ jobs:
                           f"background={bool(task.get('has_running_background_jobs'))} "
                           f"title={title}"
                       )
+                      if task_id in stop_ids:
+                          if not title.startswith("Longform source audit | "):
+                              print("  stop_task=skipped reason=title_not_pipeline_source_audit")
+                          else:
+                              detail_response = requests.get(
+                                  f"{BASE}/task.detail",
+                                  headers=headers,
+                                  params={"task_id": task_id},
+                                  timeout=(10, 25),
+                              )
+                              detail_response.raise_for_status()
+                              detail = detail_response.json().get("task") or {}
+                              detail_status = str(detail.get("status") or "").casefold()
+                              if detail_status == "running" and detail.get("has_running_background_jobs") is not True:
+                                  stop_response = requests.post(
+                                      f"{BASE}/task.stop",
+                                      headers=headers,
+                                      json={"task_id": task_id},
+                                      timeout=(10, 25),
+                                  )
+                                  stop_response.raise_for_status()
+                                  print(f"  stop_task=success id={task_id} title={title}")
+                              else:
+                                  print(
+                                      f"  stop_task=skipped id={task_id} "
+                                      f"reason=status_{detail_status or 'unknown'} "
+                                      f"background={bool(detail.get('has_running_background_jobs'))}"
+                                  )
                       if task_id and (
                           "longform source audit" in title.casefold()
                           or "longform source-audit recovery" in title.casefold()
