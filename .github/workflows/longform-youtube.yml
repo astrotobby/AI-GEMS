@@ -6,6 +6,10 @@ on:
     - cron: "55 1 * * *"  # DIJITOL NOMAD; next-day 12:00 EAT release
     - cron: "35 3 * * *"  # Astro Tobby; next-day 15:00 EAT release
     - cron: "15 5 * * *"  # DIJITOL NOMAD; next-day 18:00 EAT release
+  push:
+    branches: [main]
+    paths:
+      - ".github/triggers/public-astro-tobby-2026-12-24.json"
   workflow_call:
     inputs:
       channel:
@@ -342,6 +346,16 @@ jobs:
             TARGET_DATE="$(TZ=Africa/Nairobi date -d tomorrow +%F)"
             DRY_RUN="false"
             PUBLISH_NOW="false"
+            QUALITY_CHECK_ONLY="false"
+            REPAIR_JOB_IDS=""
+          elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            # One-use repository push trigger used only when the desktop workflow
+            # dispatcher is unavailable. The trigger file path is exact and unique.
+            CHANNEL="astrotobby"
+            SLOT="10:00"
+            TARGET_DATE="2026-12-24"
+            DRY_RUN="false"
+            PUBLISH_NOW="true"
             QUALITY_CHECK_ONLY="false"
             REPAIR_JOB_IDS=""
           else
