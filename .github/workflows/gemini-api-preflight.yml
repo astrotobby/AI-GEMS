@@ -1,0 +1,104 @@
+name: Gemini API preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Free-tier model to test"
+        type: choice
+        required: true
+        default: gemini-3.5-flash-lite
+        options:
+          - gemini-3.5-flash-lite
+          - gemini-3.1-flash-lite
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install HTTP client
+        run: python -m pip install --disable-pip-version-check requests
+
+      - name: Test Gemini text generation and report safe diagnostics
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.model }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          import requests
+
+          key = str(os.environ.get("GEMINI_API_KEY") or "").strip()
+          if not key:
+              raise SystemExit("GEMINI_API_KEY is not present in repository Actions secrets.")
+
+          model = os.environ["GEMINI_MODEL"]
+          allowed = {"gemini-3.5-flash-lite", "gemini-3.1-flash-lite"}
+          if model not in allowed:
+              raise SystemExit("Model is not on the approved free-tier allowlist.")
+
+          response = requests.post(
+              "https://generativelanguage.googleapis.com/v1beta/interactions",
+              headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+              json={
+                  "model": model,
+                  "input": "Return exactly READY.",
+                  "system_instruction": "Connectivity test. Return exactly READY.",
+                  "store": False,
+                  "generation_config": {"max_output_tokens": 8, "thinking_level": "low"},
+              },
+              timeout=(10, 30),
+          )
+          try:
+              payload = response.json()
+          except ValueError:
+              payload = {"raw_response": response.text[:300]}
+
+          if not response.ok:
+              if isinstance(payload, dict):
+                  error = payload.get("error", payload)
+                  detail = error.get("message") if isinstance(error, dict) else error
+              else:
+                  detail = payload
+              detail = str(detail).replace(key, "[REDACTED]")[:400]
+              print(f"Gemini API failure: HTTP {response.status_code}; {detail}", file=sys.stderr)
+              raise SystemExit(1)
+
+          steps = payload.get("steps", []) if isinstance(payload, dict) else (
+              payload if isinstance(payload, list) else []
+          )
+          output = []
+          for step in steps:
+              if not isinstance(step, dict) or step.get("type") != "model_output":
+                  continue
+              parts = step.get("content")
+              if isinstance(parts, list):
+                  output.extend(
+                      str(part.get("text") or "")
+                      for part in parts
+                      if isinstance(part, dict) and part.get("type") == "text"
+                  )
+          if not output and isinstance(payload, dict):
+              parts = payload.get("outputs")
+              if isinstance(parts, list):
+                  output.extend(
+                      str(part.get("text") or "")
+                      for part in parts
+                      if isinstance(part, dict) and part.get("type") == "text"
+                  )
+          if not "".join(output).strip():
+              shape = list(payload.keys()) if isinstance(payload, dict) else type(payload).__name__
+              raise SystemExit(f"Gemini responded HTTP {response.status_code} but no text was extracted; shape={shape}.")
+          print(f"PASS: {model} API auth and text generation succeeded.")
+          PY
