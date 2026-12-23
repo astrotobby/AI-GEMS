@@ -42,7 +42,7 @@ jobs:
           import os
           import requests
 
-          selected = os.environ.get("MANUS_CHECK_ACCOUNT", "1").strip()
+          selected = (str(os.environ.get("MANUS_CHECK_ACCOUNT") or "1").strip() or "1")
           numbers = range(1, 5) if selected == "all" else [int(selected)]
           reserve = 5
           failures = 0
