@@ -14,7 +14,7 @@ on:
         default: "1"
         options: ["1", "2", "3", "4", "all"]
       inspect_task_id:
-        description: "Optional existing Manus task ID to inspect read-only"
+        description: "Optional comma-separated Manus task IDs to inspect read-only (up to 8)"
         type: string
         required: false
 
@@ -152,59 +152,81 @@ jobs:
                           except (requests.RequestException, ValueError, TypeError):
                               print(f"Account {number} recent task inspection unavailable: id={recent_id}")
 
-                  inspect_task_id = str(os.environ.get("MANUS_INSPECT_TASK_ID") or "").strip()
-                  if inspect_task_id and number == 1:
-                      try:
-                          detail_response = requests.get(
-                              "https://api.manus.ai/v2/task.detail",
-                              params={"task_id": inspect_task_id},
-                              headers=headers,
-                              timeout=(10, 25),
-                          )
-                          print(f"Inspect task detail HTTP {detail_response.status_code}")
-                          if detail_response.ok:
-                              detail_payload = detail_response.json()
-                              detail = detail_payload.get("task") or {}
-                              print(
-                                  "Inspected task: "
-                                  f"status={detail.get('status')}; "
-                                  f"stop_reason={detail.get('stop_reason')}; "
-                                  f"background_jobs={bool(detail.get('has_running_background_jobs'))}; "
-                                  f"credit_usage={detail.get('credit_usage')}; "
-                                  f"structured_output={detail.get('structured_output')}"
+                  inspect_task_ids = [
+                      item.strip() for item in str(os.environ.get("MANUS_INSPECT_TASK_ID") or "").split(",")
+                      if item.strip()
+                  ][:8]
+                  if inspect_task_ids and number == 1:
+                      for inspect_task_id in inspect_task_ids:
+                          try:
+                              detail_response = requests.get(
+                                  "https://api.manus.ai/v2/task.detail",
+                                  params={"task_id": inspect_task_id},
+                                  headers=headers,
+                                  timeout=(10, 25),
                               )
-                          messages_response = requests.get(
-                              "https://api.manus.ai/v2/task.listMessages",
-                              params={"task_id": inspect_task_id, "order": "asc", "limit": 100},
-                              headers=headers,
-                              timeout=(10, 25),
-                          )
-                          print(f"Inspect task messages HTTP {messages_response.status_code}")
-                          if messages_response.ok:
-                              message_rows = messages_response.json().get("messages") or []
-                              print("Inspected task event types: " + ", ".join(str(row.get("type") or "unknown") for row in message_rows[-15:]))
-                              for row in message_rows:
-                                  if row.get("type") == "structured_output_result":
+                              print(f"Inspect task {inspect_task_id} detail HTTP {detail_response.status_code}")
+                              if detail_response.ok:
+                                  detail_payload = detail_response.json()
+                                  detail = detail_payload.get("task") or {}
+                                  print(
+                                      "Inspected task: "
+                                      f"id={inspect_task_id}; status={detail.get('status')}; "
+                                      f"stop_reason={detail.get('stop_reason')}; "
+                                      f"background_jobs={bool(detail.get('has_running_background_jobs')}; "
+                                      f"credit_usage={detail.get('credit_usage')}"
+                                  )
+                              messages_response = requests.get(
+                                  "https://api.manus.ai/v2/task.listMessages",
+                                  params={"task_id": inspect_task_id, "order": "asc", "limit": 100},
+                                  headers=headers,
+                                  timeout=(10, 25),
+                              )
+                              print(f"Inspect task {inspect_task_id} messages HTTP {messages_response.status_code}")
+                              if messages_response.ok:
+                                  message_rows = messages_response.json().get("messages") or []
+                                  for row in message_rows:
+                                      if row.get("type") != "structured_output_result":
+                                          continue
                                       result = row.get("structured_output_result") or {}
+                                      value = result.get("value")
                                       print(
                                           "Structured result event: "
-                                          f"success={result.get('success')}; "
+                                          f"id={inspect_task_id}; success={result.get('success')}; "
                                           f"error={str(result.get('error') or '')[:240]}; "
-                                          f"value_type={type(result.get('value')).__name__}; value_keys={list((result.get('value') or {}).keys()) if isinstance(result.get('value'), dict) else []}"
+                                          f"value_type={type(value).__name__}; "
+                                          f"value_keys={list(value.keys()) if isinstance(value, dict) else []}"
                                       )
-                              assistant_texts = []
-                              for row in message_rows:
-                                  if row.get("type") in {"assistant_message", "message"}:
-                                      message = row.get("assistant_message") or row.get("message") or {}
-                                      body = message.get("content") if isinstance(message, dict) else ""
-                                      if isinstance(body, str) and body.strip():
-                                          assistant_texts.append(body.strip())
-                              if assistant_texts:
-                                  final_text = assistant_texts[-1]
-                                  print("Final assistant response length=" + str(len(final_text)))
-                                  print("Final assistant response preview=" + final_text[:9000].replace("\\n", " "))
-                      except (requests.RequestException, ValueError, TypeError) as exc:
-                          print(f"Inspected task details unavailable ({type(exc).__name__})")
+                                      if isinstance(value, dict):
+                                          score_keys = (
+                                              "hook", "story_arc", "retention", "pacing",
+                                              "specificity", "payoff", "clarity", "overall",
+                                          )
+                                          scores = {key: value.get(key) for key in score_keys if key in value}
+                                          if scores:
+                                              print(f"Editorial scorecard {inspect_task_id}: {scores}")
+                                          for key in (
+                                              "weaknesses", "unsupported_claims", "repeated_ideas",
+                                              "conflicts_or_unknowns", "critical_context",
+                                          ):
+                                              items = value.get(key)
+                                              if items:
+                                                  print(f"{key} {inspect_task_id}: {str(items)[:1600]}")
+                                          for key in ("supported_facts", "core_story_facts"):
+                                              items = value.get(key)
+                                              if isinstance(items, list):
+                                                  print(f"{key} count {inspect_task_id}: {len(items)}")
+                                          narration = value.get("narration")
+                                          if isinstance(narration, str):
+                                              print(
+                                                  f"narration stats {inspect_task_id}: "
+                                                  f"words={len(narration.split())}; chars={len(narration)}"
+                                              )
+                                          if value.get("title"):
+                                              print(f"draft title {inspect_task_id}: {str(value['title'])[:180]}")
+                          except (requests.RequestException, ValueError, TypeError) as exc:
+                              print(f"Inspected task details unavailable for {inspect_task_id} ({type(exc).__name__})")
+
 
                   active = [
                       task for task in (tasks_payload.get("data") or [])
