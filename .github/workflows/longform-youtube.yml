@@ -270,7 +270,13 @@ jobs:
           python -m pip install --disable-pip-version-check imageio-ffmpeg
 
       - name: Verify Coverr free stock-video API and MP4 download
+        id: coverr_smoke
+        continue-on-error: true
         run: python .github/scripts/coverr_api_smoke.py
+
+      - name: Verify licensed Wikimedia Commons moving-video fallback
+        if: steps.coverr_smoke.outcome != 'success'
+        run: python .github/scripts/commons_video_smoke.py
 
       - name: Test zero-cost LLM and narration provider policy
         working-directory: astro-blog
