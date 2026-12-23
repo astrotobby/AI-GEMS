@@ -29,6 +29,7 @@ jobs:
           python -m pip install --disable-pip-version-check requests
           python - <<'PY'
           import os
+          import re
           import requests
 
           BASE = "https://api.manus.ai/v2"
@@ -75,11 +76,53 @@ jobs:
                   for task in rows[:20]:
                       title = str(task.get("title") or task.get("name") or "Untitled")[:120]
                       status = str(task.get("status") or "unknown")
+                      task_id = str(task.get("id") or "")
                       print(
-                          f"  task status={status} "
+                          f"  task id={task_id} status={status} "
                           f"background={bool(task.get('has_running_background_jobs'))} "
                           f"title={title}"
                       )
+                      if task_id and (
+                          "longform source audit" in title.casefold()
+                          or "longform source-audit recovery" in title.casefold()
+                      ):
+                          try:
+                              message_response = requests.get(
+                                  f"{BASE}/task.listMessages",
+                                  headers=headers,
+                                  params={"task_id": task_id, "order": "desc", "limit": 40},
+                                  timeout=(10, 25),
+                              )
+                              message_response.raise_for_status()
+                              messages = message_response.json().get("messages") or []
+                              structured = next(
+                                  (
+                                      item.get("structured_output_result")
+                                      for item in messages
+                                      if item.get("type") == "structured_output_result"
+                                      and isinstance(item.get("structured_output_result"), dict)
+                                  ),
+                                  None,
+                              )
+                              if isinstance(structured, dict):
+                                  value = structured.get("value") or {}
+                                  supported = value.get("supported_facts") or []
+                                  core = value.get("core_story_facts") or []
+                                  cited = sum(
+                                      bool(re.search(r"(?:\[|\()\s*(?:S|SOURCE)\s*\d+", str(fact), re.I))
+                                      for fact in core
+                                  )
+                                  print(
+                                      f"    audit_output success={structured.get('success')} "
+                                      f"supported={len(supported)} core={len(core)} cited_core={cited}"
+                                  )
+                                  for fact in core[:3]:
+                                      print(f"    core_fact={str(fact)[:220]}")
+                              else:
+                                  kinds = [str(item.get("type") or "unknown") for item in messages[:12]]
+                                  print(f"    audit_output=missing message_types={','.join(kinds)}")
+                          except Exception as exc:
+                              print(f"    audit_output_check_error={type(exc).__name__}")
               except Exception as exc:
                   print(f"account-{number}: CHECK_ERROR {type(exc).__name__}: {str(exc)[:180]}")
           PY
