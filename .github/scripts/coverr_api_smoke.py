@@ -15,6 +15,52 @@ API_URL = "https://api.coverr.co/videos"
 
 
 def _search_account(label: str, api_key: str):
+    # Probe concise, representative B-roll searches before the unfiltered
+    # popular feed. This validates the same query path used by production.
+    queries = ("developer laptop", "laptop", "office work", "computer", "technology")
+    best = None
+    for query in queries:
+        response = requests.get(
+            API_URL,
+            headers={"x-api-key": api_key},
+            params={
+                "query": query,
+                "page": 0,
+                "page_size": 5,
+                "filter": "is_premium:false,is_ai_generated:false",
+                "sort": "popular",
+                "urls": "true",
+            },
+            timeout=(5, 20),
+        )
+        if response.status_code != 200:
+            raise RuntimeError(f"Coverr {label} API search failed (HTTP {response.status_code}).")
+        try:
+            hits = response.json().get("hits") or []
+        except (TypeError, ValueError) as exc:
+            raise RuntimeError(f"Coverr {label} returned malformed search JSON.") from exc
+
+        eligible = []
+        for item in hits:
+            if item.get("is_premium") is True or item.get("is_ai_generated") is True:
+                continue
+            if any(item.get(flag) for flag in ("is_sponsored", "sponsored", "sponsor")):
+                continue
+            urls = item.get("urls") or {}
+            video_url = urls.get("mp4_download") or urls.get("mp4")
+            if video_url:
+                eligible.append((item, video_url))
+        print(f"Coverr {label}: query {query!r} returned {len(eligible)} eligible free MP4 candidate(s).")
+        if eligible and best is None:
+            best = (query, eligible[0])
+
+    if best:
+        query, result = best
+        print(f"Coverr {label}: verified a searchable B-roll term ({query!r}).")
+        return result
+
+    # Preserve the authentication/download smoke check even if searched terms
+    # have no match; production still fails closed on visual relevance.
     response = requests.get(
         API_URL,
         headers={"x-api-key": api_key},
@@ -28,13 +74,11 @@ def _search_account(label: str, api_key: str):
         timeout=(5, 20),
     )
     if response.status_code != 200:
-        raise RuntimeError(f"Coverr {label} API request failed (HTTP {response.status_code}).")
-
+        raise RuntimeError(f"Coverr {label} API listing failed (HTTP {response.status_code}).")
     try:
         hits = response.json().get("hits") or []
     except (TypeError, ValueError) as exc:
-        raise RuntimeError(f"Coverr {label} returned malformed JSON.") from exc
-
+        raise RuntimeError(f"Coverr {label} returned malformed listing JSON.") from exc
     eligible = []
     for item in hits:
         if item.get("is_premium") is True or item.get("is_ai_generated") is True:
@@ -45,12 +89,10 @@ def _search_account(label: str, api_key: str):
         video_url = urls.get("mp4_download") or urls.get("mp4")
         if video_url:
             eligible.append((item, video_url))
-
     if not eligible:
         raise RuntimeError(f"Coverr {label} returned no eligible free, non-AI MP4.")
-    print(f"Coverr {label}: authenticated search returned {len(eligible)} eligible free MP4 candidate(s).")
+    print(f"Coverr {label}: unfiltered listing returned {len(eligible)} eligible free MP4 candidate(s), but no tested B-roll term matched.")
     return eligible[0]
-
 
 def _verify_download(item, video_url) -> None:
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
