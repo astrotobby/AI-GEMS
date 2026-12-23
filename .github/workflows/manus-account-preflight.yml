@@ -101,7 +101,7 @@ jobs:
                       continue
 
                   recent_rows = tasks_payload.get("data") or []
-                  for recent in recent_rows[:10]:
+                  for recent in recent_rows[:25]:
                       recent_id = str(recent.get("id") or "")
                       recent_status = str(recent.get("status") or "unknown")
                       recent_title = str(recent.get("title") or "untitled")[:100]
