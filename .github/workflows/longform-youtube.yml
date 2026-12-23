@@ -107,8 +107,8 @@ jobs:
       MANUS_STATE_FILE: ${{ github.workspace }}/whop-clipper/state/longform/manus_tasks.json
       MANUS_TASK_TIMEOUT_SECONDS: '420'
       MANUS_POLL_INTERVAL_SECONDS: '6'
-      # Keep one credit unspent per Manus account; share the remaining existing credits across the four editorial roles.
-      MANUS_MIN_REMAINING_CREDITS: '1'
+      # Keep five credits unspent per Manus account; fall back before spending credits that cannot fund a complete editorial pass.
+      MANUS_MIN_REMAINING_CREDITS: '5'
       LONGFORM_MODEL: ${{ vars.LONGFORM_MODEL || 'claude-sonnet-5' }}
       # The key remains unused unless ALLOW_GEMINI_API=true; confirm the AI Studio project is unbilled first.
       ALLOW_GEMINI_API: ${{ vars.ALLOW_GEMINI_API || 'false' }}
@@ -122,7 +122,7 @@ jobs:
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
       OPENCODE_REQUEST_TIMEOUT: '240'
       OPENCODE_MAX_FREE_MODEL_ATTEMPTS: '5'
-      OPENCODE_FALLBACK_MODELS: 'opencode/deepseek-v4.1-flash-free,opencode/hy4-flash-free,opencode/big-pickle,opencode/mimo-v2.6-flash-free,opencode/tidepool-alpha-free,opencode/muse-ember-1.1-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/subq-savant-1.4-free,opencode/iceman-free,opencode/flint-v1.1-free'
+      OPENCODE_FALLBACK_MODELS: 'opencode/deepseek-v4.1-flash-free,opencode/hy4-flash-free,opencode/big-pickle,opencode/mimo-v2.6-flash-free,opencode/muse-ember-1.1-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/subq-savant-1.4-free,opencode/iceman-free,opencode/flint-v1.1-free'
       ANTHROPIC_API_KEY: ''
       ALLOW_PAID_ANTHROPIC_FALLBACK: 'false'
       ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK: 'false'
@@ -452,7 +452,7 @@ jobs:
           MANUS_API_KEY_2: ${{ secrets.MANUS_API_KEY_2 }}
           MANUS_API_KEY_3: ${{ secrets.MANUS_API_KEY_3 }}
           MANUS_API_KEY_4: ${{ secrets.MANUS_API_KEY_4 }}
-          MANUS_MIN_REMAINING_CREDITS: '1'
+          MANUS_MIN_REMAINING_CREDITS: '5'
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -601,7 +601,7 @@ jobs:
         if: steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success'
         shell: bash
         env:
-          OPENCODE_FALLBACK_MODELS: 'opencode/deepseek-v4.1-flash-free,opencode/hy4-flash-free,opencode/big-pickle,opencode/mimo-v2.6-flash-free,opencode/tidepool-alpha-free,opencode/muse-ember-1.1-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/subq-savant-1.4-free,opencode/iceman-free,opencode/flint-v1.1-free'
+          OPENCODE_FALLBACK_MODELS: 'opencode/deepseek-v4.1-flash-free,opencode/hy4-flash-free,opencode/big-pickle,opencode/mimo-v2.6-flash-free,opencode/muse-ember-1.1-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/subq-savant-1.4-free,opencode/iceman-free,opencode/flint-v1.1-free'
         run: |
           set -euo pipefail
           if [ -z "${OPENCODE_API_KEY:-}" ]; then
