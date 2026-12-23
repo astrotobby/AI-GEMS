@@ -33207,14 +33207,14 @@
         "word_count": 1224,
         "model": "claude-sonnet-5"
       },
-      "status": "rendering",
+      "status": "failed",
       "created_at": "2026-12-22T16:04:14.639523+00:00",
-      "updated_at": "2026-12-23T12:07:58.581818+00:00",
+      "updated_at": "2026-12-23T12:15:43.441502+00:00",
       "failure": {
         "stage": "rendering",
         "type": "RuntimeError",
-        "message": "Scene 1 has no sufficiently active unique real-world footage from Coverr, Pexels, or Pixabay. The long-form standard requires genuine moving footage; AI-generated scenes, still images, slideshows, pan/zoom, looped clips, and motion-graphic substitutes are not accepted.",
-        "failed_at": "2026-12-23T11:01:20.736743+00:00"
+        "message": "Scene 41 has no sufficiently active unique real-world footage from Coverr, Pexels, or Pixabay. The long-form standard requires genuine moving footage; AI-generated scenes, still images, slideshows, pan/zoom, looped clips, and motion-graphic substitutes are not accepted.",
+        "failed_at": "2026-12-23T12:15:43.441307+00:00"
       }
     }
   },
