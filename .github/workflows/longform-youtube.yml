@@ -111,8 +111,8 @@ jobs:
       MANUS_STATE_FILE: ${{ github.workspace }}/whop-clipper/state/longform/manus_tasks.json
       MANUS_TASK_TIMEOUT_SECONDS: '420'
       MANUS_POLL_INTERVAL_SECONDS: '6'
-      # Keep five credits unspent per Manus account; fall back before spending credits that cannot fund a complete editorial pass.
-      MANUS_MIN_REMAINING_CREDITS: '5'
+      # Use all currently available free Manus credits for the resumable editorial stages; paid providers remain disabled.
+      MANUS_MIN_REMAINING_CREDITS: '0'
       LONGFORM_MODEL: ${{ vars.LONGFORM_MODEL || 'claude-sonnet-5' }}
       # The key remains unused unless ALLOW_GEMINI_API=true; confirm the AI Studio project is unbilled first.
       ALLOW_GEMINI_API: ${{ vars.ALLOW_GEMINI_API || 'false' }}
@@ -469,7 +469,7 @@ jobs:
           MANUS_API_KEY_2: ${{ secrets.MANUS_API_KEY_2 }}
           MANUS_API_KEY_3: ${{ secrets.MANUS_API_KEY_3 }}
           MANUS_API_KEY_4: ${{ secrets.MANUS_API_KEY_4 }}
-          MANUS_MIN_REMAINING_CREDITS: '5'
+          MANUS_MIN_REMAINING_CREDITS: '0'
         run: |
           set -euo pipefail
           python - <<'PY'
