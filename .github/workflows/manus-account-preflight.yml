@@ -14,6 +14,8 @@ on:
         default: "1"
         options: ["1", "2", "3", "4", "all"]
 
+# Safe read-only account status utility.
+
 permissions:
   contents: read
 
