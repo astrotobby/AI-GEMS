@@ -173,7 +173,7 @@ jobs:
                                       "Inspected task: "
                                       f"id={inspect_task_id}; status={detail.get('status')}; "
                                       f"stop_reason={detail.get('stop_reason')}; "
-                                      f"background_jobs={bool(detail.get('has_running_background_jobs')}; "
+                                      f"background_jobs={bool(detail.get('has_running_background_jobs'))}; "
                                       f"credit_usage={detail.get('credit_usage')}"
                                   )
                               messages_response = requests.get(
