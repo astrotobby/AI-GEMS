@@ -111,7 +111,6 @@ jobs:
       MANUS_MIN_REMAINING_CREDITS: '5'
       LONGFORM_MODEL: ${{ vars.LONGFORM_MODEL || 'claude-sonnet-5' }}
       # The key remains unused unless ALLOW_GEMINI_API=true; confirm the AI Studio project is unbilled first.
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       ALLOW_GEMINI_API: ${{ vars.ALLOW_GEMINI_API || 'false' }}
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
       GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS || 'gemini-3.1-flash-lite,gemini-3.8-flash,gemini-3.7-flash' }}
@@ -362,6 +361,7 @@ jobs:
           DRY_RUN: ${{ steps.slot.outputs.dry_run }}
           PUBLISH_NOW: ${{ steps.slot.outputs.publish_now }}
           QUALITY_CHECK_ONLY: ${{ steps.slot.outputs.quality_check_only }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LONGFORM_LIVE_ENABLED: ${{ vars.LONGFORM_LIVE_ENABLED }}
         run: |
           set -euo pipefail
@@ -535,6 +535,8 @@ jobs:
         if: steps.manus_preflight.outputs.ready != 'true' && env.ALLOW_GEMINI_API == 'true'
         continue-on-error: true
         shell: bash
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -euo pipefail
           if [ -z "${GEMINI_API_KEY:-}" ]; then
