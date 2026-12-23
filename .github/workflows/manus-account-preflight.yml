@@ -1,6 +1,10 @@
 name: Manus API account preflight
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/manus-account-preflight.yml'
   workflow_dispatch:
     inputs:
       account:
