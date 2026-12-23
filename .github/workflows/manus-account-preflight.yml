@@ -13,6 +13,10 @@ on:
         required: true
         default: "1"
         options: ["1", "2", "3", "4", "all"]
+      inspect_task_id:
+        description: "Optional existing Manus task ID to inspect read-only"
+        type: string
+        required: false
 
 # Safe read-only account status utility.
 
@@ -35,6 +39,7 @@ jobs:
       - name: Check selected Manus account without creating tasks
         env:
           MANUS_CHECK_ACCOUNT: ${{ inputs.account }}
+          MANUS_INSPECT_TASK_ID: ${{ inputs.inspect_task_id }}
           MANUS_API_KEY_1: ${{ secrets.MANUS_API_KEY_1 }}
           MANUS_API_KEY_2: ${{ secrets.MANUS_API_KEY_2 }}
           MANUS_API_KEY_3: ${{ secrets.MANUS_API_KEY_3 }}
@@ -94,6 +99,60 @@ jobs:
                       print(f"Account {number}: task-list endpoint rejected request")
                       failures += 1
                       continue
+
+                  inspect_task_id = str(os.environ.get("MANUS_INSPECT_TASK_ID") or "").strip()
+                  if inspect_task_id and number == 1:
+                      try:
+                          detail_response = requests.get(
+                              "https://api.manus.ai/v2/task.detail",
+                              params={"task_id": inspect_task_id},
+                              headers=headers,
+                              timeout=(10, 25),
+                          )
+                          print(f"Inspect task detail HTTP {detail_response.status_code}")
+                          if detail_response.ok:
+                              detail_payload = detail_response.json()
+                              detail = detail_payload.get("task") or {}
+                              print(
+                                  "Inspected task: "
+                                  f"status={detail.get('status')}; "
+                                  f"stop_reason={detail.get('stop_reason')}; "
+                                  f"background_jobs={bool(detail.get('has_running_background_jobs'))}; "
+                                  f"credit_usage={detail.get('credit_usage')}; "
+                                  f"structured_output={detail.get('structured_output')}"
+                              )
+                          messages_response = requests.get(
+                              "https://api.manus.ai/v2/task.listMessages",
+                              params={"task_id": inspect_task_id, "order": "asc", "limit": 100},
+                              headers=headers,
+                              timeout=(10, 25),
+                          )
+                          print(f"Inspect task messages HTTP {messages_response.status_code}")
+                          if messages_response.ok:
+                              message_rows = messages_response.json().get("messages") or []
+                              print("Inspected task event types: " + ", ".join(str(row.get("type") or "unknown") for row in message_rows[-15:]))
+                              for row in message_rows:
+                                  if row.get("type") == "structured_output_result":
+                                      result = row.get("structured_output_result") or {}
+                                      print(
+                                          "Structured result event: "
+                                          f"success={result.get('success')}; "
+                                          f"error={str(result.get('error') or '')[:240]}; "
+                                          f"value_type={type(result.get('value')).__name__}"
+                                      )
+                              assistant_texts = []
+                              for row in message_rows:
+                                  if row.get("type") in {"assistant_message", "message"}:
+                                      message = row.get("assistant_message") or row.get("message") or {}
+                                      body = message.get("content") if isinstance(message, dict) else ""
+                                      if isinstance(body, str) and body.strip():
+                                          assistant_texts.append(body.strip())
+                              if assistant_texts:
+                                  final_text = assistant_texts[-1]
+                                  print("Final assistant response length=" + str(len(final_text)))
+                                  print("Final assistant response preview=" + final_text[:1600].replace("\\n", " "))
+                      except (requests.RequestException, ValueError, TypeError) as exc:
+                          print(f"Inspected task details unavailable ({type(exc).__name__})")
 
                   active = [
                       task for task in (tasks_payload.get("data") or [])
