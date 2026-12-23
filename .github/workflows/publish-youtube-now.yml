@@ -22,11 +22,6 @@ jobs:
     steps:
       - name: Checkout AI-GEMS configuration
         uses: actions/checkout@v4
-      - name: Restore the current encrypted OAuth credentials for both channels
-        env:
-          YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
-          YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
-        run: python .github/scripts/youtube_oauth_secret_storage.py --restore
       - name: Restore channel-specific YouTube OAuth credentials
         uses: actions/cache/restore@v4
         with:
@@ -36,6 +31,11 @@ jobs:
           key: publish-yt-${{ github.run_id }}
           restore-keys: |
             clipper-auth-
+      - name: Restore the current encrypted OAuth credentials for both channels
+        env:
+          YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+          YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
+        run: python .github/scripts/youtube_oauth_secret_storage.py --restore
       - name: Checkout long-form pipeline
         uses: actions/checkout@v4
         with:
