@@ -19,6 +19,7 @@ on:
         required: false
 
 # Safe read-only account status utility.
+# Updated 2026-12-23 for an in-flight public long-form production status refresh.
 
 permissions:
   contents: read
