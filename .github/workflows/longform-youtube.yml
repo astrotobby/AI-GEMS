@@ -517,7 +517,7 @@ jobs:
           print(f"Manus API keys configured: {configured}/4; eligible idle accounts: {len(eligible)}")
           ready = configured == 4 and bool(eligible)
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"ready={'true' if ready else 'false'}\\n")
+              output.write(f"ready={'true' if ready else 'false'}\n")
           if configured != 4:
               print("::warning::Manus pool is not fully configured; checking the configured free OpenCode fallback.")
               raise SystemExit(0)
@@ -554,7 +554,7 @@ jobs:
             code=$?
             set -e
             if [ "$code" -eq 0 ] && [ -n "${output//[[:space:]]/}" ]; then
-              printf 'OPENCODE_PRODUCTION_MODEL=%s\\n' "$model" >> "$GITHUB_ENV"
+              printf 'OPENCODE_PRODUCTION_MODEL=%s\n' "$model" >> "$GITHUB_ENV"
               echo "Selected responding free model: $model"
               rm -f "$log_file"
               exit 0
