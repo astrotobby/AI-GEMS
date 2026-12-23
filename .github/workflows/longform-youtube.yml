@@ -121,7 +121,7 @@ jobs:
       NVIDIA_TTS_VOICE: ${{ vars.NVIDIA_TTS_VOICE || 'Magpie-Multilingual.EN-US.Jason' }}
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
       OPENCODE_REQUEST_TIMEOUT: '240'
-      OPENCODE_MAX_FREE_MODEL_ATTEMPTS: '3'
+      OPENCODE_MAX_FREE_MODEL_ATTEMPTS: '5'
       OPENCODE_FALLBACK_MODELS: 'opencode/hy4-flash-free,opencode/deepseek-v4.1-flash-free,opencode/subq-savant-1.4-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/iceman-free,opencode/flint-v1.1-free'
       ANTHROPIC_API_KEY: ''
       ALLOW_PAID_ANTHROPIC_FALLBACK: 'false'
@@ -218,44 +218,6 @@ jobs:
           set -euo pipefail
           npm install --global @opencode/cli
           opencode --version
-
-      - name: Probe and select a responding free OpenCode model
-        # Manus is the primary text path when all four Free accounts are configured.
-        # Do not block a valid Manus run on an unrelated exhausted OpenCode quota.
-        if: env.MANUS_API_KEY_1 == '' || env.MANUS_API_KEY_2 == '' || env.MANUS_API_KEY_3 == '' || env.MANUS_API_KEY_4 == ''
-        shell: bash
-        env:
-          OPENCODE_FALLBACK_MODELS: 'opencode/hy4-flash-free,opencode/deepseek-v4.1-flash-free,opencode/subq-savant-1.4-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/iceman-free,opencode/flint-v1.1-free'
-        run: |
-          set -euo pipefail
-          if [ -z "${OPENCODE_API_KEY:-}" ]; then
-            echo "Missing OPENCODE_API_KEY; zero-cost text route is unavailable." >&2
-            exit 1
-          fi
-          IFS=',' read -r -a configured <<< "$OPENCODE_FALLBACK_MODELS"
-          for model in "${configured[@]}"; do
-            model="$(printf '%s' "$model" | xargs)"
-            case "$model" in
-              *-free) ;;
-              *) echo "Skipping non-free model identifier: $model"; continue ;;
-            esac
-            echo "Probing free model $model with a short smoke request."
-            log_file="$(mktemp)"
-            set +e
-            output="$(timeout 60s opencode run --standalone --model "$model" "Return exactly the text READY." 2>"$log_file")"
-            code=$?
-            set -e
-            if [ "$code" -eq 0 ] && [ -n "${output//[[:space:]]/}" ]; then
-              printf 'OPENCODE_PRODUCTION_MODEL=%s\n' "$model" >> "$GITHUB_ENV"
-              echo "Selected responding free model: $model"
-              rm -f "$log_file"
-              exit 0
-            fi
-            echo "Free model probe did not complete (exit $code); trying next free candidate."
-            rm -f "$log_file"
-          done
-          echo "No configured free OpenCode model responded to the smoke request." >&2
-          exit 1
 
       - name: Restore cached FFmpeg packages
         uses: actions/cache@v4
@@ -477,6 +439,7 @@ jobs:
           fi
 
       - name: Verify Manus API authentication, credits, and idle accounts
+        id: manus_preflight
         shell: bash
         env:
           MANUS_API_KEY_1: ${{ secrets.MANUS_API_KEY_1 }}
@@ -552,14 +515,55 @@ jobs:
                   print(f"Manus account-{number}: API preflight failed ({type(exc).__name__})")
 
           print(f"Manus API keys configured: {configured}/4; eligible idle accounts: {len(eligible)}")
+          ready = configured == 4 and bool(eligible)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"ready={'true' if ready else 'false'}\\n")
           if configured != 4:
-              raise SystemExit("Manus setup requires all four API keys to be configured.")
+              print("::warning::Manus pool is not fully configured; checking the configured free OpenCode fallback.")
+              raise SystemExit(0)
           if not eligible:
-              raise SystemExit(
-                  f"No idle Manus account has more than the {reserve}-credit reserve; "
-                  "refusing to fall back to an exhausted writer."
+              print(
+                  f"::warning::No idle Manus account has more than the {reserve}-credit reserve; "
+                  "continuing to the configured free OpenCode fallback."
               )
+              raise SystemExit(0)
           PY
+
+      - name: Probe and select a responding free OpenCode model
+        if: steps.manus_preflight.outputs.ready != 'true'
+        shell: bash
+        env:
+          OPENCODE_FALLBACK_MODELS: 'opencode/hy4-flash-free,opencode/deepseek-v4.1-flash-free,opencode/subq-savant-1.4-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/iceman-free,opencode/flint-v1.1-free'
+        run: |
+          set -euo pipefail
+          if [ -z "${OPENCODE_API_KEY:-}" ]; then
+            echo "Missing OPENCODE_API_KEY; no free fallback text provider can be selected." >&2
+            exit 1
+          fi
+          IFS=',' read -r -a configured <<< "$OPENCODE_FALLBACK_MODELS"
+          for model in "${configured[@]}"; do
+            model="$(printf '%s' "$model" | xargs)"
+            case "$model" in
+              *-free) ;;
+              *) echo "Skipping non-free model identifier: $model"; continue ;;
+            esac
+            echo "Probing free model $model with a short smoke request."
+            log_file="$(mktemp)"
+            set +e
+            output="$(timeout 60s opencode run --standalone --model "$model" "Return exactly the text READY." 2>"$log_file")"
+            code=$?
+            set -e
+            if [ "$code" -eq 0 ] && [ -n "${output//[[:space:]]/}" ]; then
+              printf 'OPENCODE_PRODUCTION_MODEL=%s\\n' "$model" >> "$GITHUB_ENV"
+              echo "Selected responding free model: $model"
+              rm -f "$log_file"
+              exit 0
+            fi
+            echo "Free model probe did not complete (exit $code); trying next free candidate."
+            rm -f "$log_file"
+          done
+          echo "No configured free OpenCode model responded; stopping before research to avoid a predictably failed render." >&2
+          exit 1
 
       - name: Run end-to-end long-form pipeline
         if: steps.slot.outputs.repair_job_ids == ''
