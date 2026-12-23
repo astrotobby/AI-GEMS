@@ -1,0 +1,109 @@
+name: Manus task read-only diagnostic
+
+on:
+  workflow_dispatch:
+    inputs:
+      task_id:
+        description: "Existing Manus task ID to inspect; this workflow never creates or modifies tasks."
+        type: string
+        required: true
+      account:
+        description: "Manus account that owns the task"
+        type: choice
+        required: true
+        default: "1"
+        options: ["1","2","3","4"]
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install HTTP client
+        run: python -m pip install --disable-pip-version-check requests
+
+      - name: Inspect existing Manus task without creating or changing anything
+        env:
+          MANUS_API_KEY_1: ${{ secrets.MANUS_API_KEY_1 }}
+          MANUS_API_KEY_2: ${{ secrets.MANUS_API_KEY_2 }}
+          MANUS_API_KEY_3: ${{ secrets.MANUS_API_KEY_3 }}
+          MANUS_API_KEY_4: ${{ secrets.MANUS_API_KEY_4 }}
+          MANUS_TASK_ID: ${{ inputs.task_id }}
+          MANUS_ACCOUNT: ${{ inputs.account }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import requests
+
+          account = int(os.environ["MANUS_ACCOUNT"])
+          task_id = os.environ["MANUS_TASK_ID"].strip()
+          key = os.environ.get(f"MANUS_API_KEY_{account}", "").strip()
+          if not key or not task_id:
+              raise SystemExit("Selected account credential or task ID is missing.")
+
+          headers = {"x-manus-api-key": key, "Content-Type": "application/json"}
+          detail_response = requests.get(
+              "https://api.manus.ai/v2/task.detail",
+              params={"task_id": task_id},
+              headers=headers,
+              timeout=(10, 25),
+          )
+          print(f"task.detail HTTP: {detail_response.status_code}")
+          detail_response.raise_for_status()
+          detail_payload = detail_response.json()
+          task = detail_payload.get("task") or {}
+          print(json.dumps({
+              "task_id": task_id,
+              "status": task.get("status"),
+              "has_running_background_jobs": bool(task.get("has_running_background_jobs")),
+              "credit_usage": task.get("credit_usage"),
+              "created_at": task.get("created_at"),
+              "updated_at": task.get("updated_at"),
+          }, ensure_ascii=False))
+
+          messages_response = requests.get(
+              "https://api.manus.ai/v2/task.listMessages",
+              params={"task_id": task_id, "order": "desc", "limit": 100},
+              headers=headers,
+              timeout=(10, 25),
+          )
+          print(f"task.listMessages HTTP: {messages_response.status_code}")
+          messages_response.raise_for_status()
+          payload = messages_response.json()
+          messages = payload.get("messages") or []
+          structured = [
+              item.get("structured_output_result")
+              for item in messages
+              if item.get("type") == "structured_output_result"
+              and isinstance(item.get("structured_output_result"), dict)
+          ]
+          statuses = [
+              str((item.get("status_update") or {}).get("agent_status") or "")
+              for item in messages if item.get("type") == "status_update"
+          ]
+          print(json.dumps({
+              "message_count": len(messages),
+              "message_types": sorted({str(item.get("type") or "unknown") for item in messages}),
+              "agent_status_updates": statuses[:12],
+              "structured_output_count": len(structured),
+              "structured_outputs": [
+                  {
+                      "success": item.get("success"),
+                      "error": str(item.get("error") or "")[:500],
+                      "value_type": type(item.get("value")).__name__,
+                      "value_keys": list(item.get("value", {}).keys())[:20]
+                          if isinstance(item.get("value"), dict) else [],
+                  }
+                  for item in structured
+              ],
+          }, ensure_ascii=False))
+          PY

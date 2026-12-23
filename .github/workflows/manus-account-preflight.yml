@@ -100,6 +100,58 @@ jobs:
                       failures += 1
                       continue
 
+                  recent_rows = tasks_payload.get("data") or []
+                  for recent in recent_rows[:10]:
+                      recent_id = str(recent.get("id") or "")
+                      recent_status = str(recent.get("status") or "unknown")
+                      recent_title = str(recent.get("title") or "untitled")[:100]
+                      print(
+                          f"Account {number} recent task: id={recent_id}; "
+                          f"status={recent_status}; title={recent_title}; "
+                          f"created_at={recent.get('created_at')}; updated_at={recent.get('updated_at')}; "
+                          f"background_jobs={bool(recent.get('has_running_background_jobs'))}"
+                      )
+                      if recent_id:
+                          try:
+                              recent_detail_response = requests.get(
+                                  "https://api.manus.ai/v2/task.detail",
+                                  params={"task_id": recent_id},
+                                  headers=headers,
+                                  timeout=(10, 25),
+                              )
+                              if recent_detail_response.ok:
+                                  recent_detail = (recent_detail_response.json().get("task") or {})
+                                  print(
+                                      f"Account {number} recent detail: id={recent_id}; "
+                                      f"status={recent_detail.get('status')}; "
+                                      f"credit_usage={recent_detail.get('credit_usage')}; "
+                                      f"background_jobs={bool(recent_detail.get('has_running_background_jobs'))}"
+                                  )
+                              recent_messages_response = requests.get(
+                                  "https://api.manus.ai/v2/task.listMessages",
+                                  params={"task_id": recent_id, "order": "desc", "limit": 50},
+                                  headers=headers,
+                                  timeout=(10, 25),
+                              )
+                              if recent_messages_response.ok:
+                                  recent_messages = recent_messages_response.json().get("messages") or []
+                                  result_events = [
+                                      item.get("structured_output_result") or {}
+                                      for item in recent_messages
+                                      if item.get("type") == "structured_output_result"
+                                  ]
+                                  for event in result_events:
+                                      value = event.get("value")
+                                      print(
+                                          f"Account {number} recent structured result: id={recent_id}; "
+                                          f"success={event.get('success')}; "
+                                          f"error={str(event.get('error') or '')[:140]}; "
+                                          f"value_type={type(value).__name__}; "
+                                          f"value_keys={list(value.keys()) if isinstance(value, dict) else []}"
+                                      )
+                          except (requests.RequestException, ValueError, TypeError):
+                              print(f"Account {number} recent task inspection unavailable: id={recent_id}")
+
                   inspect_task_id = str(os.environ.get("MANUS_INSPECT_TASK_ID") or "").strip()
                   if inspect_task_id and number == 1:
                       try:

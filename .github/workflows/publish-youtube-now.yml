@@ -31,6 +31,11 @@ jobs:
           key: publish-yt-${{ github.run_id }}
           restore-keys: |
             clipper-auth-
+      - name: Restore the current encrypted OAuth credentials for both channels
+        env:
+          YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+          YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
+        run: python .github/scripts/youtube_oauth_secret_storage.py --restore
       - name: Checkout long-form pipeline
         uses: actions/checkout@v4
         with:
@@ -114,16 +119,21 @@ jobs:
           print(f"Verified owner: {actual_name}; video title: {snippet.get('title','')}")
           current = video.get("status") or {}
           if current.get("privacyStatus") != "public":
+              writable = (
+                  "license", "embeddable", "publicStatsViewable",
+                  "selfDeclaredMadeForKids", "containsSyntheticMedia",
+              )
+              new_status = {key: current[key] for key in writable if key in current}
+              new_status["privacyStatus"] = "public"
               yt.videos().update(
                   part="status",
-                  body={"id": video_id, "status": {
-                      "privacyStatus": "public",
-                      "selfDeclaredMadeForKids": bool(current.get("selfDeclaredMadeForKids", False)),
-                  }},
+                  body={"id": video_id, "status": new_status},
               ).execute()
           verified = yt.videos().list(part="snippet,status", id=video_id).execute().get("items") or []
           if not verified or (verified[0].get("status") or {}).get("privacyStatus") != "public":
               raise SystemExit("YouTube did not confirm public visibility")
+          if (verified[0].get("status") or {}).get("publishAt"):
+              raise SystemExit("YouTube still reports a future scheduled publication time")
           print("PUBLIC_VERIFIED")
           print(f"Channel: {name}")
           print(f"Title: {(verified[0].get('snippet') or {}).get('title','')}")
