@@ -94,6 +94,34 @@ jobs:
                       if str(task.get("status") or "").casefold() in {"running", "queued", "pending"}
                       or bool(task.get("has_running_background_jobs"))
                   ]
+                  for task in active:
+                      task_id = str(task.get("id") or "")
+                      title = str(task.get("title") or "untitled")[:110]
+                      status = str(task.get("status") or "unknown")
+                      print(
+                          f"Account {number} active task: id={task_id}; "
+                          f"status={status}; title={title}; "
+                          f"background_jobs={bool(task.get('has_running_background_jobs'))}"
+                      )
+                      if task_id:
+                          try:
+                              detail_response = requests.get(
+                                  "https://api.manus.ai/v2/task.detail",
+                                  params={"task_id": task_id},
+                                  headers=headers,
+                                  timeout=(10, 25),
+                              )
+                              if detail_response.ok:
+                                  detail_payload = detail_response.json()
+                                  detail = detail_payload.get("task") or {}
+                                  print(
+                                      f"Account {number} task detail: "
+                                      f"status={detail.get('status')}; "
+                                      f"background_jobs={bool(detail.get('has_running_background_jobs'))}; "
+                                      f"credit_usage={detail.get('credit_usage')}"
+                                  )
+                          except (requests.RequestException, ValueError, TypeError):
+                              print(f"Account {number} task detail: unavailable")
                   total = int(credits.get("total_credits") or 0)
                   refresh = int(credits.get("refresh_credits") or 0)
                   idle = not active
