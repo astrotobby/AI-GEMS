@@ -177,7 +177,18 @@ jobs:
             fi
           done <<< "$RUN_IDS"
           if [ -z "$FOUND" ]; then
-            echo "No retained long-form render artifact matches public source $SOURCE_VIDEO_ID." >&2
+            JOB_ID="$(jq -r --arg id "$SOURCE_VIDEO_ID" '.jobs[] | select(.video_id == $id) | .job_id' whop-clipper/state/longform/ledger.json | head -n1)"
+            if [ -n "$JOB_ID" ] && [ "$JOB_ID" != "null" ]; then
+              DEST="$RUNNER_TEMP/short-source-release"
+              mkdir -p "$DEST"
+              if gh release download "social-handoff-$JOB_ID" --repo "$GITHUB_REPOSITORY" \
+                --pattern "video_16x9.mp4" --dir "$DEST"; then
+                FOUND="$(find "$DEST" -type f -name video_16x9.mp4 -print -quit)"
+              fi
+            fi
+          fi
+          if [ -z "$FOUND" ]; then
+            echo "No retained long-form render artifact or social handoff asset matches public source $SOURCE_VIDEO_ID." >&2
             exit 1
           fi
           echo "source_video_id=$SOURCE_VIDEO_ID" >> "$GITHUB_OUTPUT"
