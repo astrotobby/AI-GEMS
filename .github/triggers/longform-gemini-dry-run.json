@@ -1,1 +1,10 @@
-{"purpose":"Safe long-form dry-run to validate allowlisted Gemini Free Tier fallback; no YouTube upload","created":"2026-12-24","retry":2}
+{
+  "purpose": "One-video private quality render test; dry-run only, no YouTube upload",
+  "channel": "astrotobby",
+  "slot": "10:00",
+  "target_date": "2026-12-25",
+  "dry_run": true,
+  "quality_check_only": false,
+  "created": "2026-12-24",
+  "retry": 3
+}
