@@ -73,6 +73,11 @@ jobs:
       - name: Restore durable OAuth credentials for both channels
         run: python .github/scripts/youtube_oauth_secret_storage.py --restore
 
+      - name: Compile and test Shorts orchestration
+        run: |
+          python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py
+          python -m unittest .github.scripts.test_publish_source_shorts -v
+
       - name: Resolve channel, slot and Kenya date
         id: slot
         shell: bash
