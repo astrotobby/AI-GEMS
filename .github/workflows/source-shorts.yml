@@ -15,6 +15,7 @@ on:
     branches: [main]
     paths:
       - ".github/triggers/source-shorts-dry-run.json"
+      - ".github/triggers/source-shorts-dry-run-digital.json"
   workflow_dispatch:
     inputs:
       channel:
@@ -39,9 +40,10 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
-  group: source-shorts-publisher
+  group: source-shorts-publisher-v2
   cancel-in-progress: false
 
 jobs:
@@ -77,7 +79,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check \
             google-api-python-client google-auth google-auth-httplib2 \
-            faster-whisper==1.0.3
+            faster-whisper==1.0.3 yt-dlp
 
       - name: Restore durable OAuth credentials for both channels
         run: python .github/scripts/youtube_oauth_secret_storage.py --restore
@@ -119,7 +121,11 @@ jobs:
             esac
             DRY_RUN=false
           elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            CHANNEL=astrotobby
+            if [ -f .github/triggers/source-shorts-dry-run-digital.json ]; then
+              CHANNEL=digital_nomad
+            else
+              CHANNEL=astrotobby
+            fi
             SLOT=first
             DRY_RUN=true
           else
@@ -153,32 +159,43 @@ jobs:
           PY
           )"
           echo "Latest eligible public long-form source: $SOURCE_VIDEO_ID"
-          RUN_IDS="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow longform-youtube.yml \
-            --status success --limit 50 --json databaseId --jq '.[].databaseId')"
+          JOB_JSON="$(jq -c --arg id "$SOURCE_VIDEO_ID" --arg channel "$CHANNEL" \
+            '.jobs[] | select(.video_id == $id and .channel == $channel)' \
+            whop-clipper/state/longform/ledger.json | head -n1)"
+          JOB_ID="$(printf '%s' "$JOB_JSON" | jq -r '.job_id // empty')"
+          RUN_ID="$(printf '%s' "$JOB_JSON" | jq -r '.workflow_run_id // empty')"
+          ARTIFACT_NAME="$(printf '%s' "$JOB_JSON" | jq -r '.artifact_name // empty')"
           FOUND=""
-          while IFS= read -r RUN_ID; do
-            [ -n "$RUN_ID" ] || continue
-            ARTIFACT_NAME="longform-$CHANNEL-$RUN_ID"
-            if ! gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" \
-              --jq '.artifacts[].name' | grep -Fxq "$ARTIFACT_NAME"; then
-              continue
-            fi
+          if [ -n "$RUN_ID" ] && [ -n "$ARTIFACT_NAME" ] && [ "$RUN_ID" != "null" ]; then
             DEST="$RUNNER_TEMP/short-source-$RUN_ID"
-            rm -rf "$DEST"
-            gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" \
-              --name "$ARTIFACT_NAME" --dir "$DEST"
-            LEDGER="$(find "$DEST" -type f -name ledger.json -print -quit)"
-            VIDEO="$(find "$DEST" -type f -name video_16x9.mp4 -print -quit)"
-            if [ -n "$LEDGER" ] && [ -n "$VIDEO" ] && \
-              jq -e --arg id "$SOURCE_VIDEO_ID" \
-                '[.jobs[] | select(.video_id == $id)] | length > 0' "$LEDGER" >/dev/null; then
-              FOUND="$VIDEO"
-              break
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" \
+              --jq '.artifacts[].name' | grep -Fxq "$ARTIFACT_NAME"; then
+              rm -rf "$DEST"
+              gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" \
+                --name "$ARTIFACT_NAME" --dir "$DEST"
+              LEDGER="$(find "$DEST" -type f -name ledger.json -print -quit)"
+              VIDEO="$(find "$DEST" -type f -name video_16x9.mp4 -print -quit)"
+              if [ -n "$LEDGER" ] && [ -n "$VIDEO" ] && \
+                jq -e --arg id "$SOURCE_VIDEO_ID" --arg run "$RUN_ID" --arg artifact "$ARTIFACT_NAME" \
+                  '[.jobs[] | select(.video_id == $id and .workflow_run_id == $run and .artifact_name == $artifact)] | length > 0' "$LEDGER" >/dev/null; then
+                FOUND="$VIDEO"
+              fi
             fi
-          done <<< "$RUN_IDS"
+          fi
           if [ -z "$FOUND" ]; then
-            echo "No retained long-form render artifact matches public source $SOURCE_VIDEO_ID." >&2
-            exit 1
+            JOB_ID="$(jq -r --arg id "$SOURCE_VIDEO_ID" '.jobs[] | select(.video_id == $id) | .job_id' whop-clipper/state/longform/ledger.json | head -n1)"
+            if [ -n "$JOB_ID" ] && [ "$JOB_ID" != "null" ]; then
+              DEST="$RUNNER_TEMP/short-source-release"
+              mkdir -p "$DEST"
+              if gh release download "social-handoff-$JOB_ID" --repo "$GITHUB_REPOSITORY" \
+                --pattern "video_16x9.mp4" --dir "$DEST"; then
+                FOUND="$(find "$DEST" -type f -name video_16x9.mp4 -print -quit)"
+              fi
+            fi
+          fi
+          if [ -z "$FOUND" ]; then
+            echo "No retained exact render artifact or social handoff asset; using alternate public YouTube clients."
+            FOUND="__yt_dlp__"
           fi
           echo "source_video_id=$SOURCE_VIDEO_ID" >> "$GITHUB_OUTPUT"
           echo "source_file=$FOUND" >> "$GITHUB_OUTPUT"
@@ -243,3 +260,4 @@ jobs:
           path: .shorts-work/*.mp4
           if-no-files-found: ignore
           retention-days: 7
+          include-hidden-files: true

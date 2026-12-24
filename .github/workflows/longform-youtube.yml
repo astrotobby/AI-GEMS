@@ -834,7 +834,7 @@ jobs:
             whop-clipper/state/longform/ledger.json
             whop-clipper/state/longform/manus_tasks.json
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 14
 
       - name: Write workflow summary
         if: always()
