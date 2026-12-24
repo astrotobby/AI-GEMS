@@ -29,7 +29,7 @@ jobs:
       - name: Compile and test Shorts orchestration
         run: |
           python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py
-          python -m unittest .github.scripts.test_publish_source_shorts -v
+          python .github/scripts/test_publish_source_shorts.py -v
       - name: Validate workflow YAML
         run: |
           python - <<'PY'
