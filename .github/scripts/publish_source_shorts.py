@@ -207,7 +207,7 @@ def upload(yt, channel, clip: Path, source, slot_key, marker_value, clip_number)
     description = (
         f"A key moment from: {source['title']}\n"
         f"Watch the full video: https://youtu.be/{source['id']}\n\n"
-        f"#Shorts #AI #Technology\n{marker_value}"
+        f"#Shorts #AI #Technology"
     )
     body = {"snippet": {"title": title[:100], "description": description[:4900],
                         "tags": ["Shorts", "AI", "technology", marker_value], "categoryId": "28"},
