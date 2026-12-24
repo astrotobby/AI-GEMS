@@ -22,11 +22,11 @@
       "total_credits": 0
     },
     "account-4": {
-      "checked_at": 1798111188,
+      "checked_at": 1798116001,
       "max_refresh_credits": 0,
       "next_refresh_time": 0,
       "refresh_credits": 0,
-      "total_credits": 246
+      "total_credits": 238
     }
   },
   "schema": 1,
@@ -19503,6 +19503,176 @@
       "submitted_at": 1798013679,
       "task_id": "MP8hAYFrb2wVraqKEJjFP6",
       "title": "Longform story outline | Live-action Legend of Zelda gets first trailer"
+    },
+    "digital_nomad:fbb3b578974c8dd03421d734:engagement-revision:v8:1": {
+      "account": 4,
+      "balance_before": 238,
+      "created_at": 1798116001,
+      "error": "account-4: Manus task.create returned HTTP 400 (unexpected error from node server)",
+      "profile": "lite",
+      "refresh_before": 0,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | Sale of Meta smart glasses banned in Netherlands"
+    },
+    "digital_nomad:fbb3b578974c8dd03421d734:final-review:v8": {
+      "account": 4,
+      "balance_after": 238,
+      "balance_before": 239,
+      "completed_at": 1798116001,
+      "created_at": 1798115974,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 0,
+      "refresh_before": 0,
+      "rejection_history": [],
+      "result": {
+        "clarity": 8.0,
+        "hook": 7.0,
+        "overall": 6.0,
+        "pacing": 5.0,
+        "payoff": 8.0,
+        "repeated_ideas": [
+          "The distinction between a sales restriction and a ban on owning or wearing glasses is made near the opening, revisited in the middle, and repeated in the conclusion.",
+          "The separate sales and AI-training restrictions are explained, contrasted, and summarized multiple times.",
+          "The narration repeatedly lists what the sources do not establish: the order’s full scope, existing owners’ obligations, footage already collected, and appeal details."
+        ],
+        "retention": 5.0,
+        "specificity": 7.0,
+        "story_arc": 7.0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "Retention and pacing: The narration gives the central answer immediately, then spends much of its length restating caveats instead of developing new stakes. Consolidate the scope limits and source gaps; keep the ending’s concise recap.",
+          "Repeated idea: The distinction between a sales restriction and a ban on owning or wearing glasses is made near the opening, revisited in the middle, and repeated in the conclusion.",
+          "Repeated idea: The separate sales and AI-training restrictions are explained, contrasted, and summarized multiple times.",
+          "Repeated idea: The narration repeatedly lists what the sources do not establish: the order’s full scope, existing owners’ obligations, footage already collected, and appeal details."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798115975,
+      "task_id": "cFqvNycRJFLM4DBAe9u9Bg",
+      "title": "Longform fact and retention review | Sale of Meta smart glasses banned in Netherlands"
+    },
+    "digital_nomad:fbb3b578974c8dd03421d734:script-draft:v9": {
+      "account": 4,
+      "balance_after": 239,
+      "balance_before": 242,
+      "completed_at": 1798115973,
+      "created_at": 1798115921,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": 0,
+      "refresh_before": 0,
+      "rejection_history": [],
+      "result": {
+        "description": "An Amsterdam interim ruling bars Meta from offering its smart glasses to the Dutch public and separately restricts AI training on footage of people living in the Netherlands without a valid legal basis. Here’s what the evidence does—and doesn’t—establish.",
+        "narration": "On December 24, 2026, an Amsterdam judge issued an interim ruling with an immediate consequence for Meta’s smart glasses: Meta was barred from offering them to the public in the Netherlands, whether directly or through third parties. That is the concrete headline. It is not, on the evidence available, a report that Dutch residents are forbidden to own every pair, wear them in public, or use every smart-glasses product. The decision is narrower in its described target, but it reaches beyond a single Meta storefront. To understand what changed, we have to separate the route by which glasses are sold from what happens to footage after it is recorded.\n\nStart with the sales restriction. The judge’s order is described as applying to offers to the public in the Netherlands, including offers made by Meta itself and offers made through third parties. That matters because the scope is not limited to Meta’s own direct offers. The reported language covers the public offer of the glasses whether Meta offers them itself or a third party does. The ruling is effective immediately, according to the reporting. The source material does not give the order’s full wording, its duration, or a complete account of exceptions. So the safest description is firm about the channel it covers, and restrained about details it doesn’t establish.\n\nThat also sets a boundary around what the headline does not say. This is described as an order about Meta’s glasses and their sale or offer in the Netherlands. It is not described as a universal prohibition on smart glasses from every manufacturer, and it is not described as a general ban on ownership or wearing. Those are different legal acts. Stopping a product from being offered for sale does not, by itself, tell us what an existing owner must do, or what someone may do with the device they already have. The available reporting does not answer those questions. That distinction is more than a technicality: it keeps a sales decision from being retold as a ban on the technology or on every person who uses it.\n\nBut sales are only one part of the ruling. There is a second restriction, and it points from the device toward the data. Meta was also barred from using footage of people living in the Netherlands to train AI models unless there is a valid legal basis. The qualifier matters. The reported restriction is not framed as a blanket ban on every use of every recording, nor does the evidence say all footage is automatically unlawful to use. It identifies a specific purpose—training AI models—and places a condition on that use: a valid legal basis. The supplied reporting does not spell out what legal basis would count, which recordings are at issue, how the rule is to be applied in individual cases, or what happens to footage already collected. We should not fill those gaps with assumptions.\n\nTogether, the two parts of the decision make the story more precise. One part controls the public offer of the glasses; the other controls a particular use of footage for AI training. They are connected by the same product, but they are not interchangeable restrictions. A sales prohibition tells Meta not to offer the glasses in the covered market. A data-use prohibition tells Meta not to use the specified footage for model training without a valid legal basis. Keeping those tracks separate shows why this is not simply a consumer-product story, and why it is not simply a ruling about AI in the abstract. The order addresses both the public offer of the glasses and a later use of recorded material, while the available evidence leaves the exact edges of each rule unresolved.\n\nThe court’s stated concern, as reported by BNO News, was that use of the devices would create large-scale and structural interference with personal privacy and with the public’s sense of ease. That formulation matters because it describes a concern about more than a single recording or isolated incident. But it should not be stretched into claims the record here does not support. The excerpts do not reproduce the full judgment, identify a statutory test, or explain which technical features the judge examined. So we can report the rationale at the level the sources provide: privacy and people’s sense of ease were central concerns, described as large-scale and structural. We cannot attribute additional findings to the court.\n\nThe cases were brought by the Offlimits and The Firewall foundations and the Dutch consumer association Consumentenbond. The audit describes two proceedings against Meta. That gives the ruling a procedural context: it came through cases brought by those organizations, rather than being presented in these sources as a general ban on all smart-glasses technology. The material does not provide the full arguments each organization made, or a detailed account of how the judge assessed them. It does not tell us which evidence was decisive. The responsible summary is therefore limited: two cases, those named parties, and an interim ruling by an Amsterdam preliminary-relief judge.\n\nMeta’s response is also clear, though its next steps are not. Meta disagreed with the ruling and said it planned to appeal. That tells us the dispute is not over in the sense of mutual acceptance. It does not tell us when an appeal will be filed, what arguments Meta will make, whether the interim restrictions will change, or how long the ruling remains in force. The source excerpts give no appeal outcome. Those details are exactly what should be watched next—not because we can predict the result, but because the appeal is the next step the company itself has said it intends to take.\n\nSo the takeaway is narrower, and more consequential, than the word ban can make it sound. On December 24, an Amsterdam judge immediately stopped Meta from offering its smart glasses to the Dutch public, including through third parties, and separately restricted training AI models on footage of people living in the Netherlands without a valid legal basis. The reported reason was concern about large-scale, structural effects on privacy and the public’s sense of ease. This is not evidence of a blanket ban on owning or wearing smart glasses, and it is not a final answer to every question about recordings or AI training. What happens next, on the record we have, is Meta’s planned appeal—and whether that changes the interim boundary around both sales and data use.",
+        "tags": [
+          "Meta",
+          "smart glasses",
+          "AI",
+          "AI training",
+          "technology",
+          "privacy",
+          "data privacy",
+          "Netherlands",
+          "court ruling",
+          "consumer rights",
+          "AI regulation",
+          "technology policy"
+        ],
+        "title": "What the Netherlands’ Meta Glasses Ruling Actually Bans"
+      },
+      "status": "completed",
+      "submitted_at": 1798115922,
+      "task_id": "8VsdwByqvpaktEgvCfrquz",
+      "title": "Longform narration draft | Sale of Meta smart glasses banned in Netherlands"
+    },
+    "digital_nomad:fbb3b578974c8dd03421d734:source-audit:v6": {
+      "account": 4,
+      "balance_after": 243,
+      "balance_before": 246,
+      "completed_at": 1798115894,
+      "created_at": 1798115842,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": 0,
+      "refresh_before": 0,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "24 December 2026: CASRAI dates the Amsterdam judge’s interim ruling to this day. BNO News and NL Times published reports of the decision the same day; NL Times says it was handed down Thursday. [S2; S3; S4]",
+          "After the ruling: BNO News reports Meta disagreed and planned to appeal. The supplied excerpt gives no filing date or appeal outcome. [S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "S2, S3, and S4 broadly agree on the Dutch sales restriction and AI-footage issue; the excerpts show no clear substantive disagreement about the ruling.",
+          "S1’s metadata gives a publication date of 5 November 2026, but its excerpt says the Punjab restriction was most recently extended on 19 December 2026. These dates conflict unless the page was updated without its displayed publication date changing; the supplied text does not resolve the discrepancy. [S1]",
+          "The excerpts do not provide the full order, its statutory basis, its duration, the precise scope of the AI-training restriction, or what qualifies as a valid legal basis.",
+          "NL Times reports a risk of daily €100,000 fines, but the excerpt cuts off before stating the condition for those fines. No fine is reported as imposed or paid in the supplied material. [S4]",
+          "The supplied text does not give an appeal filing date or outcome, or establish whether individuals may own or wear the glasses. The accounts describe a sales/offering restriction, not an express ownership or wearing ban. [S2; S3; S4]",
+          "The excerpts are truncated mid-sentence, limiting what can be established about the complete rulings and reported details."
+        ],
+        "core_story_facts": [
+          "On 24 December 2026, an Amsterdam preliminary-relief judge issued an interim ruling concerning Meta’s smart glasses. [S2; S3]",
+          "The ruling barred Meta from offering the glasses to the public in the Netherlands, effective immediately, whether directly or through third parties; CASRAI and NL Times also describe a Netherlands sales ban. [S2; S3; S4]",
+          "The ruling separately barred Meta from using footage of people living in the Netherlands to train AI models without a valid legal basis. [S2; S4]",
+          "BNO News reports the court’s stated concern was large-scale and structural interference with personal privacy and the public’s sense of ease. [S3]",
+          "The proceedings comprised two cases filed against Meta by the Offlimits and The Firewall foundations and the Dutch consumer association Consumentenbond. [S4]",
+          "Meta disagreed with the ruling and said it planned to appeal. [S3]",
+          "NL Times reports a risk of daily €100,000 fines, but the supplied excerpt omits the trigger for those fines. [S4]"
+        ],
+        "critical_context": [
+          "The Dutch decision is described as a restriction on selling or offering Meta’s glasses, plus a limit on AI training with footage absent a valid legal basis. Do not narrate it as a ban on owning or wearing the glasses or as a blanket ban on all AI training. [S2; S3; S4]",
+          "S1 provides broader smart-glasses context, saying it had found no country ban on owning smart glasses or wearing them in public, and describing a Punjab province restriction on wearing, using, and selling camera glasses that can secretly record. Its date inconsistency makes the reported 19 December extension chronology uncertain. [S1]"
+        ],
+        "supported_facts": [
+          "CASRAI dates the Amsterdam judge’s interim ruling to 24 December 2026; BNO News identifies the decision-maker as a preliminary-relief judge in Amsterdam. [S2; S3]",
+          "The reported Dutch restriction concerns sales or offers to the public, including offers directly or through third parties, rather than an express prohibition on possession or wearing. [S2; S3; S4]",
+          "The AI-training restriction concerns footage of people living in the Netherlands and is qualified by the absence of a valid legal basis. The excerpts do not describe a blanket prohibition on all AI training. [S2; S4]",
+          "BNO News attributes the ruling to concerns that use of the devices would cause large-scale and structural interference with personal privacy and the public’s sense of ease. [S3]",
+          "NL Times says the cases were filed by the Offlimits and The Firewall foundations and Consumentenbond, and describes two cases. [S4]",
+          "NL Times reports potential daily fines of €100,000, but the supplied excerpt cuts off before stating the trigger. [S4]",
+          "S1 says it had found no country ban on owning smart glasses or wearing them in public, and describes a Punjab province restriction on wearing, using, and selling camera glasses that can secretly record. This is background rather than evidence about the Dutch ruling. [S1]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798115844,
+      "task_id": "ZwWubyHLBLvkJPUVp5iFWp",
+      "title": "Longform source audit | Sale of Meta smart glasses banned in Netherlands"
+    },
+    "digital_nomad:fbb3b578974c8dd03421d734:story-outline:v7": {
+      "account": 4,
+      "balance_after": 242,
+      "balance_before": 243,
+      "completed_at": 1798115921,
+      "created_at": 1798115895,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 0,
+      "refresh_before": 0,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the headline claim as though it proves the ban’s scope or implications.",
+          "Do not conflate a ban on sales with restrictions on ownership or use.",
+          "Do not speculate about privacy, recording, AI, or other possible motives."
+        ],
+        "central_question": "What does the reported ban on sales of Meta smart glasses in the Netherlands actually cover, and what is its documented basis?",
+        "hook": "A report says sales of Meta smart glasses are banned in the Netherlands—but the visible source text does not say what sales are covered, who imposed the ban, or why.",
+        "movements": [
+          "Establish the reported sales ban, carefully distinguishing the claim from any broader restriction.",
+          "Determine the scope: covered products, sales channels, effective date, and exceptions. These details are not visible in the supplied text.",
+          "Identify the decision-maker, legal basis, and stated rationale. None is provided in the visible text; do not substitute speculation.",
+          "Assess documented effects on sellers, customers, Meta, and existing owners, keeping sales separate from ownership and use. The effects are unknown from the visible text.",
+          "Conclude with the confirmed scope and rationale if the full reports support them. Based on the visible text alone, the only supported takeaway is that a sales ban is reported; its basis and consequences remain unknown."
+        ],
+        "payoff": "The headline reports a sales ban, but the visible source text alone cannot establish its scope, rationale, or consequences. A fuller evidence-led payoff requires the underlying reports; filling those gaps now would be speculation."
+      },
+      "status": "completed",
+      "submitted_at": 1798115895,
+      "task_id": "RCuPbWrF57YVjKjJvY8eeQ",
+      "title": "Longform story outline | Sale of Meta smart glasses banned in Netherlands"
     }
   }
 }
