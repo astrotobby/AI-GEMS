@@ -77,7 +77,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check \
             google-api-python-client google-auth google-auth-httplib2 \
-            faster-whisper==1.0.3 yt-dlp
+            faster-whisper==1.0.3
 
       - name: Restore durable OAuth credentials for both channels
         run: python .github/scripts/youtube_oauth_secret_storage.py --restore
@@ -135,6 +135,55 @@ jobs:
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
           echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
 
+      - name: Resolve the exact source render artifact for the latest public long-form video
+        id: source
+        env:
+          CHANNEL: ${{ steps.slot.outputs.channel }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_VIDEO_ID="$(python - <<'PY'
+          import sys
+          sys.path.insert(0, ".github/scripts")
+          from publish_source_shorts import load_credentials, latest_source
+          channel = "${{ steps.slot.outputs.channel }}"
+          yt = load_credentials(channel)
+          print(latest_source(yt, channel)["id"])
+          PY
+          )"
+          echo "Latest eligible public long-form source: $SOURCE_VIDEO_ID"
+          RUN_IDS="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow longform-youtube.yml \
+            --status success --limit 50 --json databaseId --jq '.[].databaseId')"
+          FOUND=""
+          while IFS= read -r RUN_ID; do
+            [ -n "$RUN_ID" ] || continue
+            ARTIFACT_NAME="longform-$CHANNEL-$RUN_ID"
+            if ! gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" \
+              --jq '.artifacts[].name' | grep -Fxq "$ARTIFACT_NAME"; then
+              continue
+            fi
+            DEST="$RUNNER_TEMP/short-source-$RUN_ID"
+            rm -rf "$DEST"
+            gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" \
+              --name "$ARTIFACT_NAME" --dir "$DEST"
+            LEDGER="$(find "$DEST" -type f -name ledger.json -print -quit)"
+            VIDEO="$(find "$DEST" -type f -name video_16x9.mp4 -print -quit)"
+            if [ -n "$LEDGER" ] && [ -n "$VIDEO" ] && \
+              jq -e --arg id "$SOURCE_VIDEO_ID" \
+                '[.jobs[] | select(.video_id == $id)] | length > 0' "$LEDGER" >/dev/null; then
+              FOUND="$VIDEO"
+              break
+            fi
+          done <<< "$RUN_IDS"
+          if [ -z "$FOUND" ]; then
+            echo "No retained long-form render artifact matches public source $SOURCE_VIDEO_ID." >&2
+            exit 1
+          fi
+          echo "source_video_id=$SOURCE_VIDEO_ID" >> "$GITHUB_OUTPUT"
+          echo "source_file=$FOUND" >> "$GITHUB_OUTPUT"
+          echo "Matched original render artifact: $FOUND"
+
       - name: Require live-publishing master switch for real uploads
         if: steps.slot.outputs.dry_run != 'true'
         env:
@@ -151,9 +200,10 @@ jobs:
           TARGET_DATE: ${{ steps.slot.outputs.date }}
           SLOT: ${{ steps.slot.outputs.slot }}
           DRY_RUN: ${{ steps.slot.outputs.dry_run }}
+          SOURCE_FILE: ${{ steps.source.outputs.source_file }}
         run: |
           set -euo pipefail
-          ARGS=(--channel "$CHANNEL" --date "$TARGET_DATE" --slot "$SLOT")
+          ARGS=(--channel "$CHANNEL" --date "$TARGET_DATE" --slot "$SLOT" --source-file "$SOURCE_FILE")
           if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
           python .github/scripts/publish_source_shorts.py "${ARGS[@]}"
 
