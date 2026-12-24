@@ -8,7 +8,7 @@ on:
       - ".github/workflows/source-shorts.yml"
       - ".github/workflows/source-shorts-ci.yml"
   push:
-    branches: [main]
+    branches: [main, "feat/**"]
     paths:
       - ".github/scripts/publish_source_shorts.py"
       - ".github/scripts/test_publish_source_shorts.py"
