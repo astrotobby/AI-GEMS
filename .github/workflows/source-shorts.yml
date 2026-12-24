@@ -151,6 +151,10 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ ! -f whop-clipper/state/shorts/ledger.json ]; then
+            echo "No Shorts ledger created by this run."
+            exit 0
+          fi
           git add whop-clipper/state/shorts/ledger.json
           if git diff --cached --quiet; then
             echo "No Shorts ledger changes to persist."
