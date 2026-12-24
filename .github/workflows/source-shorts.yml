@@ -36,7 +36,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: longform-global-visual-history
+  group: source-shorts-publisher
   cancel-in-progress: false
 
 jobs:
