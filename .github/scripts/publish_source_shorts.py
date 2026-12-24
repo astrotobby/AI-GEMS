@@ -126,7 +126,8 @@ def find_existing_marker(yt, channel: str, marker_value: str):
     for start in range(0, len(ids), 50):
         rows = yt.videos().list(part="snippet,status,processingDetails", id=",".join(ids[start:start+50])).execute().get("items", [])
         for row in rows:
-            if marker_value in (row.get("snippet", {}).get("description") or ""):
+            snippet = row.get("snippet", {})
+            if marker_value in (snippet.get("tags") or []) or marker_value in (snippet.get("description") or ""):
                 return row
     return None
 
@@ -209,7 +210,7 @@ def upload(yt, channel, clip: Path, source, slot_key, marker_value, clip_number)
         f"#Shorts #AI #Technology\n{marker_value}"
     )
     body = {"snippet": {"title": title[:100], "description": description[:4900],
-                        "tags": ["Shorts", "AI", "technology"], "categoryId": "28"},
+                        "tags": ["Shorts", "AI", "technology", marker_value], "categoryId": "28"},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
     req = yt.videos().insert(part="snippet,status", body=body,
                              media_body=MediaFileUpload(str(clip), chunksize=8*1024*1024, resumable=True))
