@@ -202,7 +202,6 @@ def render_clip(source: Path, words, start: int, end: int, out: Path, work: Path
 
 def upload(yt, channel, clip: Path, source, slot_key, marker_value, clip_number):
     from googleapiclient.http import MediaFileUpload
-    channel_name = CHANNELS[channel]["title"]
     title = f"{source['title'][:65]} — Key Moment {clip_number} #Shorts"
     description = (
         f"A key moment from: {source['title']}\n"
@@ -250,10 +249,23 @@ def main():
     source = latest_source(yt, args.channel)
     marker_value = marker(args.channel, args.date, args.slot, source["id"])
     ledger = load_ledger()
-    existing_entry = ledger["slots"].get(f"{args.channel}:{args.date}:{args.slot}")
-    if existing_entry and existing_entry.get("source_video_id") == source["id"] and existing_entry.get("verified_public"):
-        print("SLOT_ALREADY_VERIFIED", existing_entry.get("short_video_id"))
-        return 0
+    slot_key = f"{args.channel}:{args.date}:{args.slot}"
+    existing_entry = ledger["slots"].get(slot_key)
+    if existing_entry:
+        existing_id = str(existing_entry.get("short_video_id") or "")
+        if existing_id:
+            rows = yt.videos().list(part="snippet,status,processingDetails", id=existing_id).execute().get("items", [])
+            if rows:
+                row = rows[0]
+                if (row.get("status", {}).get("privacyStatus") == "public"
+                        and row.get("processingDetails", {}).get("processingStatus") == "succeeded"):
+                    existing_entry["verified_public"] = True
+                    existing_entry["verified_at"] = datetime.now(timezone.utc).isoformat()
+                    save_ledger(ledger)
+                    print("SLOT_ALREADY_VERIFIED", existing_id)
+                    return 0
+            raise RuntimeError("This daily slot already has an upload; it is not yet verified public. Refusing a duplicate.")
+        raise RuntimeError("This daily slot is already reserved in the ledger; refusing a second upload.")
     existing = find_existing_marker(yt, args.channel, marker_value)
     if existing:
         if (existing.get("status", {}).get("privacyStatus") == "public"
