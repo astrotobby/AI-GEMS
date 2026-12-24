@@ -146,8 +146,9 @@ def transcribe(video: Path):
     return words
 
 
-def select_clips(words, duration: int):
-    """Score fixed-length transcript windows for dense, self-contained spoken moments."""
+def select_clip(words, duration: int, used_ranges=None):
+    """Choose the strongest unused transcript window, avoiding prior Shorts from this source."""
+    used_ranges = used_ranges or []
     candidates = []
     for start in range(0, max(1, duration - CLIP_MIN_SECONDS), 8):
         end = min(duration, start + CLIP_MAX_SECONDS)
@@ -162,16 +163,11 @@ def select_clips(words, duration: int):
         score = rate + hook * 0.8 + punctuation * 0.25
         candidates.append((score, start, end, selected, text))
     candidates.sort(reverse=True, key=lambda x: x[0])
-    chosen = []
     for candidate in candidates:
         _, start, end, selected, text = candidate
-        if all(end <= old[1] or start >= old[2] for old in chosen):
-            chosen.append((text, start, end, selected))
-        if len(chosen) == 2:
-            break
-    if len(chosen) != 2:
-        raise RuntimeError("Could not identify two distinct transcript-rich moments")
-    return sorted(chosen, key=lambda x: x[1])
+        if all(end <= old_start or start >= old_end for old_start, old_end in used_ranges):
+            return text, start, end, selected
+    raise RuntimeError("No unused transcript-rich moment remains in the latest source video")
 
 
 def write_srt(words, start, end, path: Path):
@@ -246,6 +242,7 @@ def main():
     ap.add_argument("--channel", choices=CHANNELS, required=True)
     ap.add_argument("--date", required=True, help="Kenya local date YYYY-MM-DD")
     ap.add_argument("--slot", required=True, choices=("first", "second"))
+    ap.add_argument("--dry-run", action="store_true", help="render and validate without uploading")
     args = ap.parse_args()
     work = ROOT / ".shorts-work"
     work.mkdir(exist_ok=True)
@@ -285,11 +282,20 @@ def main():
             raise RuntimeError("Could not download the selected source video")
         source_file = matches[0]
     words = transcribe(source_file)
-    clips = select_clips(words, source["duration"])
+    used_ranges = [(float(v.get("clip_start", 0)), float(v.get("clip_end", 0)))
+                   for v in ledger["slots"].values()
+                   if v.get("source_video_id") == source["id"] and v.get("clip_start") is not None]
+    text, start, end, selected = select_clip(words, source["duration"], used_ranges)
     clip_number = 1 if args.slot == "first" else 2
-    text, start, end, selected = clips[clip_number-1]
     output = work / f"{args.channel}-{args.date}-{args.slot}.mp4"
     render_clip(source_file, words, start, end, output, work)
+    probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(output)], capture_output=True, text=True, check=True)
+    rendered_duration = float(probe.stdout.strip())
+    if not (CLIP_MIN_SECONDS <= rendered_duration <= 60):
+        raise RuntimeError(f"Rendered Short duration is outside the 25-60 second gate: {rendered_duration:.2f}s")
+    if args.dry_run:
+        print(f"SHORT_DRY_RUN_OK channel={args.channel} source={source['id']} start={start:.1f} end={end:.1f} file={output}")
+        return 0
     video_id = upload(yt, args.channel, output, source, args.slot, marker_value, clip_number)
     # Persist the upload ID immediately; if processing is delayed, the next run will
     # see this record/marker and will never upload a duplicate.
