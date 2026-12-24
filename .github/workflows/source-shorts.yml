@@ -154,7 +154,7 @@ jobs:
           )"
           echo "Latest eligible public long-form source: $SOURCE_VIDEO_ID"
           RUN_IDS="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow longform-youtube.yml \
-            --status success --limit 50 --json databaseId --jq '.[].databaseId')"
+            --limit 100 --json databaseId --jq '.[].databaseId')"
           FOUND=""
           while IFS= read -r RUN_ID; do
             [ -n "$RUN_ID" ] || continue
