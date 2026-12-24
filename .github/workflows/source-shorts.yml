@@ -87,10 +87,6 @@ jobs:
         shell: bash
         env:
           SCHEDULE: ${{ github.event.schedule }}
-          INPUT_CHANNEL: ${{ inputs.channel || github.event.inputs.channel }}
-          INPUT_SLOT: ${{ inputs.slot || github.event.inputs.slot }}
-          INPUT_DATE: ${{ inputs.target_date || github.event.inputs.target_date }}
-          INPUT_DRY_RUN: ${{ inputs.dry_run || github.event.inputs.dry_run }}
         run: |
           set -euo pipefail
           if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
@@ -107,16 +103,17 @@ jobs:
             SLOT=first
             DRY_RUN=true
           else
-            CHANNEL="$INPUT_CHANNEL"
-            SLOT="$INPUT_SLOT"
-            DRY_RUN="$INPUT_DRY_RUN"
+            CHANNEL="${{ github.event.inputs.channel }}"
+            SLOT="${{ github.event.inputs.slot }}"
+            DRY_RUN="${{ github.event.inputs.dry_run }}"
           fi
-          DATE="\${INPUT_DATE:-$(date +%F)}"
+          DATE="${{ github.event.inputs.target_date }}"
+          DATE="\${DATE:-$(TZ=Africa/Nairobi date +%F)}"
+          echo "event=$GITHUB_EVENT_NAME channel=$CHANNEL slot=$SLOT date=$DATE dry_run=$DRY_RUN"
           echo "channel=$CHANNEL" >> "$GITHUB_OUTPUT"
           echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
           echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
-          echo "Selected $CHANNEL / $SLOT / $DATE (Kenya) / dry_run=$DRY_RUN"
 
       - name: Require live-publishing master switch for real uploads
         if: steps.slot.outputs.dry_run != 'true'
