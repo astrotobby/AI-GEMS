@@ -33216,6 +33216,171 @@
         "message": "Scene 41 has no sufficiently active unique real-world footage from Coverr, Pexels, or Pixabay. The long-form standard requires genuine moving footage; AI-generated scenes, still images, slideshows, pan/zoom, looped clips, and motion-graphic substitutes are not accepted.",
         "failed_at": "2026-12-23T12:15:43.441307+00:00"
       }
+    },
+    "20261224_digital_nomad_1800": {
+      "job_id": "20261224_digital_nomad_1800",
+      "channel": "digital_nomad",
+      "channel_title": "DIJITOL NOMAD",
+      "owner_account": "chanzera3@gmail.com",
+      "slot": "18:00",
+      "publish_at": "2026-12-24T15:00:00+00:00",
+      "workflow_run_id": "51573030788",
+      "artifact_name": "longform-digital_nomad-51573030788",
+      "title": "Starlink’s Ukraine Restrictions: What SpaceX Changed—and What Remains Unclear",
+      "topic_title": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
+      "lead": {
+        "title": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
+        "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+        "summary": "In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity.",
+        "publisher": "BBC Technology",
+        "publisher_url": "",
+        "published_at": "2026-12-23T21:48:33.165000+00:00"
+      },
+      "sources": [
+        {
+          "title": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
+          "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+          "summary": "In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity.",
+          "publisher": "BBC Technology",
+          "publisher_url": "",
+          "published_at": "2026-12-23T21:48:33.165000+00:00"
+        },
+        {
+          "title": "SpaceX says it deliberately slowed Starlink in Ukraine ‘to prevent misuse’",
+          "url": "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown",
+          "summary": "Without providing answers about whether it was Elon Musk, who tweeted that \"Truth is the first casualty in war,\" or Donald Trump who made the call to change how Starlink worked in Ukraine, SpaceX has provided some clarification about the October slowdown that limited connections to fast-moving devices, and how. Its post explains the commercial […]",
+          "publisher": "The Verge",
+          "publisher_url": "",
+          "published_at": "2026-12-23T21:40:44+00:00"
+        },
+        {
+          "title": "Democrats vow to investigate Elon Musk and SpaceX over restrictions on Ukraine’s wartime use of Starlink - Fortune",
+          "url": "https://fortune.com/2026/12/24/democrats-investigate-elon-musk-spacex-ukraine-starlink/",
+          "summary": "Democrats vow to investigate Elon Musk and SpaceX over restrictions on Ukraine’s wartime use of Starlink Fortune",
+          "publisher": "Fortune",
+          "publisher_url": "https://fortune.com",
+          "published_at": "2026-12-24T10:29:45+00:00"
+        },
+        {
+          "title": "SpaceX Says It Throttled Ukraine's Starlink Connection Due To Unauthorized Drone Use - Engadget",
+          "url": "https://www.engadget.com/2356123/spacex-throttled-ukraine-starlink-connection-unauthorized-drone-use/",
+          "summary": "SpaceX Says It Throttled Ukraine's Starlink Connection Due To Unauthorized Drone Use Engadget",
+          "publisher": "Engadget",
+          "publisher_url": "https://www.engadget.com",
+          "published_at": "2026-12-24T07:53:55+00:00"
+        },
+        {
+          "title": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use - BBC",
+          "url": "https://www.bbc.com/news/articles/cxyvv777r1rdo",
+          "summary": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use BBC",
+          "publisher": "BBC",
+          "publisher_url": "https://www.bbc.com",
+          "published_at": "2026-12-23T21:48:33.165000+00:00"
+        },
+        {
+          "title": "SpaceX admits it throttled Starlink in Ukraine over drone use - Startup Fortune",
+          "url": "https://startupfortune.com/spacex-admits-it-throttled-starlink-in-ukraine-over-drone-use/",
+          "summary": "SpaceX admits it throttled Starlink in Ukraine over drone use Startup Fortune",
+          "publisher": "Startup Fortune",
+          "publisher_url": "https://startupfortune.com",
+          "published_at": "2026-12-23T22:17:07+00:00"
+        },
+        {
+          "title": "Musk’s SpaceX says it restricted Ukraine’s use of Starlink over its use of attack drones on network against Russia - CNN",
+          "url": "https://www.cnn.com/2026/12/23/politics/spacex-says-restricted-ukraine-starlink-drones-russia?iid=cnn_buildContentRecirc_end_recirc&recs_exp=up-next-article-end&tenant_id=related.en",
+          "summary": "Musk’s SpaceX says it restricted Ukraine’s use of Starlink over its use of attack drones on network against Russia CNN",
+          "publisher": "CNN",
+          "publisher_url": "https://www.cnn.com",
+          "published_at": "2026-12-23T19:58:00.552000+00:00"
+        },
+        {
+          "title": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits - CNBC",
+          "url": "https://www.cnbc.com/2026/12/23/spacex-starlink-ukraine-drone-use.html",
+          "summary": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits CNBC",
+          "publisher": "CNBC",
+          "publisher_url": "https://www.cnbc.com",
+          "published_at": "2026-12-23T17:56:08+00:00"
+        }
+      ],
+      "package": {
+        "title": "Starlink’s Ukraine Restrictions: What SpaceX Changed—and What Remains Unclear",
+        "description": "SpaceX confirmed it imposed Starlink speed limits in Ukraine over what it called unauthorized drone use. Reported battlefield disruption, unresolved technical details, and differing accounts of the restrictions’ status have drawn congressional scrutiny",
+        "tags": [
+          "SpaceX",
+          "Starlink",
+          "Ukraine",
+          "satelliteinternet",
+          "dronewarfare",
+          "technologypolicy",
+          "networkrestrictions",
+          "militarytechnology",
+          "USCongress",
+          "ElonMusk",
+          "communicationsinfrastructure",
+          "technologyandwar"
+        ],
+        "narration": "In October, Starlink service in Ukraine came under speed limits. SpaceX later said it imposed them after learning that its satellite network was being used for drone warfare. The company publicly confirmed the restriction on December 23. So the change came before the public explanation, and a setting on an internet service became part of a larger argument about wartime operations. The question is what SpaceX restricted, and what that change meant in practice. SpaceX’s explanation centered on contract terms. The company said it had found extensive, unauthorized drone use and argued that Starlink access was intended for land or maritime purposes, not aerial drone use. Reports describe the agreement as one with the US government or, more specifically, the US Air Force. The supplied accounts do not reconcile that wording. They do make the company’s position clear: SpaceX said the aerial use went beyond what the agreement allowed. That is not the same as saying every Starlink terminal in Ukraine was switched off. The confirmed action was a speed limit, also described as throttling. One account characterized the change as turning off drone access; others described the service being slowed. Those phrases point to different levels of restriction. The reporting does not identify precisely which users, devices, locations, or network functions were affected. That distinction matters because a speed restriction, a service dropout for some terminals, and a broad shutdown are not interchangeable descriptions. The technical question sharpens when the terminals are on moving platforms. Ukraine said terminals dropped out above about 100 miles an hour, leading to failed missions and interceptor drones aimed at Shahed attackers being hit. Another account gave a different figure, saying Starlink was slowed to 80 miles an hour. The accounts use those numbers differently: one describes a reported dropout point, while the other describes a speed limit. They do not establish one consistent technical threshold. They also do not explain how the restriction worked, or whether Starlink carried control commands, telemetry, or other communications for the drones. This is a story about access to connectivity. It is not evidence that the drones were AI-controlled or autonomous. The operational impact is more clearly described than the engineering. CNN reported that the restrictions caused a major disruption to Ukrainian aerial drone attacks deep into Russia. CNBC also reported disruption to military operations. Ukraine’s account connected the terminal dropouts to failed missions and interceptor drones being hit. Those reports give the speed limit a consequence beyond reduced service. But they do not quantify the disruption or map exactly how the network was being used. SpaceX’s explanation focused on contract compliance; the operational accounts describe what happened when the limits met missions in motion. That creates a tension at the heart of the story. A provider can set conditions for using its network, while a country’s forces may rely on that network during military operations. SpaceX said it acted because it found extensive use outside the agreement. Ukraine’s reported experience was that terminals could drop out at speed, with missions failing. The accounts establish those competing stakes, but they do not spell out who made each battlefield decision or how alternatives were handled. A network setting had consequences beyond the network, even as the parties disagreed over whether the use was permitted. The dispute also moved into political scrutiny. Startup Fortune reported that Senator Richard Blumenthal had been pressing for answers since October 22. By December 24, Democrats were vowing to investigate SpaceX and Elon Musk over the restrictions. Engadget reported that SpaceX had briefed Congress. The months of finger-pointing described in the reporting help explain why the issue grew beyond a question of service performance. Lawmakers are now asking about a service used in wartime: what the agreement allowed, how its limits were applied, and who had oversight. The supplied accounts do not yet answer those questions. Even the current status is not presented consistently. Engadget said SpaceX had lifted the speed limit. BBC reported that restrictions remained in Ukrainian territories occupied by Russia, according to SpaceX and Ukraine. The accounts do not provide enough detail to reconcile those descriptions or say exactly where restrictions continued. What they support is narrower: SpaceX imposed speed limits, the restrictions were reported to disrupt Ukrainian military operations, and the sources do not describe a blanket nationwide shutdown. The lasting takeaway is that a satellite internet service can become part of the operating conditions of a war. SpaceX framed its action as enforcing the agreement; the reports describe consequences for Ukrainian drone missions. One fact does not settle the other. The next questions are how the restriction was applied, what technical limit was in force, and where service remained affected. Congress has been briefed, Democrats have vowed to investigate, and the public accounts still differ on the restrictions’ status. The issue now is not whether SpaceX restricted Starlink in Ukraine. It is how those limits were applied—and how the rules of a communications network are governed when military operations depend on it.",
+        "word_count": 839,
+        "model": "Manus API v2 / Manus 2.0 Lite",
+        "manus": {
+          "provider": "Manus API v2",
+          "profile": "lite",
+          "accounts": [
+            "account-4"
+          ],
+          "role_accounts": {
+            "source-audit": "account-4",
+            "story-outline": "account-4",
+            "script-draft": "account-4",
+            "final-review": "account-4"
+          },
+          "episode_key": "0265731343304eff78c130bc",
+          "word_count": 832,
+          "core_story_evidence": {
+            "unique_facts": 8,
+            "independent_publishers": [
+              "bbc",
+              "cnbc",
+              "cnn",
+              "engadget",
+              "fortune",
+              "startup fortune"
+            ],
+            "substantive_full_text_publishers": [
+              "bbc",
+              "cnbc",
+              "cnn",
+              "engadget",
+              "fortune",
+              "startup fortune"
+            ]
+          },
+          "engagement_revisions": 0,
+          "engagement_expansions": 0,
+          "tasks": {
+            "digital_nomad:0265731343304eff78c130bc:source-audit:v6": "ThAuhLdc8tfiPJfnw5ZGcg",
+            "digital_nomad:0265731343304eff78c130bc:story-outline:v7": "AkfWoeXMLrDDYFbNnKLq9e",
+            "digital_nomad:0265731343304eff78c130bc:script-draft:v9": "TGY7RqMoba6sry3uAHntFM",
+            "digital_nomad:0265731343304eff78c130bc:final-review:v8": "cegk9tD7DNaoeR923VZEcs"
+          }
+        },
+        "editorial_review": {
+          "clarity": 8.5,
+          "hook": 8.0,
+          "overall": 8.0,
+          "pacing": 7.5,
+          "payoff": 8.0,
+          "repeated_ideas": [],
+          "retention": 7.5,
+          "specificity": 8.0,
+          "story_arc": 8.0,
+          "unsupported_claims": [],
+          "weaknesses": []
+        }
+      },
+      "status": "scripted",
+      "created_at": "2026-12-24T11:19:48.747700+00:00",
+      "updated_at": "2026-12-24T11:19:48.747823+00:00"
     }
   },
   "recent_topics": [
@@ -33546,6 +33711,10 @@
     {
       "title": "FTC sues Roblox for allegedly misleading parents about child safety",
       "job_id": "20261223_digital_nomad_1800"
+    },
+    {
+      "title": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
+      "job_id": "20261224_digital_nomad_1800"
     }
   ]
 }
