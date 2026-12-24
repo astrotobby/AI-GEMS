@@ -25,7 +25,6 @@ CHANNELS = {
     "astrotobby": {"title": "Astro Tobby", "id": "UCxndvpcFaVhN1bJxgWIjG_A", "oauth": "ASTRO_TOBBY.json"},
     "digital_nomad": {"title": "DIJITOL NOMAD", "id": "UCE_cklDludc6nkU1_4K6JzA", "oauth": "DIJITOL_NOMAD.json"},
 }
-MAX_SOURCE_AGE_DAYS = 30
 CLIP_MIN_SECONDS = 25
 CLIP_MAX_SECONDS = 55
 
@@ -89,10 +88,10 @@ def latest_source(yt, channel: str) -> dict:
         except ValueError:
             continue
         if (snippet.get("channelId") == channel_id and status.get("privacyStatus") == "public"
-                and duration >= 180 and age <= timedelta(days=MAX_SOURCE_AGE_DAYS)):
+                and duration >= 180):
             eligible.append((published, row, duration))
     if not eligible:
-        raise RuntimeError("No public long-form source video found within the last 30 days")
+        raise RuntimeError("No public long-form source video is available on this channel")
     _, row, duration = max(eligible, key=lambda x: x[0])
     return {"id": row["id"], "title": row["snippet"]["title"], "duration": duration,
             "published_at": row["snippet"]["publishedAt"]}
