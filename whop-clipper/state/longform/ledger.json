@@ -33378,9 +33378,9 @@
           "weaknesses": []
         }
       },
-      "status": "failed",
+      "status": "rendering",
       "created_at": "2026-12-24T11:19:48.747700+00:00",
-      "updated_at": "2026-12-24T11:35:10.153669+00:00",
+      "updated_at": "2026-12-24T11:45:07.661448+00:00",
       "failure": {
         "stage": "rendering",
         "type": "RuntimeError",
