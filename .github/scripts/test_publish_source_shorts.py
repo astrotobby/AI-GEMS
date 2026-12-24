@@ -2,7 +2,7 @@ import importlib.util
 import unittest
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[1] / "publish_source_shorts.py"
+SCRIPT = Path(__file__).resolve().with_name("publish_source_shorts.py")
 spec = importlib.util.spec_from_file_location("publish_source_shorts", SCRIPT)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
