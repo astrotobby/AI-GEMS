@@ -362,7 +362,7 @@ jobs:
           elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
             CHANNEL="astrotobby"
             SLOT="10:00"
-            TARGET_DATE="$(TZ=Africa/Nairobi date +%F)"
+            TARGET_DATE="$(TZ=Africa/Nairobi date -d tomorrow +%F)"
             QUALITY_CHECK_ONLY="false"
             REPAIR_JOB_IDS=""
             if [ -f .github/triggers/longform-gemini-dry-run.json ]; then
