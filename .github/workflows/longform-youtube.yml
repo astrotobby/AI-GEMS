@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - ".github/triggers/public-astro-tobby-2026-12-24.json"
+      - ".github/triggers/longform-gemini-dry-run.json"
   workflow_call:
     inputs:
       channel:
@@ -359,15 +360,20 @@ jobs:
             QUALITY_CHECK_ONLY="false"
             REPAIR_JOB_IDS=""
           elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            # One-use repository push trigger used only when the desktop workflow
-            # dispatcher is unavailable. The trigger file path is exact and unique.
             CHANNEL="astrotobby"
             SLOT="10:00"
-            TARGET_DATE="2026-12-24"
-            DRY_RUN="false"
-            PUBLISH_NOW="true"
+            TARGET_DATE="$(TZ=Africa/Nairobi date +%F)"
             QUALITY_CHECK_ONLY="false"
             REPAIR_JOB_IDS=""
+            if [ -f .github/triggers/longform-gemini-dry-run.json ]; then
+              DRY_RUN="true"
+              PUBLISH_NOW="false"
+            else
+              # Existing one-use live trigger; path remains exact and unique.
+              TARGET_DATE="2026-12-24"
+              DRY_RUN="false"
+              PUBLISH_NOW="true"
+            fi
           else
             CHANNEL="${{ inputs.channel || github.event.inputs.channel }}"
             SLOT="${{ inputs.slot || github.event.inputs.slot }}"
