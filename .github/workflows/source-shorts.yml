@@ -77,6 +77,17 @@ jobs:
       - name: Restore durable OAuth credentials for both channels
         run: python .github/scripts/youtube_oauth_secret_storage.py --restore
 
+      - name: Verify both channel OAuth identities
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, ".github/scripts")
+          from publish_source_shorts import CHANNELS, load_credentials
+          for channel, spec in CHANNELS.items():
+              load_credentials(channel)
+              print("OAUTH_CHANNEL_VERIFIED", channel, spec["id"])
+          PY
+
       - name: Compile and test Shorts orchestration
         run: |
           python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py
