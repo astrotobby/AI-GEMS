@@ -175,8 +175,8 @@ jobs:
             LEDGER="$(find "$DEST" -type f -name ledger.json -print -quit)"
             VIDEO="$(find "$DEST" -type f -name video_16x9.mp4 -print -quit)"
             if [ -n "$LEDGER" ] && [ -n "$VIDEO" ] && \
-              jq -e --arg id "$SOURCE_VIDEO_ID" \
-                '[.jobs[] | select(.video_id == $id)] | length > 0' "$LEDGER" >/dev/null; then
+              jq -e --arg id "$SOURCE_VIDEO_ID" --arg run "$RUN_ID" --arg artifact "$ARTIFACT_NAME" \
+                '[.jobs[] | select(.video_id == $id and .workflow_run_id == $run and .artifact_name == $artifact)] | length > 0' "$LEDGER" >/dev/null; then
               FOUND="$VIDEO"
               break
             fi
