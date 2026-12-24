@@ -41,14 +41,14 @@ concurrency:
 
 jobs:
   source-short:
-    if: \${{ github.event_name != 'schedule' || vars.LONGFORM_LIVE_ENABLED == 'true' }}
+    if: ${{ github.event_name != 'schedule' || vars.LONGFORM_LIVE_ENABLED == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
       TZ: Africa/Nairobi
       SHORTS_WHISPER_MODEL: tiny
-      YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: \${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
-      YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: \${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
+      YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+      YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
     steps:
       - name: Checkout scheduler and persistent publication ledger
         uses: actions/checkout@v4
@@ -86,11 +86,11 @@ jobs:
         id: slot
         shell: bash
         env:
-          SCHEDULE: \${{ github.event.schedule }}
-          INPUT_CHANNEL: \${{ inputs.channel || github.event.inputs.channel }}
-          INPUT_SLOT: \${{ inputs.slot || github.event.inputs.slot }}
-          INPUT_DATE: \${{ inputs.target_date || github.event.inputs.target_date }}
-          INPUT_DRY_RUN: \${{ inputs.dry_run || github.event.inputs.dry_run }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_CHANNEL: ${{ inputs.channel || github.event.inputs.channel }}
+          INPUT_SLOT: ${{ inputs.slot || github.event.inputs.slot }}
+          INPUT_DATE: ${{ inputs.target_date || github.event.inputs.target_date }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run || github.event.inputs.dry_run }}
         run: |
           set -euo pipefail
           if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
@@ -125,7 +125,7 @@ jobs:
       - name: Require live-publishing master switch for real uploads
         if: steps.slot.outputs.dry_run != 'true'
         env:
-          LIVE_ENABLED: \${{ vars.LONGFORM_LIVE_ENABLED }}
+          LIVE_ENABLED: ${{ vars.LONGFORM_LIVE_ENABLED }}
         run: |
           test "$LIVE_ENABLED" = "true" || {
             echo "Live Shorts publishing is blocked: LONGFORM_LIVE_ENABLED must be true."
@@ -134,10 +134,10 @@ jobs:
 
       - name: Run source selection, transcript-based clip extraction, rendering and upload
         env:
-          CHANNEL: \${{ steps.slot.outputs.channel }}
-          TARGET_DATE: \${{ steps.slot.outputs.date }}
-          SLOT: \${{ steps.slot.outputs.slot }}
-          DRY_RUN: \${{ steps.slot.outputs.dry_run }}
+          CHANNEL: ${{ steps.slot.outputs.channel }}
+          TARGET_DATE: ${{ steps.slot.outputs.date }}
+          SLOT: ${{ steps.slot.outputs.slot }}
+          DRY_RUN: ${{ steps.slot.outputs.dry_run }}
         run: |
           set -euo pipefail
           ARGS=(--channel "$CHANNEL" --date "$TARGET_DATE" --slot "$SLOT")
@@ -172,7 +172,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: source-short-\${{ steps.slot.outputs.channel }}-\${{ steps.slot.outputs.date }}-\${{ steps.slot.outputs.slot }}
+          name: source-short-${{ steps.slot.outputs.channel }}-${{ steps.slot.outputs.date }}-${{ steps.slot.outputs.slot }}
           path: .shorts-work/*.mp4
           if-no-files-found: ignore
           retention-days: 7
