@@ -6,6 +6,11 @@ on:
     - cron: "30 13 * * *"
     - cron: "30 10 * * *"
     - cron: "30 16 * * *"
+    # One-hour idempotent recovery attempt for each slot.
+    - cron: "30 9 * * *"
+    - cron: "30 14 * * *"
+    - cron: "30 11 * * *"
+    - cron: "30 17 * * *"
   push:
     branches: [main]
     paths:
@@ -106,6 +111,10 @@ jobs:
               "30 13 * * *") CHANNEL=astrotobby; SLOT=second ;;
               "30 10 * * *") CHANNEL=digital_nomad; SLOT=first ;;
               "30 16 * * *") CHANNEL=digital_nomad; SLOT=second ;;
+              "30 9 * * *") CHANNEL=astrotobby; SLOT=first ;;
+              "30 14 * * *") CHANNEL=astrotobby; SLOT=second ;;
+              "30 11 * * *") CHANNEL=digital_nomad; SLOT=first ;;
+              "30 17 * * *") CHANNEL=digital_nomad; SLOT=second ;;
               *) echo "Unknown scheduled trigger: $SCHEDULE" >&2; exit 1 ;;
             esac
             DRY_RUN=false
