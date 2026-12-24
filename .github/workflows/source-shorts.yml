@@ -15,6 +15,7 @@ on:
     branches: [main]
     paths:
       - ".github/triggers/source-shorts-dry-run.json"
+      - ".github/triggers/source-shorts-dry-run-digital.json"
   workflow_dispatch:
     inputs:
       channel:
@@ -119,7 +120,11 @@ jobs:
             esac
             DRY_RUN=false
           elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            CHANNEL=astrotobby
+            if [ -f .github/triggers/source-shorts-dry-run-digital.json ]; then
+              CHANNEL=digital_nomad
+            else
+              CHANNEL=astrotobby
+            fi
             SLOT=first
             DRY_RUN=true
           else
