@@ -242,6 +242,7 @@ def main():
     ap.add_argument("--date", required=True, help="Kenya local date YYYY-MM-DD")
     ap.add_argument("--slot", required=True, choices=("first", "second"))
     ap.add_argument("--dry-run", action="store_true", help="render and validate without uploading")
+    ap.add_argument("--source-file", required=True, help="original rendered long-form MP4 from its GitHub Actions artifact")
     args = ap.parse_args()
     work = ROOT / ".shorts-work"
     work.mkdir(exist_ok=True)
@@ -279,20 +280,9 @@ def main():
             print("RECOVERED_EXISTING_PUBLIC_SHORT", existing["id"])
             return 0
         raise RuntimeError("A matching slot upload already exists but is not verified public; refusing duplicate upload")
-    import yt_dlp
-    source_file = work / f"{source['id']}.mp4"
-    if not source_file.exists():
-        opts = {"format": "bv*[height<=1080]+ba/b[height<=1080]", "merge_output_format": "mp4",
-                "outtmpl": str(source_file), "noplaylist": True, "quiet": True,
-                "max_filesize": 2 * 1024 * 1024 * 1024}
-        with yt_dlp.YoutubeDL(opts) as ydl:
-            ydl.download([f"https://www.youtube.com/watch?v={source['id']}"])
-    if not source_file.exists():
-        # yt-dlp may append an extension when the source container differs.
-        matches = list(work.glob(source["id"] + ".*"))
-        if not matches:
-            raise RuntimeError("Could not download the selected source video")
-        source_file = matches[0]
+    source_file = Path(args.source_file).expanduser().resolve()
+    if not source_file.is_file() or source_file.stat().st_size < 1_000_000:
+        raise RuntimeError(f"Original long-form render artifact is missing or invalid: {source_file}")
     words = transcribe(source_file)
     used_ranges = [(float(v.get("clip_start", 0)), float(v.get("clip_end", 0)))
                    for v in ledger["slots"].values()
