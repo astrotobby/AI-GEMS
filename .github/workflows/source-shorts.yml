@@ -78,7 +78,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check \
             google-api-python-client google-auth google-auth-httplib2 \
-            faster-whisper==1.0.3
+            faster-whisper==1.0.3 yt-dlp
 
       - name: Restore durable OAuth credentials for both channels
         run: python .github/scripts/youtube_oauth_secret_storage.py --restore
@@ -193,8 +193,8 @@ jobs:
             fi
           fi
           if [ -z "$FOUND" ]; then
-            echo "No retained long-form render artifact or social handoff asset matches public source $SOURCE_VIDEO_ID." >&2
-            exit 1
+            echo "No retained exact render artifact or social handoff asset; using alternate public YouTube clients."
+            FOUND="__yt_dlp__"
           fi
           echo "source_video_id=$SOURCE_VIDEO_ID" >> "$GITHUB_OUTPUT"
           echo "source_file=$FOUND" >> "$GITHUB_OUTPUT"
