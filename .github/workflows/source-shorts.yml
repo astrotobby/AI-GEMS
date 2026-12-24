@@ -43,7 +43,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: source-shorts-publisher
+  group: source-shorts-publisher-v2
   cancel-in-progress: false
 
 jobs:
