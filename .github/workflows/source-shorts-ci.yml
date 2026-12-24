@@ -1,0 +1,43 @@
+name: Source Shorts CI
+
+on:
+  pull_request:
+    paths:
+      - ".github/scripts/publish_source_shorts.py"
+      - ".github/scripts/test_publish_source_shorts.py"
+      - ".github/workflows/source-shorts.yml"
+      - ".github/workflows/source-shorts-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - ".github/scripts/publish_source_shorts.py"
+      - ".github/scripts/test_publish_source_shorts.py"
+      - ".github/workflows/source-shorts.yml"
+      - ".github/workflows/source-shorts-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile and test Shorts orchestration
+        run: |
+          python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py
+          python -m unittest .github.scripts.test_publish_source_shorts -v
+      - name: Validate workflow YAML
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import yaml
+          for path in (Path(".github/workflows/source-shorts.yml"), Path(".github/workflows/source-shorts-ci.yml")):
+              data = yaml.safe_load(path.read_text(encoding="utf-8"))
+              assert isinstance(data, dict), path
+              assert "jobs" in data, path
+              print("VALID", path)
+          PY
