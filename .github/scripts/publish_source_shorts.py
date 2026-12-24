@@ -242,7 +242,7 @@ def main():
     ap.add_argument("--date", required=True, help="Kenya local date YYYY-MM-DD")
     ap.add_argument("--slot", required=True, choices=("first", "second"))
     ap.add_argument("--dry-run", action="store_true", help="render and validate without uploading")
-    ap.add_argument("--source-file", required=True, help="original rendered long-form MP4 from its GitHub Actions artifact")
+    ap.add_argument("--source-file", default="__yt_dlp__", help="original render MP4 path, or __yt_dlp__ to fetch the public source")
     args = ap.parse_args()
     work = ROOT / ".shorts-work"
     work.mkdir(exist_ok=True)
@@ -280,9 +280,37 @@ def main():
             print("RECOVERED_EXISTING_PUBLIC_SHORT", existing["id"])
             return 0
         raise RuntimeError("A matching slot upload already exists but is not verified public; refusing duplicate upload")
-    source_file = Path(args.source_file).expanduser().resolve()
-    if not source_file.is_file() or source_file.stat().st_size < 1_000_000:
-        raise RuntimeError(f"Original long-form render artifact is missing or invalid: {source_file}")
+    if args.source_file != "__yt_dlp__":
+        source_file = Path(args.source_file).expanduser().resolve()
+        if not source_file.is_file() or source_file.stat().st_size < 1_000_000:
+            raise RuntimeError(f"Original long-form render artifact is missing or invalid: {source_file}")
+    else:
+        import yt_dlp
+        source_file = work / f"{source['id']}.mp4"
+        options = {
+            "format": "bv*[height<=1080]+ba/b[height<=1080]",
+            "merge_output_format": "mp4",
+            "outtmpl": str(source_file),
+            "noplaylist": True,
+            "quiet": True,
+            "max_filesize": 2 * 1024 * 1024 * 1024,
+            "extractor_args": {"youtube": {"player_client": ["tv", "web_safari"]}},
+            "sleep_interval_requests": 2,
+            "sleep_interval": 5,
+            "max_sleep_interval": 15,
+            "retries": 2,
+            "fragment_retries": 2,
+        }
+        try:
+            with yt_dlp.YoutubeDL(options) as ydl:
+                ydl.download([f"https://www.youtube.com/watch?v={source['id']}"])
+        except Exception as exc:
+            raise RuntimeError(f"Could not fetch public source video using TV/Safari clients: {exc}") from exc
+        if not source_file.exists():
+            matches = list(work.glob(source["id"] + ".*"))
+            if not matches:
+                raise RuntimeError("yt-dlp completed without producing the source MP4")
+            source_file = matches[0]
     words = transcribe(source_file)
     used_ranges = [(float(v.get("clip_start", 0)), float(v.get("clip_end", 0)))
                    for v in ledger["slots"].values()
