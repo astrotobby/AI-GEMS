@@ -103,6 +103,7 @@ jobs:
     env:
       LONGFORM_STATE_DIR: ${{ github.workspace }}/whop-clipper/state/longform
       AI_GEMS_LONGFORM_REQUIRE_REAL_VISUALS: 'true'
+      WHISPERX_ENABLED: ${{ vars.WHISPERX_ENABLED || 'false' }}
       AI_GEMS_LONGFORM_REQUIRE_MOTION: 'true'
       MANUS_API_KEY_1: ${{ secrets.MANUS_API_KEY_1 }}
       MANUS_API_KEY_2: ${{ secrets.MANUS_API_KEY_2 }}
@@ -272,6 +273,13 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check -r astro-blog/requirements-longform.txt
           python -m pip install --disable-pip-version-check imageio-ffmpeg
+
+      # Optional word-level forced alignment. Off by default; the existing
+      # faster-whisper path remains the fallback if this enhancement is disabled.
+      - name: Install optional WhisperX alignment backend
+        if: env.WHISPERX_ENABLED == 'true'
+        working-directory: astro-blog
+        run: python -m pip install --disable-pip-version-check -r requirements-whisperx.txt
 
       - name: Verify Coverr free stock-video API and MP4 download
         id: coverr_smoke
