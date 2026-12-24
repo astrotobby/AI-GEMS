@@ -17,7 +17,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / "whop-clipper" / "state" / "shorts"
 LEDGER = STATE / "ledger.json"
 TOKEN_DIR = ROOT / "whop-clipper" / "work" / "yt_tokens"
