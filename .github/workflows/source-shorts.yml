@@ -108,7 +108,7 @@ jobs:
             DRY_RUN="${{ github.event.inputs.dry_run }}"
           fi
           DATE="${{ github.event.inputs.target_date }}"
-          DATE="\${DATE:-$(TZ=Africa/Nairobi date +%F)}"
+          DATE="${DATE:-$(TZ=Africa/Nairobi date +%F)}"
           echo "event=$GITHUB_EVENT_NAME channel=$CHANNEL slot=$SLOT date=$DATE dry_run=$DRY_RUN"
           echo "channel=$CHANNEL" >> "$GITHUB_OUTPUT"
           echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
@@ -135,7 +135,7 @@ jobs:
           set -euo pipefail
           ARGS=(--channel "$CHANNEL" --date "$TARGET_DATE" --slot "$SLOT")
           if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
-          python .github/scripts/publish_source_shorts.py "\${ARGS[@]}"
+          python .github/scripts/publish_source_shorts.py "${ARGS[@]}"
 
       - name: Persist Shorts idempotency and publication ledger
         if: always()
