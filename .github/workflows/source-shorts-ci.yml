@@ -42,4 +42,6 @@ jobs:
               assert isinstance(data, dict), path
               assert "jobs" in data, path
               print("VALID", path)
+          workflow = Path(".github/workflows/source-shorts.yml").read_text(encoding="utf-8")
+          assert "\\${" not in workflow, "Found escaped shell-variable expansion in source-shorts.yml"
           PY
