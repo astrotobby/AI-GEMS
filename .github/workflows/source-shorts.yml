@@ -1,0 +1,165 @@
+name: Daily source-derived YouTube Shorts
+
+on:
+  schedule:
+    - cron: "30 8 * * *"
+    - cron: "30 13 * * *"
+    - cron: "30 10 * * *"
+    - cron: "30 16 * * *"
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: YouTube destination
+        type: choice
+        required: true
+        options: [astrotobby, digital_nomad]
+      slot:
+        description: Daily Short slot
+        type: choice
+        required: true
+        options: [first, second]
+      target_date:
+        description: Kenya local date YYYY-MM-DD (blank = today)
+        type: string
+        required: false
+      dry_run:
+        description: Render and validate without uploading
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: longform-global-visual-history
+  cancel-in-progress: false
+
+jobs:
+  source-short:
+    if: \${{ github.event_name != 'schedule' || vars.LONGFORM_LIVE_ENABLED == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      TZ: Africa/Nairobi
+      SHORTS_WHISPER_MODEL: tiny
+      YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: \${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+      YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: \${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
+    steps:
+      - name: Checkout scheduler and persistent publication ledger
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version
+          ffprobe -version
+
+      - name: Install YouTube, download and transcription dependencies
+        run: |
+          python -m pip install --disable-pip-version-check \
+            google-api-python-client google-auth google-auth-httplib2 \
+            faster-whisper==1.0.3 yt-dlp
+
+      - name: Restore durable OAuth credentials for both channels
+        run: python .github/scripts/youtube_oauth_secret_storage.py --restore
+
+      - name: Resolve channel, slot and Kenya date
+        id: slot
+        shell: bash
+        env:
+          SCHEDULE: \${{ github.event.schedule }}
+          INPUT_CHANNEL: \${{ inputs.channel || github.event.inputs.channel }}
+          INPUT_SLOT: \${{ inputs.slot || github.event.inputs.slot }}
+          INPUT_DATE: \${{ inputs.target_date || github.event.inputs.target_date }}
+          INPUT_DRY_RUN: \${{ inputs.dry_run || github.event.inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            case "$SCHEDULE" in
+              "30 8 * * *") CHANNEL=astrotobby; SLOT=first ;;
+              "30 13 * * *") CHANNEL=astrotobby; SLOT=second ;;
+              "30 10 * * *") CHANNEL=digital_nomad; SLOT=first ;;
+              "30 16 * * *") CHANNEL=digital_nomad; SLOT=second ;;
+              *) echo "Unknown scheduled trigger: $SCHEDULE" >&2; exit 1 ;;
+            esac
+            DRY_RUN=false
+          else
+            CHANNEL="$INPUT_CHANNEL"
+            SLOT="$INPUT_SLOT"
+            DRY_RUN="$INPUT_DRY_RUN"
+          fi
+          DATE="\${INPUT_DATE:-$(date +%F)}"
+          python - "$DATE" <<'PY'
+          import datetime, sys
+          datetime.date.fromisoformat(sys.argv[1])
+          PY
+          echo "channel=$CHANNEL" >> "$GITHUB_OUTPUT"
+          echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+          echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
+          echo "Selected $CHANNEL / $SLOT / $DATE (Kenya) / dry_run=$DRY_RUN"
+
+      - name: Require live-publishing master switch for real uploads
+        if: steps.slot.outputs.dry_run != 'true'
+        env:
+          LIVE_ENABLED: \${{ vars.LONGFORM_LIVE_ENABLED }}
+        run: |
+          test "$LIVE_ENABLED" = "true" || {
+            echo "Live Shorts publishing is blocked: LONGFORM_LIVE_ENABLED must be true."
+            exit 1
+          }
+
+      - name: Run source selection, transcript-based clip extraction, rendering and upload
+        env:
+          CHANNEL: \${{ steps.slot.outputs.channel }}
+          TARGET_DATE: \${{ steps.slot.outputs.date }}
+          SLOT: \${{ steps.slot.outputs.slot }}
+          DRY_RUN: \${{ steps.slot.outputs.dry_run }}
+        run: |
+          set -euo pipefail
+          ARGS=(--channel "$CHANNEL" --date "$TARGET_DATE" --slot "$SLOT")
+          if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
+          python .github/scripts/publish_source_shorts.py "\${ARGS[@]}"
+
+      - name: Persist Shorts idempotency and publication ledger
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add whop-clipper/state/shorts/ledger.json
+          if git diff --cached --quiet; then
+            echo "No Shorts ledger changes to persist."
+            exit 0
+          fi
+          git commit -m "shorts: persist source and verified publication state [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "Shorts ledger persisted."
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main
+          done
+          echo "Could not persist Shorts ledger after three attempts." >&2
+          exit 1
+
+      - name: Upload rendered Short for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-short-\${{ steps.slot.outputs.channel }}-\${{ steps.slot.outputs.date }}-\${{ steps.slot.outputs.slot }}
+          path: .shorts-work/*.mp4
+          if-no-files-found: ignore
+          retention-days: 7
