@@ -6,6 +6,10 @@ on:
     - cron: "30 13 * * *"
     - cron: "30 10 * * *"
     - cron: "30 16 * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/triggers/source-shorts-dry-run.json"
   workflow_dispatch:
     inputs:
       channel:
@@ -98,6 +102,10 @@ jobs:
               *) echo "Unknown scheduled trigger: $SCHEDULE" >&2; exit 1 ;;
             esac
             DRY_RUN=false
+          elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            CHANNEL=astrotobby
+            SLOT=first
+            DRY_RUN=true
           else
             CHANNEL="$INPUT_CHANNEL"
             SLOT="$INPUT_SLOT"
