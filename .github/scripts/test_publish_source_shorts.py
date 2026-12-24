@@ -9,6 +9,9 @@ spec.loader.exec_module(module)
 
 
 class SourceShortsTests(unittest.TestCase):
+    def test_repository_root_resolves_from_nested_script(self):
+        self.assertEqual(module.ROOT, SCRIPT.parents[2])
+
     def test_parse_youtube_iso8601_duration(self):
         self.assertEqual(module.parse_duration("PT1H2M3S"), 3723)
         self.assertEqual(module.parse_duration("PT12M"), 720)
