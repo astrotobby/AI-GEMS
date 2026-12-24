@@ -177,9 +177,9 @@ def write_srt(words, start, end, path: Path):
         h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
         return f"{h:02}:{m:02}:{s:02},{ms:03}"
     lines = []
-    # Short two-to-four-word caption groups, timed from Whisper word alignment.
-    for i in range(0, len(selected), 3):
-        group = selected[i:i+3]
+    # Word-by-word captions, timed from Whisper word alignment.
+    for i in range(0, len(selected), 1):
+        group = selected[i:i+1]
         if not group:
             continue
         lines.extend([str(i//3+1), f"{stamp(group[0]['start']-start)} --> {stamp(group[-1]['end']-start)}",
@@ -191,7 +191,7 @@ def render_clip(source: Path, words, start: int, end: int, out: Path, work: Path
     srt = work / (out.stem + ".srt")
     write_srt(words, start, end, srt)
     subtitle_path = str(srt.resolve()).replace("\\", "/").replace(":", "\\:")
-    vf = f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,subtitles='{subtitle_path}':force_style='FontName=Arial,FontSize=16,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=3,Shadow=1,Alignment=2,MarginV=150'"
+    vf = f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,subtitles='{subtitle_path}':force_style='FontName=Arial,FontSize=42,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=3,Shadow=1,Alignment=2,MarginV=150'"
     run(["ffmpeg", "-y", "-ss", str(start), "-i", str(source), "-t", str(end-start),
          "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
          "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)],
