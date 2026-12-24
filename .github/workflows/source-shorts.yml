@@ -112,10 +112,6 @@ jobs:
             DRY_RUN="$INPUT_DRY_RUN"
           fi
           DATE="\${INPUT_DATE:-$(date +%F)}"
-          python - "$DATE" <<'PY'
-          import datetime, sys
-          datetime.date.fromisoformat(sys.argv[1])
-          PY
           echo "channel=$CHANNEL" >> "$GITHUB_OUTPUT"
           echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
