@@ -102,7 +102,7 @@ jobs:
 
       - name: Compile and test Shorts orchestration
         run: |
-          python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py
+          python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py .github/scripts/resolve_longform_source_media.py .github/scripts/test_resolve_longform_source_media.py
           python .github/scripts/test_publish_source_shorts.py -v
 
       - name: Resolve channel, slot and Kenya date
