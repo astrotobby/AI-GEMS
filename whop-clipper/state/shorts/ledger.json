@@ -8,9 +8,13 @@
       "marker": "AI-GEMS-SHORT:5c6dcfdaf99f8121",
       "source_video_id": "y0iDxn04VVE",
       "source_title": "Andrew Scott's Big Award Win & Major Hollywood Industry Shifts",
-      "status": "rendering",
+      "status": "retry_pending",
       "short_video_id": null,
-      "verified_public": false
+      "verified_public": false,
+      "last_failure_type": "RuntimeError",
+      "last_failure_at": "2026-12-25T05:32:34.403913Z",
+      "last_failure_code": "source_download_blocked",
+      "last_failure_note": "YouTube required authenticated download; no retained original render asset or configured cookie export was available."
     }
   }
 }
