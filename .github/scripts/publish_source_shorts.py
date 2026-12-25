@@ -7,6 +7,7 @@ upload, and the durable ledger records the source and resulting YouTube video ID
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -425,30 +426,80 @@ def publish_slot(args) -> int:
     else:
         import yt_dlp
         source_file = work / f"{source['id']}.mp4"
-        options = {
-            "format": "bv*[height<=1080]+ba/b[height<=1080]",
-            "merge_output_format": "mp4",
-            "outtmpl": str(source_file),
-            "noplaylist": True,
-            "quiet": True,
-            "max_filesize": 2 * 1024 * 1024 * 1024,
-            "extractor_args": {"youtube": {"player_client": ["tv", "web_safari"]}},
-            "sleep_interval_requests": 2,
-            "sleep_interval": 5,
-            "max_sleep_interval": 15,
-            "retries": 2,
-            "fragment_retries": 2,
-        }
-        try:
-            with yt_dlp.YoutubeDL(options) as ydl:
-                ydl.download([f"https://www.youtube.com/watch?v={source['id']}"])
-        except Exception as exc:
-            raise RuntimeError(f"Could not fetch public source video using TV/Safari clients: {exc}") from exc
-        if not source_file.exists():
-            matches = list(work.glob(source["id"] + ".*"))
-            if not matches:
-                raise RuntimeError("yt-dlp completed without producing the source MP4")
-            source_file = matches[0]
+        cookie_file = None
+        cookie_b64 = os.environ.get("YOUTUBE_COOKIES_B64", "").strip()
+        cookie_text = os.environ.get("YOUTUBE_COOKIES", "").strip()
+        if cookie_b64 or cookie_text:
+            cookie_file = work / ".youtube-cookies.txt"
+            try:
+                cookie_bytes = base64.b64decode(cookie_b64, validate=True) if cookie_b64 else cookie_text.encode("utf-8")
+                if b"\n" not in cookie_bytes or b"youtube.com" not in cookie_bytes.lower():
+                    raise ValueError("cookie export does not look like a Netscape cookies.txt file")
+                cookie_file.write_bytes(cookie_bytes)
+                try:
+                    cookie_file.chmod(0o600)
+                except OSError:
+                    pass
+            except Exception as exc:
+                raise RuntimeError(f"Configured YOUTUBE_COOKIES export is invalid: {exc}") from exc
+
+        # GitHub-hosted runner IPs can receive anonymous-player bot challenges.
+        # Try several official YouTube player clients and an optional user-provided
+        # cookies.txt export before declaring the source unavailable.
+        client_groups = (
+            ["android_creator", "ios", "tv_embedded"],
+            ["android_vr", "web_embedded", "mweb"],
+            ["tv", "web_safari"],
+        )
+        last_error = None
+        downloaded = False
+        for clients in client_groups:
+            for stale in work.glob(source["id"] + ".*"):
+                try:
+                    stale.unlink()
+                except OSError:
+                    pass
+            options = {
+                "format": "bv*[height<=1080]+ba/b[height<=1080]",
+                "merge_output_format": "mp4",
+                "outtmpl": str(source_file),
+                "noplaylist": True,
+                "quiet": True,
+                "max_filesize": 2 * 1024 * 1024 * 1024,
+                "extractor_args": {"youtube": {"player_client": clients}},
+                "sleep_interval_requests": 2,
+                "sleep_interval": 3,
+                "max_sleep_interval": 8,
+                "retries": 2,
+                "fragment_retries": 2,
+            }
+            if cookie_file:
+                options["cookiefile"] = str(cookie_file)
+            try:
+                with yt_dlp.YoutubeDL(options) as ydl:
+                    ydl.download([f"https://www.youtube.com/watch?v={source['id']}"])
+                if source_file.exists() and source_file.stat().st_size > 1_000_000:
+                    downloaded = True
+                    break
+                matches = list(work.glob(source["id"] + ".*"))
+                if matches:
+                    source_file = matches[0]
+                    if source_file.stat().st_size > 1_000_000:
+                        downloaded = True
+                        break
+                last_error = RuntimeError(f"client group {clients} returned no usable MP4")
+            except Exception as exc:
+                last_error = exc
+        if not downloaded:
+            cookie_hint = " (configure YOUTUBE_COOKIES_B64 or YOUTUBE_COOKIES for an authenticated export)" if not cookie_file else ""
+            raise RuntimeError(
+                f"Could not fetch public source video with available YouTube player clients{cookie_hint}: {last_error}"
+            ) from last_error
+        if cookie_file:
+            try:
+                cookie_file.unlink()
+            except OSError:
+                pass
 
     words = transcribe(source_file)
     # A failed attempt for this same slot may reuse its own segment. Segments from
