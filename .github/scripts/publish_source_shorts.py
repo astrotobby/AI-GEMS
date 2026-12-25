@@ -432,7 +432,7 @@ def publish_slot(args) -> int:
         if cookie_b64 or cookie_text:
             cookie_file = work / ".youtube-cookies.txt"
             try:
-                cookie_bytes = base64.b64decode(cookie_b64, validate=True) if cookie_b64 else cookie_text.encode("utf-8")
+                cookie_bytes = base64.b64decode("".join(cookie_b64.split()), validate=True) if cookie_b64 else cookie_text.encode("utf-8")
                 if b"\n" not in cookie_bytes or b"youtube.com" not in cookie_bytes.lower():
                     raise ValueError("cookie export does not look like a Netscape cookies.txt file")
                 cookie_file.write_bytes(cookie_bytes)
