@@ -14,8 +14,9 @@ import re
 import subprocess
 import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, time as local_time, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / "whop-clipper" / "state" / "shorts"
@@ -27,6 +28,15 @@ CHANNELS = {
 }
 CLIP_MIN_SECONDS = 25
 CLIP_MAX_SECONDS = 55
+RECOVERY_START_DATE = date(2026, 12, 24)
+RECOVERY_RETRY_COOLDOWN = timedelta(minutes=50)
+TERMINAL_UPLOAD_STATES = {"failed", "rejected", "deleted"}
+SHORTS_SCHEDULE = (
+    ("astrotobby", "first", local_time(11, 30)),
+    ("digital_nomad", "first", local_time(13, 30)),
+    ("astrotobby", "second", local_time(16, 30)),
+    ("digital_nomad", "second", local_time(19, 30)),
+)
 
 
 def run(args: list[str], **kwargs):
@@ -113,8 +123,11 @@ def save_ledger(data):
     tmp.replace(LEDGER)
 
 
-def marker(channel: str, date: str, slot: str, source_id: str) -> str:
-    digest = hashlib.sha256(f"{channel}|{date}|{slot}|{source_id}".encode()).hexdigest()[:16]
+def marker(channel: str, date: str, slot: str, source_id: str, attempt: int = 1) -> str:
+    """Stable per slot and upload attempt, allowing safe retry after terminal failure."""
+    digest = hashlib.sha256(
+        f"{channel}|{date}|{slot}|{source_id}|{attempt}".encode()
+    ).hexdigest()[:16]
     return f"AI-GEMS-SHORT:{digest}"
 
 
@@ -182,7 +195,7 @@ def write_srt(words, start, end, path: Path):
         group = selected[i:i+1]
         if not group:
             continue
-        lines.extend([str(i//3+1), f"{stamp(group[0]['start']-start)} --> {stamp(group[-1]['end']-start)}",
+        lines.extend([str(i + 1), f"{stamp(group[0]['start']-start)} --> {stamp(group[-1]['end']-start)}",
                       " ".join(x["text"] for x in group), ""])
     path.write_text("\n".join(lines), encoding="utf-8")
 
@@ -236,50 +249,175 @@ def verify_public(yt, video_id):
     raise RuntimeError(f"Short upload is not yet verified public and processed: {video_id}; last={last}")
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--channel", choices=CHANNELS, required=True)
-    ap.add_argument("--date", required=True, help="Kenya local date YYYY-MM-DD")
-    ap.add_argument("--slot", required=True, choices=("first", "second"))
-    ap.add_argument("--dry-run", action="store_true", help="render and validate without uploading")
-    ap.add_argument("--source-file", default="__yt_dlp__", help="original render MP4 path, or __yt_dlp__ to fetch the public source")
-    args = ap.parse_args()
-    work = ROOT / ".shorts-work"
-    work.mkdir(exist_ok=True)
-    yt = load_credentials(args.channel)
-    source = latest_source(yt, args.channel)
-    marker_value = marker(args.channel, args.date, args.slot, source["id"])
-    ledger = load_ledger()
+def video_status(yt, video_id: str):
+    rows = yt.videos().list(
+        part="snippet,status,processingDetails", id=video_id
+    ).execute().get("items", [])
+    return rows[0] if rows else None
+
+
+def is_verified_public(row) -> bool:
+    return bool(
+        row
+        and row.get("status", {}).get("privacyStatus") == "public"
+        and row.get("processingDetails", {}).get("processingStatus") == "succeeded"
+    )
+
+
+def is_terminal_failure(row) -> bool:
+    if not row:
+        return True
+    upload_status = row.get("status", {}).get("uploadStatus")
+    processing_status = row.get("processingDetails", {}).get("processingStatus")
+    return upload_status in TERMINAL_UPLOAD_STATES or processing_status == "failed"
+
+
+def record_verified(ledger, slot_key: str, source: dict, row, marker_value: str):
+    entry = ledger["slots"].setdefault(slot_key, {})
+    entry.update({
+        "source_video_id": entry.get("source_video_id") or source["id"],
+        "source_title": entry.get("source_title") or source.get("title"),
+        "short_video_id": row["id"],
+        "verified_public": True,
+        "status": "verified_public",
+        "marker": marker_value,
+        "verified_at": datetime.now(timezone.utc).isoformat(),
+        "youtube_url": f"https://youtu.be/{row['id']}",
+    })
+    save_ledger(ledger)
+
+
+def append_attempt_history(entry, reason: str):
+    history = entry.setdefault("attempt_history", [])
+    history.append({
+        "attempt": entry.get("attempt", 1),
+        "short_video_id": entry.get("short_video_id"),
+        "marker": entry.get("marker"),
+        "status": entry.get("status"),
+        "reason": reason,
+        "recorded_at": datetime.now(timezone.utc).isoformat(),
+    })
+
+
+def publish_slot(args) -> int:
     slot_key = f"{args.channel}:{args.date}:{args.slot}"
-    existing_entry = ledger["slots"].get(slot_key)
-    if existing_entry:
-        existing_id = str(existing_entry.get("short_video_id") or "")
-        if existing_id:
-            rows = yt.videos().list(part="snippet,status,processingDetails", id=existing_id).execute().get("items", [])
-            if rows:
-                row = rows[0]
-                if (row.get("status", {}).get("privacyStatus") == "public"
-                        and row.get("processingDetails", {}).get("processingStatus") == "succeeded"):
-                    existing_entry["verified_public"] = True
-                    existing_entry["verified_at"] = datetime.now(timezone.utc).isoformat()
-                    save_ledger(ledger)
-                    print("SLOT_ALREADY_VERIFIED", existing_id)
-                    return 0
-            raise RuntimeError("This daily slot already has an upload; it is not yet verified public. Refusing a duplicate.")
-        raise RuntimeError("This daily slot is already reserved in the ledger; refusing a second upload.")
-    existing = find_existing_marker(yt, args.channel, marker_value)
-    if existing:
-        if (existing.get("status", {}).get("privacyStatus") == "public"
-                and existing.get("processingDetails", {}).get("processingStatus") == "succeeded"):
-            ledger["slots"][f"{args.channel}:{args.date}:{args.slot}"] = {
-                "source_video_id": source["id"], "short_video_id": existing["id"],
-                "verified_public": True, "marker": marker_value, "recovered": True,
-                "verified_at": datetime.now(timezone.utc).isoformat(),
-            }
+    ledger = load_ledger()
+    entry = ledger["slots"].setdefault(slot_key, {"attempt": 1, "attempt_history": []})
+    entry["last_attempt_at"] = datetime.now(timezone.utc).isoformat()
+    entry["recovery_attempts"] = int(entry.get("recovery_attempts", 0)) + (1 if args.recovery else 0)
+    save_ledger(ledger)
+
+    yt = load_credentials(args.channel)
+    attempt = max(1, int(entry.get("attempt", 1)))
+
+    # Resume or verify a known upload before relying on the current source video.
+    existing_id = str(entry.get("short_video_id") or "")
+    if existing_id:
+        row = video_status(yt, existing_id)
+        stored_source = {
+            "id": entry.get("source_video_id") or "",
+            "title": entry.get("source_title") or "",
+        }
+        if is_verified_public(row):
+            record_verified(ledger, slot_key, stored_source, row, entry.get("marker") or "")
+            print("SLOT_ALREADY_VERIFIED", existing_id)
+            return 0
+        if row and not is_terminal_failure(row):
+            entry["status"] = "processing"
             save_ledger(ledger)
+            verified_row = verify_public(yt, existing_id)
+            record_verified(ledger, slot_key, stored_source, verified_row, entry.get("marker") or "")
+            print("RECOVERED_PROCESSING_UPLOAD", existing_id)
+            return 0
+        append_attempt_history(entry, "previous upload is missing or terminally failed")
+        attempt += 1
+        entry.update({
+            "attempt": attempt,
+            "short_video_id": None,
+            "verified_public": False,
+            "status": "retry_pending",
+        })
+        save_ledger(ledger)
+
+    # If YouTube accepted an upload just before a runner crashed, the stored marker
+    # can recover it even when a newer long-form video has since become the latest.
+    prior_marker = entry.get("marker")
+    if prior_marker and not entry.get("short_video_id"):
+        prior_existing = find_existing_marker(yt, args.channel, prior_marker)
+        if prior_existing:
+            stored_source = {
+                "id": entry.get("source_video_id") or "",
+                "title": entry.get("source_title") or "",
+            }
+            if is_verified_public(prior_existing):
+                record_verified(ledger, slot_key, stored_source, prior_existing, prior_marker)
+                print("RECOVERED_EXISTING_PUBLIC_SHORT", prior_existing["id"])
+                return 0
+            if not is_terminal_failure(prior_existing):
+                entry.update({
+                    "short_video_id": prior_existing["id"],
+                    "status": "processing",
+                })
+                save_ledger(ledger)
+                verified_row = verify_public(yt, prior_existing["id"])
+                record_verified(ledger, slot_key, stored_source, verified_row, prior_marker)
+                print("RECOVERED_EXISTING_PROCESSING_SHORT", prior_existing["id"])
+                return 0
+            append_attempt_history(entry, "stored idempotency marker belongs to a terminally failed upload")
+            attempt += 1
+            entry.update({"attempt": attempt, "short_video_id": None, "status": "retry_pending"})
+            save_ledger(ledger)
+
+    source = latest_source(yt, args.channel)
+
+    # Search for a prior upload carrying this attempt's hidden idempotency marker.
+    # If a runner died after YouTube accepted the upload but before saving its ID,
+    # this finds it and resumes verification instead of uploading a duplicate.
+    for _ in range(10):
+        marker_value = marker(args.channel, args.date, args.slot, source["id"], attempt)
+        existing = find_existing_marker(yt, args.channel, marker_value)
+        if not existing:
+            break
+        if is_verified_public(existing):
+            record_verified(ledger, slot_key, source, existing, marker_value)
             print("RECOVERED_EXISTING_PUBLIC_SHORT", existing["id"])
             return 0
-        raise RuntimeError("A matching slot upload already exists but is not verified public; refusing duplicate upload")
+        if not is_terminal_failure(existing):
+            entry.update({
+                "attempt": attempt,
+                "marker": marker_value,
+                "short_video_id": existing["id"],
+                "status": "processing",
+                "source_video_id": source["id"],
+                "source_title": source["title"],
+            })
+            save_ledger(ledger)
+            verified_row = verify_public(yt, existing["id"])
+            record_verified(ledger, slot_key, source, verified_row, marker_value)
+            print("RECOVERED_EXISTING_PROCESSING_SHORT", existing["id"])
+            return 0
+        append_attempt_history(entry, "idempotency marker belongs to a terminally failed upload")
+        attempt += 1
+        entry.update({"attempt": attempt, "short_video_id": None, "status": "retry_pending"})
+        save_ledger(ledger)
+    else:
+        raise RuntimeError("Exceeded 10 terminal Shorts upload attempts for this slot")
+
+    marker_value = marker(args.channel, args.date, args.slot, source["id"], attempt)
+    entry.update({
+        "attempt": attempt,
+        "marker": marker_value,
+        "source_video_id": source["id"],
+        "source_title": source["title"],
+        "status": "rendering",
+        "short_video_id": None,
+        "verified_public": False,
+        "last_attempt_at": datetime.now(timezone.utc).isoformat(),
+    })
+    save_ledger(ledger)
+
+    work = ROOT / ".shorts-work"
+    work.mkdir(exist_ok=True)
     if args.source_file != "__yt_dlp__":
         source_file = Path(args.source_file).expanduser().resolve()
         if not source_file.is_file() or source_file.stat().st_size < 1_000_000:
@@ -311,38 +449,147 @@ def main():
             if not matches:
                 raise RuntimeError("yt-dlp completed without producing the source MP4")
             source_file = matches[0]
+
     words = transcribe(source_file)
-    used_ranges = [(float(v.get("clip_start", 0)), float(v.get("clip_end", 0)))
-                   for v in ledger["slots"].values()
-                   if v.get("source_video_id") == source["id"] and v.get("clip_start") is not None]
-    text, start, end, selected = select_clip(words, source["duration"], used_ranges)
+    # A failed attempt for this same slot may reuse its own segment. Segments from
+    # every other successful or pending slot remain excluded across both channels.
+    used_ranges = [
+        (float(value.get("clip_start", 0)), float(value.get("clip_end", 0)))
+        for key, value in ledger["slots"].items()
+        if key != slot_key
+        and value.get("source_video_id") == source["id"]
+        and value.get("clip_start") is not None
+        and value.get("clip_end") is not None
+    ]
+    _, start, end, _ = select_clip(words, source["duration"], used_ranges)
     clip_number = 1 if args.slot == "first" else 2
     output = work / f"{args.channel}-{args.date}-{args.slot}.mp4"
     render_clip(source_file, words, start, end, output, work)
-    probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(output)], capture_output=True, text=True, check=True)
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "default=noprint_wrappers=1:nokey=1", str(output)],
+        capture_output=True, text=True, check=True,
+    )
     rendered_duration = float(probe.stdout.strip())
     if not (CLIP_MIN_SECONDS <= rendered_duration <= 60):
-        raise RuntimeError(f"Rendered Short duration is outside the 25-60 second gate: {rendered_duration:.2f}s")
+        raise RuntimeError(
+            f"Rendered Short duration is outside the 25-60 second gate: {rendered_duration:.2f}s"
+        )
+    entry.update({
+        "clip_start": start,
+        "clip_end": end,
+        "status": "rendered",
+        "rendered_duration": rendered_duration,
+        "last_attempt_at": datetime.now(timezone.utc).isoformat(),
+    })
+    save_ledger(ledger)
     if args.dry_run:
-        print(f"SHORT_DRY_RUN_OK channel={args.channel} source={source['id']} start={start:.1f} end={end:.1f} file={output}")
+        print(
+            f"SHORT_DRY_RUN_OK channel={args.channel} source={source['id']} "
+            f"start={start:.1f} end={end:.1f} file={output}"
+        )
         return 0
-    video_id = upload(yt, args.channel, output, source, args.slot, marker_value, clip_number)
-    # Persist the upload ID immediately; if processing is delayed, the next run will
-    # see this record/marker and will never upload a duplicate.
-    ledger["slots"][f"{args.channel}:{args.date}:{args.slot}"] = {
-        "source_video_id": source["id"], "source_title": source["title"],
-        "short_video_id": video_id, "verified_public": False, "marker": marker_value,
+
+    entry["status"] = "uploading"
+    save_ledger(ledger)
+    video_id = upload(yt, args.channel, output, source, slot_key, marker_value, clip_number)
+    entry.update({
+        "short_video_id": video_id,
+        "verified_public": False,
+        "status": "processing",
         "uploaded_at": datetime.now(timezone.utc).isoformat(),
-        "clip_start": start, "clip_end": end,
-    }
+    })
     save_ledger(ledger)
-    verified = verify_public(yt, video_id)
-    ledger["slots"][f"{args.channel}:{args.date}:{args.slot}"]["verified_public"] = True
-    ledger["slots"][f"{args.channel}:{args.date}:{args.slot}"]["verified_at"] = datetime.now(timezone.utc).isoformat()
-    ledger["slots"][f"{args.channel}:{args.date}:{args.slot}"]["youtube_url"] = f"https://youtu.be/{video_id}"
-    save_ledger(ledger)
-    print(f"SHORT_PUBLIC_VERIFIED channel={args.channel} source={source['id']} short={video_id} duration={end-start:.1f}s")
+
+    verified_row = verify_public(yt, video_id)
+    record_verified(ledger, slot_key, source, verified_row, marker_value)
+    print(
+        f"SHORT_PUBLIC_VERIFIED channel={args.channel} source={source['id']} "
+        f"short={video_id} duration={rendered_duration:.1f}s"
+    )
     return 0
+
+
+def due_overdue_slots(now=None, ledger=None):
+    """Return due-but-unverified slots oldest first, retaining every missed day."""
+    tz = ZoneInfo("Africa/Nairobi")
+    now = now or datetime.now(tz)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=tz)
+    else:
+        now = now.astimezone(tz)
+    if ledger is None:
+        ledger = load_ledger()
+    candidates = []
+    day = RECOVERY_START_DATE
+    while day <= now.date():
+        for channel, slot, slot_time in SHORTS_SCHEDULE:
+            due_at = datetime.combine(day, slot_time, tzinfo=tz)
+            if due_at > now:
+                continue
+            key = f"{channel}:{day.isoformat()}:{slot}"
+            entry = ledger["slots"].get(key, {})
+            if entry.get("verified_public") is True:
+                continue
+            last_attempt = entry.get("last_attempt_at")
+            if last_attempt:
+                try:
+                    last = datetime.fromisoformat(last_attempt)
+                    if last.tzinfo is None:
+                        last = last.replace(tzinfo=timezone.utc)
+                    if now.astimezone(timezone.utc) - last.astimezone(timezone.utc) < RECOVERY_RETRY_COOLDOWN:
+                        continue
+                except (TypeError, ValueError):
+                    # A malformed timestamp must not cause an aggressive retry loop.
+                    continue
+            candidates.append({
+                "channel": channel,
+                "date": day.isoformat(),
+                "slot": slot,
+                "due_at": due_at,
+                "slot_key": key,
+            })
+        day += timedelta(days=1)
+    return sorted(candidates, key=lambda item: item["due_at"])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--channel", choices=CHANNELS)
+    ap.add_argument("--date", help="Kenya local date YYYY-MM-DD")
+    ap.add_argument("--slot", choices=("first", "second"))
+    ap.add_argument("--dry-run", action="store_true", help="render and validate without uploading")
+    ap.add_argument("--source-file", default="__yt_dlp__", help="original render MP4 path, or __yt_dlp__ to fetch the public source")
+    ap.add_argument("--recover-overdue", action="store_true", help="process the oldest due but unverified daily slot")
+    args = ap.parse_args()
+
+    if args.recover_overdue:
+        ledger = load_ledger()
+        candidates = due_overdue_slots(ledger=ledger)
+        if not candidates:
+            print("NO_OVERDUE_SHORTS_SLOTS")
+            return 0
+        slot = candidates[0]
+        print(
+            f"RECOVERING_OVERDUE_SHORT channel={slot['channel']} "
+            f"date={slot['date']} slot={slot['slot']}"
+        )
+        recovery_args = argparse.Namespace(
+            channel=slot["channel"],
+            date=slot["date"],
+            slot=slot["slot"],
+            dry_run=False,
+            source_file="__yt_dlp__",
+            recovery=True,
+        )
+        # Reserve the retry timestamp before external calls so a failed credential,
+        # download, or rendering attempt does not monopolize every recovery cycle.
+        return publish_slot(recovery_args)
+
+    if not args.channel or not args.date or not args.slot:
+        ap.error("--channel, --date and --slot are required unless --recover-overdue is used")
+    recovery_args = argparse.Namespace(**vars(args), recovery=False)
+    return publish_slot(recovery_args)
 
 
 if __name__ == "__main__":

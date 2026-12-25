@@ -23,6 +23,9 @@ class SourceShortsTests(unittest.TestCase):
         self.assertEqual(a, module.marker("astrotobby", "2026-12-24", "first", "video123"))
         self.assertNotEqual(a, module.marker("astrotobby", "2026-12-24", "second", "video123"))
         self.assertNotEqual(a, module.marker("digital_nomad", "2026-12-24", "first", "video123"))
+        self.assertNotEqual(
+            a, module.marker("astrotobby", "2026-12-24", "first", "video123", attempt=2)
+        )
 
     def test_clip_selection_avoids_used_source_ranges(self):
         words = []
@@ -34,6 +37,39 @@ class SourceShortsTests(unittest.TestCase):
         self.assertTrue(second[2] <= first[1] or second[1] >= first[2])
         self.assertGreaterEqual(second[2] - second[1], module.CLIP_MIN_SECONDS)
         self.assertLessEqual(second[2] - second[1], module.CLIP_MAX_SECONDS)
+
+    def test_srt_cue_numbers_are_unique_for_word_by_word_captions(self):
+        import tempfile
+        words = [
+            {"start": i * 0.4, "end": i * 0.4 + 0.25, "text": f"word{i}"}
+            for i in range(6)
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "captions.srt"
+            module.write_srt(words, 0, 3, path)
+            lines = path.read_text(encoding="utf-8").splitlines()
+        cue_numbers = [
+            lines[index] for index in range(len(lines) - 1)
+            if lines[index].isdigit() and "-->" in lines[index + 1]
+        ]
+        self.assertEqual(cue_numbers, ["1", "2", "3", "4", "5", "6"])
+
+    def test_overdue_recovery_skips_verified_and_recently_attempted_slots(self):
+        from datetime import datetime, timezone
+        from zoneinfo import ZoneInfo
+        tz = ZoneInfo("Africa/Nairobi")
+        now = datetime(2026, 12, 25, 14, 0, tzinfo=tz)
+        ledger = {"slots": {
+            "astrotobby:2026-12-24:first": {"verified_public": True},
+            "digital_nomad:2026-12-24:first": {
+                "last_attempt_at": datetime(2026, 12, 25, 13, 30, tzinfo=timezone.utc).isoformat()
+            },
+        }}
+        due = module.due_overdue_slots(now=now, ledger=ledger)
+        keys = [item["slot_key"] for item in due]
+        self.assertNotIn("astrotobby:2026-12-24:first", keys)
+        self.assertNotIn("digital_nomad:2026-12-24:first", keys)
+        self.assertEqual(keys[0], "astrotobby:2026-12-24:second")
 
     def test_source_clips_are_distinct(self):
         words = []
