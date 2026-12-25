@@ -1,4 +1,8 @@
 import importlib.util
+import json
+import shutil
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -70,6 +74,49 @@ class SourceShortsTests(unittest.TestCase):
         self.assertNotIn("astrotobby:2026-12-24:first", keys)
         self.assertNotIn("digital_nomad:2026-12-24:first", keys)
         self.assertEqual(keys[0], "astrotobby:2026-12-24:second")
+
+    def test_render_clip_outputs_vertical_video_with_word_captions(self):
+        if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
+            self.skipTest("FFmpeg and FFprobe are required for renderer regression")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.mp4"
+            output = root / "short.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-y",
+                    "-f", "lavfi", "-i", "testsrc2=size=640x360:rate=24",
+                    "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
+                    "-t", "27", "-shortest",
+                    "-c:v", "libx264", "-preset", "ultrafast",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac",
+                    str(source),
+                ],
+                check=True, capture_output=True, text=True,
+            )
+            words = [
+                {"start": 0.2 + index * 0.4, "end": 0.45 + index * 0.4, "text": f"word{index}"}
+                for index in range(60)
+            ]
+            module.render_clip(source, words, 0, 26, output, root)
+            probe = subprocess.run(
+                [
+                    "ffprobe", "-v", "error", "-show_streams", "-show_format",
+                    "-of", "json", str(output),
+                ],
+                check=True, capture_output=True, text=True,
+            )
+            metadata = json.loads(probe.stdout)
+            video = next(stream for stream in metadata["streams"] if stream["codec_type"] == "video")
+            self.assertEqual((video["width"], video["height"]), (1080, 1920))
+            duration = float(metadata["format"]["duration"])
+            self.assertGreaterEqual(duration, 25)
+            self.assertLessEqual(duration, 60)
+            caption_file = root / "short.srt"
+            self.assertTrue(caption_file.is_file())
+            caption_text = caption_file.read_text(encoding="utf-8")
+            self.assertIn("word0", caption_text)
+            self.assertIn("word59", caption_text)
 
     def test_source_clips_are_distinct(self):
         words = []
