@@ -15,6 +15,20 @@
       "last_failure_at": "2026-12-25T05:32:34.403913Z",
       "last_failure_code": "source_download_blocked",
       "last_failure_note": "YouTube required authenticated download; no retained original render asset or configured cookie export was available."
+    },
+    "astrotobby:2026-12-24:first": {
+      "attempt": 1,
+      "attempt_history": [],
+      "last_attempt_at": "2026-12-25T13:14:26.830006+00:00",
+      "recovery_attempts": 1,
+      "marker": "AI-GEMS-SHORT:1271f6924dd405d6",
+      "source_video_id": "y0iDxn04VVE",
+      "source_title": "Andrew Scott's Big Award Win & Major Hollywood Industry Shifts",
+      "status": "retry_pending",
+      "short_video_id": null,
+      "verified_public": false,
+      "last_failure_type": "RuntimeError",
+      "last_failure_at": "2026-12-25T13:15:03.667432+00:00"
     }
   }
 }
