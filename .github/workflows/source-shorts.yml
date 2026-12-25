@@ -265,14 +265,14 @@ jobs:
           include-hidden-files: true
 
   recover-overdue:
-    if: \${{ github.event_name == 'schedule' && github.event.schedule == '0 * * * *' }}
+    if: ${{ github.event_name == 'schedule' && github.event.schedule == '0 * * * *' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
       TZ: Africa/Nairobi
       SHORTS_WHISPER_MODEL: tiny
-      YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: \${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
-      YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: \${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
+      YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+      YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
     steps:
       - name: Checkout scheduler and persistent Shorts ledger
         uses: actions/checkout@v4
@@ -308,7 +308,7 @@ jobs:
 
       - name: Require the live-publishing master switch
         env:
-          LIVE_ENABLED: \${{ vars.LONGFORM_LIVE_ENABLED || 'true' }}
+          LIVE_ENABLED: ${{ vars.LONGFORM_LIVE_ENABLED || 'true' }}
         run: |
           test "$LIVE_ENABLED" = "true" || {
             echo "Shorts recovery uploads are blocked until LONGFORM_LIVE_ENABLED is true."
