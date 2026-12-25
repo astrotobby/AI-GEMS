@@ -275,7 +275,8 @@ def is_terminal_failure(row) -> bool:
 def record_verified(ledger, slot_key: str, source: dict, row, marker_value: str):
     entry = ledger["slots"].setdefault(slot_key, {})
     entry.update({
-        "source_video_id": source["id"],
+        "source_video_id": entry.get("source_video_id") or source["id"],
+        "source_title": entry.get("source_title") or source.get("title"),
         "short_video_id": row["id"],
         "verified_public": True,
         "status": "verified_public",
