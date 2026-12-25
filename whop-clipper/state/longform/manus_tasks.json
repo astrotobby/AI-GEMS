@@ -1,11 +1,11 @@
 {
   "accounts": {
     "account-1": {
-      "checked_at": 1798187490,
+      "checked_at": 1798190623,
       "max_refresh_credits": 300,
       "next_refresh_time": 1798232400,
-      "refresh_credits": 17,
-      "total_credits": 17
+      "refresh_credits": 6,
+      "total_credits": 6
     },
     "account-2": {
       "checked_at": 1798016710,
@@ -9538,6 +9538,124 @@
       "task_id": "mCkfFEtFiPXG67VHRYdtYc",
       "title": "Longform story outline | I’d Never Seen an ‘Avengers’ Movie. So I Started With ‘Doomsday’ - Variety"
     },
+    "astrotobby:89aa9a4860df725046680dd8:source-audit:v6": {
+      "account": 1,
+      "balance_after": 14,
+      "balance_before": 17,
+      "completed_at": 1798190436,
+      "created_at": 1798190398,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": 14,
+      "refresh_before": 17,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "December 23, 2026, 15:45 UTC: Deadline published its report on the unrelated 3 Body Problem Season 2 trailer. [S2]",
+          "December 23, 2026, 17:00 UTC: Entertainment Weekly published its unrelated Heated Rivalry Season 2 preview. [S1]",
+          "December 25, 2026, 09:00 UTC: Variety published the entry whose headline concerns One-Punch Man Season 3 Part 2 and international streaming plans. The supplied material provides no chronology for the underlying streaming decision or release. [S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "No substantive source disagreement about the lead event can be assessed: only S3 concerns One-Punch Man, and its supplied excerpt does not include substantive article text. [S3]",
+          "The exact release date or dates, release schedule, and whether the platforms carry episodes concurrently are unknown from the supplied evidence. [S3]",
+          "The countries or territories covered by each named service, and whether availability is worldwide or selective, are unknown from the supplied evidence. [S3]",
+          "The supplied material does not establish whether all four named services will carry all of Part 2, or the terms, exclusivity, or duration of any arrangement. [S3]",
+          "The identity of the Viz Media representatives involved, the mechanism and timing of the plans, and any documented responses from the named platforms or other rights holders are unknown. [S3]",
+          "Episode count, audience outcomes, business consequences, and any concrete next development are not supplied. [S3]",
+          "The bundle does not meet the requested threshold of six distinct core-story facts supported by substantive reporting from at least three independent publishers. S1 and S2 concern different programs and do not corroborate the lead story. [S1; S2; S3]"
+        ],
+        "core_story_facts": [
+          "No core-story facts can be validated to the required standard. S3's headline names platforms and refers to Viz Media plans, but the supplied text has no substantive article content; S1 and S2 are unrelated and cannot corroborate the lead event. [S1; S2; S3]"
+        ],
+        "critical_context": [
+          "Do not present the headline wording “lands at” as proof that the episodes are already available; the supplied text does not clarify whether it describes a completed release or a planned one. [S3]",
+          "Do not infer worldwide availability from “international streaming plans”; the supplied material gives no territory-by-territory detail. [S3]",
+          "S1 is about Heated Rivalry and S2 is about 3 Body Problem; neither provides evidence about One-Punch Man. [S1; S2]"
+        ],
+        "supported_facts": [
+          "Variety is identified as the publisher of a December 25, 2026 article with a headline about One-Punch Man Season 3 Part 2, Crunchyroll, Disney+, Hulu, Netflix, and Viz Media. The article URL supplied is https://variety.com/2026/tv/news/one-punch-man-season-3-part-2-streaming-homes-outside-japan-1236984228/. These are headline and metadata details, not substantive verification of the underlying claims. [S3]",
+          "Entertainment Weekly's December 23, 2026 entry concerns a Heated Rivalry Season 2 preview and names showrunner Jacob Tierney and producer Brendan Brady; it is unrelated to the lead story. [S1]",
+          "Deadline's December 23, 2026 entry concerns the 3 Body Problem Season 2 trailer and is unrelated to the lead story. [S2]",
+          "The supplied S3 excerpt contains a headline and surrounding feed material, but no substantive article text establishing streaming terms, territories, timing, or outcomes. [S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798190399,
+      "task_id": "YfTzAeX5BZeScSzGgL7uYK",
+      "title": "Longform source audit | ‘One-Punch Man’ Season 3 Part 2 Lands at Crunchyroll, Disney+, Hulu and Netflix as Viz Media Unv"
+    },
+    "astrotobby:89aa9a4860df725046680dd8:source-audit:v6:fact-recovery": {
+      "account": 1,
+      "balance_after": 12,
+      "balance_before": 13,
+      "completed_at": 1798190496,
+      "created_at": 1798190463,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 12,
+      "refresh_before": 13,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Variety published its report on December 25, 2026. [S3]",
+          "Variety says One-Punch Man Season 3 Part 2 is scheduled to begin streaming internationally on January 9. [S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "The excerpt does not identify which territories each platform will serve or provide platform-specific availability details.",
+          "The excerpt cuts off after saying the January 9 release is the same day it “prem…”; it does not establish what other event shares that date.",
+          "Only Variety provides information directly relevant to the lead story. The supplied evidence does not support six distinct core facts from three publishers."
+        ],
+        "core_story_facts": [
+          "Variety reports that Crunchyroll, Disney+, Hulu, and Netflix are set to carry One-Punch Man Season 3 Part 2 internationally. [S3]",
+          "Variety reports that the international streaming release is scheduled to begin January 9. [S3]"
+        ],
+        "critical_context": [
+          "The supplied Variety excerpt contains a brief substantive report about the streaming plans, but the text ends mid-sentence.",
+          "The other excerpts concern Heated Rivalry and 3 Body Problem and do not develop the One-Punch Man lead story."
+        ],
+        "supported_facts": [
+          "Variety describes One-Punch Man as an anime about a hero who can defeat anyone with a single blow. [S3]",
+          "Variety reports that Crunchyroll, Disney+, Hulu, and Netflix are set to carry the second part of One-Punch Man Season 3 internationally, with streaming scheduled to begin January 9. [S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798190483,
+      "task_id": "hmWXWndptHGq6A3R4887GE",
+      "title": "Longform source-audit recovery | ‘One-Punch Man’ Season 3 Part 2 Lands at Crunchyroll, Disney+, Hulu and Netflix as Viz "
+    },
+    "astrotobby:89aa9a4860df725046680dd8:story-outline:v7": {
+      "account": 1,
+      "balance_after": 13,
+      "balance_before": 14,
+      "completed_at": 1798190463,
+      "created_at": 1798190437,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 13,
+      "refresh_before": 14,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not present the four named services as carrying the series in every country; the headline gives no territory-by-territory breakdown.",
+          "Do not infer release dates, episode timing, exclusivity, or simultaneous availability.",
+          "Do not add production, plot, cast, or audience-performance claims absent from the supplied headline."
+        ],
+        "central_question": "What does Viz Media’s international streaming plan actually establish about where viewers can watch *One-Punch Man* Season 3 Part 2—and what remains unconfirmed?",
+        "hook": "A major *One-Punch Man* update names four major streamers—Crunchyroll, Disney+, Hulu and Netflix—but the headline alone does not say which service will carry the season in each country, or when.",
+        "movements": [
+          "1. **The headline’s promise:** Introduce Season 3 Part 2 and Viz Media’s announcement of international streaming plans. Frame the story around the gap between naming platforms and explaining exactly what viewers can access.",
+          "2. **What is confirmed:** Establish only the reported facts: the announcement concerns Part 2, Viz Media is unveiling international plans, and the named services are Crunchyroll, Disney+, Hulu and Netflix. Avoid implying that every service will offer it everywhere.",
+          "3. **Why the platform list matters:** Explain that four recognizable services make the rollout a multi-platform story, while emphasizing that the headline does not specify the role or territories of each one. The list signals breadth of distribution plans, not universal access.",
+          "4. **The unanswered viewer questions:** Lay out what viewers still need to know: country-by-country availability, which service applies in each market, and release timing. These are unresolved details, not evidence of a delay or staggered rollout.",
+          "5. **Payoff: the announcement is a map in progress:** Conclude that the news establishes an international streaming initiative and names its participating platforms, but the practical value for fans depends on further specifics. The supported takeaway is significant intent—not yet a complete viewing guide."
+        ],
+        "payoff": "Viz Media’s announcement places *One-Punch Man* Season 3 Part 2 in an international, multi-platform streaming plan involving Crunchyroll, Disney+, Hulu and Netflix. Until territory and timing details are supplied, viewers know the broad distribution picture but not exactly where or when they can watch."
+      },
+      "status": "completed",
+      "submitted_at": 1798190438,
+      "task_id": "RXpE2VmsbSoQyvjpN66ZMM",
+      "title": "Longform story outline | ‘One-Punch Man’ Season 3 Part 2 Lands at Crunchyroll, Disney+, Hulu and Netflix as Viz Media Un"
+    },
     "astrotobby:8bc5b1650092488380c77b76:source-audit:v6": {
       "account": 1,
       "balance_after": 68,
@@ -12658,6 +12776,111 @@
       "submitted_at": 1797968833,
       "task_id": "ZMY7PwrgW2kw4hk7KxTzRS",
       "title": "Longform story outline | Trump says he’s turning Red Cross HQ into a White House extension — by selling it to his librar"
+    },
+    "astrotobby:a59cc90da10dbed1aa0398b4:script-draft:v9": {
+      "account": 1,
+      "balance_before": 6,
+      "created_at": 1798190623,
+      "last_checked_at": 1798190674,
+      "last_error": "account-1: Manus task entered error state",
+      "profile": "lite",
+      "refresh_before": 6,
+      "rejection_history": [],
+      "status": "submitted",
+      "submitted_at": 1798190624,
+      "task_id": "MoQmKTVP2TYDXU8zhh5Mpq",
+      "title": "Longform narration draft | Brittany Snow On Why She Prefers Filming Intimate Scenes With Women: “You Feel Protected”"
+    },
+    "astrotobby:a59cc90da10dbed1aa0398b4:source-audit:v6": {
+      "account": 1,
+      "balance_after": 7,
+      "balance_before": 12,
+      "completed_at": 1798190602,
+      "created_at": 1798190551,
+      "credit_usage": 5,
+      "profile": "lite",
+      "refresh_after": 7,
+      "refresh_before": 12,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "November 30, 2026: RadarOnline says Brittany Snow and The Hunting Wives co-star Malin Akerman appeared on Watch What Happens Live with Andy Cohen, where Snow discussed an intimate-scene experience involving a co-star who allegedly did not wear deodorant. The excerpt does not identify the co-star or the production where the scene occurred. [S4]",
+          "December 22, 2026: Us Weekly dates Kelly Ripa’s Let’s Talk Off Camera podcast exchange with Snow to this date. [S7]",
+          "December 24, 2026: AOL.co.uk calls the podcast episode a December 24 episode, conflicting with Us Weekly’s December 22 date. The bundle does not establish whether the difference reflects recording, release, or an error. [S7; S10]",
+          "December 24–25, 2026: Reports about Snow’s preference appeared across several outlets, including Entertainment Weekly, Just Jared, Female First, Us Weekly, and ETV Bharat. NewsBreak’s report is identified as Just Jared material and is not independent confirmation. [S1; S5–S9]"
+        ],
+        "conflicts_or_unknowns": [
+          "The exact podcast episode date is unresolved: Us Weekly says December 22, while AOL.co.uk says December 24. [S7; S10]",
+          "The supplied excerpts do not include a full podcast transcript. Exact wording, surrounding context, tone, and any qualifications Snow made are unknown. [S5; S7; S9; S10]",
+          "The lead wording “You Feel Protected” is not present in the supplied excerpts. ETV Bharat reports comfort and mutual check-ins, but the exact phrase cannot be verified from this material. [S6]",
+          "It is unclear whether Snow’s hygiene comments referred to a specific male co-star or were a general comparison. Female First mentions an unpleasant experience with a former male co-star, but does not identify the person or give the full account. [S5; S8]",
+          "The deodorant anecdote reported by RadarOnline is not established as the incident behind Snow’s podcast comments. Its co-star’s identity and the production where the scene took place are also unknown. [S4; S5; S7; S8]",
+          "The packet does not document a formal complaint, investigation, production response, policy change, or measurable outcome related to Snow’s comments. [S4–S10]",
+          "Snow’s reported generalization does not establish that all women are more hygienic or considerate, or that scenes with women are objectively safer. [S5; S6; S7]"
+        ],
+        "core_story_facts": [
+          "Brittany Snow said she prefers filming kissing scenes with women rather than men; reports place the remarks in an interview on Kelly Ripa’s Let’s Talk Off Camera podcast. [S5; S7; S8; S9]",
+          "Us Weekly reports that Ripa asked Snow whether she preferred kissing women on set during the podcast exchange. [S7]",
+          "Snow’s reported reason included her view that male co-stars are typically less attentive to preparation such as brushing and flossing before takes; Entertainment Weekly supplies that specific detail. [S5]",
+          "Us Weekly reports Snow agreed with the view that women as a whole are more hygienic on set. This is her reported opinion, not an independently measured finding. [S7]",
+          "ETV Bharat says Snow praised Malin Akerman’s consideration, mutual check-ins, and attention to comfort and hygiene during intimate scenes. Its supplied excerpt is abbreviated, so the precise wording and context are not available. [S6]",
+          "Female First frames Snow’s preference as connected to an unpleasant experience with a former male co-star, but its excerpt does not give enough detail to identify the person or characterize the incident further. [S8]",
+          "The comments were covered in connection with Snow’s role as Sophie in The Hunting Wives; Us Weekly describes Sophie as married to a man while having an affair with a woman. [S7]",
+          "The supplied material supports no documented formal response or measurable consequence from the comments; it reports the remarks and related entertainment coverage only. [S4–S10]"
+        ],
+        "critical_context": [
+          "The strongest supported version of the lead is that Snow expressed a preference for filming kissing scenes with women and cited perceived differences in hygiene, consideration, and comfort. The exact “You Feel Protected” quotation is not established by the supplied excerpts. [S5; S6; S7; S8; S9]",
+          "Keep the podcast comments distinct from RadarOnline’s separate report about an allegedly deodorant-free co-star on Watch What Happens Live. The packet does not link the two incidents. [S4; S5; S7; S8]",
+          "NewsBreak’s excerpt identifies Just Jared as the underlying entertainment brand; do not count S1 and S9 as two independent confirmations. [S1; S9]",
+          "The Daily Mail and OK! Magazine USA entries provide headlines or unrelated feed material rather than substantive supporting article text in this packet, so they cannot substantiate additional details. [S2; S3]",
+          "S7 is labeled Us Weekly, but its URL uses the usmagazine.com domain. The publisher identity should be verified before making a precise outlet attribution. [S7]",
+          "Several outlets report on the same podcast exchange. Their separate publication does not necessarily mean they represent independent underlying evidence. [S5; S6; S7; S8; S9; S10]"
+        ],
+        "supported_facts": [
+          "Snow is identified as 40 years old in several reports. [S1; S5; S7; S8; S9; S10]",
+          "Snow stars as Sophie in The Hunting Wives, identified in the reports as a Netflix show. [S6; S7; S9]",
+          "Snow and Malin Akerman are identified as The Hunting Wives co-stars. [S4; S6]",
+          "The reports describe Snow as having onscreen kissing or intimate scenes with men and women. [S1; S5; S6; S9]",
+          "Entertainment Weekly, Just Jared, Us Weekly, Female First, ETV Bharat, and AOL.co.uk publish substantive or partially substantive reports about the podcast comments, though some excerpts are truncated. [S5–S10]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798190552,
+      "task_id": "ZHzm8CQDcQ4G6snh7sB476",
+      "title": "Longform source audit | Brittany Snow On Why She Prefers Filming Intimate Scenes With Women: “You Feel Protected”"
+    },
+    "astrotobby:a59cc90da10dbed1aa0398b4:story-outline:v7": {
+      "account": 1,
+      "balance_after": 6,
+      "balance_before": 7,
+      "completed_at": 1798190623,
+      "created_at": 1798190602,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 6,
+      "refresh_before": 7,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat “you feel protected” as a hook, thesis, and conclusion without adding meaning each time.",
+          "Do not frame Snow’s comment as an accusation against male scene partners or as a universal claim about gender.",
+          "Do not add unverified production details, incidents, safeguards, intimacy coordinators, or industry reactions."
+        ],
+        "central_question": "What does Brittany Snow mean by feeling “protected” when filming intimate scenes with women, and what does that reveal about the trust performers need to do vulnerable work?",
+        "hook": "Open with Snow’s concise explanation: she prefers filming intimate scenes with women because “you feel protected.” The phrase shifts the focus from casting preference to the conditions that make an intimate performance feel safe.",
+        "movements": [
+          "1. The phrase behind the headline: Introduce Snow’s preference and establish that this is her account of her own experience, not a universal judgment about performers.",
+          "2. Why the feeling matters: Show how intimate scenes involve physical closeness, emotional vulnerability, and performance under observation. Treat protection as a condition that may shape an actor’s ability to work, without inventing specifics.",
+          "3. Trust between performers: Examine the relational dimension implied by Snow’s wording. Distinguish a scene’s technical choreography from the performers’ felt sense of security; avoid reducing the issue to gender alone.",
+          "4. The wider set question: Use the quote to raise what protection might require—clear boundaries, communication, and trust—while explicitly noting these are questions, not documented details about Snow’s productions.",
+          "5. Supported payoff: Return to the comment with a narrower, stronger takeaway: Snow’s statement points to the importance of feeling secure enough to be vulnerable during intimate work. The story is about the conditions of performance, not a sweeping verdict about any gender."
+        ],
+        "payoff": "Snow’s comment reframes intimate scenes as more than onscreen chemistry or choreography: the performers’ sense of security matters to the work. The source supports that personal takeaway, but offers no further production details or evidence for broader industry claims."
+      },
+      "status": "completed",
+      "submitted_at": 1798190604,
+      "task_id": "eRLjHk274xdvwvpBmgqT5p",
+      "title": "Longform story outline | Brittany Snow On Why She Prefers Filming Intimate Scenes With Women: “You Feel Protected”"
     },
     "astrotobby:a782dd8db879beb2d1f199b6:engagement-revision:v8:1": {
       "account": 1,
