@@ -308,26 +308,25 @@ def publish_slot(args) -> int:
     save_ledger(ledger)
 
     yt = load_credentials(args.channel)
-    source = latest_source(yt, args.channel)
     attempt = max(1, int(entry.get("attempt", 1)))
 
-    # Recover an upload that may have completed before a previous runner timed out.
+    # Resume or verify a known upload before relying on the current source video.
     existing_id = str(entry.get("short_video_id") or "")
     if existing_id:
         row = video_status(yt, existing_id)
+        stored_source = {
+            "id": entry.get("source_video_id") or "",
+            "title": entry.get("source_title") or "",
+        }
         if is_verified_public(row):
-            record_verified(ledger, slot_key, source, row, entry.get("marker") or marker(
-                args.channel, args.date, args.slot, source["id"], attempt
-            ))
+            record_verified(ledger, slot_key, stored_source, row, entry.get("marker") or "")
             print("SLOT_ALREADY_VERIFIED", existing_id)
             return 0
         if row and not is_terminal_failure(row):
             entry["status"] = "processing"
             save_ledger(ledger)
             verified_row = verify_public(yt, existing_id)
-            record_verified(ledger, slot_key, source, verified_row, entry.get("marker") or marker(
-                args.channel, args.date, args.slot, source["id"], attempt
-            ))
+            record_verified(ledger, slot_key, stored_source, verified_row, entry.get("marker") or "")
             print("RECOVERED_PROCESSING_UPLOAD", existing_id)
             return 0
         append_attempt_history(entry, "previous upload is missing or terminally failed")
@@ -339,6 +338,37 @@ def publish_slot(args) -> int:
             "status": "retry_pending",
         })
         save_ledger(ledger)
+
+    # If YouTube accepted an upload just before a runner crashed, the stored marker
+    # can recover it even when a newer long-form video has since become the latest.
+    prior_marker = entry.get("marker")
+    if prior_marker and not entry.get("short_video_id"):
+        prior_existing = find_existing_marker(yt, args.channel, prior_marker)
+        if prior_existing:
+            stored_source = {
+                "id": entry.get("source_video_id") or "",
+                "title": entry.get("source_title") or "",
+            }
+            if is_verified_public(prior_existing):
+                record_verified(ledger, slot_key, stored_source, prior_existing, prior_marker)
+                print("RECOVERED_EXISTING_PUBLIC_SHORT", prior_existing["id"])
+                return 0
+            if not is_terminal_failure(prior_existing):
+                entry.update({
+                    "short_video_id": prior_existing["id"],
+                    "status": "processing",
+                })
+                save_ledger(ledger)
+                verified_row = verify_public(yt, prior_existing["id"])
+                record_verified(ledger, slot_key, stored_source, verified_row, prior_marker)
+                print("RECOVERED_EXISTING_PROCESSING_SHORT", prior_existing["id"])
+                return 0
+            append_attempt_history(entry, "stored idempotency marker belongs to a terminally failed upload")
+            attempt += 1
+            entry.update({"attempt": attempt, "short_video_id": None, "status": "retry_pending"})
+            save_ledger(ledger)
+
+    source = latest_source(yt, args.channel)
 
     # Search for a prior upload carrying this attempt's hidden idempotency marker.
     # If a runner died after YouTube accepted the upload but before saving its ID,
@@ -488,7 +518,8 @@ def due_overdue_slots(now=None, ledger=None):
         now = now.replace(tzinfo=tz)
     else:
         now = now.astimezone(tz)
-    ledger = ledger or load_ledger()
+    if ledger is None:
+        ledger = load_ledger()
     candidates = []
     day = RECOVERY_START_DATE
     while day <= now.date():
@@ -553,10 +584,6 @@ def main():
         )
         # Reserve the retry timestamp before external calls so a failed credential,
         # download, or rendering attempt does not monopolize every recovery cycle.
-        entry = ledger["slots"].setdefault(slot["slot_key"], {"attempt": 1, "attempt_history": []})
-        entry["last_attempt_at"] = datetime.now(timezone.utc).isoformat()
-        entry["recovery_attempts"] = int(entry.get("recovery_attempts", 0)) + 1
-        save_ledger(ledger)
         return publish_slot(recovery_args)
 
     if not args.channel or not args.date or not args.slot:
