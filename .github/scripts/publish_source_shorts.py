@@ -300,6 +300,30 @@ def append_attempt_history(entry, reason: str):
     })
 
 
+def mark_attempt_failed(ledger, slot_key: str, exc: Exception):
+    """Keep failed work explicitly outstanding for the persistent recovery worker."""
+    entry = ledger["slots"].setdefault(slot_key, {"attempt": 1, "attempt_history": []})
+    entry.update({
+        "status": "retry_pending",
+        "verified_public": False,
+        "last_failure_type": type(exc).__name__,
+        "last_failure_at": datetime.now(timezone.utc).isoformat(),
+    })
+    return entry
+
+
+def execute_slot(args) -> int:
+    """Persist a bounded failure state before propagating a slot exception."""
+    try:
+        return publish_slot(args)
+    except Exception as exc:
+        key = f"{args.channel}:{args.date}:{args.slot}"
+        ledger = load_ledger()
+        mark_attempt_failed(ledger, key, exc)
+        save_ledger(ledger)
+        raise
+
+
 def publish_slot(args) -> int:
     slot_key = f"{args.channel}:{args.date}:{args.slot}"
     ledger = load_ledger()
@@ -635,12 +659,12 @@ def main():
         )
         # Reserve the retry timestamp before external calls so a failed credential,
         # download, or rendering attempt does not monopolize every recovery cycle.
-        return publish_slot(recovery_args)
+        return execute_slot(recovery_args)
 
     if not args.channel or not args.date or not args.slot:
         ap.error("--channel, --date and --slot are required unless --recover-overdue is used")
     recovery_args = argparse.Namespace(**vars(args), recovery=False)
-    return publish_slot(recovery_args)
+    return execute_slot(recovery_args)
 
 
 if __name__ == "__main__":

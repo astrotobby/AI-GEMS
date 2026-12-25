@@ -58,6 +58,23 @@ class SourceShortsTests(unittest.TestCase):
         ]
         self.assertEqual(cue_numbers, ["1", "2", "3", "4", "5", "6"])
 
+    def test_failed_slot_is_recorded_as_retry_pending(self):
+        ledger = {"slots": {
+            "astrotobby:2026-12-25:first": {
+                "status": "rendering",
+                "verified_public": False,
+                "attempt": 1,
+                "last_attempt_at": "2026-12-25T05:32:00+00:00",
+            }
+        }}
+        key = "astrotobby:2026-12-25:first"
+        entry = module.mark_attempt_failed(ledger, key, RuntimeError("source unavailable"))
+        self.assertEqual(entry["status"], "retry_pending")
+        self.assertFalse(entry["verified_public"])
+        self.assertEqual(entry["last_failure_type"], "RuntimeError")
+        self.assertIn("last_failure_at", entry)
+        self.assertEqual(entry["last_attempt_at"], "2026-12-25T05:32:00+00:00")
+
     def test_overdue_recovery_skips_verified_and_recently_attempted_slots(self):
         from datetime import datetime, timezone
         from zoneinfo import ZoneInfo
