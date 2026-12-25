@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / "whop-clipper" / "state" / "shorts"
 LEDGER = STATE / "ledger.json"
+LONGFORM_LEDGER = ROOT / "whop-clipper" / "state" / "longform" / "ledger.json"
 TOKEN_DIR = ROOT / "whop-clipper" / "work" / "yt_tokens"
 CHANNELS = {
     "astrotobby": {"title": "Astro Tobby", "id": "UCxndvpcFaVhN1bJxgWIjG_A", "oauth": "ASTRO_TOBBY.json"},
@@ -106,6 +107,113 @@ def latest_source(yt, channel: str) -> dict:
     _, row, duration = max(eligible, key=lambda x: x[0])
     return {"id": row["id"], "title": row["snippet"]["title"], "duration": duration,
             "published_at": row["snippet"]["publishedAt"]}
+
+
+
+
+def resolve_saved_longform_source(channel: str, source: dict, work: Path) -> Path | None:
+    """Restore the original MP4 from durable release, then legacy artifact/social release."""
+    if not LONGFORM_LEDGER.is_file():
+        return None
+    data = json.loads(LONGFORM_LEDGER.read_text(encoding="utf-8"))
+    jobs = data.get("jobs") if isinstance(data, dict) else None
+    if not isinstance(jobs, dict):
+        raise RuntimeError("Long-form source ledger is missing its jobs map")
+    matches = [
+        (key, job) for key, job in jobs.items()
+        if isinstance(job, dict)
+        and job.get("channel") == channel
+        and job.get("video_id") == source["id"]
+    ]
+    if not matches:
+        return None
+    matches.sort(
+        key=lambda item: str(item[1].get("published_verified_at") or item[1].get("upload_started_at") or ""),
+        reverse=True,
+    )
+    job_id, job = matches[0]
+    repo = os.environ.get("GITHUB_REPOSITORY", "astrotobby/AI-GEMS")
+    work.mkdir(parents=True, exist_ok=True)
+    from resolve_longform_source_media import resolve_source_media
+
+    tag = f"longform-source-{job_id}"
+    view = subprocess.run(
+        ["gh", "release", "view", tag, "--repo", repo],
+        capture_output=True, text=True, check=False,
+    )
+    if view.returncode == 0:
+        release_dir = work / f"permanent-{job_id}"
+        release_dir.mkdir(parents=True, exist_ok=True)
+        download = subprocess.run(
+            ["gh", "release", "download", tag, "--repo", repo, "--dir", str(release_dir)],
+            capture_output=True, text=True, check=False,
+        )
+        if download.returncode != 0:
+            raise RuntimeError(f"Permanent source release download failed for {tag}: {(download.stderr or download.stdout)[-400:]}")
+        output = release_dir / "video_16x9.mp4"
+        result = resolve_source_media(
+            release_dir / "source_manifest.json", release_dir,
+            job_id, channel, source["id"], output,
+        )
+        print(
+            f"PERMANENT_SOURCE_MEDIA_RESTORED job={job_id} channel={channel} "
+            f"video={source['id']} bytes={result['size_bytes']}"
+        )
+        return output
+
+    # Compatibility with jobs created before permanent source releases were deployed.
+    run_id = str(job.get("workflow_run_id") or "")
+    artifact_name = str(job.get("artifact_name") or "")
+    if run_id and artifact_name and run_id != "null":
+        artifact_dir = work / f"artifact-{run_id}"
+        artifact_dir.mkdir(parents=True, exist_ok=True)
+        download = subprocess.run(
+            ["gh", "run", "download", run_id, "--repo", repo, "--name", artifact_name, "--dir", str(artifact_dir)],
+            capture_output=True, text=True, check=False,
+        )
+        if download.returncode == 0:
+            artifact_ledger = next(artifact_dir.rglob("ledger.json"), None)
+            artifact_video = next(artifact_dir.rglob("video_16x9.mp4"), None)
+            if artifact_ledger and artifact_video:
+                artifact_data = json.loads(artifact_ledger.read_text(encoding="utf-8"))
+                rows = artifact_data.get("jobs") or {}
+                if any(
+                    item.get("video_id") == source["id"]
+                    and item.get("channel") == channel
+                    and item.get("workflow_run_id") == run_id
+                    and item.get("artifact_name") == artifact_name
+                    for item in rows.values() if isinstance(item, dict)
+                ):
+                    if artifact_video.stat().st_size > 1_000_000:
+                        print(f"LEGACY_SOURCE_ARTIFACT_RESTORED job={job_id} run={run_id}")
+                        return artifact_video
+
+    social_tag = f"social-handoff-{job_id}"
+    social_view = subprocess.run(
+        ["gh", "release", "view", social_tag, "--repo", repo],
+        capture_output=True, text=True, check=False,
+    )
+    if social_view.returncode == 0:
+        social_dir = work / f"social-{job_id}"
+        social_dir.mkdir(parents=True, exist_ok=True)
+        download = subprocess.run(
+            ["gh", "release", "download", social_tag, "--repo", repo, "--dir", str(social_dir)],
+            capture_output=True, text=True, check=False,
+        )
+        if download.returncode == 0:
+            manifest_path = social_dir / "manifest.json"
+            video_path = social_dir / "video_16x9.mp4"
+            if manifest_path.is_file() and video_path.is_file():
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                if (
+                    manifest.get("job_id") == job_id
+                    and manifest.get("channel") == channel
+                    and manifest.get("video_id") == source["id"]
+                    and video_path.stat().st_size > 1_000_000
+                ):
+                    print(f"LEGACY_SOCIAL_SOURCE_RESTORED job={job_id}")
+                    return video_path
+    return None
 
 
 def load_ledger():
@@ -443,7 +551,13 @@ def publish_slot(args) -> int:
 
     work = ROOT / ".shorts-work"
     work.mkdir(exist_ok=True)
-    if args.source_file != "__yt_dlp__":
+    recovered_source = None
+    if args.source_file == "__yt_dlp__":
+        recovered_source = resolve_saved_longform_source(args.channel, source, work)
+
+    if recovered_source is not None:
+        source_file = recovered_source
+    elif args.source_file != "__yt_dlp__":
         source_file = Path(args.source_file).expanduser().resolve()
         if not source_file.is_file() or source_file.stat().st_size < 1_000_000:
             raise RuntimeError(f"Original long-form render artifact is missing or invalid: {source_file}")
