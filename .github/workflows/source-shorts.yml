@@ -11,6 +11,8 @@ on:
     - cron: "30 14 * * *"
     - cron: "30 11 * * *"
     - cron: "30 17 * * *"
+    # Hourly catch-up processes due slots that are still unverified.
+    - cron: "0 * * * *"
   push:
     branches: [main]
     paths:
