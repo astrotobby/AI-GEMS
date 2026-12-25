@@ -1,11 +1,11 @@
 {
   "accounts": {
     "account-1": {
-      "checked_at": 1798184010,
+      "checked_at": 1798187490,
       "max_refresh_credits": 300,
       "next_refresh_time": 1798232400,
-      "refresh_credits": 20,
-      "total_credits": 20
+      "refresh_credits": 17,
+      "total_credits": 17
     },
     "account-2": {
       "checked_at": 1798016710,
@@ -23646,12 +23646,17 @@
     },
     "digital_nomad:f391edbdac3580c7e9a19a64:engagement-revision:v8:1": {
       "account": 1,
-      "balance_before": 279,
-      "created_at": 1798176858,
-      "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+      "balance_before": 17,
+      "created_at": 1798187491,
+      "error": "account-1: Manus task prompt is 15931 characters; local safety ceiling is 13500. Compact source context before submission rather than sending a request that Manus will reject.",
       "profile": "lite",
-      "refresh_before": 279,
-      "rejection_history": [],
+      "refresh_before": 17,
+      "rejection_history": [
+        {
+          "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+          "rejected_at": 1798187491
+        }
+      ],
       "safe_to_retry": true,
       "status": "rejected",
       "title": "Longform engagement rewrite 1 | Meta Staff Knew AI Cuts Publisher Traffic: 0.24% Cited - shattered.io"
@@ -23682,6 +23687,7 @@
         "unsupported_claims": [],
         "weaknesses": [
           "Pacing and retention: consolidate the repeated caveats so the middle advances the story rather than re-establishing the same limits. The ending does pay off the central question by explaining what the excerpts do—and do not—establish.",
+          "Repeated idea: The narration repeatedly returns to the same caveats: 0.24% is undefined, no traffic loss is quantified, and employee comments do not prove causation. These points recur in the opening, middle, and closing.",
           "Repeated idea: The narration repeatedly returns to the same caveats: 0.24% is undefined, no traffic loss is quantified, and employee comments do not prove causation. These points recur in the opening, middle, and closing."
         ]
       },
@@ -23724,6 +23730,25 @@
       "submitted_at": 1798176765,
       "task_id": "7gCG7U75zhoemAFFbxvSKu",
       "title": "Longform narration draft | Meta Staff Knew AI Cuts Publisher Traffic: 0.24% Cited - shattered.io"
+    },
+    "digital_nomad:f391edbdac3580c7e9a19a64:script-expansion:v8:1": {
+      "account": 1,
+      "balance_after": 17,
+      "balance_before": 20,
+      "completed_at": 1798187490,
+      "created_at": 1798187456,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": 17,
+      "refresh_before": 20,
+      "rejection_history": [],
+      "result": {
+        "continuation": "That question also changes how the lawsuit’s evidence should be read. The quoted comments matter because they describe the problem in practical terms, but their meaning still depends on the surrounding documents. A complete filing could show what the employees were discussing, which product or experiment they had in mind, and whether the concern was hypothetical, observed, or part of a broader internal debate. The excerpts provided here do not include that full context. They give us the language of concern, but not every condition behind it.\n\nThat distinction is especially important when a legal dispute contains both copyright allegations and questions about traffic. Copyright asks how material was obtained, used, or incorporated into an AI system. Traffic asks what happened to the audience that might otherwise have visited a publisher. Those issues may influence one another, but they are not interchangeable. A claim about training pages does not automatically prove a claim about referrals. A comment about possible disintermediation does not automatically establish a measured decline. And a percentage in a headline cannot resolve either question unless its definition and methodology are available.\n\nThe reported allegation involving 715,000 Entrepreneur pages therefore deserves careful handling. It is a figure attributed to the lawsuit’s filing as described in the report. The supplied excerpts do not independently verify the number or explain precisely how those pages were identified. What they do show is why the figure matters to the dispute: Entrepreneur is presented as arguing that its published material was used in the development of Llama 4, while also arguing that Meta’s AI answers could reduce the chance that users reach Entrepreneur’s site. That creates a dispute over both contribution and compensation. The first question is what the publisher’s material contributed to the system. The second is what value, if any, returns to the publisher when the system answers the user directly.\n\nFor publishers, the uncertainty is not limited to one statistic. The deeper concern is whether an AI response changes the balance of the online exchange. If the platform keeps the user’s attention and the publisher receives less direct engagement, the publisher may have fewer opportunities to build a relationship with that reader. The excerpts do not quantify those effects, so they cannot establish their scale. But they explain why employees’ comments would be significant in a case where the publisher says the platform benefits from content without sharing the financial benefits.\n\nThe record would need to be assessed through the legal process rather than through a headline alone. The excerpts supplied here do not include a final judicial finding, a complete response from Meta, or a verified explanation of the 0.24 percent figure. Without those pieces, the responsible conclusion remains limited. The filing reportedly contains allegations and employee quotations that raise a serious question about how AI answers affect publishers. It does not, by itself and in the material provided, settle the amount of traffic lost, prove that a specific design caused that loss, or establish that the percentage represents a traffic decline.\n\nThat is why the unresolved details are not minor technicalities. They determine what kind of story this is. If 0.24 percent refers to citations, it would describe one aspect of how answers point to sources. If it refers to referrals or another measurement, it could describe something different. The supplied source material does not tell us which interpretation is correct. Treating the number as a confirmed loss would turn an unknown into a fact, and that would go beyond the record.\n\nThe most useful way to follow this story is to separate the questions instead of collapsing them. What did the filing allege about the use of Entrepreneur pages? What exactly did the employees mean by benefiting from content, disintermediating websites, and driving traffic away? What does the incomplete quotation say in full? What does the 0.24 percent figure measure? And what evidence would show whether the risk became an actual, quantifiable effect? Each answer would add a different piece to the picture.\n\nFor now, the public material establishes a documented tension rather than a completed verdict. Meta employees were quoted discussing the possibility that AI answers could weaken the connection between publishers and their readers. Entrepreneur’s lawsuit presents allegations about the use of its pages and the design of AI answers. The reports highlight a number whose meaning remains unexplained. Taken together, those elements show why the transition from links to answers is becoming a central conflict for the open web. The unresolved issue is not whether an AI system can produce a useful response. It is whether usefulness for the user can be built in a way that also recognizes the publishers whose work helped make that response possible."
+      },
+      "status": "completed",
+      "submitted_at": 1798187458,
+      "task_id": "YNB9Zn8oRRnjn4oMws97qk",
+      "title": "Longform sourced continuation 1 | Meta Staff Knew AI Cuts Publisher Traffic: 0.24% Cited - shattered.io"
     },
     "digital_nomad:f391edbdac3580c7e9a19a64:source-audit:v6": {
       "account": 4,
