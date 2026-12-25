@@ -3,7 +3,7 @@
     "astrotobby:2026-12-25:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-25T15:57:02.812629+00:00",
+      "last_attempt_at": "2026-12-25T16:46:09.461260+00:00",
       "recovery_attempts": 0,
       "marker": "AI-GEMS-SHORT:5c6dcfdaf99f8121",
       "source_video_id": "y0iDxn04VVE",
@@ -12,7 +12,7 @@
       "short_video_id": null,
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-25T15:57:30.781907+00:00",
+      "last_failure_at": "2026-12-25T16:46:37.437052+00:00",
       "last_failure_code": "source_download_blocked",
       "last_failure_note": "YouTube required authenticated download; no retained original render asset or configured cookie export was available."
     },
