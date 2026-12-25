@@ -49,5 +49,10 @@ jobs:
               assert "jobs" in data, path
               print("VALID", path)
           workflow = Path(".github/workflows/source-shorts.yml").read_text(encoding="utf-8")
+          assert "LONGFORM_LIVE_ENABLED || 'false'" in workflow
+          assert "LONGFORM_LIVE_ENABLED || 'true'" not in workflow
+          assert workflow.count("LIVE_ENABLED:") == 2
+          assert "github.event_name != 'schedule' || vars.LONGFORM_LIVE_ENABLED == 'true'" in workflow
+          assert "github.event.schedule == '0 * * * *' && vars.LONGFORM_LIVE_ENABLED == 'true'" in workflow
           assert "\\${" not in workflow, "Found escaped shell-variable expansion in source-shorts.yml"
           PY

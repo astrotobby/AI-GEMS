@@ -51,7 +51,7 @@ concurrency:
 jobs:
   source-short:
     # Hourly catch-up runs in its own job so it can inspect every overdue slot.
-    if: ${{ github.event.schedule != '0 * * * *' }}
+    if: ${{ github.event_name != 'schedule' || vars.LONGFORM_LIVE_ENABLED == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
@@ -210,7 +210,7 @@ jobs:
       - name: Require live-publishing master switch for real uploads
         if: steps.slot.outputs.dry_run != 'true'
         env:
-          LIVE_ENABLED: ${{ vars.LONGFORM_LIVE_ENABLED || 'true' }}
+          LIVE_ENABLED: ${{ vars.LONGFORM_LIVE_ENABLED || 'false' }}
         run: |
           test "$LIVE_ENABLED" = "true" || {
             echo "Live Shorts publishing is blocked: LONGFORM_LIVE_ENABLED must be true."
@@ -269,7 +269,7 @@ jobs:
           include-hidden-files: true
 
   recover-overdue:
-    if: ${{ github.event_name == 'schedule' && github.event.schedule == '0 * * * *' }}
+    if: ${{ github.event_name == 'schedule' && github.event.schedule == '0 * * * *' && vars.LONGFORM_LIVE_ENABLED == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
@@ -314,7 +314,7 @@ jobs:
 
       - name: Require the live-publishing master switch
         env:
-          LIVE_ENABLED: ${{ vars.LONGFORM_LIVE_ENABLED || 'true' }}
+          LIVE_ENABLED: ${{ vars.LONGFORM_LIVE_ENABLED || 'false' }}
         run: |
           test "$LIVE_ENABLED" = "true" || {
             echo "Shorts recovery uploads are blocked until LONGFORM_LIVE_ENABLED is true."
