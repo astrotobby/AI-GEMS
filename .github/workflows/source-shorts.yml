@@ -102,7 +102,7 @@ jobs:
 
       - name: Compile and test Shorts orchestration
         run: |
-          python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py
+          python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py .github/scripts/resolve_longform_source_media.py .github/scripts/test_resolve_longform_source_media.py
           python .github/scripts/test_publish_source_shorts.py -v
 
       - name: Resolve channel, slot and Kenya date
@@ -147,7 +147,7 @@ jobs:
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
           echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
 
-      - name: Resolve the exact source render artifact for the latest public long-form video
+      - name: Resolve and verify the permanent source media for the latest public long-form video
         id: source
         env:
           CHANNEL: ${{ steps.slot.outputs.channel }}
@@ -168,11 +168,35 @@ jobs:
           JOB_JSON="$(jq -c --arg id "$SOURCE_VIDEO_ID" --arg channel "$CHANNEL" \
             '.jobs[] | select(.video_id == $id and .channel == $channel)' \
             whop-clipper/state/longform/ledger.json | head -n1)"
+          if [ -z "$JOB_JSON" ]; then
+            echo "No matching long-form ledger entry for $CHANNEL / $SOURCE_VIDEO_ID." >&2
+            exit 1
+          fi
           JOB_ID="$(printf '%s' "$JOB_JSON" | jq -r '.job_id // empty')"
           RUN_ID="$(printf '%s' "$JOB_JSON" | jq -r '.workflow_run_id // empty')"
           ARTIFACT_NAME="$(printf '%s' "$JOB_JSON" | jq -r '.artifact_name // empty')"
+          if [ -z "$JOB_ID" ] || [ "$JOB_ID" = "null" ]; then
+            echo "Long-form ledger entry has no stable job_id; refusing ambiguous source resolution." >&2
+            exit 1
+          fi
           FOUND=""
-          if [ -n "$RUN_ID" ] && [ -n "$ARTIFACT_NAME" ] && [ "$RUN_ID" != "null" ]; then
+
+          # Preferred path: durable per-job source release, checksum-verified and channel-bound.
+          SOURCE_TAG="longform-source-$JOB_ID"
+          if gh release view "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" --json assets >/dev/null 2>&1; then
+            DEST="$RUNNER_TEMP/short-source-permanent-$JOB_ID"
+            rm -rf "$DEST"
+            mkdir -p "$DEST"
+            gh release download "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" --dir "$DEST"
+            python .github/scripts/resolve_longform_source_media.py \
+              --release-dir "$DEST" --job-id "$JOB_ID" --channel "$CHANNEL" \
+              --video-id "$SOURCE_VIDEO_ID" --output "$DEST/video_16x9.mp4"
+            FOUND="$DEST/video_16x9.mp4"
+            echo "Permanent source release verified: $SOURCE_TAG"
+          fi
+
+          # Legacy fallback: a still-retained Actions artifact from the original render run.
+          if [ -z "$FOUND" ] && [ -n "$RUN_ID" ] && [ -n "$ARTIFACT_NAME" ] && [ "$RUN_ID" != "null" ]; then
             DEST="$RUNNER_TEMP/short-source-$RUN_ID"
             if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" \
               --jq '.artifacts[].name' | grep -Fxq "$ARTIFACT_NAME"; then
@@ -188,24 +212,24 @@ jobs:
               fi
             fi
           fi
+
+          # Compatibility fallback: the separate social handoff release used by older jobs.
           if [ -z "$FOUND" ]; then
-            JOB_ID="$(jq -r --arg id "$SOURCE_VIDEO_ID" '.jobs[] | select(.video_id == $id) | .job_id' whop-clipper/state/longform/ledger.json | head -n1)"
-            if [ -n "$JOB_ID" ] && [ "$JOB_ID" != "null" ]; then
-              DEST="$RUNNER_TEMP/short-source-release"
-              mkdir -p "$DEST"
-              if gh release download "social-handoff-$JOB_ID" --repo "$GITHUB_REPOSITORY" \
-                --pattern "video_16x9.mp4" --dir "$DEST"; then
-                FOUND="$(find "$DEST" -type f -name video_16x9.mp4 -print -quit)"
-              fi
+            DEST="$RUNNER_TEMP/short-source-social-$JOB_ID"
+            mkdir -p "$DEST"
+            if gh release download "social-handoff-$JOB_ID" --repo "$GITHUB_REPOSITORY" \
+              --pattern "video_16x9.mp4" --dir "$DEST"; then
+              FOUND="$(find "$DEST" -type f -name video_16x9.mp4 -print -quit)"
             fi
           fi
+
           if [ -z "$FOUND" ]; then
-            echo "No retained exact render artifact or social handoff asset; using alternate public YouTube clients."
+            echo "No retained source asset found; using the configured YouTube downloader fallback."
             FOUND="__yt_dlp__"
           fi
           echo "source_video_id=$SOURCE_VIDEO_ID" >> "$GITHUB_OUTPUT"
           echo "source_file=$FOUND" >> "$GITHUB_OUTPUT"
-          echo "Matched original render artifact: $FOUND"
+          echo "Matched original render asset: $FOUND"
 
       - name: Require live-publishing master switch for real uploads
         if: steps.slot.outputs.dry_run != 'true'
@@ -276,6 +300,7 @@ jobs:
       TZ: Africa/Nairobi
       SHORTS_WHISPER_MODEL: tiny
       YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+      GH_TOKEN: ${{ github.token }}
       YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
       YOUTUBE_COOKIES_B64: ${{ secrets.YOUTUBE_COOKIES_B64 }}
       YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}

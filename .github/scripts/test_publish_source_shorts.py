@@ -31,6 +31,54 @@ class SourceShortsTests(unittest.TestCase):
             a, module.marker("astrotobby", "2026-12-24", "first", "video123", attempt=2)
         )
 
+    def test_recovery_resolves_permanent_release_before_youtube_fallback(self):
+        from unittest.mock import patch
+        import hashlib
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            ledger_path = root / "longform-ledger.json"
+            ledger_path.write_text(json.dumps({
+                "jobs": {
+                    "job-1": {
+                        "job_id": "job-1",
+                        "channel": "astrotobby",
+                        "video_id": "vid-1",
+                        "workflow_run_id": "123",
+                        "artifact_name": "longform-astrotobby-123",
+                    }
+                }
+            }), encoding="utf-8")
+            payload = b"permanent-source-media"
+            def fake_gh(args, **kwargs):
+                if args[:3] == ["gh", "release", "view"]:
+                    return subprocess.CompletedProcess(args, 0, "", "")
+                if args[:3] == ["gh", "release", "download"]:
+                    destination = Path(args[args.index("--dir") + 1])
+                    destination.mkdir(parents=True, exist_ok=True)
+                    (destination / "video_16x9.mp4").write_bytes(payload)
+                    manifest = {
+                        "schema_version": 1,
+                        "job_id": "job-1",
+                        "channel": "astrotobby",
+                        "video_id": "vid-1",
+                        "source_size_bytes": len(payload),
+                        "source_sha256": hashlib.sha256(payload).hexdigest(),
+                        "asset_files": ["video_16x9.mp4"],
+                        "asset_sizes_bytes": [len(payload)],
+                    }
+                    (destination / "source_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+                    return subprocess.CompletedProcess(args, 0, "", "")
+                self.fail(f"Unexpected GitHub CLI invocation: {args}")
+            with patch.object(module, "LONGFORM_LEDGER", ledger_path), \
+                 patch.object(module.subprocess, "run", side_effect=fake_gh), \
+                 patch("resolve_longform_source_media.resolve_source_media",
+                       return_value={"size_bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest()}):
+                source_file = module.resolve_saved_longform_source(
+                    "astrotobby", {"id": "vid-1"}, root / "work"
+                )
+            self.assertEqual(source_file.read_bytes(), payload)
+            self.assertIn("permanent-job-1", str(source_file))
+
     def test_clip_selection_avoids_used_source_ranges(self):
         words = []
         for i in range(1200):

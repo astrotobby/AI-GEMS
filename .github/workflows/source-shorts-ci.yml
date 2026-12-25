@@ -5,6 +5,8 @@ on:
     paths:
       - ".github/scripts/publish_source_shorts.py"
       - ".github/scripts/test_publish_source_shorts.py"
+      - ".github/scripts/resolve_longform_source_media.py"
+      - ".github/scripts/test_resolve_longform_source_media.py"
       - ".github/workflows/source-shorts.yml"
       - ".github/workflows/source-shorts-ci.yml"
   push:
@@ -34,8 +36,9 @@ jobs:
           ffprobe -version
       - name: Compile and test Shorts orchestration
         run: |
-          python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py
+          python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py .github/scripts/resolve_longform_source_media.py .github/scripts/test_resolve_longform_source_media.py
           python .github/scripts/test_publish_source_shorts.py -v
+          python .github/scripts/test_resolve_longform_source_media.py -v
       - name: Install YAML validator
         run: python -m pip install --disable-pip-version-check pyyaml
       - name: Validate workflow YAML
