@@ -300,6 +300,7 @@ jobs:
       TZ: Africa/Nairobi
       SHORTS_WHISPER_MODEL: tiny
       YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+      GH_TOKEN: ${{ github.token }}
       YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
       YOUTUBE_COOKIES_B64: ${{ secrets.YOUTUBE_COOKIES_B64 }}
       YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
