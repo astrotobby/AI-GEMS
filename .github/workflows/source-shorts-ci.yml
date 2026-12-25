@@ -26,6 +26,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install FFmpeg for vertical render regression
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version
+          ffprobe -version
       - name: Compile and test Shorts orchestration
         run: |
           python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py
