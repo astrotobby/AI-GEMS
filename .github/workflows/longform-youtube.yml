@@ -39,6 +39,10 @@ on:
         type: boolean
         required: false
         default: false
+      qa_package_path:
+        description: "Optional source-grounded package path in this repository; accepted only for private QA uploads"
+        type: string
+        required: false
       cancel_stale_run:
         description: "Explicit recovery only: cancel an older run holding the shared visual-history lock."
         type: boolean
@@ -723,8 +727,12 @@ jobs:
               exit 1
             fi
             case "$QUALITY_CHECK_PACKAGE_PATH" in
-              /*|*..*) echo "Unsafe QA package path rejected." >&2; exit 1 ;;
+              /*) echo "Absolute QA package paths are not accepted." >&2; exit 1 ;;
             esac
+            if [[ "$QUALITY_CHECK_PACKAGE_PATH" == *".."* ]]; then
+              echo "Path traversal in QA package path rejected." >&2
+              exit 1
+            fi
             export LONGFORM_QA_PACKAGE_PATH="$GITHUB_WORKSPACE/$QUALITY_CHECK_PACKAGE_PATH"
             test -f "$LONGFORM_QA_PACKAGE_PATH" || {
               echo "QA package file does not exist: $QUALITY_CHECK_PACKAGE_PATH" >&2
