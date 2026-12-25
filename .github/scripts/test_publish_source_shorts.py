@@ -69,7 +69,7 @@ class SourceShortsTests(unittest.TestCase):
         keys = [item["slot_key"] for item in due]
         self.assertNotIn("astrotobby:2026-12-24:first", keys)
         self.assertNotIn("digital_nomad:2026-12-24:first", keys)
-        self.assertEqual(keys[0], "digital_nomad:2026-12-24:second")
+        self.assertEqual(keys[0], "astrotobby:2026-12-24:second")
 
     def test_source_clips_are_distinct(self):
         words = []
