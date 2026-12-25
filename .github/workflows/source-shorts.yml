@@ -48,7 +48,8 @@ concurrency:
 
 jobs:
   source-short:
-    # Owner requested activation: scheduled Shorts production and uploads are enabled.
+    # Hourly catch-up runs in its own job so it can inspect every overdue slot.
+    if: ${{ github.event.schedule != '0 * * * *' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
@@ -121,7 +122,8 @@ jobs:
             esac
             DRY_RUN=false
           elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            if [ -f .github/triggers/source-shorts-dry-run-digital.json ]; then
+            CHANGED_FILES="$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA")"
+            if printf '%s\n' "$CHANGED_FILES" | grep -Fxq ".github/triggers/source-shorts-dry-run-digital.json"; then
               CHANNEL=digital_nomad
             else
               CHANNEL=astrotobby
@@ -204,7 +206,7 @@ jobs:
       - name: Require live-publishing master switch for real uploads
         if: steps.slot.outputs.dry_run != 'true'
         env:
-          LIVE_ENABLED: 'true'
+          LIVE_ENABLED: ${{ vars.LONGFORM_LIVE_ENABLED || 'true' }}
         run: |
           test "$LIVE_ENABLED" = "true" || {
             echo "Live Shorts publishing is blocked: LONGFORM_LIVE_ENABLED must be true."
@@ -261,3 +263,85 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
           include-hidden-files: true
+
+  recover-overdue:
+    if: \${{ github.event_name == 'schedule' && github.event.schedule == '0 * * * *' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      TZ: Africa/Nairobi
+      SHORTS_WHISPER_MODEL: tiny
+      YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: \${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+      YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: \${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
+    steps:
+      - name: Checkout scheduler and persistent Shorts ledger
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version
+          ffprobe -version
+
+      - name: Install YouTube, download and transcription dependencies
+        run: |
+          python -m pip install --disable-pip-version-check \
+            google-api-python-client google-auth google-auth-httplib2 \
+            faster-whisper==1.0.3 yt-dlp
+
+      - name: Restore durable OAuth credentials
+        run: python .github/scripts/youtube_oauth_secret_storage.py --restore
+
+      - name: Compile and test Shorts recovery
+        run: |
+          python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py
+          python .github/scripts/test_publish_source_shorts.py -v
+
+      - name: Require the live-publishing master switch
+        env:
+          LIVE_ENABLED: \${{ vars.LONGFORM_LIVE_ENABLED || 'true' }}
+        run: |
+          test "$LIVE_ENABLED" = "true" || {
+            echo "Shorts recovery uploads are blocked until LONGFORM_LIVE_ENABLED is true."
+            exit 1
+          }
+
+      - name: Recover the oldest outstanding Shorts slot
+        run: python .github/scripts/publish_source_shorts.py --recover-overdue
+
+      - name: Persist recovery and publication ledger
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ ! -f whop-clipper/state/shorts/ledger.json ]; then
+            echo "No Shorts ledger changes were created."
+            exit 0
+          fi
+          git add whop-clipper/state/shorts/ledger.json
+          if git diff --cached --quiet; then
+            echo "No Shorts ledger changes to persist."
+            exit 0
+          fi
+          git commit -m "shorts: persist overdue recovery state [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "Overdue Shorts ledger persisted."
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main
+          done
+          echo "Could not persist overdue Shorts recovery state." >&2
+          exit 1
