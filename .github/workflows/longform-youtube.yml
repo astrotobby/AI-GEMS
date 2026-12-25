@@ -838,7 +838,7 @@ jobs:
             whop-clipper/state/longform/ledger.json
             whop-clipper/state/longform/manus_tasks.json
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 90
 
       - name: Write workflow summary
         if: always()
@@ -878,7 +878,7 @@ jobs:
         run: |
           set -euo pipefail
           gh release list --repo astrotobby/AI-GEMS --limit 100 --json tagName,createdAt \
-            | jq -r '.[] | select(.tagName | startswith("social-handoff-")) | select((now - (.createdAt | fromdateiso8601)) > 604800) | .tagName' \
+            | jq -r '.[] | select(.tagName | startswith("social-handoff-")) | select((now - (.createdAt | fromdateiso8601)) > 7776000) | .tagName' \
             | while IFS= read -r tag; do
                 [ -z "$tag" ] && continue
                 gh release delete "$tag" --repo astrotobby/AI-GEMS --yes --cleanup-tag || true
