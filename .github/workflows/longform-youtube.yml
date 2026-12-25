@@ -39,6 +39,10 @@ on:
         type: boolean
         required: false
         default: false
+      qa_package_path:
+        description: "Optional source-grounded package path in this repository; accepted only for private QA uploads"
+        type: string
+        required: false
       cancel_stale_run:
         description: "Explicit recovery only: cancel an older run holding the shared visual-history lock."
         type: boolean
@@ -81,6 +85,10 @@ on:
         type: boolean
         required: false
         default: false
+      qa_package_path:
+        description: "Optional source-grounded package path in this repository; accepted only for private QA uploads"
+        type: string
+        required: false
       repair_job_ids:
         description: "Re-render saved narration/topic and safely replace existing video IDs from the long-form ledger."
         type: string
@@ -356,12 +364,14 @@ jobs:
             DRY_RUN="false"
             PUBLISH_NOW="false"
             QUALITY_CHECK_ONLY="false"
+            QA_PACKAGE_PATH=""
             REPAIR_JOB_IDS=""
           elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
             CHANNEL="astrotobby"
             SLOT="10:00"
             TARGET_DATE="$(TZ=Africa/Nairobi date -d tomorrow +%F)"
             QUALITY_CHECK_ONLY="false"
+            QA_PACKAGE_PATH=""
             REPAIR_JOB_IDS=""
             if [ -f .github/triggers/longform-gemini-dry-run.json ]; then
               DRY_RUN="true"
@@ -379,6 +389,7 @@ jobs:
             DRY_RUN="${{ inputs.dry_run || github.event.inputs.dry_run }}"
             PUBLISH_NOW="${{ inputs.publish_now || github.event.inputs.publish_now || 'false' }}"
             QUALITY_CHECK_ONLY="${{ inputs.quality_check_only || github.event.inputs.quality_check_only || 'false' }}"
+            QA_PACKAGE_PATH="${{ inputs.qa_package_path || github.event.inputs.qa_package_path }}"
             REPAIR_JOB_IDS="${{ inputs.repair_job_ids || github.event.inputs.repair_job_ids }}"
           fi
           echo "channel=$CHANNEL" >> "$GITHUB_OUTPUT"
@@ -387,8 +398,9 @@ jobs:
           echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
           echo "publish_now=$PUBLISH_NOW" >> "$GITHUB_OUTPUT"
           echo "quality_check_only=$QUALITY_CHECK_ONLY" >> "$GITHUB_OUTPUT"
+          echo "qa_package_path=$QA_PACKAGE_PATH" >> "$GITHUB_OUTPUT"
           echo "repair_job_ids=$REPAIR_JOB_IDS" >> "$GITHUB_OUTPUT"
-          echo "Selected $CHANNEL / $SLOT EAT / target date ${TARGET_DATE:-next future slot} / dry-run=$DRY_RUN / publish-now=$PUBLISH_NOW / quality-check-only=$QUALITY_CHECK_ONLY / repair-job-ids=${REPAIR_JOB_IDS:-none}"
+          echo "Selected $CHANNEL / $SLOT EAT / target date ${TARGET_DATE:-next future slot} / dry-run=$DRY_RUN / publish-now=$PUBLISH_NOW / quality-check-only=$QUALITY_CHECK_ONLY / qa-package=${QA_PACKAGE_PATH:-none} / repair-job-ids=${REPAIR_JOB_IDS:-none}"
 
       - name: Require explicit approval for any live publication
         shell: bash
@@ -566,7 +578,7 @@ jobs:
 
       - name: Probe explicitly enabled Gemini Free Tier route
         id: gemini_preflight
-        if: env.ALLOW_GEMINI_API == 'true'
+        if: env.ALLOW_GEMINI_API == 'true' && steps.slot.outputs.qa_package_path == ''
         continue-on-error: true
         shell: bash
         env:
@@ -649,7 +661,7 @@ jobs:
           PY
 
       - name: Probe and select a responding free OpenCode model
-        if: steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success'
+        if: steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success' && steps.slot.outputs.qa_package_path == ''
         shell: bash
         env:
           OPENCODE_FALLBACK_MODELS: 'opencode/deepseek-v4.1-flash-free,opencode/hy4-flash-free,opencode/big-pickle,opencode/mimo-v2.6-flash-free,opencode/muse-ember-1.1-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/subq-savant-1.4-free,opencode/iceman-free,opencode/flint-v1.1-free'
@@ -698,6 +710,7 @@ jobs:
           DRY_RUN: ${{ steps.slot.outputs.dry_run }}
           PUBLISH_NOW: ${{ steps.slot.outputs.publish_now }}
           QUALITY_CHECK_ONLY: ${{ steps.slot.outputs.quality_check_only }}
+          QUALITY_CHECK_PACKAGE_PATH: ${{ steps.slot.outputs.qa_package_path }}
           GEMINI_API_KEY: ${{ env.ALLOW_GEMINI_API == 'true' && secrets.GEMINI_API_KEY || '' }}
 
         shell: bash
@@ -708,6 +721,24 @@ jobs:
           if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
           if [ "$PUBLISH_NOW" = "true" ]; then ARGS+=(--publish-now); fi
           if [ "$QUALITY_CHECK_ONLY" = "true" ]; then ARGS+=(--quality-check-only); fi
+          if [ -n "$QUALITY_CHECK_PACKAGE_PATH" ]; then
+            if [ "$QUALITY_CHECK_ONLY" != "true" ]; then
+              echo "A QA package path is accepted only in private quality-check mode." >&2
+              exit 1
+            fi
+            case "$QUALITY_CHECK_PACKAGE_PATH" in
+              /*) echo "Absolute QA package paths are not accepted." >&2; exit 1 ;;
+            esac
+            if [[ "$QUALITY_CHECK_PACKAGE_PATH" == *".."* ]]; then
+              echo "Path traversal in QA package path rejected." >&2
+              exit 1
+            fi
+            export LONGFORM_QA_PACKAGE_PATH="$GITHUB_WORKSPACE/$QUALITY_CHECK_PACKAGE_PATH"
+            test -f "$LONGFORM_QA_PACKAGE_PATH" || {
+              echo "QA package file does not exist: $QUALITY_CHECK_PACKAGE_PATH" >&2
+              exit 1
+            }
+          fi
           python ../astro-blog/scripts/longform_pipeline.py "${ARGS[@]}" 2>&1 | tee "$RUNNER_TEMP/longform-result.txt"
 
       - name: Repair existing video using its saved topic and narration
