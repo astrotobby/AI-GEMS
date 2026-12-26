@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import secrets
 import shutil
 import subprocess
@@ -129,7 +130,8 @@ def bootstrap() -> bool:
         docker(["rm", "--force", CONTAINER], timeout=30)
         pulled = docker(["pull", IMAGE], timeout=420)
         if pulled.returncode != 0:
-            raise RuntimeError("pinned FreeLLMAPI container image could not be pulled")
+            detail = (pulled.stderr or pulled.stdout or "no Docker error output")[-400:]
+            raise RuntimeError(f"pinned FreeLLMAPI container image could not be pulled: {detail}")
 
         started = docker(
             [
@@ -148,7 +150,8 @@ def bootstrap() -> bool:
             timeout=90,
         )
         if started.returncode != 0:
-            raise RuntimeError("FreeLLMAPI container failed to start")
+            detail = (started.stderr or started.stdout or "no Docker error output")[-400:]
+            raise RuntimeError(f"FreeLLMAPI container failed to start: {detail}")
 
         deadline = time.monotonic() + 150
         while time.monotonic() < deadline:
@@ -212,9 +215,16 @@ def bootstrap() -> bool:
         )
         return True
     except Exception as exc:
+        detail = re.sub(r"\s+", " ", str(exc)).strip()[:400]
+        detail = re.sub(r"(?i)(bearer\s+)[^\s]+", r"\1[REDACTED]", detail)
+        detail = re.sub(
+            r"(?i)((?:api[_-]?key|token|secret|password)\s*[:=]\s*)[^\s,;]+",
+            r"\1[REDACTED]",
+            detail,
+        )
         print(
             "::warning::FreeLLMAPI sidecar unavailable; existing Gemini/OpenCode/"
-            f"Anthropic fallbacks remain active ({type(exc).__name__})."
+            f"Anthropic fallbacks remain active ({type(exc).__name__}: {detail or 'no error detail'})."
         )
         try:
             docker(["rm", "--force", CONTAINER], timeout=30)

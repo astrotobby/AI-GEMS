@@ -148,7 +148,7 @@ jobs:
       ANTHROPIC_API_KEY: ''
       ALLOW_PAID_ANTHROPIC_FALLBACK: 'false'
       ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK: 'false'
-      FREELLMAPI_API_KEY: ''
+      # The dry-run bootstrap supplies a disposable FREELLMAPI_API_KEY via GITHUB_ENV.
       ELEVENLABS_API_KEY: ''
       ELEVENLABS_VOICE_ID: ''
       COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
@@ -786,11 +786,13 @@ jobs:
           GEMINI_API_KEY: ${{ steps.gemini_preflight.outcome == 'success' && secrets.GEMINI_API_KEY || '' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API }}
           # Route to free OpenRouter models only. Paid routes require deliberate opt-in.
+          # The renderer caps requests at 8,192 tokens; retain headroom for the
+          # complete JSON package while keeping both attempt ceilings bounded.
           OPENROUTER_MODEL: 'openrouter/free'
           OPENROUTER_FALLBACK_MODELS: 'openrouter/free'
           ALLOW_PAID_OPENROUTER_FALLBACK: 'false'
-          OPENROUTER_MAX_TOKENS: '4096'
-          OPENROUTER_TRUNCATION_RETRY_MAX_TOKENS: '3072'
+          OPENROUTER_MAX_TOKENS: '8192'
+          OPENROUTER_TRUNCATION_RETRY_MAX_TOKENS: '6144'
 
         shell: bash
         run: |
@@ -836,7 +838,12 @@ jobs:
           text = re.sub(r"(?i)(bearer\s+)[^\s]+", r"\1[REDACTED]", text)
           text = re.sub(r"(?i)((?:api[_-]?key|token|secret|authorization)\s*[:=]\s*)[^\s,;]+", r"\1[REDACTED]", text)
           lines = [re.sub(r"\s+", " ", line).strip() for line in text.splitlines() if line.strip()]
-          for line in (lines or ["No diagnostic output was captured."])[-24:]:
+          provider_lines = [
+              line for line in lines
+              if re.search(r"(?i)(gemini|openrouter|manus|opencode|freellmapi|error|exception|unavailable|failed|truncated)", line)
+          ]
+          for line in (provider_lines or lines or ["No diagnostic output was captured."])[-40:]:
+              line = line.replace("[blog2video]", "blog2video:")
               print("::error::Long-form pipeline failure: " + line[:700])
           PY
 

@@ -60,8 +60,8 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         self.assertIn("OPENROUTER_MODEL: 'openrouter/free'", workflow)
         self.assertIn("OPENROUTER_FALLBACK_MODELS: 'openrouter/free'", workflow)
         self.assertIn("ALLOW_PAID_OPENROUTER_FALLBACK: 'false'", workflow)
-        self.assertIn("OPENROUTER_MAX_TOKENS: '4096'", workflow)
-        self.assertIn("OPENROUTER_TRUNCATION_RETRY_MAX_TOKENS: '3072'", workflow)
+        self.assertIn("OPENROUTER_MAX_TOKENS: '8192'", workflow)
+        self.assertIn("OPENROUTER_TRUNCATION_RETRY_MAX_TOKENS: '6144'", workflow)
 
     def test_renderer_checkout_is_independent_of_orchestrator_branch(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
@@ -84,6 +84,7 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         self.assertIn("steps.slot.outputs.dry_run == 'true'", condition)
         self.assertIn("steps.slot.outputs.repair_job_ids == ''", condition)
         self.assertIn("python scripts/freellmapi_sidecar.py", bootstrap)
+        self.assertNotIn("      FREELLMAPI_API_KEY: ''", workflow)
         cleanup = workflow.split("- name: Stop and remove temporary FreeLLMAPI sidecar", 1)[1]
         self.assertIn("if: always()", cleanup.split("run:", 1)[0])
 
