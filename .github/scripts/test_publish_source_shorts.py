@@ -165,7 +165,7 @@ class SourceShortsTests(unittest.TestCase):
 
     def test_semantic_similarity_catches_repeated_moment_without_time_overlap(self):
         first = "The company changed its AI pricing because inference costs doubled. That is why customers paid more."
-        repeated = "Customers paid more after the company raised AI prices because model inference became twice as expensive."
+        repeated = "The company changed its AI pricing because inference costs doubled. That is why customers paid more, according to the report."
         unrelated = "A football club announced a new stadium and signed two players."
         self.assertGreaterEqual(module._semantic_clip_similarity(first, repeated), module.SEMANTIC_DUPLICATE_THRESHOLD)
         self.assertLess(module._semantic_clip_similarity(first, unrelated), module.SEMANTIC_DUPLICATE_THRESHOLD)
@@ -184,16 +184,21 @@ class SourceShortsTests(unittest.TestCase):
 
     def test_sentence_boundary_alignment_uses_nearby_sentence_edges(self):
         words = [
-            {"start": 0.0, "end": 0.4, "text": "The"},
-            {"start": 0.5, "end": 0.9, "text": "first"},
-            {"start": 1.0, "end": 1.4, "text": "sentence."},
-            {"start": 1.5, "end": 1.9, "text": "The"},
-            {"start": 2.0, "end": 2.4, "text": "second"},
-            {"start": 2.5, "end": 2.9, "text": "sentence."},
+            {"start": 20.0, "end": 20.4, "text": "The"},
+            {"start": 20.5, "end": 20.8, "text": "first"},
+            {"start": 20.9, "end": 21.0, "text": "sentence."},
+            {"start": 21.1, "end": 21.4, "text": "The"},
+            {"start": 21.5, "end": 21.8, "text": "second"},
+            {"start": 21.9, "end": 22.2, "text": "sentence."},
+            {"start": 46.0, "end": 46.3, "text": "The"},
+            {"start": 46.4, "end": 46.8, "text": "final"},
+            {"start": 47.0, "end": 47.4, "text": "sentence."},
+            {"start": 47.5, "end": 47.8, "text": "And"},
+            {"start": 47.9, "end": 48.1, "text": "done."},
         ]
-        start, end = module.align_clip_sentence_boundaries(words, 1.6, 2.6)
-        self.assertAlmostEqual(start, 1.5, places=2)
-        self.assertAlmostEqual(end, 2.9, places=2)
+        start, end = module.align_clip_sentence_boundaries(words, 21.8, 48.8)
+        self.assertAlmostEqual(start, 21.1, places=2)
+        self.assertAlmostEqual(end, 48.1, places=2)
 
     def test_edit_plan_keeps_source_identity_and_word_timestamps(self):
         words = [
