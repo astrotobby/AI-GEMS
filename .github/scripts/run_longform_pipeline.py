@@ -251,7 +251,22 @@ def main() -> int:
     _install_openrouter_adapter(module)
     _install_freellmapi_adapter(module)
     module.log("Using the bounded dry-run provider adapter; renderer publishing safeguards are unchanged.")
-    return int(module.main() or 0)
+    try:
+        result = int(module.main() or 0)
+        if result:
+            module.log(f"Renderer returned exit status {result}")
+        return result
+    except BaseException as exc:
+        # The renderer normally catches Exception itself.  Preserve a visible
+        # marker for SystemExit/KeyboardInterrupt or another BaseException so a
+        # nonzero exit is not mistaken for a provider or quality-gate result.
+        if not isinstance(exc, SystemExit) or exc.code not in (None, 0):
+            print(
+                f"[blog2video] Adapter fatal {type(exc).__name__}: {_safe_error(exc)}",
+                file=sys.stderr,
+                flush=True,
+            )
+        raise
 
 
 if __name__ == "__main__":
