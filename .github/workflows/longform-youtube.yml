@@ -780,6 +780,7 @@ jobs:
           PUBLISH_NOW: ${{ steps.slot.outputs.publish_now }}
           QUALITY_CHECK_ONLY: ${{ steps.slot.outputs.quality_check_only }}
           QUALITY_CHECK_PACKAGE_PATH: ${{ steps.slot.outputs.qa_package_path }}
+          LONGFORM_RENDERER_ROOT: ../astro-blog
           # Only pass Gemini to generation after its live preflight succeeded.
           # A stale/invalid secret must not be retried for every narration/review call.
           ALLOW_GEMINI_API: ${{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}
@@ -793,6 +794,7 @@ jobs:
           ALLOW_PAID_OPENROUTER_FALLBACK: 'false'
           OPENROUTER_MAX_TOKENS: '8192'
           OPENROUTER_TRUNCATION_RETRY_MAX_TOKENS: '6144'
+          FREELLMAPI_MAX_TOKENS: '8500'
 
         shell: bash
         run: |
@@ -820,7 +822,11 @@ jobs:
               exit 1
             }
           fi
-          python ../astro-blog/scripts/longform_pipeline.py "${ARGS[@]}" 2>&1 | tee "$RUNNER_TEMP/longform-result.txt"
+          PIPELINE=(python ../astro-blog/scripts/longform_pipeline.py)
+          if [ "$DRY_RUN" = "true" ]; then
+            PIPELINE=(python ../.github/scripts/run_longform_pipeline.py)
+          fi
+          "${PIPELINE[@]}" "${ARGS[@]}" 2>&1 | tee "$RUNNER_TEMP/longform-result.txt"
 
       - name: Report sanitized pipeline failure details
         if: always() && steps.pipeline.outcome == 'failure'

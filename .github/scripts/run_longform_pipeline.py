@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""Run the selected renderer with bounded, tested free-text fallbacks.
+
+The renderer remains the source of truth for research, editorial QA, rendering,
+and upload safety.  This small adapter only repairs two provider failures found
+in production:
+
+* the renderer's no-Gemini branch never reaches its FreeLLMAPI block; and
+* OpenRouter can spend the whole output budget on reasoning and return a
+  truncated response.  Explicit free routes disable reasoning and incomplete
+  responses are never retried with a smaller token budget.
+
+The adapter is intentionally used only by the dry-run workflow.  Scheduled and
+live publication continue to use the renderer's normal provider policy.
+"""
+from __future__ import annotations
+
+import importlib.util
+import os
+from pathlib import Path
+import re
+import sys
+
+
+def _content_text(content) -> str:
+    if isinstance(content, str):
+        return content.strip()
+    if isinstance(content, list):
+        parts = []
+        for part in content:
+            if isinstance(part, str):
+                parts.append(part)
+            elif isinstance(part, dict) and (
+                part.get("type") in ("text", None) or "text" in part
+            ):
+                parts.append(str(part.get("text") or ""))
+        return "".join(parts).strip()
+    return str(content or "").strip()
+
+
+def _safe_error(exc: BaseException) -> str:
+    """Keep provider diagnostics useful without printing credentials or URLs."""
+    text = str(exc)
+    text = re.sub(r"https?://\S+", "[redacted-url]", text)
+    text = re.sub(r"(?i)(bearer\s+)[^\s]+", r"\1[REDACTED]", text)
+    text = re.sub(r"(?i)(sk-(?:cp|or-v1)-)[A-Za-z0-9_-]+", r"\1[REDACTED]", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[:300]
+
+
+def _install_openrouter_adapter(module) -> None:
+    original = module._generate_with_openrouter
+
+    def free_openrouter(prompt, system=""):
+        # Paid routing is deliberately left to the renderer's original policy.
+        if module.env("ALLOW_PAID_OPENROUTER_FALLBACK", "false").strip().lower() == "true":
+            return original(prompt, system)
+        api_key = module.env("OPENROUTER_API_KEY")
+        if not api_key:
+            return ""
+
+        configured = module.env("OPENROUTER_FALLBACK_MODELS", "").strip()
+        if not configured:
+            configured = module.env("OPENROUTER_MODEL", "openrouter/free").strip() or "openrouter/free"
+        models = []
+        for value in configured.split(","):
+            model = value.strip()
+            if not model or model in models:
+                continue
+            # Never allow a paid route through an adapter intended for free-only
+            # production.  The dynamic alias and explicit :free IDs are safe.
+            if model.casefold() == "openrouter/free" or model.casefold().endswith(":free"):
+                models.append(model)
+        if not models:
+            models = ["openrouter/free"]
+
+        try:
+            max_tokens = int(module.env("OPENROUTER_MAX_TOKENS", "8192"))
+        except (TypeError, ValueError):
+            max_tokens = 8192
+        max_tokens = max(512, min(max_tokens, 8192))
+        headers = {
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        }
+        timeout = module.OPENROUTER_REQUEST_TIMEOUT
+        for model in models[:6]:
+            try:
+                response = module.requests.post(
+                    "https://openrouter.ai/api/v1/chat/completions",
+                    headers=headers,
+                    json={
+                        "model": model,
+                        "messages": [
+                            {
+                                "role": "system",
+                                "content": str(system or "Follow the user's instructions exactly. Use only supplied evidence."),
+                            },
+                            {"role": "user", "content": str(prompt)},
+                        ],
+                        "max_tokens": max_tokens,
+                        "temperature": 0.4,
+                        # This is different from reasoning.exclude: it prevents
+                        # reasoning tokens from consuming the output budget.
+                        "reasoning": {"effort": "none"},
+                    },
+                    timeout=timeout,
+                )
+                response.raise_for_status()
+                payload = response.json()
+                choices = payload.get("choices") or []
+                choice = choices[0] if choices else {}
+                finish = str(choice.get("finish_reason") or "").casefold()
+                if finish in {"length", "max_tokens"}:
+                    module.log(
+                        f"OpenRouter free route {model} returned a truncated response; "
+                        "discarding it without lowering the token cap."
+                    )
+                    continue
+                output = _content_text((choice.get("message") or {}).get("content", ""))
+                if not output:
+                    module.log(f"OpenRouter free route {model} returned empty content; trying the next route.")
+                    continue
+                actual = str(payload.get("model") or model)
+                module.log(f"OpenRouter completed text generation via {actual} with reasoning disabled.")
+                return output
+            except module.requests.RequestException as exc:
+                status = getattr(getattr(exc, "response", None), "status_code", None)
+                detail = ""
+                response_obj = getattr(exc, "response", None)
+                if response_obj is not None:
+                    try:
+                        detail = str((response_obj.json().get("error") or {}).get("message") or response_obj.text or "")
+                    except Exception:
+                        detail = str(getattr(response_obj, "text", "") or "")
+                module.log(
+                    f"OpenRouter free route {model} failed (HTTP {status or 'network'}): "
+                    f"{_safe_error(detail or exc)}"
+                )
+                # A mandatory-reasoning model rejects effort=none.  Moving to
+                # another explicit free route is safer than silently enabling
+                # reasoning or retrying with a smaller output budget.
+                continue
+            except Exception as exc:
+                module.log(
+                    f"OpenRouter free route {model} failed ({type(exc).__name__}): {_safe_error(exc)}"
+                )
+        return ""
+
+    module._generate_with_openrouter = free_openrouter
+
+
+def _install_freellmapi_adapter(module) -> None:
+    original = module._generate_text
+
+    def generate_with_fallback(prompt, system, model):
+        try:
+            output = original(prompt, system, model)
+            if output:
+                return output
+        except Exception as exc:
+            # Preserve the original failure if no fallback credential exists.
+            if not module.env("FREELLMAPI_API_KEY"):
+                raise
+            module.log(
+                f"Renderer provider chain failed ({type(exc).__name__}); "
+                "trying the disposable FreeLLMAPI route."
+            )
+
+        api_key = module.env("FREELLMAPI_API_KEY")
+        if not api_key:
+            raise RuntimeError("No renderer text provider returned output and FreeLLMAPI is not configured")
+        base_url = module.env("FREELLMAPI_BASE_URL", "http://127.0.0.1:3001/v1").rstrip("/")
+        free_model = module.env("FREELLMAPI_MODEL", "auto:smart")
+        try:
+            max_tokens = int(module.env("FREELLMAPI_MAX_TOKENS", "8500"))
+        except (TypeError, ValueError):
+            max_tokens = 8500
+        max_tokens = max(16, min(max_tokens, 8500))
+        try:
+            response = module.requests.post(
+                base_url + "/chat/completions",
+                headers={
+                    "Authorization": f"Bearer {api_key}",
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                },
+                json={
+                    "model": free_model,
+                    "messages": [
+                        {"role": "system", "content": system},
+                        {"role": "user", "content": prompt},
+                    ],
+                    "max_tokens": max_tokens,
+                },
+                timeout=(15, 600),
+            )
+            response.raise_for_status()
+            payload = response.json()
+            choices = payload.get("choices") or []
+            choice = choices[0] if choices else {}
+            finish = str(choice.get("finish_reason") or "").casefold()
+            if finish in {"length", "max_tokens"}:
+                raise RuntimeError("FreeLLMAPI returned a truncated completion; refusing incomplete editorial output")
+            output = _content_text((choice.get("message") or {}).get("content", ""))
+            if not output:
+                raise RuntimeError("FreeLLMAPI returned an empty completion")
+            routed_via = response.headers.get("X-Routed-Via") or payload.get("_routed_via")
+            if isinstance(routed_via, dict):
+                routed_via = f"{routed_via.get('platform', 'unknown')}/{routed_via.get('model', 'unknown')}"
+            module.log(f"FreeLLMAPI completed text generation via {routed_via or 'router fallback'}.")
+            return output
+        except Exception as exc:
+            raise RuntimeError(
+                f"FreeLLMAPI fallback failed ({type(exc).__name__}: {_safe_error(exc)})"
+            ) from exc
+
+    module._generate_text = generate_with_fallback
+
+
+def main() -> int:
+    renderer_root = Path(os.environ.get("LONGFORM_RENDERER_ROOT", "../astro-blog")).resolve()
+    pipeline = renderer_root / "scripts" / "longform_pipeline.py"
+    if not pipeline.is_file():
+        raise SystemExit(f"Renderer pipeline not found: {pipeline}")
+    # Match direct execution of scripts/longform_pipeline.py: its sibling
+    # modules (common, build_script, generate_video, manus_pool) must be imported
+    # from the selected renderer checkout, not from AI-GEMS.
+    sys.path.insert(0, str(pipeline.parent))
+    spec = importlib.util.spec_from_file_location("astro_blog_longform_pipeline", pipeline)
+    if spec is None or spec.loader is None:
+        raise SystemExit(f"Cannot load renderer pipeline: {pipeline}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    _install_openrouter_adapter(module)
+    _install_freellmapi_adapter(module)
+    module.log("Using the bounded dry-run provider adapter; renderer publishing safeguards are unchanged.")
+    return int(module.main() or 0)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

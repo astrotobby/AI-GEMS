@@ -25,13 +25,16 @@ BASE_URL = "http://127.0.0.1:3001"
 MODEL_COUNT_REQUIRED = 1
 
 
-def docker(args: list[str], timeout: int = 300) -> subprocess.CompletedProcess[str]:
+def docker(
+    args: list[str], timeout: int = 300, env: dict[str, str] | None = None
+) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         ["docker", *args],
         capture_output=True,
         text=True,
         timeout=timeout,
         check=False,
+        env=env,
     )
 
 
@@ -57,12 +60,31 @@ def request_json(
         raise RuntimeError(f"FreeLLMAPI returned HTTP {exc.code} for {path}") from None
 
 
-def write_private(path: Path, content: str) -> None:
-    path.write_text(content, encoding="utf-8")
+def sanitize(text: object) -> str:
+    """Redact credentials and URLs before showing Docker/provider diagnostics."""
+    value = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", str(text or ""))
+    value = re.sub(r"https?://\S+", "[redacted-url]", value)
+    value = re.sub(r"(?i)(bearer\s+)[^\s]+", r"\1[REDACTED]", value)
+    value = re.sub(r"(?i)(sk-(?:cp|or-v1)-)[A-Za-z0-9_-]+", r"\1[REDACTED]", value)
+    value = re.sub(
+        r"(?i)([\"']?(?:api[_-]?key|token|secret|password|encryption_key|freeapi_config_json)[\"']?\s*[:=]\s*)"
+        r"(\"[^\"]*\"|'[^']*'|[^\s,;]+)",
+        r"\1[REDACTED]",
+        value,
+    )
+    return re.sub(r"\s+", " ", value).strip()
+
+
+def container_logs() -> list[str]:
+    """Return sanitized recent container logs, never the container environment."""
     try:
-        path.chmod(0o600)
-    except OSError:
-        pass
+        result = docker(["logs", "--tail", "120", CONTAINER], timeout=30)
+        if result.returncode != 0:
+            return []
+        output = (result.stdout or "") + "\n" + (result.stderr or "")
+        return [sanitize(line)[:600] for line in output.splitlines() if line.strip()][-12:]
+    except Exception:
+        return []
 
 
 def cleanup() -> None:
@@ -88,8 +110,6 @@ def bootstrap() -> bool:
 
     work_dir = Path(runner_temp) / "freellmapi-longform"
     work_dir.mkdir(parents=True, exist_ok=True)
-    config_path = work_dir / "config.json"
-    env_path = work_dir / "container.env"
     admin_password = secrets.token_urlsafe(36)
     admin_email = f"longform-{secrets.token_hex(6)}@example.com"
     encryption_key = secrets.token_hex(32)
@@ -112,18 +132,20 @@ def bootstrap() -> bool:
         ],
         "routing": {"strategy": "reliable"},
     }
-    write_private(config_path, json.dumps(config, separators=(",", ":")) + "\n")
-    write_private(
-        env_path,
-        "\n".join(
-            [
-                f"ENCRYPTION_KEY={encryption_key}",
-                "NODE_ENV=production",
-                "PORT=3001",
-                "FREEAPI_CONFIG_PATH=/app/freellmapi.config.json",
-                "",
-            ]
-        ),
+    # Pass configuration through Docker's environment, not a host bind mount.
+    # The image entrypoint drops to the `node` user; a runner-owned 0600 file is
+    # therefore unreadable inside the container.  Inline JSON is parsed by the
+    # application before its HTTP listener starts and avoids that permission
+    # failure.  Docker receives the values from this process environment, so the
+    # generated admin password is not placed in the command line or a log file.
+    container_env = os.environ.copy()
+    container_env.update(
+        {
+            "ENCRYPTION_KEY": encryption_key,
+            "NODE_ENV": "production",
+            "PORT": "3001",
+            "FREEAPI_CONFIG_JSON": json.dumps(config, separators=(",", ":")),
+        }
     )
 
     try:
@@ -141,13 +163,18 @@ def bootstrap() -> bool:
                 CONTAINER,
                 "--publish",
                 "127.0.0.1:3001:3001",
-                "--env-file",
-                str(env_path),
-                "--mount",
-                f"type=bind,source={config_path},target=/app/freellmapi.config.json,readonly",
+                "--env",
+                "ENCRYPTION_KEY",
+                "--env",
+                "NODE_ENV",
+                "--env",
+                "PORT",
+                "--env",
+                "FREEAPI_CONFIG_JSON",
                 IMAGE,
             ],
             timeout=90,
+            env=container_env,
         )
         if started.returncode != 0:
             detail = (started.stderr or started.stdout or "no Docker error output")[-400:]
@@ -204,24 +231,17 @@ def bootstrap() -> bool:
             stream.write(f"FREELLMAPI_BASE_URL={BASE_URL}/v1\n")
             stream.write("FREELLMAPI_MODEL=auto:smart\n")
 
-        # Once the server has loaded its boot-time config, remove the mounted
-        # host copies. The database and generated client key remain only inside
-        # the disposable container until the always() cleanup step.
-        config_path.unlink(missing_ok=True)
-        env_path.unlink(missing_ok=True)
+        # The database and generated client key remain only inside the
+        # disposable container until the always() cleanup step.
         print(
             f"FreeLLMAPI ready for this dry-run: {model_count} catalog models visible; "
             "OVH and AI Horde anonymous routes only; Kilo disabled."
         )
         return True
     except Exception as exc:
-        detail = re.sub(r"\s+", " ", str(exc)).strip()[:400]
-        detail = re.sub(r"(?i)(bearer\s+)[^\s]+", r"\1[REDACTED]", detail)
-        detail = re.sub(
-            r"(?i)((?:api[_-]?key|token|secret|password)\s*[:=]\s*)[^\s,;]+",
-            r"\1[REDACTED]",
-            detail,
-        )
+        for line in container_logs():
+            print(f"::warning::FreeLLMAPI container log: {line}")
+        detail = sanitize(exc)[:500]
         print(
             "::warning::FreeLLMAPI sidecar unavailable; existing Gemini/OpenCode/"
             f"Anthropic fallbacks remain active ({type(exc).__name__}: {detail or 'no error detail'})."
@@ -231,9 +251,6 @@ def bootstrap() -> bool:
         except Exception:
             pass
         return False
-    finally:
-        config_path.unlink(missing_ok=True)
-        env_path.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

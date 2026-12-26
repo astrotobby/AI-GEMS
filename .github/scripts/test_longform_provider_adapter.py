@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Offline regression tests for the dry-run renderer provider adapter."""
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import run_longform_pipeline as adapter
+
+
+class FakeRequestException(Exception):
+    def __init__(self, message="request failed", response=None):
+        super().__init__(message)
+        self.response = response
+
+
+class FakeResponse:
+    def __init__(self, payload, status=200, finish_reason="stop", content='{"ok": true}'):
+        self.status_code = status
+        self.payload = payload or {
+            "model": "test/free:free",
+            "choices": [{
+                "finish_reason": finish_reason,
+                "message": {"content": content},
+            }],
+        }
+        self.headers = {}
+        self.text = str(self.payload)
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise FakeRequestException(f"HTTP {self.status_code}", self)
+
+    def json(self):
+        return self.payload
+
+
+class FakeRequests:
+    RequestException = FakeRequestException
+
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.calls = []
+
+    def post(self, url, **kwargs):
+        self.calls.append((url, kwargs))
+        if not self.responses:
+            raise AssertionError("unexpected provider request")
+        return self.responses.pop(0)
+
+
+class FakeModule:
+    def __init__(self, values, responses):
+        self.values = values
+        self.requests = FakeRequests(responses)
+        self.logs = []
+        self.OPENROUTER_REQUEST_TIMEOUT = (1, 1)
+
+    def env(self, name, default=""):
+        return self.values.get(name, default)
+
+    def log(self, message):
+        self.logs.append(message)
+
+    def _generate_with_openrouter(self, prompt, system=""):
+        return "original openrouter"
+
+    def _generate_text(self, prompt, system, model):
+        raise RuntimeError("renderer providers exhausted")
+
+
+class LongformProviderAdapterTests(unittest.TestCase):
+    def test_openrouter_filters_paid_routes_and_disables_reasoning(self):
+        module = FakeModule(
+            {
+                "OPENROUTER_API_KEY": "test-key",
+                "OPENROUTER_FALLBACK_MODELS": "paid/model,explicit/free:free",
+                "ALLOW_PAID_OPENROUTER_FALLBACK": "false",
+            },
+            [FakeResponse({})],
+        )
+        adapter._install_openrouter_adapter(module)
+        output = module._generate_with_openrouter("prompt", "system")
+        self.assertEqual(output, '{"ok": true}')
+        self.assertEqual(len(module.requests.calls), 1)
+        body = module.requests.calls[0][1]["json"]
+        self.assertEqual(body["model"], "explicit/free:free")
+        self.assertEqual(body["reasoning"], {"effort": "none"})
+
+    def test_openrouter_truncation_does_not_lower_the_token_cap(self):
+        module = FakeModule(
+            {
+                "OPENROUTER_API_KEY": "test-key",
+                "OPENROUTER_FALLBACK_MODELS": "one/free:free,two/free:free",
+                "OPENROUTER_MAX_TOKENS": "8192",
+            },
+            [FakeResponse({}, finish_reason="length", content=""), FakeResponse({})],
+        )
+        adapter._install_openrouter_adapter(module)
+        self.assertEqual(module._generate_with_openrouter("prompt"), '{"ok": true}')
+        self.assertEqual(len(module.requests.calls), 2)
+        for _, kwargs in module.requests.calls:
+            self.assertEqual(kwargs["json"]["max_tokens"], 8192)
+            self.assertEqual(kwargs["json"]["reasoning"], {"effort": "none"})
+
+    def test_freellmapi_is_reached_after_renderer_chain_fails(self):
+        module = FakeModule(
+            {
+                "FREELLMAPI_API_KEY": "test-client-key",
+                "FREELLMAPI_BASE_URL": "http://127.0.0.1:3001/v1",
+                "FREELLMAPI_MODEL": "auto:smart",
+            },
+            [FakeResponse({})],
+        )
+        adapter._install_freellmapi_adapter(module)
+        self.assertEqual(module._generate_text("prompt", "system", "model"), '{"ok": true}')
+        self.assertEqual(len(module.requests.calls), 1)
+        self.assertEqual(module.requests.calls[0][0], "http://127.0.0.1:3001/v1/chat/completions")
+
+    def test_freellmapi_truncated_completion_is_not_returned(self):
+        module = FakeModule(
+            {"FREELLMAPI_API_KEY": "test-client-key"},
+            [FakeResponse({}, finish_reason="length", content='{"narration":')],
+        )
+        adapter._install_freellmapi_adapter(module)
+        with self.assertRaisesRegex(RuntimeError, "truncated"):
+            module._generate_text("prompt", "system", "model")
+        self.assertEqual(len(module.requests.calls), 1)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

@@ -23,11 +23,15 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
 
             seen = {}
 
+            def fake_docker(args, timeout=300, env=None):
+                if args and args[0] == "run":
+                    seen["config"] = json.loads(env["FREEAPI_CONFIG_JSON"])
+                    seen["run_env"] = env
+                    seen["run_args"] = args
+                return CompletedProcess([], 0, "", "")
+
             def fake_request(path, method="GET", payload=None, bearer=None, timeout=15):
-                config_path = Path(temp) / "freellmapi-longform" / "config.json"
                 if path == "/api/ping":
-                    config = json.loads(config_path.read_text(encoding="utf-8"))
-                    seen["config"] = config
                     return {"status": "ok"}
                 if path == "/api/auth/login":
                     return {"token": "session-test-only"}
@@ -39,7 +43,7 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
                     return {"data": [{"id": "test-free-model"}]}
                 raise AssertionError(f"Unexpected FreeLLMAPI endpoint: {path}")
 
-            with patch.object(sidecar, "docker", return_value=CompletedProcess([], 0, "", "")) as docker:
+            with patch.object(sidecar, "docker", side_effect=fake_docker) as docker:
                 with patch.object(sidecar, "request_json", side_effect=fake_request):
                     with patch.object(sidecar.time, "sleep"):
                         with patch("builtins.print") as output:
@@ -63,6 +67,11 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             self.assertEqual(pull_call.args[0][1], sidecar.IMAGE)
             run_call = next(call for call in docker.call_args_list if call.args[0][0] == "run")
             self.assertIn("127.0.0.1:3001:3001", run_call.args[0])
+            self.assertNotIn("--env-file", run_call.args[0])
+            self.assertNotIn("--mount", run_call.args[0])
+            self.assertIn("FREEAPI_CONFIG_JSON", run_call.args[0])
+            self.assertRegex(seen["run_env"]["ENCRYPTION_KEY"], r"^[0-9a-f]{64}$")
+            self.assertNotIn("ENCRYPTION_KEY", seen["run_env"].get("GITHUB_ENV", ""))
 
             for name in ("RUNNER_TEMP", "GITHUB_ENV", "FREELLMAPI_ENABLED"):
                 os.environ.pop(name, None)
