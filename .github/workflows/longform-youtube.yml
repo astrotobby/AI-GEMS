@@ -132,6 +132,11 @@ jobs:
       ALLOW_PAID_ELEVENLABS_TTS: 'false'
       NVIDIA_TTS_FUNCTION_ID: ${{ vars.NVIDIA_TTS_FUNCTION_ID || '877104f7-e885-42b9-8de8-f6e4c6303969' }}
       NVIDIA_TTS_VOICE: ${{ vars.NVIDIA_TTS_VOICE || 'Magpie-Multilingual.EN-US.Jason' }}
+      # Optional research adapters; both are inert unless configured.
+      SEARXNG_BASE_URL: ${{ vars.SEARXNG_BASE_URL }}
+      FIRECRAWL_ENABLED: ${{ vars.FIRECRAWL_ENABLED || 'false' }}
+      FIRECRAWL_BASE_URL: ${{ vars.FIRECRAWL_BASE_URL }}
+      FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
       OPENCODE_REQUEST_TIMEOUT: '240'
       OPENCODE_MAX_FREE_MODEL_ATTEMPTS: '5'
