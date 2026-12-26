@@ -113,6 +113,11 @@ def bootstrap() -> bool:
         "routing": {"strategy": "reliable"},
     }
     write_private(config_path, json.dumps(config, separators=(",", ":")) + "\n")
+    # FreeLLMAPI's container runs as a non-root user and must read this
+    # bind-mounted file at startup. It contains only disposable admin
+    # credentials and anonymous provider rows; the host copy is removed in
+    # finally after the container has loaded it.
+    config_path.chmod(0o644)
     write_private(
         env_path,
         "\n".join(
