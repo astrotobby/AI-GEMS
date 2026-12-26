@@ -56,6 +56,7 @@ jobs:
     timeout-minutes: 180
     env:
       TZ: Africa/Nairobi
+      GH_TOKEN: ${{ github.token }}
       SHORTS_WHISPER_MODEL: tiny
       YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
       YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
