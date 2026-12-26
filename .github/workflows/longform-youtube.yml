@@ -817,7 +817,7 @@ jobs:
 
       - name: Probe and select a responding free OpenCode model
         id: opencode_preflight
-        if: steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outputs.ready != 'true' && steps.openrouter_preflight.outputs.ready != 'true' && steps.slot.outputs.qa_package_path == ''
+        if: steps.gemini_preflight.outputs.ready != 'true' && steps.openrouter_preflight.outputs.ready != 'true' && steps.slot.outputs.qa_package_path == ''
         continue-on-error: true
         shell: bash
         env:
@@ -825,6 +825,7 @@ jobs:
         run: |
           set -euo pipefail
           export OPENCODE_CONFIG_CONTENT='{"$schema":"https://opencode.ai/config.json","agent":{"script-only":{"description":"Return the requested long-form text directly without using tools.","mode":"primary","permission":{"*":"deny"}}}}'
+          exec > "$RUNNER_TEMP/opencode-preflight.txt" 2>&1
           if [ -z "${OPENCODE_API_KEY:-}" ]; then
             echo "Missing OPENCODE_API_KEY; no free fallback text provider can be selected." >&2
             exit 1
@@ -958,16 +959,17 @@ jobs:
           from urllib.parse import quote
 
           temp = Path(os.environ["RUNNER_TEMP"])
-          result_path = temp / "longform-result.txt"
           raw_parts = []
-          for filename, label in (
-              ("longform-result.txt", "Pipeline output"),
-              ("gemini-preflight.txt", "Gemini preflight"),
-              ("openrouter-preflight.txt", "OpenRouter preflight"),
+          for filename, label, limit in (
+              ("longform-result.txt", "Pipeline output", 9000),
+              ("gemini-preflight.txt", "Gemini preflight", 2000),
+              ("openrouter-preflight.txt", "OpenRouter preflight", 2000),
+              ("opencode-preflight.txt", "OpenCode preflight", 3000),
           ):
               path = temp / filename
               if path.is_file():
-                  raw_parts.append(f"--- {label} ---\n" + path.read_text(encoding="utf-8", errors="replace"))
+                  text = path.read_text(encoding="utf-8", errors="replace")
+                  raw_parts.append(f"--- {label} ---\n" + text[-limit:])
           raw = "\n".join(raw_parts) if raw_parts else "No pipeline result file was produced."
           for name in (
               "GEMINI_API_KEY", "OPENROUTER_API_KEY", "OPENROUTER_API_KEY_LEGACY",
@@ -978,7 +980,6 @@ jobs:
               if len(secret) >= 8:
                   raw = raw.replace(secret, "[REDACTED]")
                   raw = raw.replace(quote(secret, safe=""), "[REDACTED]")
-          raw = raw[-16000:]
           raw = re.sub(r"(?i)(bearer\s+)[^\s]+", r"\1[REDACTED]", raw)
           raw = re.sub(r"(?i)\b(?:sk|manus|opk|ya29)[A-Za-z0-9_\-]{12,}", "[REDACTED]", raw)
           raw = re.sub(r"(?i)(api[_-]?key|access[_-]?token|refresh[_-]?token|secret)(\s*[:=]\s*)([^\s,;]+)", r"\1\2[REDACTED]", raw)
