@@ -32828,7 +32828,7 @@
       "scheduled_at": "2026-12-22T10:39:03.206357+00:00",
       "publication_check": {
         "state": "api_error",
-        "checked_at": "2026-12-25T23:39:37.520686+00:00",
+        "checked_at": "2026-12-26T03:21:20.320508+00:00",
         "reason": "YouTube API verification failed (RuntimeError)"
       }
     },
