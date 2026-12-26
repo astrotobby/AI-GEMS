@@ -370,7 +370,8 @@ jobs:
           elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
             QA_PACKAGE_PATH=""
             REPAIR_JOB_IDS=""
-            mapfile -t changed_trigger_paths < <(python -c 'import json,os; e=json.load(open(os.environ["GITHUB_EVENT_PATH"])); p={p for c in e.get("commits",[]) for k in ("added","modified") for p in c.get(k,[])}; print("\n".join(sorted(p)))')
+            mapfile -t changed_trigger_paths < <(python -c 'import json,os; e=json.load(open(os.environ["GITHUB_EVENT_PATH"])); p={p for c in e.get("commits",[]) for k in ("added","modified") for p in c.get(k,[])}; h=e.get("head_commit") or {}; p.update(h.get("added",[])); p.update(h.get("modified",[])); print("\n".join(sorted(p)))')
+            echo "Changed trigger files: ${changed_trigger_paths[*]:-none}"
             if printf '%s\n' "${changed_trigger_paths[@]}" | grep -Fxq ".github/triggers/longform-private-qa.json"; then
               # One-use private QA trigger. Read every execution field from the
               # committed JSON and fail closed unless it is private and unscheduled.
