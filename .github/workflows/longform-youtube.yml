@@ -765,8 +765,12 @@ jobs:
           ALLOW_GEMINI_API: ${{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}
           GEMINI_API_KEY: ${{ steps.gemini_preflight.outcome == 'success' && secrets.GEMINI_API_KEY || '' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API }}
-          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL || 'openrouter/auto' }}
-          OPENROUTER_FALLBACK_MODELS: ${{ vars.OPENROUTER_FALLBACK_MODELS }}
+          # Route to free OpenRouter models only. Paid routes require deliberate opt-in.
+          OPENROUTER_MODEL: 'openrouter/free'
+          OPENROUTER_FALLBACK_MODELS: 'openrouter/free'
+          ALLOW_PAID_OPENROUTER_FALLBACK: 'false'
+          OPENROUTER_MAX_TOKENS: '4096'
+          OPENROUTER_TRUNCATION_RETRY_MAX_TOKENS: '3072'
 
         shell: bash
         run: |
