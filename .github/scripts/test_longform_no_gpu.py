@@ -57,6 +57,18 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         self.assertIn("OPENROUTER_MAX_TOKENS: '4096'", workflow)
         self.assertIn("OPENROUTER_TRUNCATION_RETRY_MAX_TOKENS: '3072'", workflow)
 
+    def test_private_qa_push_trigger_is_path_scoped_and_never_publishes(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        trigger_path = ROOT / ".github" / "triggers" / "longform-private-qa.json"
+        trigger = json.loads(trigger_path.read_text(encoding="utf-8"))
+        self.assertIn('".github/triggers/longform-private-qa.json"', workflow)
+        self.assertIn('QUALITY_CHECK_ONLY="${trigger_values[5]}"', workflow)
+        self.assertEqual(trigger["channel"], "astrotobby")
+        self.assertEqual(trigger["slot"], "10:00")
+        self.assertEqual(trigger["dry_run"], False)
+        self.assertEqual(trigger["publish_now"], False)
+        self.assertEqual(trigger["quality_check_only"], True)
+
     def test_pipeline_does_not_raise_on_missing_kaggle_tokens(self):
         pipeline = PIPELINE.read_text(encoding="utf-8")
         self.assertNotIn("MuseTalk production requires", pipeline)
