@@ -762,6 +762,7 @@ jobs:
           exit 1
 
       - name: Run end-to-end long-form pipeline
+        id: pipeline
         if: steps.slot.outputs.repair_job_ids == ''
         working-directory: whop-clipper
         env:
@@ -811,6 +812,26 @@ jobs:
             }
           fi
           python ../astro-blog/scripts/longform_pipeline.py "${ARGS[@]}" 2>&1 | tee "$RUNNER_TEMP/longform-result.txt"
+
+      - name: Report sanitized pipeline failure details
+        if: always() && steps.pipeline.outcome == 'failure'
+        shell: bash
+        run: |
+          python - "$RUNNER_TEMP/longform-result.txt" <<'PY' || true
+          import re
+          import sys
+          from pathlib import Path
+
+          path = Path(sys.argv[1])
+          text = path.read_text(encoding="utf-8", errors="replace") if path.exists() else "No pipeline output was captured."
+          text = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", text)
+          text = re.sub(r"https?://[^\s]+", "[redacted-url]", text)
+          text = re.sub(r"(?i)(bearer\s+)[^\s]+", r"\1[REDACTED]", text)
+          text = re.sub(r"(?i)((?:api[_-]?key|token|secret|authorization)\s*[:=]\s*)[^\s,;]+", r"\1[REDACTED]", text)
+          lines = [re.sub(r"\s+", " ", line).strip() for line in text.splitlines() if line.strip()]
+          for line in (lines or ["No diagnostic output was captured."])[-8:]:
+              print("::error::Long-form pipeline failure: " + line[:700])
+          PY
 
       - name: Repair existing video using its saved topic and narration
         if: steps.slot.outputs.repair_job_ids != ''
