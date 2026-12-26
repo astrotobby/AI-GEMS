@@ -52,6 +52,11 @@ on:
         description: "Re-render saved narration/topic and safely replace existing video IDs from the long-form ledger."
         type: string
         required: false
+      pipeline_ref:
+        description: "Renderer repository ref; defaults to main so orchestrator feature branches do not need a matching renderer branch"
+        type: string
+        required: false
+        default: main
   workflow_dispatch:
     inputs:
       channel:
@@ -93,6 +98,11 @@ on:
         description: "Re-render saved narration/topic and safely replace existing video IDs from the long-form ledger."
         type: string
         required: false
+      pipeline_ref:
+        description: "Renderer repository ref; defaults to main so orchestrator feature branches do not need a matching renderer branch"
+        type: string
+        required: false
+        default: main
 permissions:
   contents: write
 
@@ -173,7 +183,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: astrotobby/astro-blog
-          ref: ${{ github.ref_name }}
+          # Renderer releases are promoted independently of this orchestrator.
+          # Deriving this ref from GITHUB_REF_NAME breaks feature-branch runs.
+          ref: ${{ inputs.pipeline_ref || 'main' }}
           path: astro-blog
           persist-credentials: false
 
@@ -960,7 +972,9 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Remove expired social handoff releases
-        if: always()
+        # Dry runs, private QA uploads, repairs, and early failures must not
+        # delete production handoff assets as a side effect of orchestration.
+        if: always() && steps.slot.outputs.dry_run == 'false' && steps.slot.outputs.quality_check_only == 'false' && steps.slot.outputs.repair_job_ids == ''
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}

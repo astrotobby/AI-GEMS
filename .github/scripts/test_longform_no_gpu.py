@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""Regression guards for the zero-GPU long-form production path."""
+"""Regression guards for the zero-GPU long-form production path.
+
+Set ASTRO_BLOG_ROOT when testing against a separately checked-out renderer.
+The production workflow creates that checkout at ROOT/astro-blog by default.
+"""
 from pathlib import Path
 import json
+import os
 import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github" / "workflows" / "longform-youtube.yml"
-PIPELINE = ROOT / "astro-blog" / "scripts" / "longform_pipeline.py"
+ASTRO_BLOG_ROOT = Path(os.environ.get("ASTRO_BLOG_ROOT", str(ROOT / "astro-blog")))
+PIPELINE = ASTRO_BLOG_ROOT / "scripts" / "longform_pipeline.py"
 OPENCODE_CONFIG = ROOT / "whop-clipper" / "opencode.json"
 
 
@@ -56,6 +62,20 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         self.assertIn("ALLOW_PAID_OPENROUTER_FALLBACK: 'false'", workflow)
         self.assertIn("OPENROUTER_MAX_TOKENS: '4096'", workflow)
         self.assertIn("OPENROUTER_TRUNCATION_RETRY_MAX_TOKENS: '3072'", workflow)
+
+    def test_renderer_checkout_is_independent_of_orchestrator_branch(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertEqual(workflow.count("pipeline_ref:"), 2)
+        self.assertIn("ref: ${{ inputs.pipeline_ref || 'main' }}", workflow)
+        self.assertNotIn("ref: ${{ github.ref_name }}", workflow)
+
+    def test_dry_run_cannot_delete_social_handoff_releases(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        cleanup = workflow.split("- name: Remove expired social handoff releases", 1)[1]
+        condition = cleanup.split("continue-on-error:", 1)[0]
+        self.assertIn("steps.slot.outputs.dry_run == 'false'", condition)
+        self.assertIn("steps.slot.outputs.quality_check_only == 'false'", condition)
+        self.assertIn("steps.slot.outputs.repair_job_ids == ''", condition)
 
     def test_pipeline_does_not_raise_on_missing_kaggle_tokens(self):
         pipeline = PIPELINE.read_text(encoding="utf-8")
