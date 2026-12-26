@@ -325,6 +325,12 @@ jobs:
       - name: Test long-form no-GPU production policy
         run: python .github/scripts/test_longform_no_gpu.py
 
+      - name: Test long-form provider adapter
+        run: python .github/scripts/test_longform_provider_adapter.py
+
+      - name: Test FreeLLMAPI sidecar safety
+        run: python scripts/test_freellmapi_sidecar.py
+
       - name: Validate selected YouTube channel credentials before rendering
         working-directory: whop-clipper
         env:
@@ -851,6 +857,12 @@ jobs:
           for line in (provider_lines or lines or ["No diagnostic output was captured."])[-40:]:
               line = line.replace("[blog2video]", "blog2video:")
               print("::error::Long-form pipeline failure: " + line[:700])
+          # Always retain the actual terminal lines.  Provider-only filtering
+          # can otherwise hide a JSON/quality/render exception that follows a
+          # successful fallback generation.
+          for line in lines[-16:]:
+              line = line.replace("[blog2video]", "blog2video:")
+              print("::error::Long-form pipeline terminal output: " + line[:700])
           PY
 
       - name: Repair existing video using its saved topic and narration

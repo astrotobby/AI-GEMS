@@ -234,8 +234,8 @@ def bootstrap() -> bool:
         # The database and generated client key remain only inside the
         # disposable container until the always() cleanup step.
         print(
-            f"FreeLLMAPI ready for this dry-run: {model_count} catalog models visible; "
-            "OVH and AI Horde anonymous routes only; Kilo disabled."
+            "::notice::FreeLLMAPI ready for this dry-run: "
+            f"{model_count} catalog models visible; OVH and AI Horde anonymous routes only; Kilo disabled."
         )
         return True
     except Exception as exc:
