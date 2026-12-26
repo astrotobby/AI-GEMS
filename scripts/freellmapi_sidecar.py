@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import secrets
 import shutil
 import subprocess
@@ -153,14 +154,23 @@ def bootstrap() -> bool:
             raise RuntimeError("FreeLLMAPI container failed to start")
 
         deadline = time.monotonic() + 150
+        last_health_error = "no response"
         while time.monotonic() < deadline:
             try:
                 request_json("/api/ping", timeout=5)
                 break
-            except Exception:
+            except Exception as exc:
+                last_health_error = f"{type(exc).__name__}: {exc}"
                 time.sleep(3)
         else:
-            raise RuntimeError("FreeLLMAPI health check did not become ready")
+            logs = docker(["logs", "--tail", "120", CONTAINER], timeout=30)
+            container_log = (logs.stderr or logs.stdout or "")[-1500:]
+            container_log = re.sub(r"(?i)(bearer\s+)[^\s]+", r"\1[REDACTED]", container_log)
+            container_log = re.sub(r"(?i)\b(?:sk|opk|ya29)[A-Za-z0-9_\-]{12,}", "[REDACTED]", container_log)
+            raise RuntimeError(
+                "FreeLLMAPI health check did not become ready; "
+                f"last error={last_health_error[:240]}; container logs={container_log}"
+            )
 
         login = request_json(
             "/api/auth/login",
