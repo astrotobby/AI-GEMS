@@ -629,79 +629,95 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -euo pipefail
+          exec > "$RUNNER_TEMP/gemini-preflight.txt" 2>&1
           if [ -z "${GEMINI_API_KEY:-}" ]; then
             echo "ALLOW_GEMINI_API is true but GEMINI_API_KEY is missing." >&2
             exit 1
           fi
           python - <<'PY'
-          import json
           import os
           import sys
           import requests
 
           key = os.environ["GEMINI_API_KEY"]
-          model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
           allowed_models = {"gemini-3.5-flash-lite", "gemini-3.1-flash-lite"}
-          if model not in allowed_models:
-              raise SystemExit(f"Refusing non-Free-Tier Gemini model in preflight: {model}")
-          response = requests.post(
-              "https://generativelanguage.googleapis.com/v1beta/interactions",
-              headers={"x-goog-api-key": key, "Content-Type": "application/json"},
-              json={
-                  "model": model,
-                  "input": "Return exactly READY.",
-                  "system_instruction": "You are a short provider connectivity check. Return exactly READY.",
-                  "store": False,
-                  "generation_config": {"max_output_tokens": 8, "thinking_level": "low"},
-              },
-              timeout=(10, 30),
-          )
-          try:
-              payload = response.json()
-          except ValueError:
-              payload = {"raw_response": response.text[:280]}
-          if not response.ok:
-              if isinstance(payload, dict):
-                  error = payload.get("error")
-                  if isinstance(error, dict):
-                      detail = error.get("message") or error.get("status") or error
-                  else:
-                      detail = payload
-              else:
-                  detail = payload
-              detail = str(detail).replace(key, "[REDACTED]")
-              print(
-                  f"Gemini Free Tier preflight failed: HTTP {response.status_code}: {detail[:280]}",
-                  file=sys.stderr,
-              )
+          configured = [os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")]
+          configured.extend(os.environ.get("GEMINI_FALLBACK_MODELS", "gemini-3.1-flash-lite").split(","))
+          models = []
+          for candidate in configured:
+              candidate = candidate.strip()
+              if candidate in allowed_models and candidate not in models:
+                  models.append(candidate)
+          if not models:
+              print("No approved free Gemini model is configured; refusing a paid model.", file=sys.stderr)
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  output.write("ready=false\n")
               raise SystemExit(1)
 
-          output_parts = []
-          steps = payload.get("steps", []) if isinstance(payload, dict) else (
-              payload if isinstance(payload, list) else []
-          )
-          for step in steps:
-              if not isinstance(step, dict) or step.get("type") != "model_output":
-                  continue
-              content = step.get("content")
-              if isinstance(content, list):
-                  output_parts.extend(
-                      str(part.get("text") or "")
-                      for part in content
-                      if isinstance(part, dict) and part.get("type") == "text"
+          def response_text(payload):
+              output_parts = []
+              steps = payload.get("steps", []) if isinstance(payload, dict) else (
+                  payload if isinstance(payload, list) else []
+              )
+              for step in steps:
+                  if not isinstance(step, dict) or step.get("type") != "model_output":
+                      continue
+                  content = step.get("content")
+                  if isinstance(content, list):
+                      output_parts.extend(
+                          str(part.get("text") or "")
+                          for part in content
+                          if isinstance(part, dict) and part.get("type") == "text"
+                      )
+              if not output_parts and isinstance(payload, dict):
+                  outputs = payload.get("outputs")
+                  if isinstance(outputs, list):
+                      output_parts.extend(
+                          str(part.get("text") or "")
+                          for part in outputs
+                          if isinstance(part, dict) and part.get("type") == "text"
+                      )
+              return "".join(output_parts).strip()
+
+          for model in models:
+              try:
+                  response = requests.post(
+                      "https://generativelanguage.googleapis.com/v1beta/interactions",
+                      headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+                      json={
+                          "model": model,
+                          "input": "Return exactly READY.",
+                          "system_instruction": "You are a short provider connectivity check. Return exactly READY.",
+                          "store": False,
+                          "generation_config": {"max_output_tokens": 8, "thinking_level": "low"},
+                      },
+                      timeout=(10, 30),
                   )
-          if not output_parts and isinstance(payload, dict):
-              outputs = payload.get("outputs")
-              if isinstance(outputs, list):
-                  output_parts.extend(
-                      str(part.get("text") or "")
-                      for part in outputs
-                      if isinstance(part, dict) and part.get("type") == "text"
-                  )
-          if not "".join(output_parts).strip():
-              shape = list(payload.keys()) if isinstance(payload, dict) else type(payload).__name__
-              raise SystemExit(f"Gemini Free Tier preflight returned no text output; response shape={shape}.")
-          print(f"Gemini text inference smoke test passed on {model}.")
+                  try:
+                      payload = response.json()
+                  except ValueError:
+                      payload = {"raw_response": response.text[:280]}
+                  if not response.ok:
+                      error = payload.get("error") if isinstance(payload, dict) else payload
+                      if isinstance(error, dict):
+                          error = error.get("message") or error.get("status") or error
+                      detail = str(error).replace(key, "[REDACTED]")
+                      print(f"Gemini {model} preflight failed: HTTP {response.status_code}: {detail[:280]}", file=sys.stderr)
+                      continue
+                  text = response_text(payload)
+                  if not text:
+                      print(f"Gemini {model} preflight returned no text output.", file=sys.stderr)
+                      continue
+                  print(f"Gemini text inference smoke test passed on {model}; using this approved free route.")
+                  with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                      output.write(f"model={model}\nready=true\n")
+                  break
+              except requests.RequestException as exc:
+                  print(f"Gemini {model} preflight unavailable: {type(exc).__name__}: {str(exc)[:240]}", file=sys.stderr)
+          else:
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  output.write("ready=false\n")
+              raise SystemExit(1)
           PY
 
       - name: Verify OpenRouter API key and available key budget
@@ -710,50 +726,105 @@ jobs:
         continue-on-error: true
         shell: bash
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_API_KEY_LEGACY: ${{ secrets.OPENROUTER_API }}
+          OPENROUTER_API_KEY_ALTERNATE: ${{ secrets.OPENROUTER_API_KEY_2 || secrets.OPENROUTER_API_KEY_ALTERNATE }}
         run: |
           set -euo pipefail
+          exec > "$RUNNER_TEMP/openrouter-preflight.txt" 2>&1
           python - <<'PY'
           import os
+          from pathlib import Path
           import requests
 
-          key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-          ready = False
-          if not key:
-              print("OPENROUTER_API_KEY is not configured; continuing to free fallbacks.")
-          else:
+          keys = []
+          for name in ("OPENROUTER_API_KEY", "OPENROUTER_API_KEY_LEGACY", "OPENROUTER_API_KEY_ALTERNATE"):
+              key = os.environ.get(name, "").strip()
+              if key and key not in keys:
+                  keys.append(key)
+          if not keys:
+              print("No OpenRouter key is configured; continuing to the free OpenCode fallback.")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  output.write("ready=false\n")
+              raise SystemExit(0)
+
+          def completion_text(payload):
+              choices = payload.get("choices") or [] if isinstance(payload, dict) else []
+              if not choices:
+                  return ""
+              message = choices[0].get("message") or {}
+              content = message.get("content", "")
+              if isinstance(content, list):
+                  return "".join(
+                      str(part.get("text") or "")
+                      for part in content
+                      if isinstance(part, dict) and part.get("type") in ("text", None)
+                  ).strip()
+              return str(content or "").strip()
+
+          for index, key in enumerate(keys, 1):
               try:
-                  response = requests.get(
+                  budget = requests.get(
                       "https://openrouter.ai/api/v1/key",
                       headers={"Authorization": f"Bearer {key}", "Accept": "application/json"},
                       timeout=(10, 25),
                   )
-                  if response.ok:
-                      data = response.json().get("data") or {}
+                  if budget.ok:
+                      data = budget.json().get("data") or {}
                       remaining = data.get("limit_remaining")
-                      limit = data.get("limit")
-                      ready = True
-                      if remaining is None:
-                          print("OpenRouter key authenticated; no per-key limit_remaining value is reported.")
-                      else:
-                          print("OpenRouter key authenticated; per-key budget remaining: " +
-                                format(float(remaining), ".4f") + " USD of " +
-                                (format(float(limit), ".4f") if limit is not None else "unlimited") + " USD.")
+                      if remaining is not None:
+                          print(f"OpenRouter key {index} reports {float(remaining):.4f} USD remaining; testing a free completion.")
                   else:
-                      print(f"OpenRouter key preflight returned HTTP {response.status_code}; later provider tiers remain enabled.")
+                      print(f"OpenRouter key {index} budget endpoint returned HTTP {budget.status_code}; testing generation anyway.")
               except (requests.RequestException, ValueError, TypeError) as exc:
-                  print(f"OpenRouter key preflight unavailable ({type(exc).__name__}); later provider tiers remain enabled.")
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"ready={'true' if ready else 'false'}\n")
+                  print(f"OpenRouter key {index} budget check unavailable ({type(exc).__name__}); testing generation anyway.")
+              try:
+                  response = requests.post(
+                      "https://openrouter.ai/api/v1/chat/completions",
+                      headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json", "Accept": "application/json"},
+                      json={
+                          "model": "openrouter/free",
+                          "messages": [
+                              {"role": "system", "content": "Return exactly READY."},
+                              {"role": "user", "content": "Return exactly READY."},
+                          ],
+                          "max_tokens": 16,
+                          "temperature": 0,
+                      },
+                      timeout=(10, 45),
+                  )
+                  if not response.ok:
+                      detail = response.text[:280].replace(key, "[REDACTED]")
+                      print(f"OpenRouter key {index} free completion failed: HTTP {response.status_code}: {detail}")
+                      continue
+                  if not completion_text(response.json()):
+                      print(f"OpenRouter key {index} free completion returned no text.")
+                      continue
+                  selected = Path(os.environ["RUNNER_TEMP"]) / "openrouter-key.txt"
+                  selected.write_text(key, encoding="utf-8")
+                  selected.chmod(0o600)
+                  with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                      output.write("ready=true\n")
+                  print(f"OpenRouter key {index} passed the free completion probe; later OpenCode probing is skipped.")
+                  break
+              except (requests.RequestException, ValueError, TypeError) as exc:
+                  print(f"OpenRouter key {index} free completion unavailable ({type(exc).__name__}: {str(exc)[:220]}).")
+          else:
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  output.write("ready=false\n")
+              print("No configured OpenRouter key passed the free completion probe; trying OpenCode.")
           PY
 
       - name: Probe and select a responding free OpenCode model
-        if: steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success' && steps.openrouter_preflight.outputs.ready != 'true' && steps.slot.outputs.qa_package_path == ''
+        id: opencode_preflight
+        if: steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outputs.ready != 'true' && steps.openrouter_preflight.outputs.ready != 'true' && steps.slot.outputs.qa_package_path == ''
+        continue-on-error: true
         shell: bash
         env:
           OPENCODE_FALLBACK_MODELS: 'opencode/deepseek-v4.1-flash-free,opencode/hy4-flash-free,opencode/big-pickle,opencode/mimo-v2.6-flash-free,opencode/muse-ember-1.1-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/subq-savant-1.4-free,opencode/iceman-free,opencode/flint-v1.1-free'
         run: |
           set -euo pipefail
+          export OPENCODE_CONFIG_CONTENT='{"$schema":"https://opencode.ai/config.json","agent":{"script-only":{"description":"Return the requested long-form text directly without using tools.","mode":"primary","permission":{"*":"deny"}}}}'
           if [ -z "${OPENCODE_API_KEY:-}" ]; then
             echo "Missing OPENCODE_API_KEY; no free fallback text provider can be selected." >&2
             exit 1
@@ -768,7 +839,7 @@ jobs:
             echo "Probing free model $model with a short smoke request."
             log_file="$(mktemp)"
             set +e
-            output="$(timeout 60s opencode run --standalone --model "$model" "Return exactly the text READY." 2>"$log_file")"
+            output="$(timeout 60s opencode run --standalone --agent script-only --model "$model" "Return exactly the text READY." 2>"$log_file")"
             code=$?
             set -e
             if [ "$code" -eq 0 ] && [ -n "${output//[[:space:]]/}" ]; then
@@ -803,7 +874,10 @@ jobs:
           # A stale/invalid secret must not be retried for every narration/review call.
           ALLOW_GEMINI_API: ${{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}
           GEMINI_API_KEY: ${{ steps.gemini_preflight.outcome == 'success' && secrets.GEMINI_API_KEY || '' }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API }}
+          GEMINI_MODEL: ${{ steps.gemini_preflight.outputs.model || vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          OPENROUTER_API_KEY_PRIMARY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_API_KEY_LEGACY: ${{ secrets.OPENROUTER_API }}
+          OPENROUTER_API_KEY_ALTERNATE: ${{ secrets.OPENROUTER_API_KEY_2 || secrets.OPENROUTER_API_KEY_ALTERNATE }}
           # Route to free OpenRouter models only. Paid routes require deliberate opt-in.
           OPENROUTER_MODEL: 'openrouter/free'
           OPENROUTER_FALLBACK_MODELS: 'openrouter/free'
@@ -837,6 +911,14 @@ jobs:
               exit 1
             }
           fi
+          # Prefer the key that passed the live free-completion probe. If probing
+          # could not run (for example, private QA), retain the original key order.
+          if [ -f "$RUNNER_TEMP/openrouter-key.txt" ]; then
+            OPENROUTER_API_KEY="$(cat "$RUNNER_TEMP/openrouter-key.txt")"
+          else
+            OPENROUTER_API_KEY="${OPENROUTER_API_KEY_PRIMARY:-${OPENROUTER_API_KEY_LEGACY:-${OPENROUTER_API_KEY_ALTERNATE:-}}}"
+          fi
+          export OPENROUTER_API_KEY
           python ../astro-blog/scripts/longform_pipeline.py "${ARGS[@]}" 2>&1 | tee "$RUNNER_TEMP/longform-result.txt"
 
       - name: Repair existing video using its saved topic and narration
@@ -856,6 +938,15 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_API_KEY_LEGACY: ${{ secrets.OPENROUTER_API }}
+          OPENROUTER_API_KEY_ALTERNATE: ${{ secrets.OPENROUTER_API_KEY_2 || secrets.OPENROUTER_API_KEY_ALTERNATE }}
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          MANUS_API_KEY_1: ${{ secrets.MANUS_API_KEY_1 }}
+          MANUS_API_KEY_2: ${{ secrets.MANUS_API_KEY_2 }}
+          MANUS_API_KEY_3: ${{ secrets.MANUS_API_KEY_3 }}
+          MANUS_API_KEY_4: ${{ secrets.MANUS_API_KEY_4 }}
         shell: bash
         run: |
           set -euo pipefail
@@ -864,9 +955,29 @@ jobs:
           import os
           import re
           from pathlib import Path
+          from urllib.parse import quote
 
-          result_path = Path(os.environ["RUNNER_TEMP"]) / "longform-result.txt"
-          raw = result_path.read_text(encoding="utf-8", errors="replace") if result_path.is_file() else "No pipeline result file was produced."
+          temp = Path(os.environ["RUNNER_TEMP"])
+          result_path = temp / "longform-result.txt"
+          raw_parts = []
+          for filename, label in (
+              ("longform-result.txt", "Pipeline output"),
+              ("gemini-preflight.txt", "Gemini preflight"),
+              ("openrouter-preflight.txt", "OpenRouter preflight"),
+          ):
+              path = temp / filename
+              if path.is_file():
+                  raw_parts.append(f"--- {label} ---\n" + path.read_text(encoding="utf-8", errors="replace"))
+          raw = "\n".join(raw_parts) if raw_parts else "No pipeline result file was produced."
+          for name in (
+              "GEMINI_API_KEY", "OPENROUTER_API_KEY", "OPENROUTER_API_KEY_LEGACY",
+              "OPENROUTER_API_KEY_ALTERNATE", "OPENCODE_API_KEY",
+              "MANUS_API_KEY_1", "MANUS_API_KEY_2", "MANUS_API_KEY_3", "MANUS_API_KEY_4",
+          ):
+              secret = os.environ.get(name, "")
+              if len(secret) >= 8:
+                  raw = raw.replace(secret, "[REDACTED]")
+                  raw = raw.replace(quote(secret, safe=""), "[REDACTED]")
           raw = raw[-16000:]
           raw = re.sub(r"(?i)(bearer\s+)[^\s]+", r"\1[REDACTED]", raw)
           raw = re.sub(r"(?i)\b(?:sk|manus|opk|ya29)[A-Za-z0-9_\-]{12,}", "[REDACTED]", raw)
