@@ -258,8 +258,29 @@ def bootstrap() -> bool:
         selected_models = []
         try:
             inventory = request_json("/api/models", bearer=session, timeout=20)
-            rows = inventory if isinstance(inventory, list) else inventory.get("models", [])
+            if isinstance(inventory, list):
+                rows = inventory
+            else:
+                rows = inventory.get("models") or inventory.get("data") or []
+            if not isinstance(rows, list):
+                rows = []
             selected_models = select_capable_anonymous_models(rows)
+            summary_rows = [
+                {
+                    "platform": row.get("platform"),
+                    "modelId": row.get("modelId"),
+                    "sizeLabel": row.get("sizeLabel"),
+                    "contextWindow": row.get("contextWindow"),
+                    "enabled": row.get("enabled"),
+                    "keyCount": row.get("keyCount"),
+                }
+                for row in rows[:30]
+                if isinstance(row, dict)
+            ]
+            print(
+                "FreeLLMAPI inventory summary: "
+                + json.dumps({"rows": len(rows), "sample": summary_rows}, separators=(",", ":"))
+            )
         except Exception as exc:
             print(f"::warning::FreeLLMAPI model inventory unavailable ({type(exc).__name__}); using static pool")
         if not selected_models:
