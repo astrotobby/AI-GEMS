@@ -53,6 +53,11 @@ on:
         description: "Re-render saved narration/topic and safely replace existing video IDs from the long-form ledger."
         type: string
         required: false
+      renderer_ref:
+        description: "Renderer repository ref; defaults to main and is independent of the AI-GEMS branch."
+        type: string
+        required: false
+        default: main
   workflow_dispatch:
     inputs:
       channel:
@@ -94,6 +99,11 @@ on:
         description: "Re-render saved narration/topic and safely replace existing video IDs from the long-form ledger."
         type: string
         required: false
+      renderer_ref:
+        description: "Renderer repository ref; defaults to main and is independent of the AI-GEMS branch."
+        type: string
+        required: false
+        default: main
 permissions:
   contents: write
 
@@ -174,7 +184,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: astrotobby/astro-blog
-          ref: ${{ github.ref_name }}
+          ref: ${{ inputs.renderer_ref || 'main' }}
           path: astro-blog
           persist-credentials: false
 
@@ -776,6 +786,7 @@ jobs:
           exit 1
 
       - name: Run end-to-end long-form pipeline
+        id: longform
         if: steps.slot.outputs.repair_job_ids == ''
         working-directory: whop-clipper
         env:
@@ -827,6 +838,7 @@ jobs:
           python ../astro-blog/scripts/longform_pipeline.py "${ARGS[@]}" 2>&1 | tee "$RUNNER_TEMP/longform-result.txt"
 
       - name: Repair existing video using its saved topic and narration
+        id: repair
         if: steps.slot.outputs.repair_job_ids != ''
         working-directory: whop-clipper
         env:
@@ -836,6 +848,45 @@ jobs:
         run: |
           set -euo pipefail
           python ../astro-blog/scripts/repair_longform_visuals.py --job-ids "$REPAIR_JOB_IDS" 2>&1 | tee "$RUNNER_TEMP/longform-result.txt"
+
+      - name: Preserve sanitized pipeline failure diagnostic
+        if: always() && (steps.longform.outcome == 'failure' || steps.repair.outcome == 'failure')
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          result_path = Path(os.environ["RUNNER_TEMP"]) / "longform-result.txt"
+          raw = result_path.read_text(encoding="utf-8", errors="replace") if result_path.is_file() else "No pipeline result file was produced."
+          raw = raw[-16000:]
+          raw = re.sub(r"(?i)(bearer\s+)[^\s]+", r"\1[REDACTED]", raw)
+          raw = re.sub(r"(?i)\b(?:sk|manus|opk|ya29)[A-Za-z0-9_\-]{12,}", "[REDACTED]", raw)
+          raw = re.sub(r"(?i)(api[_-]?key|access[_-]?token|refresh[_-]?token|secret)(\s*[:=]\s*)([^\s,;]+)", r"\1\2[REDACTED]", raw)
+          run_id = os.environ["GITHUB_RUN_ID"]
+          payload = {
+              "name": f"longform-pipeline-diagnostic-{run_id}",
+              "head_sha": os.environ["GITHUB_SHA"],
+              "status": "completed",
+              "conclusion": "failure",
+              "external_id": f"longform-diagnostic-{run_id}",
+              "details_url": f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run_id}",
+              "output": {
+                  "title": "Long-form pipeline failure diagnostic",
+                  "summary": "Sanitized pipeline output is preserved for remediation. Publication state still requires ledger and YouTube reconciliation.",
+                  "text": "```text\n" + raw + "\n```",
+              },
+          }
+          diagnostic_path = Path(os.environ["RUNNER_TEMP"]) / "longform-diagnostic.json"
+          diagnostic_path.write_text(json.dumps(payload), encoding="utf-8")
+          PY
+          gh api repos/astrotobby/AI-GEMS/check-runs --input "$RUNNER_TEMP/longform-diagnostic.json" --jq '.id'
 
       - name: Create public handoff asset for Facebook and manual Rumble handoff
         if: success() && steps.slot.outputs.repair_job_ids == '' && steps.slot.outputs.dry_run != 'true' && steps.slot.outputs.quality_check_only != 'true'
@@ -953,6 +1004,7 @@ jobs:
             astro-blog/.pipeline/out/longform_*.json
             whop-clipper/state/longform/ledger.json
             whop-clipper/state/longform/manus_tasks.json
+            ${{ runner.temp }}/longform-result.txt
           if-no-files-found: ignore
           retention-days: 90
 
