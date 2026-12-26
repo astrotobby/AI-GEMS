@@ -63,6 +63,7 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         trigger = json.loads(trigger_path.read_text(encoding="utf-8"))
         self.assertIn('".github/triggers/longform-private-qa.json"', workflow)
         self.assertIn('QUALITY_CHECK_ONLY="${trigger_values[5]}"', workflow)
+        self.assertIn('e.get("head_commit") or {}', workflow)
         self.assertEqual(trigger["channel"], "astrotobby")
         self.assertEqual(trigger["slot"], "10:00")
         self.assertEqual(trigger["dry_run"], False)
