@@ -19,8 +19,8 @@
     "astrotobby:2026-12-24:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-26T11:30:20.742679+00:00",
-      "recovery_attempts": 5,
+      "last_attempt_at": "2026-12-26T17:27:07.812100+00:00",
+      "recovery_attempts": 6,
       "marker": "AI-GEMS-SHORT:1271f6924dd405d6",
       "source_video_id": "y0iDxn04VVE",
       "source_title": "Andrew Scott's Big Award Win & Major Hollywood Industry Shifts",
@@ -28,7 +28,7 @@
       "short_video_id": null,
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-26T11:30:31.795123+00:00"
+      "last_failure_at": "2026-12-26T17:27:17.801703+00:00"
     },
     "astrotobby:2026-12-25:second": {
       "attempt": 1,
