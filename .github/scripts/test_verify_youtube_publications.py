@@ -67,7 +67,7 @@ class FakeVideos:
         self.update_calls = []
 
     def list(self, **kwargs):
-        return FakeRequest(lambda: {"items": [self.current]})
+        return FakeRequest(lambda: {"items": [] if self.current is None else [self.current]})
 
     def update(self, **kwargs):
         self.update_calls.append(kwargs)
@@ -215,6 +215,17 @@ class YouTubePublicationExecutionTests(unittest.TestCase):
 
     def test_due_preflight_finds_overdue_scheduled_video(self):
         self.assertTrue(has_due_jobs({"jobs": {"job123": job()}}, NOW))
+
+    def test_video_not_returned_by_youtube_is_manual_review_not_api_error(self):
+        youtube = FakeYouTube(None)
+        ledger = {"jobs": {"job123": job()}}
+        result = run_verification(ledger, {"astrotobby": youtube}, NOW, apply_publication=True)
+
+        self.assertEqual(youtube._videos.update_calls, [])
+        self.assertEqual(ledger["jobs"]["job123"]["publication_check"]["state"], "manual_review")
+        self.assertIn("no accessible item", ledger["jobs"]["job123"]["publication_check"]["reason"])
+        self.assertEqual(result["counts"]["manual_review"], 1)
+        self.assertEqual(result["counts"]["errors"], 0)
 
     def test_duplicate_video_id_is_quarantined_before_youtube_read(self):
         duplicate = job(job_id="other", status="published")
