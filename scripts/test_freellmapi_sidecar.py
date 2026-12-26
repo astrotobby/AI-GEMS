@@ -37,6 +37,9 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
                 if path == "/v1/models":
                     self.assertEqual(bearer, "sk-cp-test-only")
                     return {"data": [{"id": "test-free-model"}]}
+                if path == "/api/models":
+                    self.assertEqual(bearer, "session-test-only")
+                    return []
                 raise AssertionError(f"Unexpected FreeLLMAPI endpoint: {path}")
 
             with patch.object(sidecar, "docker", return_value=CompletedProcess([], 0, "", "")) as docker:
@@ -69,6 +72,19 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
 
             for name in ("RUNNER_TEMP", "GITHUB_ENV", "FREELLMAPI_ENABLED"):
                 os.environ.pop(name, None)
+
+    def test_capable_catalog_selection_excludes_tiny_and_unkeyed_rows(self):
+        rows = [
+            {"platform": "ovh", "modelId": "tiny", "enabled": True, "keyCount": 1, "sizeLabel": "Small", "contextWindow": 128000},
+            {"platform": "ovh", "modelId": "large", "enabled": True, "keyCount": 1, "sizeLabel": "Large", "contextWindow": 128000, "intelligenceRank": 4, "speedRank": 2},
+            {"platform": "aihorde", "modelId": "frontier", "enabled": True, "keyCount": 1, "sizeLabel": "Frontier", "contextWindow": 65536, "intelligenceRank": 2, "speedRank": 5},
+            {"platform": "ovh", "modelId": "no-key", "enabled": True, "keyCount": 0, "sizeLabel": "Large", "contextWindow": 128000},
+            {"platform": "kilo", "modelId": "excluded", "enabled": True, "keyCount": 1, "sizeLabel": "Large", "contextWindow": 128000},
+        ]
+        self.assertEqual(
+            sidecar.select_capable_anonymous_models(rows),
+            ["aihorde:frontier", "ovh:large"],
+        )
 
     def test_disabled_bootstrap_does_not_touch_docker(self):
         os.environ["FREELLMAPI_ENABLED"] = "false"

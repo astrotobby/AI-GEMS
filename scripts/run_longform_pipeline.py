@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import re
 import sys
+import time
 from pathlib import Path
 
 DEFAULT_FREELLMAPI_MODEL = "ovh:Mistral-Small-3.2-24B-Instruct-2506"
@@ -66,6 +67,16 @@ def _freellmapi_model_pool(pipeline):
     return models
 
 
+def _retry_after_seconds(exc):
+    response = getattr(exc, "response", None)
+    headers = getattr(response, "headers", {}) or {}
+    value = headers.get("Retry-After") or headers.get("retry-after")
+    try:
+        return max(0.0, float(value))
+    except (TypeError, ValueError):
+        return None
+
+
 def _authorized_freellmapi(pipeline, prompt, system, required_words=None):
     """Try anonymous capable models, optionally enforcing a narration length."""
     if str(pipeline.env("ALLOW_ANONYMOUS_FREELLMAPI", "false")).strip().lower() != "true":
@@ -75,63 +86,78 @@ def _authorized_freellmapi(pipeline, prompt, system, required_words=None):
         return ""
     base_url = str(pipeline.env("FREELLMAPI_BASE_URL", "http://127.0.0.1:3001/v1")).rstrip("/")
     for model in _freellmapi_model_pool(pipeline):
-        try:
-            response = pipeline.requests.post(
-                base_url + "/chat/completions",
-                headers={
-                    "Authorization": f"Bearer {key}",
-                    "Content-Type": "application/json",
-                    "Accept": "application/json",
-                },
-                json={
-                    "model": model,
-                    "messages": [
-                        {"role": "system", "content": str(system or "")},
-                        {"role": "user", "content": str(prompt)},
-                    ],
-                    "max_tokens": 8500,
-                },
-                timeout=pipeline.FREELLMAPI_REQUEST_TIMEOUT,
-            )
-            response.raise_for_status()
-            payload = response.json()
-            choices = payload.get("choices") or []
-            message = (choices[0].get("message") or {}) if choices else {}
-            content = message.get("content", "")
-            if isinstance(content, list):
-                output = "".join(
-                    str(part.get("text") or "")
-                    for part in content
-                    if isinstance(part, dict) and part.get("type") in ("text", None)
-                ).strip()
-            else:
-                output = str(content or "").strip()
-            if not output:
-                raise RuntimeError("FreeLLMAPI returned an empty completion")
-            if required_words:
-                minimum, maximum = required_words
-                words = _narration_word_count(output)
-                if not minimum <= words <= maximum:
+        attempts = 0
+        while True:
+            try:
+                response = pipeline.requests.post(
+                    base_url + "/chat/completions",
+                    headers={
+                        "Authorization": f"Bearer {key}",
+                        "Content-Type": "application/json",
+                        "Accept": "application/json",
+                    },
+                    json={
+                        "model": model,
+                        "messages": [
+                            {"role": "system", "content": str(system or "")},
+                            {"role": "user", "content": str(prompt)},
+                        ],
+                        "max_tokens": 8500,
+                    },
+                    timeout=pipeline.FREELLMAPI_REQUEST_TIMEOUT,
+                )
+                response.raise_for_status()
+                payload = response.json()
+                choices = payload.get("choices") or []
+                message = (choices[0].get("message") or {}) if choices else {}
+                content = message.get("content", "")
+                if isinstance(content, list):
+                    output = "".join(
+                        str(part.get("text") or "")
+                        for part in content
+                        if isinstance(part, dict) and part.get("type") in ("text", None)
+                    ).strip()
+                else:
+                    output = str(content or "").strip()
+                if not output:
+                    raise RuntimeError("FreeLLMAPI returned an empty completion")
+                if required_words:
+                    minimum, maximum = required_words
+                    words = _narration_word_count(output)
+                    if not minimum <= words <= maximum:
+                        pipeline.log(
+                            f"Authorized anonymous FreeLLMAPI route {model} returned "
+                            f"{words} words; expected {minimum:,}-{maximum:,}; trying another model"
+                        )
+                        break
+                headers = getattr(response, "headers", {}) or {}
+                routed_via = headers.get("X-Routed-Via") or payload.get("_routed_via")
+                if isinstance(routed_via, dict):
+                    routed_via = f"{routed_via.get('platform', 'unknown')}/{routed_via.get('model', 'unknown')}"
+                pipeline._freellmapi_last_model = model
+                pipeline.log(
+                    f"Authorized anonymous FreeLLMAPI completed via {routed_via or 'router fallback'} "
+                    f"(requested {model})"
+                )
+                return output
+            except Exception as exc:
+                pipeline.log(
+                    f"Authorized anonymous FreeLLMAPI route {model} unavailable: "
+                    f"{type(exc).__name__}: {_freellmapi_error_detail(exc, key)}"
+                )
+                response = getattr(exc, "response", None)
+                status = getattr(response, "status_code", None) or getattr(exc, "code", None)
+                delay = _retry_after_seconds(exc)
+                if attempts == 0 and status == 429 and delay is not None and delay <= 30:
+                    attempts += 1
+                    wait = max(1, min(delay, 30))
                     pipeline.log(
-                        f"Authorized anonymous FreeLLMAPI route {model} returned "
-                        f"{words} words; expected {minimum:,}-{maximum:,}; trying another model"
+                        f"Authorized anonymous FreeLLMAPI route {model} is briefly "
+                        f"rate-limited; waiting {wait:g}s before one retry"
                     )
+                    time.sleep(wait)
                     continue
-            headers = getattr(response, "headers", {}) or {}
-            routed_via = headers.get("X-Routed-Via") or payload.get("_routed_via")
-            if isinstance(routed_via, dict):
-                routed_via = f"{routed_via.get('platform', 'unknown')}/{routed_via.get('model', 'unknown')}"
-            pipeline._freellmapi_last_model = model
-            pipeline.log(
-                f"Authorized anonymous FreeLLMAPI completed via {routed_via or 'router fallback'} "
-                f"(requested {model})"
-            )
-            return output
-        except Exception as exc:
-            pipeline.log(
-                f"Authorized anonymous FreeLLMAPI route {model} unavailable: "
-                f"{type(exc).__name__}: {_freellmapi_error_detail(exc, key)}"
-            )
+                break
     return ""
 
 

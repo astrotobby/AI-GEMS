@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_longform_pipeline as wrapper
@@ -101,6 +101,29 @@ class RunLongformPipelineTests(unittest.TestCase):
         wrapper.install_authorized_freellmapi_fallback(pipeline)
         self.assertEqual(pipeline._generate_text("prompt", "system", "model"), "reliable output")
         self.assertEqual([call[1]["json"]["model"] for call in calls], ["auto:smart", "auto:reliable"])
+
+    def test_short_rate_limit_waits_and_retries_same_model(self):
+        error = RuntimeError("rate limited")
+        response = SimpleNamespace(
+            status_code=429,
+            headers={"Retry-After": "1"},
+            raise_for_status=Mock(side_effect=[error, None]),
+            json=lambda: {"choices": [{"message": {"content": "after cooldown"}}]},
+        )
+        error.response = response
+        values = {
+            "ALLOW_ANONYMOUS_FREELLMAPI": "true",
+            "FREELLMAPI_API_KEY": "test-key",
+            "FREELLMAPI_MODEL": "model-a",
+        }
+        pipeline, calls = self.make_pipeline(
+            values, response=response, original_error=RuntimeError("normal providers failed")
+        )
+        wrapper.install_authorized_freellmapi_fallback(pipeline)
+        with patch.object(wrapper.time, "sleep") as sleep:
+            self.assertEqual(pipeline._generate_text("prompt", "system", "model"), "after cooldown")
+        self.assertEqual(len(calls), 2)
+        sleep.assert_called_once_with(1)
 
     def test_short_engagement_revision_rotates_to_capable_model(self):
         long_output = " ".join(["supported"] * 1600)

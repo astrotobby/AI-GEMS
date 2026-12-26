@@ -66,6 +66,42 @@ def write_private(path: Path, content: str) -> None:
         pass
 
 
+def select_capable_anonymous_models(rows: list[dict]) -> list[str]:
+    """Select qualified, keyed models suitable for long-form generation."""
+    tier_rank = {"Frontier": 0, "Large": 1, "Medium": 2}
+    candidates = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        platform = str(row.get("platform") or "")
+        model_id = str(row.get("modelId") or "").strip()
+        if platform not in {"ovh", "aihorde"} or not model_id:
+            continue
+        if row.get("enabled") is False or int(row.get("keyCount") or 0) < 1:
+            continue
+        size = str(row.get("sizeLabel") or "")
+        context = row.get("contextWindow")
+        try:
+            context = int(context) if context is not None else None
+        except (TypeError, ValueError):
+            context = None
+        # Exclude small/classifier models and rows too small for the renderer's
+        # combined source prompt and long output. Unknown size is allowed only
+        # with a useful context window.
+        if size in {"Small", "Tiny"} or (size and size not in tier_rank):
+            continue
+        if context is not None and context < 16000:
+            continue
+        candidates.append((
+            tier_rank.get(size, 3),
+            int(row.get("intelligenceRank") or 999),
+            int(row.get("speedRank") or 999),
+            f"{platform}:{model_id}",
+        ))
+    candidates.sort()
+    return list(dict.fromkeys(item[-1] for item in candidates))[:20]
+
+
 def cleanup() -> None:
     try:
         docker(["rm", "--force", CONTAINER], timeout=30)
@@ -213,18 +249,35 @@ def bootstrap() -> bool:
         if model_count < MODEL_COUNT_REQUIRED:
             raise RuntimeError(f"FreeLLMAPI catalog exposed {model_count} models after 60s; skipping optional sidecar")
 
+        static_models = [
+            DEFAULT_FREELLMAPI_MODEL,
+            "ovh:Meta-Llama-3_3-70B-Instruct",
+            "ovh:Qwen3.5-9B",
+            "ovh:gpt-oss-120b",
+        ]
+        selected_models = []
+        try:
+            inventory = request_json("/api/models", bearer=session, timeout=20)
+            rows = inventory if isinstance(inventory, list) else inventory.get("models", [])
+            selected_models = select_capable_anonymous_models(rows)
+        except Exception as exc:
+            print(f"::warning::FreeLLMAPI model inventory unavailable ({type(exc).__name__}); using static pool")
+        if not selected_models:
+            selected_models = static_models
+        primary_model, fallback_models = selected_models[0], selected_models[1:]
+
         print(f"::add-mask::{api_key}")
         with open(github_env, "a", encoding="utf-8") as stream:
             stream.write(f"FREELLMAPI_API_KEY={api_key}\n")
             stream.write(f"FREELLMAPI_BASE_URL={BASE_URL}/v1\n")
-            # Use explicit capable models rather than automatic profiles, which
-            # can select tiny guard/classifier models. Rotate on rate limits so
-            # one OVH per-model cooldown cannot stop the whole render.
-            stream.write(f"FREELLMAPI_MODEL={DEFAULT_FREELLMAPI_MODEL}\n")
-            stream.write(
-                "FREELLMAPI_FALLBACK_MODELS=ovh:Meta-Llama-3_3-70B-Instruct,"
-                "ovh:Qwen3.5-9B,ovh:gpt-oss-120b\n"
-            )
+            # Explicit qualified models avoid automatic selection of tiny
+            # guard/classifier models and keep each route on OVH or AI Horde.
+            stream.write(f"FREELLMAPI_MODEL={primary_model}\n")
+            stream.write(f"FREELLMAPI_FALLBACK_MODELS={','.join(fallback_models)}\n")
+        print(
+            "FreeLLMAPI capable anonymous pool: "
+            + ", ".join(selected_models[:8])
+        )
 
         # Once the server has loaded its boot-time config, remove the mounted
         # host copies. The database and generated client key remain only inside
