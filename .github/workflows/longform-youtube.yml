@@ -759,10 +759,10 @@ jobs:
         continue-on-error: true
         shell: bash
         env:
-          EXPLABS_API_KEY: \${{ secrets.EXPLABS_API_KEY || secrets.EXPERIENTIAL_API_KEY || secrets.EXPERIENTIAL_API }}
-          XKIRO_API_KEY: \${{ secrets.XKIRO_API_KEY || secrets.XKIRO_API }}
-          EXPLABS_FREE_MODELS: \${{ vars.EXPLABS_FREE_MODELS || 'deepseek-v4.1-flash-uncensored:free,deepseek-v4.1-flash-1214-uncensored:free,gpt-6-luna:free' }}
-          XKIRO_FREE_MODELS: \${{ vars.XKIRO_FREE_MODELS || 'qwen/qwen3.8-max:free,qwen/qwen3.7-plus:free,qwen/qwen3.6-plus:free,qwen/qwen3.5-plus:free,qwen/qwen3.8-omni-flash:free,stealth/crux-alpha:free,recursive/flint-v1.1:free,cohere/command-a-reasoning,cohere/north-mini-code' }}
+          EXPLABS_API_KEY: ${{ secrets.EXPLABS_API_KEY || secrets.EXPERIENTIAL_API_KEY || secrets.EXPERIENTIAL_API }}
+          XKIRO_API_KEY: ${{ secrets.XKIRO_API_KEY || secrets.XKIRO_API }}
+          EXPLABS_FREE_MODELS: ${{ vars.EXPLABS_FREE_MODELS || 'deepseek-v4.1-flash-uncensored:free,deepseek-v4.1-flash-1214-uncensored:free,gpt-6-luna:free' }}
+          XKIRO_FREE_MODELS: ${{ vars.XKIRO_FREE_MODELS || 'qwen/qwen3.8-max:free,qwen/qwen3.7-plus:free,qwen/qwen3.6-plus:free,qwen/qwen3.5-plus:free,qwen/qwen3.8-omni-flash:free,stealth/crux-alpha:free,recursive/flint-v1.1:free,cohere/command-a-reasoning,cohere/north-mini-code' }}
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -846,8 +846,8 @@ jobs:
               lambda row: str(row.get("access_tier") or "").strip().casefold() == "free",
           )
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"explabs_models={','.join(explabs_models)}\\n")
-              output.write(f"xkiro_models={','.join(xkiro_models)}\\n")
+              output.write(f"explabs_models={','.join(explabs_models)}\n")
+              output.write(f"xkiro_models={','.join(xkiro_models)}\n")
               output.write(f"ready={'true' if explabs_models or xkiro_models else 'false'}\\n")
           PY
 
