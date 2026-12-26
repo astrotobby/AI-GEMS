@@ -6,13 +6,21 @@ import tempfile
 import unittest
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = Path(__file__).resolve().with_name("publish_source_shorts.py")
+WORKFLOW = ROOT / ".github" / "workflows" / "source-shorts.yml"
 spec = importlib.util.spec_from_file_location("publish_source_shorts", SCRIPT)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 
 class SourceShortsTests(unittest.TestCase):
+    def test_edit_labs_edit_plan_and_rendered_short_are_preserved_as_artifacts(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn(".shorts-work/*.mp4", workflow)
+        self.assertIn(".shorts-work/*-edit-plan.json", workflow)
+        self.assertIn(".shorts-work/*.srt", workflow)
+
     def test_repository_root_resolves_from_nested_script(self):
         self.assertEqual(module.ROOT, SCRIPT.parents[2])
 
