@@ -216,7 +216,10 @@ def bootstrap() -> bool:
         with open(github_env, "a", encoding="utf-8") as stream:
             stream.write(f"FREELLMAPI_API_KEY={api_key}\n")
             stream.write(f"FREELLMAPI_BASE_URL={BASE_URL}/v1\n")
-            stream.write("FREELLMAPI_MODEL=auto:smart\n")
+            # Pin a large general-purpose model observed to complete the
+            # renderer's long-form requests. Automatic profiles can select
+            # tiny guard/classifier models that cannot write a full script.
+            stream.write("FREELLMAPI_MODEL=Meta-Llama-3_3-70B-Instruct\n")
 
         # Once the server has loaded its boot-time config, remove the mounted
         # host copies. The database and generated client key remain only inside

@@ -56,7 +56,7 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             written = Path(github_env).read_text(encoding="utf-8")
             self.assertIn("FREELLMAPI_API_KEY=sk-cp-test-only", written)
             self.assertIn("FREELLMAPI_BASE_URL=http://127.0.0.1:3001/v1", written)
-            self.assertIn("FREELLMAPI_MODEL=auto:smart", written)
+            self.assertIn("FREELLMAPI_MODEL=Meta-Llama-3_3-70B-Instruct", written)
             self.assertNotIn("ENCRYPTION_KEY", written)
             self.assertNotIn("longform-", written)
             pull_call = next(call for call in docker.call_args_list if call.args[0][0] == "pull")

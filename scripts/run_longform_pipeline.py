@@ -42,7 +42,9 @@ def _authorized_freellmapi(pipeline, prompt, system):
     if not key:
         return ""
     base_url = str(pipeline.env("FREELLMAPI_BASE_URL", "http://127.0.0.1:3001/v1")).rstrip("/")
-    configured_model = str(pipeline.env("FREELLMAPI_MODEL", "auto:smart")).strip()
+    configured_model = str(
+        pipeline.env("FREELLMAPI_MODEL", "Meta-Llama-3_3-70B-Instruct")
+    ).strip()
     models = [configured_model] if configured_model else []
     if configured_model.startswith("auto"):
         for candidate in ("auto:reliable", "auto:balanced", "auto:fast", "auto"):
