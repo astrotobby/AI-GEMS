@@ -760,7 +760,10 @@ jobs:
           PUBLISH_NOW: ${{ steps.slot.outputs.publish_now }}
           QUALITY_CHECK_ONLY: ${{ steps.slot.outputs.quality_check_only }}
           QUALITY_CHECK_PACKAGE_PATH: ${{ steps.slot.outputs.qa_package_path }}
-          GEMINI_API_KEY: ${{ env.ALLOW_GEMINI_API == 'true' && secrets.GEMINI_API_KEY || '' }}
+          # Only pass Gemini to generation after its live preflight succeeded.
+          # A stale/invalid secret must not be retried for every narration/review call.
+          ALLOW_GEMINI_API: ${{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}
+          GEMINI_API_KEY: ${{ steps.gemini_preflight.outcome == 'success' && secrets.GEMINI_API_KEY || '' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL || 'openrouter/auto' }}
           OPENROUTER_FALLBACK_MODELS: ${{ vars.OPENROUTER_FALLBACK_MODELS }}

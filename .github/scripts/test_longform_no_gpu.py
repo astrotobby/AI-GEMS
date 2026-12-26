@@ -38,6 +38,17 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         config = json.loads(OPENCODE_CONFIG.read_text(encoding="utf-8"))
         self.assertIs(config.get("websearch"), False)
         self.assertIn('"websearch": false', OPENCODE_CONFIG.read_text(encoding="utf-8"))
+    def test_gemini_key_is_passed_to_generation_only_after_preflight_succeeds(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn(
+            "ALLOW_GEMINI_API: " + chr(36) + "{{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}",
+            workflow,
+        )
+        self.assertIn(
+            "GEMINI_API_KEY: " + chr(36) + "{{ steps.gemini_preflight.outcome == 'success' && secrets.GEMINI_API_KEY || '' }}",
+            workflow,
+        )
+
     def test_pipeline_does_not_raise_on_missing_kaggle_tokens(self):
         pipeline = PIPELINE.read_text(encoding="utf-8")
         self.assertNotIn("MuseTalk production requires", pipeline)
