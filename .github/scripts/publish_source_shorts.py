@@ -15,6 +15,8 @@ import re
 import subprocess
 import sys
 import time
+from collections import Counter
+from difflib import SequenceMatcher
 from datetime import date, datetime, time as local_time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -30,6 +32,9 @@ CHANNELS = {
 }
 CLIP_MIN_SECONDS = 25
 CLIP_MAX_SECONDS = 55
+CLIP_SCAN_STEP_SECONDS = 4
+CLIP_CONTEXT_WINDOW_SECONDS = 12
+SEMANTIC_DUPLICATE_THRESHOLD = 0.62
 RECOVERY_START_DATE = date(2026, 12, 24)
 RECOVERY_RETRY_COOLDOWN = timedelta(minutes=50)
 TERMINAL_UPLOAD_STATES = {"failed", "rejected", "deleted"}
@@ -299,28 +304,290 @@ def transcribe(video: Path):
     return words
 
 
-def select_clip(words, duration: int, used_ranges=None):
-    """Choose the strongest unused transcript window, avoiding prior Shorts from this source."""
+
+def _clip_tokens(text: str) -> list[str]:
+    """Normalize transcript text for deterministic topic and similarity analysis."""
+    return [token.casefold() for token in re.findall(r"[\w']+", str(text or ""), flags=re.UNICODE)]
+
+
+_CLIP_STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "been", "but", "by", "for", "from",
+    "had", "has", "have", "he", "her", "his", "i", "if", "in", "into", "is", "it",
+    "its", "me", "my", "of", "on", "or", "our", "she", "so", "that", "the", "their",
+    "them", "there", "they", "this", "those", "to", "was", "we", "were", "what",
+    "when", "where", "which", "who", "why", "will", "with", "you", "your",
+}
+_CLIP_HOOK_PHRASES = (
+    "the reason", "here is why", "here's why", "what happened", "what if",
+    "the problem", "the mistake", "the first", "the biggest", "turns out",
+    "nobody expected", "most people", "the truth is", "this is why",
+)
+_CLIP_DEVELOPMENT_PHRASES = (
+    "because", "for example", "for instance", "which means", "the reason",
+    "however", "but", "instead", "first", "then", "after that", "before",
+    "as a result", "leads to", "causes", "the problem", "on the other hand",
+)
+_CLIP_PAYOFF_PHRASES = (
+    "that's why", "that is why", "which is why", "which means", "that means",
+    "as a result", "the result", "in the end", "ultimately", "so now",
+    "this is why", "what this means",
+)
+_CLIP_DANGLING_OPENERS = {
+    "he", "she", "they", "it", "this", "that", "these", "those", "there",
+    "him", "her", "them", "his", "their", "its",
+}
+_CLIP_DANGLING_ENDINGS = {
+    "and", "or", "but", "because", "which", "who", "that", "although",
+    "however", "so", "if", "when", "while", "to", "with",
+}
+
+
+def build_context_map(words, duration: float | None = None,
+                      window_seconds: float = CLIP_CONTEXT_WINDOW_SECONDS) -> list[dict]:
+    """Create a compact, chronological context map before candidate selection."""
+    if window_seconds <= 0:
+        raise ValueError("Context window must be positive")
+    buckets: dict[int, list[dict]] = {}
+    for word in words or []:
+        start = float(word.get("start", 0))
+        if start < 0:
+            continue
+        bucket_id = int(start // window_seconds)
+        buckets.setdefault(bucket_id, []).append(word)
+    context = []
+    for bucket_id in sorted(buckets):
+        bucket = buckets[bucket_id]
+        text = " ".join(str(item.get("text") or "").strip() for item in bucket).strip()
+        tokens = [x for x in _clip_tokens(text) if x not in _CLIP_STOPWORDS and len(x) > 2]
+        terms = [term for term, _ in Counter(tokens).most_common(6)]
+        start = float(bucket[0].get("start", bucket_id * window_seconds))
+        end = float(bucket[-1].get("end", start))
+        if duration is not None:
+            end = min(end, float(duration))
+        if not text or end <= start:
+            continue
+        context.append({
+            "id": f"context-{bucket_id:04d}",
+            "start": round(start, 3),
+            "end": round(end, 3),
+            "summary": text[:420],
+            "topic_terms": terms,
+            "word_count": len(bucket),
+        })
+    return context
+
+
+def _phrase_hits(text: str, phrases: tuple[str, ...]) -> list[str]:
+    lowered = str(text or "").casefold()
+    return [phrase for phrase in phrases if phrase in lowered]
+
+
+def _sentence_count(text: str) -> int:
+    return max(1, len(re.findall(r"[.!?](?=\\s|$)", str(text or ""))) + 1)
+
+
+def analyze_clip_candidate(words, start: float, end: float,
+                           context_map: list[dict] | None = None) -> dict:
+    """Score a source window for a stand-alone hook, development and earned payoff."""
+    selected = [
+        item for item in words
+        if float(item.get("start", -1)) >= start and float(item.get("end", 0)) <= end
+    ]
+    text = " ".join(str(item.get("text") or "").strip() for item in selected).strip()
+    tokens = _clip_tokens(text)
+    lowered = text.casefold()
+    head = " ".join(tokens[:10])
+    tail = " ".join(tokens[-24:])
+    first = tokens[0] if tokens else ""
+    last = tokens[-1] if tokens else ""
+    hook_hits = _phrase_hits(head, _CLIP_HOOK_PHRASES)
+    development_hits = _phrase_hits(lowered, _CLIP_DEVELOPMENT_PHRASES)
+    payoff_hits = _phrase_hits(tail, _CLIP_PAYOFF_PHRASES)
+    sentences = _sentence_count(text)
+    question_open = bool(re.match(r"^(why|how|what|when|where|who|can|could|does|did|is|are)\\b", lowered))
+    numeric_hook = bool(first.isdigit() or first in {
+        "one", "two", "three", "four", "five", "first", "second", "half", "million", "billion"
+    })
+    hook_points = min(3, len(hook_hits) + int(question_open or numeric_hook))
+    development_points = min(3, len(development_hits))
+    payoff_points = min(3, len(payoff_hits) + int(sentences >= 3 and last not in _CLIP_DANGLING_ENDINGS))
+    opening_penalty = 2 if first in _CLIP_DANGLING_OPENERS else 0
+    ending_penalty = 2 if last in _CLIP_DANGLING_ENDINGS else 0
+    seconds = max(1.0, float(end) - float(start))
+    words_per_second = len(selected) / seconds
+    density_points = 1.0 if 1.7 <= words_per_second <= 3.8 else max(
+        0.0, 1.0 - abs(words_per_second - 2.7) * 0.28
+    )
+    sentence_points = min(2, max(0, sentences - 1))
+    score = (
+        hook_points * 2.0 + development_points * 1.5 + payoff_points * 2.0
+        + sentence_points + density_points - opening_penalty - ending_penalty
+    )
+    relevant_context = [
+        item for item in (context_map or [])
+        if float(item.get("end", 0)) > start and float(item.get("start", 0)) < end
+    ]
+    topic_terms = []
+    for unit in relevant_context:
+        for term in unit.get("topic_terms", []):
+            if term not in topic_terms:
+                topic_terms.append(term)
+    sentences_text = [
+        part.strip() for part in re.split(r"(?<=[.!?])\\s+", text) if part.strip()
+    ]
+    hook_text = sentences_text[0] if sentences_text else text[:180]
+    payoff_text = sentences_text[-1] if sentences_text else text[-180:]
+    development_text = " ".join(sentences_text[1:-1]) if len(sentences_text) > 2 else (
+        sentences_text[1] if len(sentences_text) == 2 else ""
+    )
+    return {
+        "score": round(score, 3),
+        "standalone": opening_penalty == 0 and ending_penalty == 0,
+        "hook": hook_text[:320],
+        "development": development_text[:520],
+        "payoff": payoff_text[:320],
+        "hook_signals": hook_hits,
+        "development_signals": development_hits,
+        "payoff_signals": payoff_hits,
+        "word_count": len(selected),
+        "words_per_second": round(words_per_second, 3),
+        "sentence_count": sentences,
+        "context_unit_ids": [unit["id"] for unit in relevant_context],
+        "topic_terms": topic_terms[:12],
+        "penalties": {
+            "context_dependent_opening": opening_penalty,
+            "trailing_fragment": ending_penalty,
+        },
+    }
+
+
+def _semantic_clip_similarity(left: str, right: str) -> float:
+    """Compare two moments by phrase overlap as well as exact sequence similarity."""
+    left_tokens = [x for x in _clip_tokens(left) if x not in _CLIP_STOPWORDS]
+    right_tokens = [x for x in _clip_tokens(right) if x not in _CLIP_STOPWORDS]
+    if not left_tokens or not right_tokens:
+        return 0.0
+    left_set, right_set = set(left_tokens), set(right_tokens)
+    union = left_set | right_set
+    jaccard = len(left_set & right_set) / max(1, len(union))
+    containment = len(left_set & right_set) / max(1, min(len(left_set), len(right_set)))
+    sequence = SequenceMatcher(
+        None, " ".join(left_tokens), " ".join(right_tokens), autojunk=False
+    ).ratio()
+    return round(max(jaccard, containment * 0.78, sequence * 0.92), 4)
+
+
+def align_clip_sentence_boundaries(words, start: float, end: float) -> tuple[float, float]:
+    """Nudge candidate in/out points to nearby real sentence boundaries when safe."""
+    sentence_starts = []
+    sentence_ends = []
+    for index, word in enumerate(words or []):
+        token = str(word.get("text") or "").strip()
+        if not token:
+            continue
+        previous = str(words[index - 1].get("text") or "").strip() if index else ""
+        if index == 0 or previous.endswith((".", "!", "?")):
+            value = float(word.get("start", start))
+            if abs(value - start) <= 1.6:
+                sentence_starts.append(value)
+        if token.endswith((".", "!", "?")):
+            value = float(word.get("end", end))
+            if abs(value - end) <= 1.6:
+                sentence_ends.append(value)
+    start_options = sorted(sentence_starts, key=lambda x: abs(x - start)) or [float(start)]
+    end_options = sorted(sentence_ends, key=lambda x: abs(x - end)) or [float(end)]
+    for candidate_start in start_options:
+        for candidate_end in end_options:
+            length = candidate_end - candidate_start
+            if CLIP_MIN_SECONDS <= length <= CLIP_MAX_SECONDS:
+                return round(candidate_start, 3), round(candidate_end, 3)
+    return round(float(start), 3), round(float(end), 3)
+
+
+def select_clip_with_analysis(words, duration: int, used_ranges=None, used_texts=None):
+    """Select the strongest context-complete, semantically unique source interval."""
     used_ranges = used_ranges or []
+    used_texts = [str(item or "") for item in (used_texts or []) if str(item or "").strip()]
+    context_map = build_context_map(words, duration)
     candidates = []
-    for start in range(0, max(1, duration - CLIP_MIN_SECONDS), 8):
-        end = min(duration, start + CLIP_MAX_SECONDS)
-        selected = [w for w in words if w["start"] >= start and w["end"] <= end]
+    for start in range(0, max(1, int(duration - CLIP_MIN_SECONDS)), CLIP_SCAN_STEP_SECONDS):
+        end = min(float(duration), float(start + CLIP_MAX_SECONDS))
+        raw = [word for word in words if word["start"] >= start and word["end"] <= end]
+        if len(raw) < 35:
+            continue
+        aligned_start, aligned_end = align_clip_sentence_boundaries(words, start, end)
+        if not (CLIP_MIN_SECONDS <= aligned_end - aligned_start <= CLIP_MAX_SECONDS):
+            aligned_start, aligned_end = float(start), float(end)
+        selected = [
+            word for word in words
+            if word["start"] >= aligned_start and word["end"] <= aligned_end
+        ]
         if len(selected) < 35:
             continue
-        text = " ".join(w["text"] for w in selected)
-        lower = text.casefold()
-        rate = len(selected) / max(1, end - start)
-        hook = sum(1 for term in ("why", "because", "secret", "mistake", "never", "best", "first", "problem", "actually", "here's", "imagine") if term in lower)
-        punctuation = sum(text.count(p) for p in "?!")
-        score = rate + hook * 0.8 + punctuation * 0.25
-        candidates.append((score, start, end, selected, text))
-    candidates.sort(reverse=True, key=lambda x: x[0])
-    for candidate in candidates:
-        _, start, end, selected, text = candidate
-        if all(end <= old_start or start >= old_end for old_start, old_end in used_ranges):
-            return text, start, end, selected
-    raise RuntimeError("No unused transcript-rich moment remains in the latest source video")
+        text = " ".join(word["text"] for word in selected).strip()
+        if any(
+            not (aligned_end <= old_start or aligned_start >= old_end)
+            for old_start, old_end in used_ranges
+        ):
+            continue
+        near_duplicate = max(
+            (_semantic_clip_similarity(text, previous) for previous in used_texts),
+            default=0.0,
+        )
+        if near_duplicate >= SEMANTIC_DUPLICATE_THRESHOLD:
+            continue
+        analysis = analyze_clip_candidate(words, aligned_start, aligned_end, context_map)
+        analysis["semantic_similarity_to_previous"] = near_duplicate
+        candidates.append((analysis["score"], aligned_start, aligned_end, selected, text, analysis))
+    if not candidates:
+        raise RuntimeError(
+            "No context-complete, non-overlapping and semantically distinct moment remains in the latest source video"
+        )
+    candidates.sort(key=lambda item: (-item[0], item[1]))
+    _, start, end, selected, text, analysis = candidates[0]
+    return text, start, end, selected, analysis
+
+
+def select_clip(words, duration: int, used_ranges=None, used_texts=None):
+    """Compatibility wrapper retaining the original four-item return contract."""
+    text, start, end, selected, _ = select_clip_with_analysis(
+        words, duration, used_ranges=used_ranges, used_texts=used_texts
+    )
+    return text, start, end, selected
+
+
+def build_short_edit_plan(channel: str, slot: str, target_date: str, source: dict,
+                          start: float, end: float, words, analysis: dict) -> dict:
+    selected = [
+        item for item in words
+        if float(item.get("start", -1)) >= start and float(item.get("end", 0)) <= end
+    ]
+    return {
+        "schema_version": 1,
+        "editorial_system": "edit-labs-ai-adapted",
+        "channel": channel,
+        "slot": slot,
+        "target_date": target_date,
+        "source_video_id": source.get("id"),
+        "source_title": source.get("title"),
+        "source_interval": {"start": round(float(start), 3), "end": round(float(end), 3)},
+        "transcript": " ".join(str(item.get("text") or "").strip() for item in selected).strip(),
+        "word_timing": [
+            {"start": round(float(item["start"]) - start, 3),
+             "end": round(float(item["end"]) - start, 3),
+             "text": str(item.get("text") or "").strip()}
+            for item in selected
+        ],
+        "story_beats": {
+            "hook": analysis.get("hook", ""),
+            "development": analysis.get("development", ""),
+            "payoff": analysis.get("payoff", ""),
+        },
+        "quality": analysis,
+        "visual_policy": "original-source-footage-only",
+        "caption_policy": "word-level-source-timing",
+        "branding": "none",
+    }
 
 
 def write_srt(words, start, end, path: Path):
@@ -344,7 +611,7 @@ def render_clip(source: Path, words, start: int, end: int, out: Path, work: Path
     srt = work / (out.stem + ".srt")
     write_srt(words, start, end, srt)
     subtitle_path = str(srt.resolve()).replace("\\", "/").replace(":", "\\:")
-    vf = f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,subtitles='{subtitle_path}':force_style='FontName=Arial,FontSize=42,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=3,Shadow=1,Alignment=2,MarginV=150'"
+    vf = f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,subtitles='{subtitle_path}':force_style='FontName=Arial,FontSize=48,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=4,Shadow=1,Alignment=2,MarginV=300'"
     run(["ffmpeg", "-y", "-ss", str(start), "-i", str(source), "-t", str(end-start),
          "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
          "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)],
@@ -681,7 +948,20 @@ def publish_slot(args) -> int:
         and value.get("clip_start") is not None
         and value.get("clip_end") is not None
     ]
-    _, start, end, _ = select_clip(words, source["duration"], used_ranges)
+    used_texts = [
+        str(value.get("clip_text") or "")
+        for key, value in ledger["slots"].items()
+        if key != slot_key and value.get("source_video_id") == source["id"]
+        and str(value.get("clip_text") or "").strip()
+    ]
+    clip_text, start, end, selected_words, clip_analysis = select_clip_with_analysis(
+        words, source["duration"], used_ranges=used_ranges, used_texts=used_texts
+    )
+    edit_plan = build_short_edit_plan(
+        args.channel, args.slot, args.date, source, start, end, words, clip_analysis
+    )
+    edit_plan_path = work / f"{args.channel}-{args.date}-{args.slot}-edit-plan.json"
+    edit_plan_path.write_text(json.dumps(edit_plan, ensure_ascii=False, indent=2), encoding="utf-8")
     clip_number = 1 if args.slot == "first" else 2
     output = work / f"{args.channel}-{args.date}-{args.slot}.mp4"
     render_clip(source_file, words, start, end, output, work)
@@ -698,6 +978,9 @@ def publish_slot(args) -> int:
     entry.update({
         "clip_start": start,
         "clip_end": end,
+        "clip_text": clip_text,
+        "clip_analysis": clip_analysis,
+        "edit_plan_file": edit_plan_path.name,
         "status": "rendered",
         "rendered_duration": rendered_duration,
         "last_attempt_at": datetime.now(timezone.utc).isoformat(),
