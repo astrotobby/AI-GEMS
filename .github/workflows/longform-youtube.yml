@@ -848,7 +848,7 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write(f"explabs_models={','.join(explabs_models)}\n")
               output.write(f"xkiro_models={','.join(xkiro_models)}\n")
-              output.write(f"ready={'true' if explabs_models or xkiro_models else 'false'}\\n")
+              output.write(f"ready={'true' if explabs_models or xkiro_models else 'false'}\n")
           PY
 
       - name: Probe and select a responding free OpenCode model
