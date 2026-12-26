@@ -249,9 +249,10 @@ jobs:
           SLOT: ${{ steps.slot.outputs.slot }}
           DRY_RUN: ${{ steps.slot.outputs.dry_run }}
           SOURCE_FILE: ${{ steps.source.outputs.source_file }}
+          SOURCE_VIDEO_ID: ${{ steps.source.outputs.source_video_id }}
         run: |
           set -euo pipefail
-          ARGS=(--channel "$CHANNEL" --date "$TARGET_DATE" --slot "$SLOT" --source-file "$SOURCE_FILE")
+          ARGS=(--channel "$CHANNEL" --date "$TARGET_DATE" --slot "$SLOT" --source-file "$SOURCE_FILE" --source-video-id "$SOURCE_VIDEO_ID")
           if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
           python .github/scripts/publish_source_shorts.py "${ARGS[@]}"
 

@@ -97,6 +97,30 @@ class SourceShortsTests(unittest.TestCase):
         self.assertEqual(source_file, restored)
         self.assertEqual(resolve.call_count, 2)
 
+    def test_selected_source_id_allows_the_configured_youtube_fallback(self):
+        from unittest.mock import patch
+        newer = {"id": "newer", "title": "Newer public upload", "duration": 600}
+        selected = {"id": "selected", "title": "Selected public upload", "duration": 600}
+        with tempfile.TemporaryDirectory() as directory, \
+             patch.object(module, "public_longform_sources", return_value=[newer, selected]), \
+             patch.object(module, "latest_source_with_media",
+                          side_effect=AssertionError("retained-media selection must not run")):
+            source, restored = module.select_source_for_slot(
+                object(), "astrotobby", "__yt_dlp__", Path(directory), "selected"
+            )
+        self.assertEqual(source, selected)
+        self.assertIsNone(restored)
+
+    def test_selected_source_id_never_substitutes_another_public_video(self):
+        from unittest.mock import patch
+        other = {"id": "other", "title": "Different public upload", "duration": 600}
+        with tempfile.TemporaryDirectory() as directory, \
+             patch.object(module, "public_longform_sources", return_value=[other]):
+            with self.assertRaisesRegex(RuntimeError, "refusing to clip a different video"):
+                module.select_source_for_slot(
+                    object(), "astrotobby", "__yt_dlp__", Path(directory), "selected"
+                )
+
     def test_clip_selection_avoids_used_source_ranges(self):
         words = []
         for i in range(1200):

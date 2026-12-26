@@ -118,6 +118,30 @@ def latest_source(yt, channel: str) -> dict:
     return candidates[0]
 
 
+def source_by_id(yt, channel: str, video_id: str) -> dict:
+    """Return the exact eligible public source selected by the workflow."""
+    for source in public_longform_sources(yt, channel):
+        if source.get("id") == video_id:
+            return source
+    raise RuntimeError(
+        f"The selected public long-form source {video_id!r} is not available on {channel}; "
+        "refusing to clip a different video"
+    )
+
+
+def select_source_for_slot(yt, channel: str, source_file: str, work: Path, source_video_id: str = ""):
+    """Resolve source identity separately from media restoration.
+
+    The workflow resolves and verifies a source before choosing ``__yt_dlp__``.
+    That sentinel means the retained-asset lookup has already failed, so an exact
+    source ID must be allowed to continue to the configured YouTube downloader.
+    Recovery without a workflow-selected ID retains the archived-media preference.
+    """
+    if source_video_id:
+        return source_by_id(yt, channel, source_video_id), None
+    if source_file == "__yt_dlp__":
+        return latest_source_with_media(yt, channel, work)
+    return latest_source(yt, channel), None
 
 
 def resolve_saved_longform_source(channel: str, source: dict, work: Path) -> Path | None:
@@ -534,11 +558,10 @@ def publish_slot(args) -> int:
 
     work = ROOT / ".shorts-work"
     work.mkdir(exist_ok=True)
-    recovered_source = None
-    if args.source_file == "__yt_dlp__":
-        source, recovered_source = latest_source_with_media(yt, args.channel, work)
-    else:
-        source = latest_source(yt, args.channel)
+    selected_source_id = str(getattr(args, "source_video_id", "") or "")
+    source, recovered_source = select_source_for_slot(
+        yt, args.channel, args.source_file, work, selected_source_id
+    )
 
     # Search for a prior upload carrying this attempt's hidden idempotency marker.
     # If a runner died after YouTube accepted the upload but before saving its ID,
@@ -780,6 +803,7 @@ def main():
     ap.add_argument("--slot", choices=("first", "second"))
     ap.add_argument("--dry-run", action="store_true", help="render and validate without uploading")
     ap.add_argument("--source-file", default="__yt_dlp__", help="original render MP4 path, or __yt_dlp__ to fetch the public source")
+    ap.add_argument("--source-video-id", default="", help="exact public source selected by the source-resolution workflow")
     ap.add_argument("--recover-overdue", action="store_true", help="process the oldest due but unverified daily slot")
     args = ap.parse_args()
 
@@ -800,6 +824,7 @@ def main():
             slot=slot["slot"],
             dry_run=False,
             source_file="__yt_dlp__",
+            source_video_id="",
             recovery=True,
         )
         # Reserve the retry timestamp before external calls so a failed credential,
