@@ -99,9 +99,51 @@ def _authorized_freellmapi(pipeline, prompt, system):
     return ""
 
 
+def _is_engagement_length_error(exc):
+    return isinstance(exc, RuntimeError) and "Engagement revision produced" in str(exc)
+
+
+def _install_engagement_length_retry(pipeline, original_improve):
+    """Give short model edits one bounded, explicitly validated retry.
+
+    The renderer owns the source bundle, editorial feedback and final 1,500-2,200
+    word gate. We only strengthen the instruction for a retry; we never accept or
+    pad a short/long response ourselves.
+    """
+    length_instruction = (
+        "\nFORMAT ENFORCEMENT: Return a complete spoken narration, not a summary, "
+        "excerpt, continuation, or editorial plan. It must contain at least 1,500 and no more than "
+        "2,200 words. Count the words before returning. Expand with new concrete details supported by "
+        "the supplied sources when short; shorten redundant passages when long. Return narration only."
+    )
+
+    def improve_with_length_retry(
+        narration, story_title, sources, weaknesses, model, system, review=None, revision=1
+    ):
+        attempt_system = system
+        for attempt in range(3):
+            try:
+                return original_improve(
+                    narration, story_title, sources, weaknesses, model, attempt_system,
+                    review=review, revision=revision,
+                )
+            except RuntimeError as exc:
+                if not _is_engagement_length_error(exc) or attempt >= 2:
+                    raise
+                pipeline.log(
+                    f"Engagement revision length repair retry {attempt + 1}/2; "
+                    "requesting a complete 1,500-2,200 word narration"
+                )
+                attempt_system = str(system or "") + length_instruction
+        raise RuntimeError("Engagement length retry ended without a result")
+
+    pipeline.improve_narrative_engagement = improve_with_length_retry
+
+
 def install_authorized_freellmapi_fallback(pipeline):
-    """Add one final anonymous attempt after the renderer's normal chain fails."""
+    """Add anonymous generation and bounded length repair after normal failures."""
     original_generate_text = pipeline._generate_text
+    original_improve = getattr(pipeline, "improve_narrative_engagement", None)
 
     def generate_text_with_fallback(prompt, system, model):
         try:
@@ -116,6 +158,8 @@ def install_authorized_freellmapi_fallback(pipeline):
             raise
 
     pipeline._generate_text = generate_text_with_fallback
+    if original_improve is not None:
+        _install_engagement_length_retry(pipeline, original_improve)
     return pipeline
 
 
