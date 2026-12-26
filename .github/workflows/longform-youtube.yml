@@ -106,6 +106,8 @@ on:
         default: main
 permissions:
   contents: write
+  # Temporary diagnostic annotation; removed after the pipeline failure is fixed.
+  checks: write
 
 concurrency:
   # All four daily publication slots share one visual-history cache. Serialize
