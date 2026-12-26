@@ -51,11 +51,12 @@ concurrency:
 jobs:
   source-short:
     # Hourly catch-up runs in its own job so it can inspect every overdue slot.
-    if: ${{ github.event_name != 'schedule' || vars.LONGFORM_LIVE_ENABLED == 'true' }}
+    if: ${{ github.event_name != 'schedule' || (vars.LONGFORM_LIVE_ENABLED == 'true' && github.event.schedule != '0 * * * *') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
       TZ: Africa/Nairobi
+      GH_TOKEN: ${{ github.token }}
       SHORTS_WHISPER_MODEL: tiny
       YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
       YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}

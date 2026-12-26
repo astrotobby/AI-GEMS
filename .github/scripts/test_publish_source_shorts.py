@@ -79,6 +79,24 @@ class SourceShortsTests(unittest.TestCase):
             self.assertEqual(source_file.read_bytes(), payload)
             self.assertIn("permanent-job-1", str(source_file))
 
+    def test_latest_public_source_skips_uploads_without_retained_original_media(self):
+        from unittest.mock import patch
+        candidates = [
+            {"id": "newest", "title": "Newest public upload", "duration": 600, "published_at": "2026-12-26T08:00:00Z"},
+            {"id": "archived", "title": "Latest archived upload", "duration": 600, "published_at": "2026-12-25T08:00:00Z"},
+            {"id": "older", "title": "Older archived upload", "duration": 600, "published_at": "2026-12-24T08:00:00Z"},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            restored = work / "archived.mp4"
+            restored.write_bytes(b"x" * 2_000_000)
+            with patch.object(module, "public_longform_sources", return_value=candidates), \
+                 patch.object(module, "resolve_saved_longform_source", side_effect=[None, restored]) as resolve:
+                source, source_file = module.latest_source_with_media(object(), "astrotobby", work)
+        self.assertEqual(source["id"], "archived")
+        self.assertEqual(source_file, restored)
+        self.assertEqual(resolve.call_count, 2)
+
     def test_clip_selection_avoids_used_source_ranges(self):
         words = []
         for i in range(1200):
