@@ -49,6 +49,14 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
             workflow,
         )
 
+    def test_openrouter_generation_is_free_only_and_token_bounded(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("OPENROUTER_MODEL: 'openrouter/free'", workflow)
+        self.assertIn("OPENROUTER_FALLBACK_MODELS: 'openrouter/free'", workflow)
+        self.assertIn("ALLOW_PAID_OPENROUTER_FALLBACK: 'false'", workflow)
+        self.assertIn("OPENROUTER_MAX_TOKENS: '4096'", workflow)
+        self.assertIn("OPENROUTER_TRUNCATION_RETRY_MAX_TOKENS: '3072'", workflow)
+
     def test_pipeline_does_not_raise_on_missing_kaggle_tokens(self):
         pipeline = PIPELINE.read_text(encoding="utf-8")
         self.assertNotIn("MuseTalk production requires", pipeline)
