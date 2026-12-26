@@ -850,17 +850,10 @@ jobs:
           text = re.sub(r"(?i)(bearer\s+)[^\s]+", r"\1[REDACTED]", text)
           text = re.sub(r"(?i)((?:api[_-]?key|token|secret|authorization)\s*[:=]\s*)[^\s,;]+", r"\1[REDACTED]", text)
           lines = [re.sub(r"\s+", " ", line).strip() for line in text.splitlines() if line.strip()]
-          provider_lines = [
-              line for line in lines
-              if re.search(r"(?i)(gemini|openrouter|manus|opencode|freellmapi|error|exception|unavailable|failed|truncated)", line)
-          ]
-          for line in (provider_lines or lines or ["No diagnostic output was captured."])[-40:]:
-              line = line.replace("[blog2video]", "blog2video:")
-              print("::error::Long-form pipeline failure: " + line[:700])
-          # Always retain the actual terminal lines.  Provider-only filtering
-          # can otherwise hide a JSON/quality/render exception that follows a
-          # successful fallback generation.
-          for line in lines[-16:]:
+          # GitHub retains only a small number of annotations per step.  Print
+          # the terminal lines first so a JSON, quality-gate, or render exception
+          # cannot be hidden behind earlier provider retries.
+          for line in (lines[-12:] or ["No pipeline output was captured."]):
               line = line.replace("[blog2video]", "blog2video:")
               print("::error::Long-form pipeline terminal output: " + line[:700])
           PY
