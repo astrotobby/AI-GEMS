@@ -884,7 +884,7 @@ jobs:
         if: inputs.allow_anonymous_freellmapi == true
         env:
           FREELLMAPI_ENABLED: "true"
-        run: python scripts/freellmapi_sidecar.py
+        run: python scripts/freellmapi_sidecar.py > "$RUNNER_TEMP/freellmapi-sidecar.log" 2>&1
 
       - name: Run end-to-end long-form pipeline
         id: longform
@@ -1000,10 +1000,11 @@ jobs:
           temp = Path(os.environ["RUNNER_TEMP"])
           raw_parts = []
           for filename, label, limit in (
-              ("longform-result.txt", "Pipeline output", 9000),
-              ("gemini-preflight.txt", "Gemini preflight", 2000),
-              ("openrouter-preflight.txt", "OpenRouter preflight", 2000),
-              ("opencode-preflight.txt", "OpenCode preflight", 3000),
+              ("longform-result.txt", "Pipeline output", 7000),
+              ("gemini-preflight.txt", "Gemini preflight", 1500),
+              ("openrouter-preflight.txt", "OpenRouter preflight", 1500),
+              ("opencode-preflight.txt", "OpenCode preflight", 2500),
+              ("freellmapi-sidecar.log", "FreeLLMAPI sidecar", 3000),
           ):
               path = temp / filename
               if path.is_file():

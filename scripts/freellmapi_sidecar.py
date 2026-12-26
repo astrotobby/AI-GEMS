@@ -125,6 +125,8 @@ def bootstrap() -> bool:
         ),
     )
 
+    api_key = ""
+    session = ""
     try:
         docker(["rm", "--force", CONTAINER], timeout=30)
         pulled = docker(["pull", IMAGE], timeout=420)
@@ -212,9 +214,15 @@ def bootstrap() -> bool:
         )
         return True
     except Exception as exc:
+        # Keep bootstrap diagnostics useful without exposing the generated
+        # dashboard password, session token, encryption key, or client key.
+        detail = str(exc)
+        for secret in (admin_password, session, encryption_key, api_key):
+            if secret:
+                detail = detail.replace(str(secret), "[REDACTED]")
         print(
             "::warning::FreeLLMAPI sidecar unavailable; existing Gemini/OpenCode/"
-            f"Anthropic fallbacks remain active ({type(exc).__name__})."
+            f"Anthropic fallbacks remain active ({type(exc).__name__}: {detail[:500]})."
         )
         try:
             docker(["rm", "--force", CONTAINER], timeout=30)
