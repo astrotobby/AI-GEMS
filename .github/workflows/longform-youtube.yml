@@ -11,6 +11,7 @@ on:
     paths:
       - ".github/triggers/public-astro-tobby-2026-12-24.json"
       - ".github/triggers/longform-gemini-dry-run.json"
+      - ".github/triggers/longform-private-qa.json"
   workflow_call:
     inputs:
       channel:
@@ -367,20 +368,44 @@ jobs:
             QA_PACKAGE_PATH=""
             REPAIR_JOB_IDS=""
           elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            CHANNEL="astrotobby"
-            SLOT="10:00"
-            TARGET_DATE="$(TZ=Africa/Nairobi date -d tomorrow +%F)"
-            QUALITY_CHECK_ONLY="false"
             QA_PACKAGE_PATH=""
             REPAIR_JOB_IDS=""
-            if [ -f .github/triggers/longform-gemini-dry-run.json ]; then
+            mapfile -t changed_trigger_paths < <(python -c 'import json,os; e=json.load(open(os.environ["GITHUB_EVENT_PATH"])); p={p for c in e.get("commits",[]) for k in ("added","modified") for p in c.get(k,[])}; print("\n".join(sorted(p)))')
+            if printf '%s\n' "${changed_trigger_paths[@]}" | grep -Fxq ".github/triggers/longform-private-qa.json"; then
+              # One-use private QA trigger. Read every execution field from the
+              # committed JSON and fail closed unless it is private and unscheduled.
+              mapfile -t trigger_values < <(python -c 'import json; d=json.load(open(".github/triggers/longform-private-qa.json")); keys=("channel","slot","target_date","dry_run","publish_now","quality_check_only"); print("\n".join(str(d.get(k,"")).lower() if isinstance(d.get(k),bool) else str(d.get(k,"")) for k in keys))')
+              if [ "${#trigger_values[@]}" -ne 6 ]; then
+                echo "Private QA trigger must provide exactly six execution fields." >&2
+                exit 1
+              fi
+              CHANNEL="${trigger_values[0]}"
+              SLOT="${trigger_values[1]}"
+              TARGET_DATE="${trigger_values[2]}"
+              DRY_RUN="${trigger_values[3]}"
+              PUBLISH_NOW="${trigger_values[4]}"
+              QUALITY_CHECK_ONLY="${trigger_values[5]}"
+              if [ "$QUALITY_CHECK_ONLY" != "true" ] || [ "$DRY_RUN" != "false" ] || [ "$PUBLISH_NOW" != "false" ]; then
+                echo "Private QA trigger rejected: require dry_run=false, publish_now=false, quality_check_only=true." >&2
+                exit 1
+              fi
+            elif printf '%s\n' "${changed_trigger_paths[@]}" | grep -Fxq ".github/triggers/longform-gemini-dry-run.json"; then
+              CHANNEL="astrotobby"
+              SLOT="10:00"
+              TARGET_DATE="$(TZ=Africa/Nairobi date -d tomorrow +%F)"
               DRY_RUN="true"
               PUBLISH_NOW="false"
-            else
-              # Existing one-use live trigger; path remains exact and unique.
+              QUALITY_CHECK_ONLY="false"
+            elif printf '%s\n' "${changed_trigger_paths[@]}" | grep -Fxq ".github/triggers/public-astro-tobby-2026-12-24.json"; then
+              CHANNEL="astrotobby"
+              SLOT="10:00"
               TARGET_DATE="2026-12-24"
               DRY_RUN="false"
               PUBLISH_NOW="true"
+              QUALITY_CHECK_ONLY="false"
+            else
+              echo "Push did not modify a recognized long-form trigger file." >&2
+              exit 1
             fi
           else
             CHANNEL="${{ inputs.channel || github.event.inputs.channel }}"
