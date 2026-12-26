@@ -383,7 +383,7 @@ def _phrase_hits(text: str, phrases: tuple[str, ...]) -> list[str]:
 
 
 def _sentence_count(text: str) -> int:
-    return max(1, len(re.findall(r"[.!?](?=\\s|$)", str(text or ""))) + 1)
+    return max(1, len(re.findall(r"[.!?](?=\s|$)", str(text or ""))))
 
 
 def analyze_clip_candidate(words, start: float, end: float,
@@ -404,7 +404,7 @@ def analyze_clip_candidate(words, start: float, end: float,
     development_hits = _phrase_hits(lowered, _CLIP_DEVELOPMENT_PHRASES)
     payoff_hits = _phrase_hits(tail, _CLIP_PAYOFF_PHRASES)
     sentences = _sentence_count(text)
-    question_open = bool(re.match(r"^(why|how|what|when|where|who|can|could|does|did|is|are)\\b", lowered))
+    question_open = bool(re.match(r"^(why|how|what|when|where|who|can|could|does|did|is|are)\b", lowered))
     numeric_hook = bool(first.isdigit() or first in {
         "one", "two", "three", "four", "five", "first", "second", "half", "million", "billion"
     })
@@ -433,7 +433,7 @@ def analyze_clip_candidate(words, start: float, end: float,
             if term not in topic_terms:
                 topic_terms.append(term)
     sentences_text = [
-        part.strip() for part in re.split(r"(?<=[.!?])\\s+", text) if part.strip()
+        part.strip() for part in re.split(r"(?<=[.!?])\s+", text) if part.strip()
     ]
     hook_text = sentences_text[0] if sentences_text else text[:180]
     payoff_text = sentences_text[-1] if sentences_text else text[-180:]
