@@ -71,6 +71,22 @@ class RunLongformPipelineTests(unittest.TestCase):
         self.assertEqual(kwargs["headers"]["Authorization"], "Bearer test-key")
         self.assertEqual(kwargs["json"]["model"], "auto:smart")
 
+    def test_failed_smart_route_tries_reliable_profile(self):
+        response = SimpleNamespace(
+            raise_for_status=Mock(side_effect=[RuntimeError("smart route failed"), None]),
+            json=lambda: {"choices": [{"message": {"content": "reliable output"}}]},
+            headers={},
+        )
+        values = {
+            "ALLOW_ANONYMOUS_FREELLMAPI": "true",
+            "FREELLMAPI_API_KEY": "test-key",
+            "FREELLMAPI_MODEL": "auto:smart",
+        }
+        pipeline, calls = self.make_pipeline(values, response=response, original_error=RuntimeError("normal providers failed"))
+        wrapper.install_authorized_freellmapi_fallback(pipeline)
+        self.assertEqual(pipeline._generate_text("prompt", "system", "model"), "reliable output")
+        self.assertEqual([call[1]["json"]["model"] for call in calls], ["auto:smart", "auto:reliable"])
+
     def test_failed_anonymous_attempt_preserves_original_error(self):
         response = SimpleNamespace(
             raise_for_status=lambda: (_ for _ in ()).throw(RuntimeError("anonymous failed")),
@@ -80,6 +96,7 @@ class RunLongformPipelineTests(unittest.TestCase):
         values = {
             "ALLOW_ANONYMOUS_FREELLMAPI": "true",
             "FREELLMAPI_API_KEY": "test-key",
+            "FREELLMAPI_MODEL": "test-model",
         }
         pipeline, calls = self.make_pipeline(values, response=response, original_error=RuntimeError("original failure"))
         wrapper.install_authorized_freellmapi_fallback(pipeline)
