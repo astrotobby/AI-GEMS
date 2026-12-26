@@ -57,12 +57,12 @@
     "astrotobby:2026-12-26:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-26T18:15:37.949962+00:00",
+      "last_attempt_at": "2026-12-26T19:02:21.781325+00:00",
       "recovery_attempts": 0,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-26T18:15:54.062615+00:00"
+      "last_failure_at": "2026-12-26T19:02:32.967561+00:00"
     }
   }
 }
