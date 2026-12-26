@@ -430,6 +430,9 @@ jobs:
         env:
           CHANNEL: ${{ steps.slot.outputs.channel }}
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL || 'openrouter/auto' }}
+          OPENROUTER_FALLBACK_MODELS: ${{ vars.OPENROUTER_FALLBACK_MODELS }}
           OPENCODE_FALLBACK_MODELS: ${{ vars.OPENCODE_FALLBACK_MODELS || 'opencode/deepseek-v4.1-flash-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/subq-savant-1.4-free,opencode/hy4-flash-free,opencode/iceman-free,opencode/flint-v1.1-free' }}
           MANUS_API_KEY_1: ${{ secrets.MANUS_API_KEY_1 }}
           MANUS_API_KEY_2: ${{ secrets.MANUS_API_KEY_2 }}
@@ -440,15 +443,18 @@ jobs:
           import os, tomllib
           from pathlib import Path
           manus_ready = all(os.environ.get(f"MANUS_API_KEY_{index}") for index in range(1, 5))
+          openrouter_ready = bool(os.environ.get("OPENROUTER_API_KEY"))
           opencode_ready = bool(os.environ.get("OPENCODE_API_KEY"))
           free_models = [
               item.strip() for item in os.environ.get("OPENCODE_FALLBACK_MODELS", "").split(",")
               if item.strip().casefold().endswith("-free")
           ]
-          if not manus_ready and not (opencode_ready and free_models):
+          if not manus_ready and not openrouter_ready and not (opencode_ready and free_models):
               raise SystemExit(
-                  "Configure all four Manus API keys or the existing zero-cost OpenCode fallback."
+                  "Configure a Manus account pool, OPENROUTER_API_KEY, or the existing zero-cost OpenCode fallback."
               )
+          if openrouter_ready:
+              print("OpenRouter API fallback is configured after Manus and before OpenCode.")
           if manus_ready:
               print("Four-account Manus Lite pool available for the long-form editorial workflow.")
           if opencode_ready and free_models:
@@ -571,7 +577,7 @@ jobs:
           if not eligible:
               print(
                   f"::warning::No idle Manus account has more than the {reserve}-credit reserve; "
-                  "continuing to the configured free OpenCode fallback."
+                  "continuing to OpenRouter and then the configured free OpenCode fallback."
               )
               raise SystemExit(0)
           PY
@@ -660,8 +666,51 @@ jobs:
           print(f"Gemini text inference smoke test passed on {model}.")
           PY
 
+      - name: Verify OpenRouter API key and available key budget
+        id: openrouter_preflight
+        if: steps.gemini_preflight.outcome != 'success' && steps.slot.outputs.qa_package_path == ''
+        continue-on-error: true
+        shell: bash
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os
+          import requests
+
+          key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+          ready = False
+          if not key:
+              print("OPENROUTER_API_KEY is not configured; continuing to free fallbacks.")
+          else:
+              try:
+                  response = requests.get(
+                      "https://openrouter.ai/api/v1/key",
+                      headers={"Authorization": f"Bearer {key}", "Accept": "application/json"},
+                      timeout=(10, 25),
+                  )
+                  if response.ok:
+                      data = response.json().get("data") or {}
+                      remaining = data.get("limit_remaining")
+                      limit = data.get("limit")
+                      ready = True
+                      if remaining is None:
+                          print("OpenRouter key authenticated; no per-key limit_remaining value is reported.")
+                      else:
+                          print("OpenRouter key authenticated; per-key budget remaining: " +
+                                format(float(remaining), ".4f") + " USD of " +
+                                (format(float(limit), ".4f") if limit is not None else "unlimited") + " USD.")
+                  else:
+                      print(f"OpenRouter key preflight returned HTTP {response.status_code}; later provider tiers remain enabled.")
+              except (requests.RequestException, ValueError, TypeError) as exc:
+                  print(f"OpenRouter key preflight unavailable ({type(exc).__name__}); later provider tiers remain enabled.")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"ready={'true' if ready else 'false'}\n")
+          PY
+
       - name: Probe and select a responding free OpenCode model
-        if: steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success' && steps.slot.outputs.qa_package_path == ''
+        if: steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success' && steps.openrouter_preflight.outputs.ready != 'true' && steps.slot.outputs.qa_package_path == ''
         shell: bash
         env:
           OPENCODE_FALLBACK_MODELS: 'opencode/deepseek-v4.1-flash-free,opencode/hy4-flash-free,opencode/big-pickle,opencode/mimo-v2.6-flash-free,opencode/muse-ember-1.1-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/subq-savant-1.4-free,opencode/iceman-free,opencode/flint-v1.1-free'
@@ -712,6 +761,9 @@ jobs:
           QUALITY_CHECK_ONLY: ${{ steps.slot.outputs.quality_check_only }}
           QUALITY_CHECK_PACKAGE_PATH: ${{ steps.slot.outputs.qa_package_path }}
           GEMINI_API_KEY: ${{ env.ALLOW_GEMINI_API == 'true' && secrets.GEMINI_API_KEY || '' }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL || 'openrouter/auto' }}
+          OPENROUTER_FALLBACK_MODELS: ${{ vars.OPENROUTER_FALLBACK_MODELS }}
 
         shell: bash
         run: |
