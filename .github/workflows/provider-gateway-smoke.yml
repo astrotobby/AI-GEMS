@@ -1,0 +1,124 @@
+name: Free provider gateway smoke check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/triggers/provider-gateway-smoke.json"
+
+permissions:
+  contents: read
+
+jobs:
+  free-gateway-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install HTTP client
+        run: python -m pip install --disable-pip-version-check requests
+
+      - name: Probe configured free model routes
+        id: gateways
+        shell: bash
+        env:
+          EXPLABS_API_KEY: ${{ secrets.EXPLABS_API_KEY || secrets.EXPERIENTIAL_API_KEY || secrets.EXPERIENTIAL_API }}
+          XKIRO_API_KEY: ${{ secrets.XKIRO_API_KEY || secrets.XKIRO_API }}
+          EXPLABS_FREE_MODELS: ${{ vars.EXPLABS_FREE_MODELS || 'deepseek-v4.1-flash-uncensored:free,deepseek-v4.1-flash-1214-uncensored:free,gpt-6-luna:free' }}
+          XKIRO_FREE_MODELS: ${{ vars.XKIRO_FREE_MODELS || 'qwen/qwen3.8-max:free,qwen/qwen3.7-plus:free,qwen/qwen3.6-plus:free,qwen/qwen3.5-plus:free,qwen/qwen3.8-omni-flash:free,stealth/crux-alpha:free,recursive/flint-v1.1:free,cohere/command-a-reasoning,cohere/north-mini-code' }}
+        run: |
+          python - <<'PY'
+          import os
+          import requests
+
+          def probe(name, base_url, key, configured, free_filter):
+              if not key:
+                  print(f"{name}: no Actions secret found under the configured names.")
+                  return ""
+              preferred = [part.strip() for part in configured.split(",") if part.strip()]
+              try:
+                  response = requests.get(
+                      base_url + "/models",
+                      headers={"Authorization": f"Bearer {key}", "Accept": "application/json"},
+                      timeout=(10, 20),
+                  )
+                  response.raise_for_status()
+                  rows = response.json().get("data") or []
+                  available = [
+                      str(row.get("id") or "").strip()
+                      for row in rows
+                      if isinstance(row, dict)
+                      and str(row.get("id") or "").strip() in preferred
+                      and free_filter(row)
+                  ]
+              except Exception as exc:
+                  status = getattr(getattr(exc, "response", None), "status_code", None)
+                  print(f"{name}: catalogue check failed (HTTP {status or type(exc).__name__}).")
+                  return ""
+
+              for model_id in list(dict.fromkeys(available))[:4]:
+                  try:
+                      result = requests.post(
+                          base_url + "/chat/completions",
+                          headers={
+                              "Authorization": f"Bearer {key}",
+                              "Content-Type": "application/json",
+                              "Accept": "application/json",
+                          },
+                          json={
+                              "model": model_id,
+                              "messages": [
+                                  {"role": "system", "content": "Connectivity check. Return exactly READY."},
+                                  {"role": "user", "content": "READY"},
+                              ],
+                              "max_tokens": 8,
+                          },
+                          timeout=(10, 30),
+                      )
+                      result.raise_for_status()
+                      choices = result.json().get("choices") or []
+                      message = (choices[0].get("message") or {}) if choices else {}
+                      if str(message.get("content") or "").strip():
+                          print(f"{name}: PASS using catalogued free model {model_id}.")
+                          return model_id
+                  except Exception as exc:
+                      status = getattr(getattr(exc, "response", None), "status_code", None)
+                      print(f"{name}: model {model_id} failed (HTTP {status or type(exc).__name__}); trying next free model.")
+              print(f"{name}: no configured free model completed the smoke request.")
+              return ""
+
+          experiential = probe(
+              "Experiential Labs",
+              "https://api.experientiallabs.ai/v1",
+              os.environ.get("EXPLABS_API_KEY", "").strip(),
+              os.environ.get("EXPLABS_FREE_MODELS", ""),
+              lambda row: str(row.get("id") or "").strip().endswith(":free"),
+          )
+          xkiro = probe(
+              "xKiro",
+              "https://api.xkiro.com/v1",
+              os.environ.get("XKIRO_API_KEY", "").strip(),
+              os.environ.get("XKIRO_FREE_MODELS", ""),
+              lambda row: str(row.get("access_tier") or "").strip().casefold() == "free",
+          )
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"experiential_model={experiential}\n")
+              output.write(f"xkiro_model={xkiro}\n")
+              output.write(f"ready={'true' if experiential or xkiro else 'false'}\n")
+
+          experiential_status = f"PASS ({experiential})" if experiential else "not available"
+          xkiro_status = f"PASS ({xkiro})" if xkiro else "not available"
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("## Free LLM gateway smoke check\n\n")
+              summary.write(f"- Experiential Labs: {experiential_status}\n")
+              summary.write(f"- xKiro: {xkiro_status}\n")
+
+          if not (experiential or xkiro):
+              raise SystemExit("No configured free gateway completed a smoke request.")
+          PY
