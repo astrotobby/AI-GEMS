@@ -830,6 +830,10 @@ jobs:
           fi
           PIPELINE=(python ../astro-blog/scripts/longform_pipeline.py)
           if [ "$DRY_RUN" = "true" ]; then
+            # Do not let a quota-exhausted CLI fallback consume the whole dry-run
+            # step.  The adapter skips it when the ready FreeLLMAPI route exists.
+            export OPENCODE_REQUEST_TIMEOUT=30
+            export OPENCODE_MAX_FREE_MODEL_ATTEMPTS=1
             PIPELINE=(python ../.github/scripts/run_longform_pipeline.py)
           fi
           "${PIPELINE[@]}" "${ARGS[@]}" 2>&1 | tee "$RUNNER_TEMP/longform-result.txt"

@@ -129,6 +129,12 @@ class LongformProviderAdapterTests(unittest.TestCase):
             module._generate_text("prompt", "system", "model")
         self.assertEqual(len(module.requests.calls), 1)
 
+    def test_ready_freellmapi_skips_exhausted_opencode(self):
+        module = FakeModule({"FREELLMAPI_API_KEY": "test-client-key"}, [])
+        module._generate_with_free_opencode = lambda *args: self.fail("OpenCode should not be called")
+        adapter._install_freellmapi_adapter(module)
+        self.assertEqual(module._generate_with_free_opencode("prompt"), "")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

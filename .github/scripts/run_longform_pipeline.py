@@ -49,7 +49,9 @@ def _safe_error(exc: BaseException) -> str:
 
 
 def _install_openrouter_adapter(module) -> None:
-    original = module._generate_with_openrouter
+    original = getattr(module, "_generate_with_openrouter", None)
+    if original is None:
+        return
 
     def free_openrouter(prompt, system=""):
         # Paid routing is deliberately left to the renderer's original policy.
@@ -153,6 +155,19 @@ def _install_openrouter_adapter(module) -> None:
 
 def _install_freellmapi_adapter(module) -> None:
     original = module._generate_text
+    original_opencode = getattr(module, "_generate_with_free_opencode", None)
+
+    if original_opencode is not None:
+        def opencode_with_freellmapi_priority(prompt, system=""):
+            # The hosted free OpenCode pool is currently quota-exhausted and each
+            # model can wait for the full CLI timeout.  A ready disposable router
+            # is the safer dry-run fallback; do not stall on known-dead routes.
+            if module.env("FREELLMAPI_API_KEY"):
+                module.log("Skipping exhausted OpenCode fallback because FreeLLMAPI is ready")
+                return ""
+            return original_opencode(prompt, system)
+
+        module._generate_with_free_opencode = opencode_with_freellmapi_priority
 
     def generate_with_fallback(prompt, system, model):
         try:
