@@ -462,6 +462,9 @@ jobs:
           CHANNEL: ${{ steps.slot.outputs.channel }}
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EXPLABS_API_KEY: ${{ secrets.EXPLABS_API_KEY || secrets.EXPERIENTIAL_API_KEY || secrets.EXPERIENTIAL_API }}
+          XKIRO_API_KEY: ${{ secrets.XKIRO_API_KEY || secrets.XKIRO_API }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL || 'openrouter/auto' }}
           OPENROUTER_FALLBACK_MODELS: ${{ vars.OPENROUTER_FALLBACK_MODELS }}
           OPENCODE_FALLBACK_MODELS: ${{ vars.OPENCODE_FALLBACK_MODELS || 'opencode/deepseek-v4.1-flash-free,opencode/mimo-v2.6-flash-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/subq-savant-1.4-free,opencode/hy4-flash-free,opencode/iceman-free,opencode/flint-v1.1-free' }}
@@ -474,18 +477,28 @@ jobs:
           import os, tomllib
           from pathlib import Path
           manus_ready = all(os.environ.get(f"MANUS_API_KEY_{index}") for index in range(1, 5))
+          gemini_ready = bool(os.environ.get("GEMINI_API_KEY"))
           openrouter_ready = bool(os.environ.get("OPENROUTER_API_KEY"))
+          experiential_ready = bool(os.environ.get("EXPLABS_API_KEY"))
+          xkiro_ready = bool(os.environ.get("XKIRO_API_KEY"))
           opencode_ready = bool(os.environ.get("OPENCODE_API_KEY"))
           free_models = [
               item.strip() for item in os.environ.get("OPENCODE_FALLBACK_MODELS", "").split(",")
               if item.strip().casefold().endswith("-free")
           ]
-          if not manus_ready and not openrouter_ready and not (opencode_ready and free_models):
+          if not any((manus_ready, gemini_ready, openrouter_ready, experiential_ready, xkiro_ready,
+                      opencode_ready and free_models)):
               raise SystemExit(
-                  "Configure a Manus account pool, OPENROUTER_API_KEY, or the existing zero-cost OpenCode fallback."
+                  "Configure a supported text provider: Manus, Gemini, OpenRouter, Experiential, xKiro, or free OpenCode."
               )
           if openrouter_ready:
-              print("OpenRouter API fallback is configured after Manus and before OpenCode.")
+              print("OpenRouter API fallback credential is configured.")
+          if experiential_ready:
+              print("Experiential Labs credential is configured; its live free-model catalogue is checked before generation.")
+          if xkiro_ready:
+              print("xKiro credential is configured; only access_tier=free models can be used.")
+          if gemini_ready:
+              print("Gemini credential is configured; its Free Tier preflight decides whether generation may use it.")
           if manus_ready:
               print("Four-account Manus Lite pool available for the long-form editorial workflow.")
           if opencode_ready and free_models:
@@ -740,8 +753,106 @@ jobs:
               output.write(f"ready={'true' if ready else 'false'}\n")
           PY
 
+      - name: Verify Experiential Labs and xKiro free inference routes
+        id: gateway_preflight
+        if: steps.slot.outputs.qa_package_path == ''
+        continue-on-error: true
+        shell: bash
+        env:
+          EXPLABS_API_KEY: \${{ secrets.EXPLABS_API_KEY || secrets.EXPERIENTIAL_API_KEY || secrets.EXPERIENTIAL_API }}
+          XKIRO_API_KEY: \${{ secrets.XKIRO_API_KEY || secrets.XKIRO_API }}
+          EXPLABS_FREE_MODELS: \${{ vars.EXPLABS_FREE_MODELS || 'deepseek-v4.1-flash-uncensored:free,deepseek-v4.1-flash-1214-uncensored:free,gpt-6-luna:free' }}
+          XKIRO_FREE_MODELS: \${{ vars.XKIRO_FREE_MODELS || 'qwen/qwen3.8-max:free,qwen/qwen3.7-plus:free,qwen/qwen3.6-plus:free,qwen/qwen3.5-plus:free,qwen/qwen3.8-omni-flash:free,stealth/crux-alpha:free,recursive/flint-v1.1:free,cohere/command-a-reasoning,cohere/north-mini-code' }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os
+          import requests
+
+          def candidates(name):
+              return list(dict.fromkeys(
+                  item.strip() for item in os.environ.get(name, "").split(",") if item.strip()
+              ))
+
+          def smoke(provider, base_url, key, requested, free_filter):
+              if not key:
+                  print(f"{provider}: credential not configured; skipping.")
+                  return []
+              try:
+                  response = requests.get(
+                      base_url + "/models",
+                      headers={"Authorization": f"Bearer {key}", "Accept": "application/json"},
+                      timeout=(10, 25),
+                  )
+                  response.raise_for_status()
+                  rows = response.json().get("data") or []
+                  available = []
+                  for row in rows:
+                      if not isinstance(row, dict):
+                          continue
+                      model_id = str(row.get("id") or "").strip()
+                      if model_id and free_filter(row) and model_id in requested and model_id not in available:
+                          available.append(model_id)
+              except Exception as exc:
+                  status = getattr(getattr(exc, "response", None), "status_code", None)
+                  print(f"{provider}: model catalogue unavailable (HTTP {status or type(exc).__name__}); skipping.")
+                  return []
+
+              for model_id in available[:4]:
+                  try:
+                      result = requests.post(
+                          base_url + "/chat/completions",
+                          headers={
+                              "Authorization": f"Bearer {key}",
+                              "Content-Type": "application/json",
+                              "Accept": "application/json",
+                          },
+                          json={
+                              "model": model_id,
+                              "messages": [
+                                  {"role": "system", "content": "You are a short provider connectivity check."},
+                                  {"role": "user", "content": "Return exactly READY."},
+                              ],
+                              "max_tokens": 8,
+                          },
+                          timeout=(10, 35),
+                      )
+                      result.raise_for_status()
+                      payload = result.json()
+                      choices = payload.get("choices") or []
+                      message = (choices[0].get("message") or {}) if choices else {}
+                      if str(message.get("content") or "").strip():
+                          print(f"{provider}: free inference smoke test passed.")
+                          # Preserve the live catalogue's free-only filter at runtime too.
+                          return [model_id] + [item for item in available if item != model_id]
+                  except Exception as exc:
+                      status = getattr(getattr(exc, "response", None), "status_code", None)
+                      print(f"{provider}: a catalogued free model was unavailable (HTTP {status or type(exc).__name__}); trying the next.")
+              print(f"{provider}: no configured free model passed inference.")
+              return []
+
+          explabs_models = smoke(
+              "Experiential Labs",
+              "https://api.experientiallabs.ai/v1",
+              os.environ.get("EXPLABS_API_KEY", "").strip(),
+              candidates("EXPLABS_FREE_MODELS"),
+              lambda row: str(row.get("id") or "").strip().endswith(":free"),
+          )
+          xkiro_models = smoke(
+              "xKiro",
+              "https://api.xkiro.com/v1",
+              os.environ.get("XKIRO_API_KEY", "").strip(),
+              candidates("XKIRO_FREE_MODELS"),
+              lambda row: str(row.get("access_tier") or "").strip().casefold() == "free",
+          )
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"explabs_models={','.join(explabs_models)}\\n")
+              output.write(f"xkiro_models={','.join(xkiro_models)}\\n")
+              output.write(f"ready={'true' if explabs_models or xkiro_models else 'false'}\\n")
+          PY
+
       - name: Probe and select a responding free OpenCode model
-        if: steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success' && steps.openrouter_preflight.outputs.ready != 'true' && steps.slot.outputs.qa_package_path == ''
+        if: steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success' && steps.openrouter_preflight.outputs.ready != 'true' && steps.gateway_preflight.outputs.ready != 'true' && steps.slot.outputs.qa_package_path == ''
         shell: bash
         env:
           OPENCODE_FALLBACK_MODELS: 'opencode/deepseek-v4.1-flash-free,opencode/hy4-flash-free,opencode/big-pickle,opencode/mimo-v2.6-flash-free,opencode/muse-ember-1.1-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/subq-savant-1.4-free,opencode/iceman-free,opencode/flint-v1.1-free'
@@ -796,6 +907,10 @@ jobs:
           ALLOW_GEMINI_API: ${{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}
           GEMINI_API_KEY: ${{ steps.gemini_preflight.outcome == 'success' && secrets.GEMINI_API_KEY || '' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API }}
+          EXPLABS_API_KEY: ${{ secrets.EXPLABS_API_KEY || secrets.EXPERIENTIAL_API_KEY || secrets.EXPERIENTIAL_API }}
+          XKIRO_API_KEY: ${{ secrets.XKIRO_API_KEY || secrets.XKIRO_API }}
+          EXPLABS_FREE_MODELS: ${{ steps.gateway_preflight.outputs.explabs_models || vars.EXPLABS_FREE_MODELS || 'deepseek-v4.1-flash-uncensored:free,deepseek-v4.1-flash-1214-uncensored:free,gpt-6-luna:free' }}
+          XKIRO_FREE_MODELS: ${{ steps.gateway_preflight.outputs.xkiro_models || vars.XKIRO_FREE_MODELS || 'qwen/qwen3.8-max:free,qwen/qwen3.7-plus:free,qwen/qwen3.6-plus:free,qwen/qwen3.5-plus:free,qwen/qwen3.8-omni-flash:free,stealth/crux-alpha:free,recursive/flint-v1.1:free,cohere/command-a-reasoning,cohere/north-mini-code' }}
           # Route to free OpenRouter models only. Paid routes require deliberate opt-in.
           OPENROUTER_MODEL: 'openrouter/free'
           OPENROUTER_FALLBACK_MODELS: 'openrouter/free'
