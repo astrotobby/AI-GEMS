@@ -108,6 +108,115 @@ class SourceShortsTests(unittest.TestCase):
         self.assertGreaterEqual(second[2] - second[1], module.CLIP_MIN_SECONDS)
         self.assertLessEqual(second[2] - second[1], module.CLIP_MAX_SECONDS)
 
+
+    def test_context_map_is_chronological_and_extracts_topic_terms(self):
+        words = [
+            {"start": 0.2, "end": 0.5, "text": "The"},
+            {"start": 0.6, "end": 1.0, "text": "AI"},
+            {"start": 1.1, "end": 1.5, "text": "model"},
+            {"start": 13.0, "end": 13.4, "text": "Because"},
+            {"start": 13.5, "end": 13.8, "text": "servers"},
+            {"start": 13.9, "end": 14.2, "text": "overheat."},
+        ]
+        context = module.build_context_map(words, duration=20)
+        self.assertEqual([item["id"] for item in context], ["context-0000", "context-0001"])
+        self.assertIn("model", context[0]["topic_terms"])
+        self.assertLess(context[0]["start"], context[1]["start"])
+
+    def test_candidate_analysis_exposes_hook_development_and_payoff(self):
+        words = [
+            {"start": 0.0, "end": 0.3, "text": "Why"},
+            {"start": 0.3, "end": 0.6, "text": "did"},
+            {"start": 0.6, "end": 0.9, "text": "the"},
+            {"start": 0.9, "end": 1.2, "text": "server"},
+            {"start": 1.2, "end": 1.5, "text": "fail?"},
+            {"start": 2.0, "end": 2.3, "text": "Because"},
+            {"start": 2.3, "end": 2.6, "text": "the"},
+            {"start": 2.6, "end": 3.0, "text": "cooling"},
+            {"start": 3.0, "end": 3.4, "text": "system"},
+            {"start": 3.4, "end": 3.8, "text": "stopped."},
+            {"start": 4.0, "end": 4.3, "text": "That"},
+            {"start": 4.3, "end": 4.6, "text": "means"},
+            {"start": 4.6, "end": 5.0, "text": "the"},
+            {"start": 5.0, "end": 5.3, "text": "whole"},
+            {"start": 5.3, "end": 5.6, "text": "rack"},
+            {"start": 5.6, "end": 6.0, "text": "overheated."},
+        ]
+        analysis = module.analyze_clip_candidate(words, 0, 8)
+        self.assertTrue(analysis["hook"])
+        self.assertTrue(analysis["development"])
+        self.assertTrue(analysis["payoff"])
+        self.assertGreater(analysis["score"], 0)
+        self.assertTrue(analysis["standalone"])
+
+    def test_context_dependent_opening_is_flagged(self):
+        words = [
+            {"start": 0.0, "end": 0.5, "text": "They"},
+            {"start": 0.5, "end": 1.0, "text": "did"},
+            {"start": 1.0, "end": 1.5, "text": "it"},
+            {"start": 1.5, "end": 2.0, "text": "because"},
+            {"start": 2.0, "end": 2.5, "text": "power"},
+            {"start": 2.5, "end": 3.0, "text": "was"},
+            {"start": 3.0, "end": 3.5, "text": "lost."},
+        ]
+        analysis = module.analyze_clip_candidate(words, 0, 5)
+        self.assertFalse(analysis["standalone"])
+        self.assertEqual(analysis["penalties"]["context_dependent_opening"], 2)
+
+    def test_semantic_similarity_catches_repeated_moment_without_time_overlap(self):
+        first = "The company changed its AI pricing because inference costs doubled. That is why customers paid more."
+        repeated = "Customers paid more after the company raised AI prices because model inference became twice as expensive."
+        unrelated = "A football club announced a new stadium and signed two players."
+        self.assertGreaterEqual(module._semantic_clip_similarity(first, repeated), module.SEMANTIC_DUPLICATE_THRESHOLD)
+        self.assertLess(module._semantic_clip_similarity(first, unrelated), module.SEMANTIC_DUPLICATE_THRESHOLD)
+
+    def test_clip_selector_rejects_semantically_repeated_windows(self):
+        words = []
+        text = "The company changed AI prices because model inference costs doubled. That is why customers paid more. "
+        tokens = text.split()
+        for index in range(1200):
+            start = index * 0.5
+            token = tokens[index % len(tokens)]
+            words.append({"start": start, "end": start + 0.3, "text": token})
+        used_text = " ".join(tokens * 2)
+        with self.assertRaisesRegex(RuntimeError, "semantically distinct"):
+            module.select_clip_with_analysis(words, 600, used_texts=[used_text])
+
+    def test_sentence_boundary_alignment_uses_nearby_sentence_edges(self):
+        words = [
+            {"start": 0.0, "end": 0.4, "text": "The"},
+            {"start": 0.5, "end": 0.9, "text": "first"},
+            {"start": 1.0, "end": 1.4, "text": "sentence."},
+            {"start": 1.5, "end": 1.9, "text": "The"},
+            {"start": 2.0, "end": 2.4, "text": "second"},
+            {"start": 2.5, "end": 2.9, "text": "sentence."},
+        ]
+        start, end = module.align_clip_sentence_boundaries(words, 1.6, 2.6)
+        self.assertAlmostEqual(start, 1.5, places=2)
+        self.assertAlmostEqual(end, 2.9, places=2)
+
+    def test_edit_plan_keeps_source_identity_and_word_timestamps(self):
+        words = [
+            {"start": 10.1, "end": 10.4, "text": "Why"},
+            {"start": 10.5, "end": 10.8, "text": "now?"},
+            {"start": 11.0, "end": 11.3, "text": "Because"},
+            {"start": 11.4, "end": 11.7, "text": "it"},
+            {"start": 11.8, "end": 12.2, "text": "matters."},
+        ]
+        analysis = {
+            "hook": "Why now?", "development": "Because",
+            "payoff": "It matters.", "score": 7.0,
+        }
+        plan = module.build_short_edit_plan(
+            "astrotobby", "first", "2026-12-27",
+            {"id": "source-123", "title": "Verified source"},
+            10.0, 13.0, words, analysis,
+        )
+        self.assertEqual(plan["source_video_id"], "source-123")
+        self.assertEqual(plan["visual_policy"], "original-source-footage-only")
+        self.assertEqual(len(plan["word_timing"]), 5)
+        self.assertAlmostEqual(plan["word_timing"][0]["start"], 0.1, places=2)
+
     def test_srt_cue_numbers_are_unique_for_word_by_word_captions(self):
         import tempfile
         words = [
