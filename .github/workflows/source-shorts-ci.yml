@@ -5,8 +5,12 @@ on:
     paths:
       - ".github/scripts/publish_source_shorts.py"
       - ".github/scripts/test_publish_source_shorts.py"
+      - ".github/scripts/verify_youtube_publications.py"
+      - ".github/scripts/test_verify_youtube_publications.py"
       - ".github/scripts/resolve_longform_source_media.py"
       - ".github/scripts/test_resolve_longform_source_media.py"
+      - ".github/scripts/verify_youtube_publications.py"
+      - ".github/scripts/test_verify_youtube_publications.py"
       - ".github/workflows/source-shorts.yml"
       - ".github/workflows/source-shorts-ci.yml"
   push:
@@ -39,6 +43,7 @@ jobs:
           python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py .github/scripts/resolve_longform_source_media.py .github/scripts/test_resolve_longform_source_media.py
           python .github/scripts/test_publish_source_shorts.py -v
           python .github/scripts/test_resolve_longform_source_media.py -v
+          python .github/scripts/test_verify_youtube_publications.py -v
       - name: Install YAML validator
         run: python -m pip install --disable-pip-version-check pyyaml
       - name: Validate workflow YAML
@@ -55,7 +60,8 @@ jobs:
           assert "LONGFORM_LIVE_ENABLED || 'false'" in workflow
           assert "LONGFORM_LIVE_ENABLED || 'true'" not in workflow
           assert workflow.count("LIVE_ENABLED:") == 2
-          assert "github.event_name != 'schedule' || vars.LONGFORM_LIVE_ENABLED == 'true'" in workflow
+          assert "github.event_name != 'schedule' || (vars.LONGFORM_LIVE_ENABLED == 'true' && github.event.schedule != '0 * * * *')" in workflow
+          assert "github.event.schedule != '0 * * * *'" in workflow
           assert "github.event.schedule == '0 * * * *' && vars.LONGFORM_LIVE_ENABLED == 'true'" in workflow
           assert "\\${" not in workflow, "Found escaped shell-variable expansion in source-shorts.yml"
           PY

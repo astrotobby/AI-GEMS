@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -219,8 +220,10 @@ def _list_video(youtube, video_id: str) -> dict[str, Any]:
         part="id,snippet,status,processingDetails",
         id=video_id,
     ).execute(num_retries=2).get("items") or []
+    if not rows:
+        return None
     if len(rows) != 1 or rows[0].get("id") != video_id:
-        raise RuntimeError("YouTube did not return the exact ledger video ID")
+        raise RuntimeError("YouTube returned an unexpected response for the exact ledger video ID")
     return rows[0]
 
 
@@ -318,7 +321,13 @@ def run_verification(
             else:
                 youtube = youtube_clients[channel_key]
                 video = _list_video(youtube, video_id)
-                if is_stale:
+                if video is None:
+                    action, reason = (
+                        "manual_review",
+                        "YouTube Data API returned no accessible item for this ledger video ID; "
+                        "the upload may have been deleted or may not belong to the authenticated channel",
+                    )
+                elif is_stale:
                     actual_channel = (video.get("snippet") or {}).get("channelId")
                     privacy = str((video.get("status") or {}).get("privacyStatus") or "").casefold()
                     if actual_channel != spec["channel_id"]:
@@ -411,19 +420,24 @@ def run_verification(
                 "reason": reason,
             })
         except Exception as exc:
-            set_publication_check(
-                job,
-                "api_error",
-                checked_at,
-                f"YouTube API verification failed ({type(exc).__name__})",
-            )
+            detail = re.sub(r"\s+", " ", str(exc)).strip()
+            for secret_name in (
+                "YOUTUBE_ACCESS_TOKEN", "YOUTUBE_REFRESH_TOKEN", "YOUTUBE_CLIENT_SECRET",
+                "CLIENT_SECRET", "YOUTUBE_OAUTH_ASTRO_TOBBY_JSON", "YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON",
+            ):
+                secret_value = os.environ.get(secret_name, "")
+                if secret_value:
+                    detail = detail.replace(secret_value, "[REDACTED]")
+            detail = re.sub(r"(?i)(Bearer\s+)[^\s]+", r"\1[REDACTED]", detail)[:260]
+            reason = f"YouTube API verification failed ({type(exc).__name__}: {detail or 'no provider detail'})"
+            set_publication_check(job, "api_error", checked_at, reason)
             counts["errors"] += 1
             reports.append({
                 "job_id": job_id,
                 "channel": spec["title"],
                 "video_id": video_id,
                 "action": "api_error",
-                "reason": type(exc).__name__,
+                "reason": reason,
             })
 
     return {"counts": counts, "reports": reports}

@@ -77,7 +77,8 @@ def parse_duration(value: str) -> int:
     return h * 3600 + minute * 60 + sec
 
 
-def latest_source(yt, channel: str) -> dict:
+def public_longform_sources(yt, channel: str) -> list[dict]:
+    """Return public long-form uploads, newest first, for one verified channel."""
     channel_id = CHANNELS[channel]["id"]
     channel_data = yt.channels().list(part="contentDetails", id=channel_id).execute().get("items", [])
     if not channel_data:
@@ -89,24 +90,32 @@ def latest_source(yt, channel: str) -> dict:
     if not ids:
         raise RuntimeError("Channel uploads playlist is empty")
     rows = yt.videos().list(part="snippet,contentDetails,status", id=",".join(ids)).execute().get("items", [])
-    now = datetime.now(timezone.utc)
     eligible = []
     for row in rows:
         snippet, status = row.get("snippet", {}), row.get("status", {})
         duration = parse_duration(row.get("contentDetails", {}).get("duration", ""))
         published = snippet.get("publishedAt", "")
         try:
-            age = now - datetime.fromisoformat(published.replace("Z", "+00:00"))
-        except ValueError:
+            datetime.fromisoformat(published.replace("Z", "+00:00"))
+        except (TypeError, ValueError):
             continue
         if (snippet.get("channelId") == channel_id and status.get("privacyStatus") == "public"
                 and duration >= 180):
-            eligible.append((published, row, duration))
-    if not eligible:
+            eligible.append({
+                "id": row["id"],
+                "title": snippet.get("title", ""),
+                "duration": duration,
+                "published_at": published,
+            })
+    eligible.sort(key=lambda item: item["published_at"], reverse=True)
+    return eligible
+
+
+def latest_source(yt, channel: str) -> dict:
+    candidates = public_longform_sources(yt, channel)
+    if not candidates:
         raise RuntimeError("No public long-form source video is available on this channel")
-    _, row, duration = max(eligible, key=lambda x: x[0])
-    return {"id": row["id"], "title": row["snippet"]["title"], "duration": duration,
-            "published_at": row["snippet"]["publishedAt"]}
+    return candidates[0]
 
 
 
@@ -214,6 +223,28 @@ def resolve_saved_longform_source(channel: str, source: dict, work: Path) -> Pat
                     print(f"LEGACY_SOCIAL_SOURCE_RESTORED job={job_id}")
                     return video_path
     return None
+
+
+def latest_source_with_media(yt, channel: str, work: Path, candidate_limit: int = 12) -> tuple[dict, Path]:
+    """Choose the newest public long-form upload whose original MP4 can be restored."""
+    candidates = public_longform_sources(yt, channel)[:max(1, candidate_limit)]
+    if not candidates:
+        raise RuntimeError("No public long-form source video is available on this channel")
+    missing = []
+    for source in candidates:
+        restored = resolve_saved_longform_source(channel, source, work)
+        if restored and restored.is_file() and restored.stat().st_size > 1_000_000:
+            print(
+                f"ARCHIVED_PUBLIC_SOURCE_SELECTED channel={channel} "
+                f"video={source['id']} published={source['published_at']}"
+            )
+            return source, restored
+        missing.append(source["id"])
+    raise RuntimeError(
+        f"No retained original MP4 is available for the newest {len(candidates)} public "
+        f"long-form uploads on {channel}; checked video IDs: {', '.join(missing[:8])}. "
+        "The Shorts worker will not scrape YouTube anonymously or clip an unrelated source."
+    )
 
 
 def load_ledger():
@@ -501,7 +532,13 @@ def publish_slot(args) -> int:
             entry.update({"attempt": attempt, "short_video_id": None, "status": "retry_pending"})
             save_ledger(ledger)
 
-    source = latest_source(yt, args.channel)
+    work = ROOT / ".shorts-work"
+    work.mkdir(exist_ok=True)
+    recovered_source = None
+    if args.source_file == "__yt_dlp__":
+        source, recovered_source = latest_source_with_media(yt, args.channel, work)
+    else:
+        source = latest_source(yt, args.channel)
 
     # Search for a prior upload carrying this attempt's hidden idempotency marker.
     # If a runner died after YouTube accepted the upload but before saving its ID,
@@ -548,12 +585,6 @@ def publish_slot(args) -> int:
         "last_attempt_at": datetime.now(timezone.utc).isoformat(),
     })
     save_ledger(ledger)
-
-    work = ROOT / ".shorts-work"
-    work.mkdir(exist_ok=True)
-    recovered_source = None
-    if args.source_file == "__yt_dlp__":
-        recovered_source = resolve_saved_longform_source(args.channel, source, work)
 
     if recovered_source is not None:
         source_file = recovered_source
