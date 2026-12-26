@@ -77,6 +77,16 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         self.assertIn("steps.slot.outputs.quality_check_only == 'false'", condition)
         self.assertIn("steps.slot.outputs.repair_job_ids == ''", condition)
 
+    def test_dry_run_enables_optional_freellmapi_fallback(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        bootstrap = workflow.split("- name: Start optional FreeLLMAPI fallback for dry runs", 1)[1]
+        condition = bootstrap.split("run:", 1)[0]
+        self.assertIn("steps.slot.outputs.dry_run == 'true'", condition)
+        self.assertIn("steps.slot.outputs.repair_job_ids == ''", condition)
+        self.assertIn("python scripts/freellmapi_sidecar.py", bootstrap)
+        cleanup = workflow.split("- name: Stop and remove temporary FreeLLMAPI sidecar", 1)[1]
+        self.assertIn("if: always()", cleanup.split("run:", 1)[0])
+
     def test_pipeline_does_not_raise_on_missing_kaggle_tokens(self):
         pipeline = PIPELINE.read_text(encoding="utf-8")
         self.assertNotIn("MuseTalk production requires", pipeline)

@@ -437,6 +437,13 @@ jobs:
           fi
           echo "Publication safety verified (scheduled release, private QA upload, or dry-run)."
 
+      - name: Start optional FreeLLMAPI fallback for dry runs
+        if: steps.slot.outputs.dry_run == 'true' && steps.slot.outputs.repair_job_ids == ''
+        shell: bash
+        env:
+          FREELLMAPI_ENABLED: 'true'
+        run: python scripts/freellmapi_sidecar.py
+
       - name: Verify expected account routing before research
         working-directory: whop-clipper
         env:
@@ -829,7 +836,7 @@ jobs:
           text = re.sub(r"(?i)(bearer\s+)[^\s]+", r"\1[REDACTED]", text)
           text = re.sub(r"(?i)((?:api[_-]?key|token|secret|authorization)\s*[:=]\s*)[^\s,;]+", r"\1[REDACTED]", text)
           lines = [re.sub(r"\s+", " ", line).strip() for line in text.splitlines() if line.strip()]
-          for line in (lines or ["No diagnostic output was captured."])[-8:]:
+          for line in (lines or ["No diagnostic output was captured."])[-24:]:
               print("::error::Long-form pipeline failure: " + line[:700])
           PY
 
