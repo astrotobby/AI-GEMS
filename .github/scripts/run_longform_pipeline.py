@@ -169,7 +169,7 @@ def _install_freellmapi_adapter(module) -> None:
 
         module._generate_with_free_opencode = opencode_with_freellmapi_priority
 
-    def generate_with_fallback(prompt, system, model):
+    def generate_once(prompt, system, model):
         try:
             output = original(prompt, system, model)
             if output:
@@ -231,7 +231,56 @@ def _install_freellmapi_adapter(module) -> None:
                 f"FreeLLMAPI fallback failed ({type(exc).__name__}: {_safe_error(exc)})"
             ) from exc
 
-    module._generate_text = generate_with_fallback
+    def generate_with_length_guard(prompt, system, model):
+        output = generate_once(prompt, system, model)
+        if "return the complete revised narration" not in str(prompt).casefold():
+            return output
+
+        minimum = max(1, int(getattr(module, "MIN_LONGFORM_WORDS", 1500)))
+        maximum = max(minimum, int(getattr(module, "MAX_LONGFORM_WORDS", 2200)))
+
+        def word_count(value):
+            return len(re.findall(r"\b[\w'-]+\b", str(value or "")))
+
+        trim = getattr(module, "trim_narration_to_word_limit", None)
+        if word_count(output) > maximum and trim:
+            output = trim(output, maximum)
+
+        # A free model can answer a rewrite request with a short summary even
+        # when the renderer correctly requires a full-length revision.  Ask for
+        # only the missing continuation, using the same source bundle, rather
+        # than lowering the renderer's editorial minimum.
+        for _ in range(2):
+            words = word_count(output)
+            if words >= minimum:
+                return output
+            needed = minimum - words
+            marker = "SOURCE BUNDLE:"
+            if marker in str(prompt):
+                source_context = str(prompt).split(marker, 1)[1][:14000]
+            else:
+                source_context = str(prompt)[-12000:]
+            continuation_prompt = (
+                f"Continue the previous revised narration with at least {needed} additional spoken words. "
+                "Preserve the verified story and material facts. Do not invent dates, quotes, numbers, "
+                "people, motives, events, or causal links. Do not repeat the previous narration. "
+                "Return only the additional narration, with no headings, bullets, labels, URLs, or preamble.\n\n"
+                f"PREVIOUS NARRATION:\n{output}\n\nSOURCE BUNDLE:\n{source_context}"
+            )
+            continuation = generate_once(continuation_prompt, system, model)
+            if not continuation:
+                break
+            candidate = f"{output} {continuation}".strip()
+            if word_count(candidate) > maximum and trim:
+                candidate = trim(candidate, maximum)
+            output = candidate
+            module.log(
+                f"Revision continuation added text; current length: {word_count(output)} words "
+                f"(required {minimum}-{maximum})."
+            )
+        return output
+
+    module._generate_text = generate_with_length_guard
 
 
 def main() -> int:

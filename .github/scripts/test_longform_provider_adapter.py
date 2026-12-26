@@ -57,6 +57,8 @@ class FakeModule:
         self.requests = FakeRequests(responses)
         self.logs = []
         self.OPENROUTER_REQUEST_TIMEOUT = (1, 1)
+        self.MIN_LONGFORM_WORDS = 1500
+        self.MAX_LONGFORM_WORDS = 2200
 
     def env(self, name, default=""):
         return self.values.get(name, default)
@@ -134,6 +136,22 @@ class LongformProviderAdapterTests(unittest.TestCase):
         module._generate_with_free_opencode = lambda *args: self.fail("OpenCode should not be called")
         adapter._install_freellmapi_adapter(module)
         self.assertEqual(module._generate_with_free_opencode("prompt"), "")
+
+    def test_short_revision_requests_a_bounded_continuation(self):
+        initial = " ".join(["initial"] * 900)
+        continuation = " ".join(["continuation"] * 600)
+        module = FakeModule(
+            {"FREELLMAPI_API_KEY": "test-client-key"},
+            [FakeResponse({}, content=initial), FakeResponse({}, content=continuation)],
+        )
+        adapter._install_freellmapi_adapter(module)
+        prompt = "Rewrite the story. Return the complete revised narration only. SOURCE BUNDLE: evidence"
+        result = module._generate_text(prompt, "system", "model")
+        self.assertEqual(len(result.split()), 1500)
+        self.assertEqual(len(module.requests.calls), 2)
+        continuation_prompt = module.requests.calls[1][1]["json"]["messages"][1]["content"]
+        self.assertIn("at least 600 additional spoken words", continuation_prompt)
+        self.assertIn("evidence", continuation_prompt)
 
 
 if __name__ == "__main__":
