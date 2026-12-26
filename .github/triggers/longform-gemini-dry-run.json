@@ -1,10 +1,10 @@
 {
-  "purpose": "One-video private quality render test; dry-run only, no YouTube upload",
+  "purpose": "Validate long-form rendering with the newly verified free xKiro LLM route; dry-run only, no YouTube upload.",
   "channel": "astrotobby",
   "slot": "10:00",
-  "target_date": "2026-12-25",
+  "target_date": "2026-12-27",
   "dry_run": true,
   "quality_check_only": false,
-  "created": "2026-12-24",
-  "retry": 3
+  "created": "2026-12-26",
+  "retry": 4
 }
