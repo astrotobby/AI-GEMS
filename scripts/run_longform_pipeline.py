@@ -3,7 +3,7 @@
 
 The renderer's FreeLLMAPI branch is only reachable after a Gemini primary
 request fails. When preflight disables Gemini, that branch is skipped. This
-wrapper adds one final FreeLLMAPI attempt after the normal provider chain has
+wrapper adds anonymous FreeLLMAPI attempts after the normal provider chain has
 failed, without changing the renderer or enabling any paid provider.
 
 The anonymous route is gated by ALLOW_ANONYMOUS_FREELLMAPI=true and a key
@@ -11,8 +11,13 @@ created by the disposable sidecar. Kilo remains disabled by the sidecar.
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
+
+DEFAULT_FREELLMAPI_MODEL = "ovh:Mistral-Small-3.2-24B-Instruct-2506"
+ENGAGEMENT_MIN_WORDS = 1500
+ENGAGEMENT_MAX_WORDS = 2200
 
 
 def _freellmapi_error_detail(exc, key):
@@ -34,23 +39,42 @@ def _freellmapi_error_detail(exc, key):
     return detail[:900]
 
 
-def _authorized_freellmapi(pipeline, prompt, system):
-    """Try the configured anonymous route and safe automatic routing profiles."""
+def _narration_word_count(text):
+    # Keep this identical to the renderer's narration_word_count function.
+    return len(re.findall(r"\b[\w'-]+\b", str(text or "")))
+
+
+def _freellmapi_model_pool(pipeline):
+    """Build a deduplicated pool and rotate after the last successful model."""
+    configured_model = str(
+        pipeline.env("FREELLMAPI_MODEL", DEFAULT_FREELLMAPI_MODEL)
+    ).strip()
+    fallback_value = str(pipeline.env("FREELLMAPI_FALLBACK_MODELS", "") or "")
+    models = [configured_model] if configured_model else []
+    models.extend(item.strip() for item in fallback_value.split(",") if item.strip())
+    if configured_model.startswith("auto"):
+        # Retain compatibility with callers that explicitly choose an automatic
+        # profile. The sidecar uses explicit capable models instead.
+        for candidate in ("auto:reliable", "auto:balanced", "auto:fast", "auto"):
+            if candidate not in models:
+                models.append(candidate)
+    models = list(dict.fromkeys(model for model in models if model))
+    last_model = getattr(pipeline, "_freellmapi_last_model", "")
+    if last_model in models:
+        index = models.index(last_model)
+        models = models[index + 1:] + models[:index + 1]
+    return models
+
+
+def _authorized_freellmapi(pipeline, prompt, system, required_words=None):
+    """Try anonymous capable models, optionally enforcing a narration length."""
     if str(pipeline.env("ALLOW_ANONYMOUS_FREELLMAPI", "false")).strip().lower() != "true":
         return ""
     key = str(pipeline.env("FREELLMAPI_API_KEY", "") or "").strip()
     if not key:
         return ""
     base_url = str(pipeline.env("FREELLMAPI_BASE_URL", "http://127.0.0.1:3001/v1")).rstrip("/")
-    configured_model = str(
-        pipeline.env("FREELLMAPI_MODEL", "Meta-Llama-3_3-70B-Instruct")
-    ).strip()
-    models = [configured_model] if configured_model else []
-    if configured_model.startswith("auto"):
-        for candidate in ("auto:reliable", "auto:balanced", "auto:fast", "auto"):
-            if candidate not in models:
-                models.append(candidate)
-    for model in models:
+    for model in _freellmapi_model_pool(pipeline):
         try:
             response = pipeline.requests.post(
                 base_url + "/chat/completions",
@@ -84,10 +108,20 @@ def _authorized_freellmapi(pipeline, prompt, system):
                 output = str(content or "").strip()
             if not output:
                 raise RuntimeError("FreeLLMAPI returned an empty completion")
+            if required_words:
+                minimum, maximum = required_words
+                words = _narration_word_count(output)
+                if not minimum <= words <= maximum:
+                    pipeline.log(
+                        f"Authorized anonymous FreeLLMAPI route {model} returned "
+                        f"{words} words; expected {minimum:,}-{maximum:,}; trying another model"
+                    )
+                    continue
             headers = getattr(response, "headers", {}) or {}
             routed_via = headers.get("X-Routed-Via") or payload.get("_routed_via")
             if isinstance(routed_via, dict):
                 routed_via = f"{routed_via.get('platform', 'unknown')}/{routed_via.get('model', 'unknown')}"
+            pipeline._freellmapi_last_model = model
             pipeline.log(
                 f"Authorized anonymous FreeLLMAPI completed via {routed_via or 'router fallback'} "
                 f"(requested {model})"
@@ -101,67 +135,68 @@ def _authorized_freellmapi(pipeline, prompt, system):
     return ""
 
 
-def _is_engagement_length_error(exc):
-    return isinstance(exc, RuntimeError) and "Engagement revision produced" in str(exc)
-
-
-def _install_engagement_length_retry(pipeline, original_improve):
-    """Give short model edits one bounded, explicitly validated retry.
-
-    The renderer owns the source bundle, editorial feedback and final 1,500-2,200
-    word gate. We only strengthen the instruction for a retry; we never accept or
-    pad a short/long response ourselves.
-    """
-    length_instruction = (
-        "\nFORMAT ENFORCEMENT: Return a complete spoken narration, not a summary, "
-        "excerpt, continuation, or editorial plan. It must contain at least 1,500 and no more than "
-        "2,200 words. Count the words before returning. Expand with new concrete details supported by "
-        "the supplied sources when short; shorten redundant passages when long. Return narration only."
+def _is_engagement_revision_prompt(prompt):
+    prompt = str(prompt or "")
+    return (
+        "Return the complete revised narration only" in prompt
+        and "EDITORIAL SCORECARD FROM THE LAST REVIEW" in prompt
     )
 
-    def improve_with_length_retry(
-        narration, story_title, sources, weaknesses, model, system, review=None, revision=1
-    ):
-        attempt_system = system
-        for attempt in range(3):
-            try:
-                return original_improve(
-                    narration, story_title, sources, weaknesses, model, attempt_system,
-                    review=review, revision=revision,
-                )
-            except RuntimeError as exc:
-                if not _is_engagement_length_error(exc) or attempt >= 2:
-                    raise
-                pipeline.log(
-                    f"Engagement revision length repair retry {attempt + 1}/2; "
-                    "requesting a complete 1,500-2,200 word narration"
-                )
-                attempt_system = str(system or "") + length_instruction
-        raise RuntimeError("Engagement length retry ended without a result")
 
-    pipeline.improve_narrative_engagement = improve_with_length_retry
+def _repair_engagement_revision(pipeline, prompt, system, output):
+    """Retry a short/long revision with other models, never bypassing the gate."""
+    words = _narration_word_count(output)
+    if ENGAGEMENT_MIN_WORDS <= words <= ENGAGEMENT_MAX_WORDS:
+        return output
+    repair_prompt = (
+        f"{prompt}\n\nLENGTH REPAIR REQUIRED: The previous model response was {words} words. "
+        f"Return the COMPLETE revised spoken narration with at least {ENGAGEMENT_MIN_WORDS:,} "
+        f"and no more than {ENGAGEMENT_MAX_WORDS:,} words. Do not return a summary, excerpt, "
+        "continuation, or editorial plan. Use new concrete details supported by the supplied "
+        "source bundle when expanding; remove redundancy when shortening. Preserve all editorial "
+        "instructions and source constraints above.\n"
+        f"PREVIOUS SHORT RESPONSE (context only):\n{str(output or '')[:6000]}"
+    )
+    repair_system = str(system or "") + (
+        "\nFORMAT ENFORCEMENT: Count the words before returning. The response must be a complete "
+        f"spoken narration of {ENGAGEMENT_MIN_WORDS:,}-{ENGAGEMENT_MAX_WORDS:,} words, with narration only."
+    )
+    repaired = _authorized_freellmapi(
+        pipeline,
+        repair_prompt,
+        repair_system,
+        required_words=(ENGAGEMENT_MIN_WORDS, ENGAGEMENT_MAX_WORDS),
+    )
+    if repaired:
+        pipeline.log(
+            f"Engagement revision length repaired to {_narration_word_count(repaired)} words "
+            "through the anonymous fallback"
+        )
+        return repaired
+    # Return the original output so the renderer's existing validation emits its
+    # normal error if no compliant anonymous completion was available.
+    return output
 
 
 def install_authorized_freellmapi_fallback(pipeline):
-    """Add anonymous generation and bounded length repair after normal failures."""
+    """Add anonymous generation and validated length repair after normal failures."""
     original_generate_text = pipeline._generate_text
-    original_improve = getattr(pipeline, "improve_narrative_engagement", None)
 
     def generate_text_with_fallback(prompt, system, model):
         try:
-            return original_generate_text(prompt, system, model)
+            output = original_generate_text(prompt, system, model)
         except Exception:
             # Preserve the original exception if the optional route is disabled,
             # has no key, or also fails. A successful normal generation never
             # enters this fallback and therefore cannot duplicate a request.
             output = _authorized_freellmapi(pipeline, prompt, system)
-            if output:
-                return output
-            raise
+            if not output:
+                raise
+        if _is_engagement_revision_prompt(prompt):
+            return _repair_engagement_revision(pipeline, prompt, system, output)
+        return output
 
     pipeline._generate_text = generate_text_with_fallback
-    if original_improve is not None:
-        _install_engagement_length_retry(pipeline, original_improve)
     return pipeline
 
 

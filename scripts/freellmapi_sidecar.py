@@ -21,6 +21,7 @@ from pathlib import Path
 
 CONTAINER = "freellmapi-longform"
 IMAGE = "ghcr.io/tashfeenahmed/freellmapi:v0.16.34"
+DEFAULT_FREELLMAPI_MODEL = "ovh:Mistral-Small-3.2-24B-Instruct-2506"
 BASE_URL = "http://127.0.0.1:3001"
 MODEL_COUNT_REQUIRED = 1
 
@@ -216,10 +217,14 @@ def bootstrap() -> bool:
         with open(github_env, "a", encoding="utf-8") as stream:
             stream.write(f"FREELLMAPI_API_KEY={api_key}\n")
             stream.write(f"FREELLMAPI_BASE_URL={BASE_URL}/v1\n")
-            # Pin a large general-purpose model observed to complete the
-            # renderer's long-form requests. Automatic profiles can select
-            # tiny guard/classifier models that cannot write a full script.
-            stream.write("FREELLMAPI_MODEL=Meta-Llama-3_3-70B-Instruct\n")
+            # Use explicit capable models rather than automatic profiles, which
+            # can select tiny guard/classifier models. Rotate on rate limits so
+            # one OVH per-model cooldown cannot stop the whole render.
+            stream.write(f"FREELLMAPI_MODEL={DEFAULT_FREELLMAPI_MODEL}\n")
+            stream.write(
+                "FREELLMAPI_FALLBACK_MODELS=ovh:Meta-Llama-3_3-70B-Instruct,"
+                "ovh:Qwen3.5-9B,ovh:gpt-oss-120b\n"
+            )
 
         # Once the server has loaded its boot-time config, remove the mounted
         # host copies. The database and generated client key remain only inside

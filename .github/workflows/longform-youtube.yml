@@ -949,11 +949,11 @@ jobs:
           fi
           export OPENROUTER_API_KEY
           # The sidecar writes these values to GITHUB_ENV. Re-apply only the
-          # three approved values because the job also defines a blank key.
+          # approved values because the job also defines a blank key.
           if [ "$ALLOW_ANONYMOUS_FREELLMAPI" = "true" ]; then
             while IFS='=' read -r name value; do
               case "$name" in
-                FREELLMAPI_API_KEY|FREELLMAPI_BASE_URL|FREELLMAPI_MODEL)
+                FREELLMAPI_API_KEY|FREELLMAPI_BASE_URL|FREELLMAPI_MODEL|FREELLMAPI_FALLBACK_MODELS)
                   export "$name=$value"
                   ;;
               esac
