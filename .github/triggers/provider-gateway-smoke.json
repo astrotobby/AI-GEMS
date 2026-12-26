@@ -1,0 +1,9 @@
+{
+  "purpose": "Run the free-only Experiential Labs and xKiro credential/connectivity smoke check.",
+  "created_on": "2026-12-26",
+  "constraints": [
+    "Do not expose API credentials",
+    "Only use models listed as free by each live provider catalogue",
+    "Send one tiny READY request per available provider"
+  ]
+}
