@@ -1,10 +1,10 @@
 {
-  "purpose": "Post-merge validation of the complete long-form production engine; render and validate only, no YouTube upload.",
+  "purpose": "Post-fix long-form end-to-end dry-run: provider preflights, research, render and full quality validation; no YouTube upload.",
   "channel": "astrotobby",
   "slot": "10:00",
   "dry_run": true,
   "publish_now": false,
   "quality_check_only": false,
   "created": "2026-12-27",
-  "retry": 5
+  "retry": 6
 }
