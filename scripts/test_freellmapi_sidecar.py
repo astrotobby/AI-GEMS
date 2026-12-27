@@ -83,6 +83,23 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
                     return {"status": "ok"}
                 if path == "/api/auth/login":
                     return {"token": "session-test-only"}
+                if path == "/api/profiles/active":
+                    self.assertEqual(bearer, "session-test-only")
+                    return {"activeProfileId": 7}
+                if path == "/api/profiles/7":
+                    self.assertEqual(method, "PUT")
+                    self.assertEqual(payload, {"auto_include_new_models": True})
+                    self.assertEqual(bearer, "session-test-only")
+                    seen["profile_update"] = payload
+                    return {"id": 7, "auto_include_new_models": True}
+                if path == "/api/models":
+                    self.assertEqual(method, "POST")
+                    self.assertEqual(bearer, "session-test-only")
+                    self.assertEqual(payload["platform"], "aihorde")
+                    self.assertEqual(payload["modelId"], horde_model["id"])
+                    self.assertFalse(payload["supportsTools"])
+                    seen["model_registration"] = payload
+                    return {"success": True, "id": 42}
                 if path == "/api/client-profiles":
                     self.assertEqual(bearer, "session-test-only")
                     return {"key": "sk-cp-test-only"}
@@ -122,12 +139,11 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             self.assertEqual(horde["key"], "0000000000")
             self.assertIsNone(next(row for row in keys if row["platform"] == "ovh").get("key"))
             self.assertNotIn("provider", seen["config"])
+            self.assertNotIn("models", seen["config"])
             self.assertEqual(seen["config"]["routing"]["strategy"], "reliable")
-            self.assertEqual(
-                [row["modelId"] for row in seen["config"]["models"]],
-                [horde_model["id"]],
-            )
-            self.assertTrue(seen["config"]["models"][0]["fallbackEnabled"])
+            self.assertEqual(seen["profile_update"], {"auto_include_new_models": True})
+            self.assertEqual(seen["model_registration"]["modelId"], horde_model["id"])
+            self.assertEqual(seen["model_registration"]["platform"], "aihorde")
             self.assertEqual(seen["smoke_payload"]["model"], horde_model["id"])
 
             written = Path(github_env).read_text(encoding="utf-8")
