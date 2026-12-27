@@ -779,7 +779,7 @@ jobs:
                   print(f"OpenRouter free inference preflight unavailable ({type(exc).__name__}).")
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"ready={'true' if ready else 'false'}\\n")
+              output.write(f"ready={'true' if ready else 'false'}\n")
           PY
 
       - name: Verify xKiro free inference route
@@ -889,15 +889,15 @@ jobs:
             code=$?
             set -e
             if [ "$code" -eq 0 ] && [ -n "${output//[[:space:]]/}" ]; then
-              printf 'OPENCODE_PRODUCTION_MODEL=%s\\n' "$model" >> "$GITHUB_ENV"
+              printf 'OPENCODE_PRODUCTION_MODEL=%s\n' "$model" >> "$GITHUB_ENV"
               echo "ready=true" >> "$GITHUB_OUTPUT"
               echo "Selected responding free model: $model"
               rm -f "$log_file"
               exit 0
             fi
-            detail="$(tail -n 2 "$log_file" 2>/dev/null | tr '\\r\\n' ' ' | sed -E 's/(Bearer[[:space:]]+)[^[:space:]]+/\\1[REDACTED]/Ig; s/(sk-|opk_)[A-Za-z0-9_-]{12,}/[REDACTED]/g' | cut -c1-300)"
+            detail="$(tail -n 2 "$log_file" 2>/dev/null | tr '\r\n' ' ' | sed -E 's/(Bearer[[:space:]]+)[^[:space:]]+/\1[REDACTED]/Ig; s/(sk-|opk_)[A-Za-z0-9_-]{12,}/[REDACTED]/g' | cut -c1-300)"
             if [ -z "$detail" ]; then
-              detail="$(printf '%s' "$output" | tr '\\r\\n' ' ' | cut -c1-300)"
+              detail="$(printf '%s' "$output" | tr '\r\n' ' ' | cut -c1-300)"
             fi
             echo "Free model probe did not complete (exit $code). Provider detail: $detail"
             rm -f "$log_file"
@@ -909,17 +909,17 @@ jobs:
         if: steps.slot.outputs.qa_package_path == '' && steps.slot.outputs.repair_job_ids == ''
         shell: bash
         env:
-          MANUS_READY: \${{ steps.manus_preflight.outputs.ready == 'true' && 'true' || 'false' }}
-          GEMINI_READY: \${{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}
-          OPENROUTER_READY: \${{ steps.openrouter_preflight.outputs.ready == 'true' && 'true' || 'false' }}
-          XKIRO_READY: \${{ steps.xkiro_preflight.outputs.ready == 'true' && 'true' || 'false' }}
-          OPENCODE_READY: \${{ steps.opencode_preflight.outputs.ready == 'true' && 'true' || 'false' }}
+          MANUS_READY: ${{ steps.manus_preflight.outputs.ready == 'true' && 'true' || 'false' }}
+          GEMINI_READY: ${{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}
+          OPENROUTER_READY: ${{ steps.openrouter_preflight.outputs.ready == 'true' && 'true' || 'false' }}
+          XKIRO_READY: ${{ steps.xkiro_preflight.outputs.ready == 'true' && 'true' || 'false' }}
+          OPENCODE_READY: ${{ steps.opencode_preflight.outputs.ready == 'true' && 'true' || 'false' }}
         run: |
           set -euo pipefail
-          printf 'Provider smoke-test results: Manus=%s Gemini=%s OpenRouter=%s xKiro=%s OpenCode=%s\\n' \\
+          printf 'Provider smoke-test results: Manus=%s Gemini=%s OpenRouter=%s xKiro=%s OpenCode=%s\n' \
             "$MANUS_READY" "$GEMINI_READY" "$OPENROUTER_READY" "$XKIRO_READY" "$OPENCODE_READY"
-          if [ "$MANUS_READY" = "true" ] || [ "$GEMINI_READY" = "true" ] || \\
-             [ "$OPENROUTER_READY" = "true" ] || [ "$XKIRO_READY" = "true" ] || \\
+          if [ "$MANUS_READY" = "true" ] || [ "$GEMINI_READY" = "true" ] || \
+             [ "$OPENROUTER_READY" = "true" ] || [ "$XKIRO_READY" = "true" ] || \
              [ "$OPENCODE_READY" = "true" ]; then
             echo "provider_ready=true" >> "$GITHUB_OUTPUT"
             exit 0
