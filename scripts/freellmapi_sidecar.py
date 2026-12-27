@@ -253,22 +253,6 @@ def bootstrap() -> bool:
                     "enabled": False,
                 },
             ],
-            # A key alone is insufficient: FreeLLMAPI routes only model rows it
-            # knows about. Register the exact live Horde model chosen above.
-            "models": [
-                {
-                    "platform": "aihorde",
-                    "modelId": horde_model_id,
-                    "displayName": f"AI Horde {horde_name}",
-                    "intelligenceRank": 55,
-                    "speedRank": 35,
-                    "sizeLabel": "Community",
-                    "contextWindow": horde_context,
-                    "enabled": True,
-                    "supportsTools": False,
-                    "fallbackEnabled": True,
-                }
-            ],
             "routing": {"strategy": "reliable"},
         }
         write_private(config_path, json.dumps(config, separators=(",", ":")) + "\n")
@@ -344,6 +328,34 @@ def bootstrap() -> bool:
         session = login.get("token")
         if not session:
             raise RuntimeError("FreeLLMAPI dashboard session could not be created")
+
+        # v0.16.88 declarative model upsert creates fallback_config rows but
+        # omits profile_models membership. The dashboard model API performs
+        # ensureModelInProfiles(), so use it for the selected Horde route.
+        active_profile = request_json("/api/profiles/active", bearer=session)
+        active_profile_id = active_profile.get("activeProfileId")
+        if active_profile_id is not None:
+            request_json(
+                f"/api/profiles/{int(active_profile_id)}",
+                method="PUT",
+                payload={"auto_include_new_models": True},
+                bearer=session,
+            )
+
+        registered_model = request_json(
+            "/api/models",
+            method="POST",
+            payload={
+                "platform": "aihorde",
+                "modelId": horde_model_id,
+                "displayName": f"AI Horde {horde_name}",
+                "contextWindow": int(horde_model.get("context_length") or 8192),
+                "supportsTools": False,
+            },
+            bearer=session,
+        )
+        if not registered_model.get("success"):
+            raise RuntimeError("FreeLLMAPI admin API did not register the selected AI Horde model")
 
         profile = request_json(
             "/api/client-profiles",
