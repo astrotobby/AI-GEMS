@@ -19,6 +19,9 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             Path(github_env).write_text("", encoding="utf-8")
             os.environ["RUNNER_TEMP"] = temp
             os.environ["GITHUB_ENV"] = github_env
+            github_output = str(Path(temp) / "github_output")
+            Path(github_output).write_text("", encoding="utf-8")
+            os.environ["GITHUB_OUTPUT"] = github_output
             os.environ["FREELLMAPI_ENABLED"] = "true"
 
             seen = {}
@@ -37,6 +40,11 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
                 if path == "/v1/models":
                     self.assertEqual(bearer, "sk-cp-test-only")
                     return {"data": [{"id": "test-free-model"}]}
+                if path == "/v1/chat/completions":
+                    self.assertEqual(method, "POST")
+                    self.assertEqual(bearer, "sk-cp-test-only")
+                    self.assertEqual(payload["model"], "auto:smart")
+                    return {"choices": [{"message": {"content": "READY"}}]}
                 raise AssertionError(f"Unexpected FreeLLMAPI endpoint: {path}")
 
             with patch.object(sidecar, "docker", return_value=CompletedProcess([], 0, "", "")) as docker:
@@ -57,6 +65,9 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             self.assertIn("FREELLMAPI_API_KEY=sk-cp-test-only", written)
             self.assertIn("FREELLMAPI_BASE_URL=http://127.0.0.1:3001/v1", written)
             self.assertIn("FREELLMAPI_MODEL=auto:smart", written)
+            self.assertIn("FREELLMAPI_READY=true", written)
+            # A fresh sidecar smoke test writes readiness to both GitHub channels.
+            self.assertIn("ready=true", Path(github_output).read_text(encoding="utf-8"))
             self.assertNotIn("ENCRYPTION_KEY", written)
             self.assertNotIn("longform-", written)
             pull_call = next(call for call in docker.call_args_list if call.args[0][0] == "pull")
@@ -64,7 +75,7 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             run_call = next(call for call in docker.call_args_list if call.args[0][0] == "run")
             self.assertIn("127.0.0.1:3001:3001", run_call.args[0])
 
-            for name in ("RUNNER_TEMP", "GITHUB_ENV", "FREELLMAPI_ENABLED"):
+            for name in ("RUNNER_TEMP", "GITHUB_ENV", "GITHUB_OUTPUT", "FREELLMAPI_ENABLED"):
                 os.environ.pop(name, None)
 
     def test_disabled_bootstrap_does_not_touch_docker(self):

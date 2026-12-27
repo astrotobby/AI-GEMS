@@ -81,7 +81,7 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
     def test_opencode_probe_exports_readiness_without_aborting_the_fallback_chain(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         start = workflow.index("      - name: Probe and select a responding free OpenCode model")
-        end = workflow.index("      - name: Require a live zero-cost text provider before research", start)
+        end = workflow.index("      - name: Require a live configured text provider before research", start)
         step = workflow[start:end]
         self.assertIn("id: opencode_preflight", step)
         self.assertIn("continue-on-error: true", step)
@@ -91,7 +91,7 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
     def test_opencode_smoke_test_requires_exact_ready_response(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         start = workflow.index("      - name: Probe and select a responding free OpenCode model")
-        end = workflow.index("      - name: Require a live zero-cost text provider before research", start)
+        end = workflow.index("      - name: Require a live configured text provider before research", start)
         step = workflow[start:end]
         self.assertIn('normalized="$(printf', step)
         self.assertIn('[ "$normalized" = "READY" ]', step)
@@ -100,9 +100,11 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
     def test_provider_gate_requires_live_provider_and_blocks_research(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("id: provider_gate", workflow)
-        for provider in ("manus_preflight", "gemini_preflight", "openrouter_preflight", "xkiro_preflight", "opencode_preflight"):
+        for provider in ("manus_preflight", "gemini_preflight", "openrouter_preflight", "explabs_preflight", "xkiro_preflight", "opencode_preflight", "groq_preflight"):
             self.assertIn(f"steps.{provider}", workflow)
-        self.assertIn("No zero-cost text provider passed live inference", workflow)
+        self.assertIn("No configured text-generation provider passed live inference", workflow)
+        self.assertIn("GROQ_MAX_RUN_USD", workflow)
+        self.assertIn("ALLOW_GROQ_API", workflow)
         self.assertIn("steps.provider_gate.outputs.provider_ready == 'true'", workflow)
 
     def test_generation_receives_only_live_preflighted_provider_credentials(self):
@@ -116,6 +118,7 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
             ("manus_preflight", "MANUS_API_KEY_3"),
             ("manus_preflight", "MANUS_API_KEY_4"),
             ("openrouter_preflight", "OPENROUTER_API_KEY"),
+            ("explabs_preflight", "EXPLABS_API_KEY"),
             ("opencode_preflight", "OPENCODE_API_KEY"),
         ):
             self.assertIn(f"steps.{provider}.outputs.ready == 'true'", step)
@@ -140,6 +143,47 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         pipeline = PIPELINE.read_text(encoding="utf-8")
         self.assertNotIn("MuseTalk production requires", pipeline)
         self.assertNotIn("KAGGLE_API_TOKEN", pipeline)
+
+
+    def test_experiential_labs_preflight_only_selects_free_models_and_passes_key_after_success(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        start = workflow.index("      - name: Verify Experiential Labs free inference route")
+        end = workflow.index("      - name: Probe and select a responding free OpenCode model", start)
+        step = workflow[start:end]
+        self.assertIn("https://api.experientiallabs.ai/v1/models", step)
+        self.assertIn("https://api.experientiallabs.ai/v1/chat/completions", step)
+        self.assertIn('endswith(":free")', step)
+        self.assertIn("ready={'true' if selected else 'false'}", step)
+        generation_start = workflow.index("      - name: Run end-to-end long-form pipeline")
+        generation_end = workflow.index("      - name: Repair existing video", generation_start)
+        generation = workflow[generation_start:generation_end]
+        self.assertIn("steps.explabs_preflight.outputs.ready == 'true'", generation)
+        self.assertIn("steps.explabs_preflight.outputs.explabs_model", generation)
+
+
+
+    def test_all_optional_generation_providers_are_preflighted_independently(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        for step_name in (
+            "Verify Experiential Labs free inference route",
+            "Probe and select a responding free OpenCode model",
+        ):
+            start = workflow.index(f"      - name: {step_name}")
+            next_step = workflow.find("\n      - name:", start + 1)
+            step = workflow[start: next_step if next_step >= 0 else len(workflow)]
+            self.assertIn("if: steps.slot.outputs.qa_package_path == ''", step)
+            self.assertNotIn("steps.manus_preflight.outputs.ready", step.splitlines()[2])
+            self.assertNotIn("steps.gemini_preflight.outcome", step.splitlines()[2])
+            self.assertNotIn("steps.openrouter_preflight.outputs.ready", step.splitlines()[2])
+            self.assertNotIn("steps.xkiro_preflight.outputs.ready", step.splitlines()[2])
+
+        groq_start = workflow.index("      - name: Verify Groq script-generation fallback")
+        groq_end = workflow.find("\n      - name:", groq_start + 1)
+        groq_step = workflow[groq_start: groq_end if groq_end >= 0 else len(workflow)]
+        self.assertIn("env.ALLOW_GROQ_API == 'true'", groq_step)
+        self.assertNotIn("steps.manus_preflight.outputs.ready", groq_step.splitlines()[2])
+        self.assertNotIn("steps.opencode_preflight.outputs.ready", groq_step.splitlines()[2])
+
 
 
 if __name__ == "__main__":
