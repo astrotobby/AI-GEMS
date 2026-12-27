@@ -156,6 +156,9 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             self.assertTrue(seen["admin_catalog_read"])
             self.assertEqual(seen["smoke_payload"]["model"], horde_model["id"])
 
+            container_env = (Path(temp) / "freellmapi-longform" / "container.env").read_text(encoding="utf-8")
+            self.assertIn("PROVIDER_TIMEOUT_AIHORDE=600000", container_env)
+
             written = Path(github_env).read_text(encoding="utf-8")
             self.assertIn("FREELLMAPI_API_KEY=sk-cp-test-only", written)
             self.assertIn("FREELLMAPI_BASE_URL=http://127.0.0.1:3001/v1", written)
