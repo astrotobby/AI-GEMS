@@ -1,10 +1,10 @@
 {
-  "purpose": "Final current-main end-to-end dry-run after trigger and Shorts source fixes; execute provider checks, research, rendering and QA without YouTube upload.",
+  "purpose": "Post-provider-fix end-to-end dry run: verify FreeLLMAPI v0.16.88 anonymous inference, two-call OpenCode capacity check, research, narration, moving footage, render and QA. YouTube upload disabled.",
   "channel": "astrotobby",
   "slot": "10:00",
   "dry_run": true,
   "publish_now": false,
   "quality_check_only": false,
   "created": "2026-12-27",
-  "retry": 8
+  "retry": 9
 }
