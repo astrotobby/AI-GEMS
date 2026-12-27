@@ -192,7 +192,8 @@ def bootstrap() -> bool:
         "admin": {"email": admin_email, "password": admin_password},
         "keys": [
             {"platform": "ovh", "label": "anonymous-dry-run"},
-            {"platform": "aihorde", "label": "anonymous-dry-run"},
+            # AI Horde requires its documented anonymous sentinel key.
+            {"platform": "aihorde", "key": "0000000000", "label": "anonymous-dry-run"},
             {
                 "platform": "kilo",
                 "key": "disabled-by-policy",
