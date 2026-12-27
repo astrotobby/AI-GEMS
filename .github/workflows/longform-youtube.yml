@@ -150,21 +150,24 @@ jobs:
       VEED_API_KEY: ${{ secrets.VEED_API_KEY }}
       VEED_CLEAN_AUDIO_ENABLED: ${{ vars.VEED_CLEAN_AUDIO_ENABLED || 'false' }}
       VEED_CLEAN_AUDIO_MAX_USD: ${{ vars.VEED_CLEAN_AUDIO_MAX_USD || '0.25' }}
-      # ContentStudio is used for media ingress and non-publishing social drafts.
+      # ContentStudio media/drafts plus the opt-in AI Studio MCP script-writing route.
       CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY }}
       CONTENTSTUDIO_WORKSPACE_ID: ${{ vars.CONTENTSTUDIO_WORKSPACE_ID || secrets.CONTENTSTUDIO_WORKSPACE_ID }}
       CONTENTSTUDIO_DRAFTS_ENABLED: ${{ vars.CONTENTSTUDIO_DRAFTS_ENABLED || 'false' }}
       CONTENTSTUDIO_ACCOUNT_IDS_ASTRO_TOBBY: ${{ secrets.CONTENTSTUDIO_ACCOUNT_IDS_ASTRO_TOBBY }}
       CONTENTSTUDIO_ACCOUNT_IDS_DIJITOL_NOMAD: ${{ secrets.CONTENTSTUDIO_ACCOUNT_IDS_DIJITOL_NOMAD }}
-      # Strict long-form never uses ContentStudio-generated video as source footage.
+      CONTENTSTUDIO_AI_TEXT_ENABLED: ${{ vars.CONTENTSTUDIO_AI_TEXT_ENABLED || 'false' }}
+      CONTENTSTUDIO_AI_TEXT_MAX_WORDS: ${{ vars.CONTENTSTUDIO_AI_TEXT_MAX_WORDS || '2200' }}
+      CONTENTSTUDIO_AI_TEXT_MODEL: ${{ vars.CONTENTSTUDIO_AI_TEXT_MODEL || '' }}
+      CONTENTSTUDIO_MCP_URL: ${{ vars.CONTENTSTUDIO_MCP_URL || 'https://mcp.contentstudio.io/mcp' }}
       CONTENTSTUDIO_AI_VIDEO_ENABLED: 'false'
+      FREELLMAPI_ENABLED: ${{ vars.FREELLMAPI_ENABLED || 'false' }}
       OPENCODE_REQUEST_TIMEOUT: '240'
-      OPENCODE_MAX_FREE_MODEL_ATTEMPTS: '5'
+      OPENCODE_MAX_FREE_MODEL_ATTEMPTS: '10'
       OPENCODE_FALLBACK_MODELS: 'opencode/deepseek-v4.1-flash-free,opencode/hy4-flash-free,opencode/big-pickle,opencode/mimo-v2.6-flash-free,opencode/muse-ember-1.1-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/subq-savant-1.4-free,opencode/iceman-free,opencode/flint-v1.1-free'
       ANTHROPIC_API_KEY: ''
       ALLOW_PAID_ANTHROPIC_FALLBACK: 'false'
       ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK: 'false'
-      FREELLMAPI_API_KEY: ''
       ELEVENLABS_API_KEY: ''
       ELEVENLABS_VOICE_ID: ''
       COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
@@ -306,6 +309,13 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check -r astro-blog/requirements-longform.txt
           python -m pip install --disable-pip-version-check imageio-ffmpeg
+
+      - name: Start optional FreeLLMAPI script-generation fallback
+        id: freellmapi_preflight
+        if: env.FREELLMAPI_ENABLED == 'true'
+        continue-on-error: true
+        shell: bash
+        run: python scripts/freellmapi_sidecar.py
 
       # Optional word-level forced alignment. Off by default; the existing
       # faster-whisper path remains the fallback if this enhancement is disabled.
@@ -990,6 +1000,29 @@ jobs:
               output.write(f"ready={'true' if result.get('ready') else 'false'}\n")
           PY
 
+      - name: Verify ContentStudio AI Studio text-writing tool via MCP
+        id: contentstudio_script_preflight
+        working-directory: astro-blog
+        if: env.CONTENTSTUDIO_AI_TEXT_ENABLED == 'true' && env.CONTENTSTUDIO_API_KEY != ''
+        continue-on-error: true
+        shell: bash
+        env:
+          CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY }}
+          CONTENTSTUDIO_AI_TEXT_ENABLED: ${{ vars.CONTENTSTUDIO_AI_TEXT_ENABLED || 'false' }}
+          CONTENTSTUDIO_AI_TEXT_MAX_WORDS: ${{ vars.CONTENTSTUDIO_AI_TEXT_MAX_WORDS || '2200' }}
+          CONTENTSTUDIO_AI_TEXT_MODEL: ${{ vars.CONTENTSTUDIO_AI_TEXT_MODEL || '' }}
+          CONTENTSTUDIO_MCP_URL: ${{ vars.CONTENTSTUDIO_MCP_URL || 'https://mcp.contentstudio.io/mcp' }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from scripts.external_providers import contentstudio_ai_text_healthcheck
+          result = contentstudio_ai_text_healthcheck()
+          print("ContentStudio AI text preflight: " + json.dumps(result))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"ready={'true' if result.get('ready') else 'false'}\n")
+          PY
+
       - name: Require a live configured text provider before research
         id: provider_gate
         if: steps.slot.outputs.qa_package_path == '' && steps.slot.outputs.repair_job_ids == ''
@@ -1000,6 +1033,8 @@ jobs:
           OPENROUTER_READY: ${{ steps.openrouter_preflight.outputs.ready == 'true' && 'true' || 'false' }}
           XKIRO_READY: ${{ steps.xkiro_preflight.outputs.ready == 'true' && 'true' || 'false' }}
           OPENCODE_READY: ${{ steps.opencode_preflight.outputs.ready == 'true' && 'true' || 'false' }}
+          FREELLMAPI_READY: ${{ steps.freellmapi_preflight.outputs.ready == 'true' && 'true' || 'false' }}
+          CONTENTSTUDIO_READY: ${{ steps.contentstudio_script_preflight.outputs.ready == 'true' && 'true' || 'false' }}
           GROQ_READY: ${{ steps.groq_preflight.outputs.ready == 'true' && 'true' || 'false' }}
         run: |
           set -euo pipefail
@@ -1007,7 +1042,7 @@ jobs:
             "$MANUS_READY" "$GEMINI_READY" "$OPENROUTER_READY" "$XKIRO_READY" "$OPENCODE_READY" "$GROQ_READY"
           if [ "$MANUS_READY" = "true" ] || [ "$GEMINI_READY" = "true" ] || \
              [ "$OPENROUTER_READY" = "true" ] || [ "$XKIRO_READY" = "true" ] || \
-             [ "$OPENCODE_READY" = "true" ] || [ "$GROQ_READY" = "true" ]; then
+             [ "$OPENCODE_READY" = "true" ] || [ "$FREELLMAPI_READY" = "true" ] || [ "$CONTENTSTUDIO_READY" = "true" ] || [ "$GROQ_READY" = "true" ]; then
             echo "provider_ready=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -1052,6 +1087,10 @@ jobs:
           CONTENTSTUDIO_ACCOUNT_IDS_ASTRO_TOBBY: ${{ secrets.CONTENTSTUDIO_ACCOUNT_IDS_ASTRO_TOBBY }}
           CONTENTSTUDIO_ACCOUNT_IDS_DIJITOL_NOMAD: ${{ secrets.CONTENTSTUDIO_ACCOUNT_IDS_DIJITOL_NOMAD }}
           CONTENTSTUDIO_AI_VIDEO_ENABLED: 'false'
+          CONTENTSTUDIO_AI_TEXT_ENABLED: ${{ steps.contentstudio_script_preflight.outputs.ready == 'true' && 'true' || 'false' }}
+          CONTENTSTUDIO_AI_TEXT_MAX_WORDS: ${{ vars.CONTENTSTUDIO_AI_TEXT_MAX_WORDS || '2200' }}
+          CONTENTSTUDIO_AI_TEXT_MODEL: ${{ vars.CONTENTSTUDIO_AI_TEXT_MODEL || '' }}
+          CONTENTSTUDIO_MCP_URL: ${{ vars.CONTENTSTUDIO_MCP_URL || 'https://mcp.contentstudio.io/mcp' }}
           XKIRO_API_KEY: ${{ steps.xkiro_preflight.outputs.ready == 'true' && (secrets.XKIRO_API_KEY || secrets.XKIRO_API) || '' }}
           XKIRO_FREE_MODELS: ${{ steps.xkiro_preflight.outputs.ready == 'true' && steps.xkiro_preflight.outputs.xkiro_models || '' }}
           # Route to free OpenRouter models only. Paid routes require deliberate opt-in.
