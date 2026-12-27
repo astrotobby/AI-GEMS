@@ -914,6 +914,10 @@ jobs:
           OPENROUTER_MAX_TOKENS: '8192'
           OPENROUTER_TRUNCATION_RETRY_MAX_TOKENS: '6144'
           FREELLMAPI_MAX_TOKENS: '8500'
+          # Direct anonymous AI Horde discovery avoids the gateway's stale
+          # catalog and is used only by the dry-run adapter.
+          AI_HORDE_ENABLED: 'true'
+          AI_HORDE_MAX_TOKENS: '8192'
 
         shell: bash
         run: |
@@ -972,6 +976,8 @@ jobs:
           failure_markers = (
               "LONGFORM PIPELINE FAILED",
               "FreeLLMAPI fallback failed",
+              "AI Horde fallback failed",
+              "Direct AI Horde fallback failed",
               "Renderer returned exit status",
               "NarrativeQualityGateError",
           )
@@ -985,15 +991,19 @@ jobs:
               "Research candidate check",
               "Topic did not clear",
               "Renderer provider chain failed",
+              "AI Horde model",
+              "AI Horde completed",
           )
           def failure_rank(line):
               if "LONGFORM PIPELINE FAILED" in line:
                   return 0
               if "FreeLLMAPI fallback failed" in line:
                   return 1
-              if "NarrativeQualityGateError" in line:
+              if "AI Horde fallback failed" in line or "Direct AI Horde fallback failed" in line:
                   return 2
-              return 3
+              if "NarrativeQualityGateError" in line:
+                  return 3
+              return 4
 
           failures = sorted(
               (line for line in lines if any(marker in line for marker in failure_markers)),

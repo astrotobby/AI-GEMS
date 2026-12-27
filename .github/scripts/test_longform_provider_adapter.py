@@ -40,9 +40,17 @@ class FakeResponse:
 class FakeRequests:
     RequestException = FakeRequestException
 
-    def __init__(self, responses):
+    def __init__(self, responses, get_responses=None):
         self.responses = list(responses)
+        self.get_responses = list(get_responses or [])
         self.calls = []
+        self.get_calls = []
+
+    def get(self, url, **kwargs):
+        self.get_calls.append((url, kwargs))
+        if not self.get_responses:
+            raise AssertionError("unexpected provider catalogue request")
+        return self.get_responses.pop(0)
 
     def post(self, url, **kwargs):
         self.calls.append((url, kwargs))
@@ -52,9 +60,9 @@ class FakeRequests:
 
 
 class FakeModule:
-    def __init__(self, values, responses):
+    def __init__(self, values, responses, get_responses=None):
         self.values = values
-        self.requests = FakeRequests(responses)
+        self.requests = FakeRequests(responses, get_responses)
         self.logs = []
         self.OPENROUTER_REQUEST_TIMEOUT = (1, 1)
         self.MIN_LONGFORM_WORDS = 1500
@@ -155,6 +163,57 @@ class LongformProviderAdapterTests(unittest.TestCase):
         module._generate_with_free_opencode = lambda *args: self.fail("OpenCode should not be called")
         adapter._install_freellmapi_adapter(module)
         self.assertEqual(module._generate_with_free_opencode("prompt"), "")
+
+    def test_aihorde_uses_online_models_and_tries_the_next_worker_model(self):
+        catalog = {
+            "data": [
+                {"id": "offline/model", "x_horde": {"workers": 0}},
+                {"id": "variant:free", "x_horde": {"workers": 4}},
+                {
+                    "id": "worker/one",
+                    "x_horde": {"workers": 2},
+                    "context_length": 8192,
+                    "top_provider": {"max_completion_tokens": 8192},
+                },
+                {
+                    "id": "worker/two",
+                    "x_horde": {"workers": 1},
+                    "context_length": 8192,
+                    "top_provider": {"max_completion_tokens": 8192},
+                },
+            ]
+        }
+        module = FakeModule(
+            {"AI_HORDE_ENABLED": "true", "AI_HORDE_MAX_TOKENS": "8192"},
+            [FakeResponse({"error": {"message": "rate limited"}}, status=429), FakeResponse({}, content="ready")],
+            [FakeResponse(catalog)],
+        )
+        adapter._install_freellmapi_adapter(module)
+        self.assertEqual(module._generate_text("prompt", "system", "model"), "ready")
+        self.assertEqual(len(module.requests.get_calls), 1)
+        self.assertEqual(
+            [call[1]["json"]["model"] for call in module.requests.calls],
+            ["worker/one", "worker/two"],
+        )
+        for _, kwargs in module.requests.calls:
+            self.assertLessEqual(kwargs["json"]["max_tokens"], 8192)
+
+    def test_aihorde_rejects_truncated_completion(self):
+        catalog = {
+            "data": [{
+                "id": "worker/one",
+                "x_horde": {"workers": 1},
+                "top_provider": {"max_completion_tokens": 8192},
+            }]
+        }
+        module = FakeModule(
+            {"AI_HORDE_ENABLED": "true"},
+            [FakeResponse({}, finish_reason="length", content="incomplete")],
+            [FakeResponse(catalog)],
+        )
+        with self.assertRaisesRegex(RuntimeError, "truncated"):
+            adapter._generate_aihorde(module, "prompt", "system")
+        self.assertEqual(len(module.requests.calls), 1)
 
     def test_short_revision_requests_a_bounded_continuation(self):
         initial = " ".join(["initial"] * 900)

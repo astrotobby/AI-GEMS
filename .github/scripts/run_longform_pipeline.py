@@ -153,6 +153,161 @@ def _install_openrouter_adapter(module) -> None:
     module._generate_with_openrouter = free_openrouter
 
 
+def _aihorde_enabled(module) -> bool:
+    return module.env("AI_HORDE_ENABLED", "false").strip().lower() in {"1", "true", "yes"}
+
+
+def _aihorde_models(module) -> list[dict]:
+    """Return only live AI Horde models with an online chat worker."""
+    cached = getattr(module, "_aihorde_model_catalog_cache", None)
+    if cached is not None:
+        return cached
+
+    api_key = module.env("AI_HORDE_API_KEY", "0000000000").strip() or "0000000000"
+    response = module.requests.get(
+        "https://oai.aihorde.net/v1/models",
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Accept": "application/json",
+            "X-Title": "AI-GEMS long-form dry run",
+        },
+        timeout=(10, 30),
+    )
+    response.raise_for_status()
+    payload = response.json()
+    rows = payload.get("data") or [] if isinstance(payload, dict) else []
+    candidates = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        model_id = str(row.get("id") or "").strip()
+        # AI Horde's OpenAI front rejects model variants containing a colon.
+        if not model_id or ":" in model_id:
+            continue
+        horde = row.get("x_horde") or {}
+        workers = horde.get("workers") if isinstance(horde, dict) else None
+        if workers is not None:
+            try:
+                workers = int(workers)
+            except (TypeError, ValueError):
+                workers = 0
+            if workers < 1:
+                continue
+        else:
+            workers = 1
+        try:
+            context = int(row.get("context_length") or 0)
+        except (TypeError, ValueError):
+            context = 0
+        provider = row.get("top_provider") or {}
+        max_completion = provider.get("max_completion_tokens") if isinstance(provider, dict) else None
+        try:
+            max_completion = int(max_completion or 0)
+        except (TypeError, ValueError):
+            max_completion = 0
+        supported = row.get("supported_parameters") or []
+        if not isinstance(supported, list):
+            supported = []
+        model_name = model_id.casefold()
+        candidates.append(
+            {
+                "id": model_id,
+                "workers": workers,
+                "context": context,
+                "max_completion": max_completion,
+                "reasoning": any(word in model_name for word in ("reasoning", "think", "deepseek-r1")),
+                "supports_reasoning_effort": "reasoning_effort" in supported,
+            }
+        )
+    candidates.sort(
+        key=lambda row: (
+            row["reasoning"],
+            -row["workers"],
+            -row["context"],
+            -row["max_completion"],
+            row["id"].casefold(),
+        )
+    )
+    # Keep each generation bounded even when a volunteer worker returns a large
+    # catalogue.  Never use an automatic alias or a paid provider.
+    models = candidates[:4]
+    module._aihorde_model_catalog_cache = models
+    return models
+
+
+def _generate_aihorde(module, prompt, system=""):
+    """Generate through AI Horde's anonymous, worker-backed chat front."""
+    models = _aihorde_models(module)
+    if not models:
+        raise RuntimeError("AI Horde exposed no online chat models")
+    api_key = module.env("AI_HORDE_API_KEY", "0000000000").strip() or "0000000000"
+    try:
+        max_tokens = int(module.env("AI_HORDE_MAX_TOKENS", "8192"))
+    except (TypeError, ValueError):
+        max_tokens = 8192
+    max_tokens = max(16, min(max_tokens, 8192))
+    failures = []
+    for model in models:
+        # Respect a worker's declared completion limit, but never raise the
+        # adapter's ceiling. Truncated output is discarded, not repaired by
+        # silently lowering the cap again.
+        request_tokens = max_tokens
+        if model["max_completion"] >= 16:
+            request_tokens = min(request_tokens, model["max_completion"])
+        body = {
+            "model": model["id"],
+            "messages": [
+                {"role": "system", "content": str(system or "Follow the user's instructions exactly. Use only supplied evidence.")},
+                {"role": "user", "content": str(prompt)},
+            ],
+            "max_tokens": request_tokens,
+            "temperature": 0.4,
+        }
+        if model["supports_reasoning_effort"]:
+            body["reasoning_effort"] = "none"
+        try:
+            response = module.requests.post(
+                "https://oai.aihorde.net/v1/chat/completions",
+                headers={
+                    "Authorization": f"Bearer {api_key}",
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "X-Title": "AI-GEMS long-form dry run",
+                },
+                json=body,
+                timeout=(15, 240),
+            )
+            response.raise_for_status()
+            payload = response.json()
+            choices = payload.get("choices") or []
+            choice = choices[0] if choices else {}
+            finish = str(choice.get("finish_reason") or "").casefold()
+            if finish in {"length", "max_tokens"}:
+                raise RuntimeError("AI Horde returned a truncated completion; refusing incomplete editorial output")
+            output = _content_text((choice.get("message") or {}).get("content", ""))
+            if not output:
+                raise RuntimeError("AI Horde returned an empty completion")
+            module.log(f"AI Horde completed text generation via {payload.get('model') or model['id']}.")
+            return output
+        except Exception as exc:
+            detail = _safe_error(exc)
+            response_obj = getattr(exc, "response", None)
+            if response_obj is not None:
+                body_text = getattr(response_obj, "text", "") or ""
+                if body_text:
+                    detail += f"; response={_safe_error(body_text)}"
+            failures.append((model["id"], exc, detail))
+            module.log(
+                f"AI Horde model {model['id']} failed ({type(exc).__name__}: {detail}); "
+                "trying the next online worker model."
+            )
+    last_model, last_exc, detail = failures[-1]
+    raise RuntimeError(
+        f"AI Horde fallback failed across {len(failures)} online model(s); "
+        f"last model {last_model} failed ({type(last_exc).__name__}: {detail})"
+    ) from last_exc
+
+
 def _install_freellmapi_adapter(module) -> None:
     original = module._generate_text
     original_opencode = getattr(module, "_generate_with_free_opencode", None)
@@ -170,22 +325,37 @@ def _install_freellmapi_adapter(module) -> None:
         module._generate_with_free_opencode = opencode_with_freellmapi_priority
 
     def generate_once(prompt, system, model):
+        original_error = None
         try:
             output = original(prompt, system, model)
             if output:
                 return output
         except Exception as exc:
-            # Preserve the original failure if no fallback credential exists.
-            if not module.env("FREELLMAPI_API_KEY"):
+            original_error = exc
+            # Preserve the original failure when no optional fallback is on.
+            if not module.env("FREELLMAPI_API_KEY") and not _aihorde_enabled(module):
                 raise
             module.log(
                 f"Renderer provider chain failed ({type(exc).__name__}); "
-                "trying the disposable FreeLLMAPI route."
+                "trying the free dry-run fallbacks."
             )
+
+        if _aihorde_enabled(module):
+            try:
+                output = _generate_aihorde(module, prompt, system)
+                if output:
+                    return output
+            except Exception as exc:
+                module.log(
+                    f"Direct AI Horde fallback failed ({type(exc).__name__}: {_safe_error(exc)}); "
+                    "trying the next configured free route."
+                )
 
         api_key = module.env("FREELLMAPI_API_KEY")
         if not api_key:
-            raise RuntimeError("No renderer text provider returned output and FreeLLMAPI is not configured")
+            if original_error is not None:
+                raise original_error
+            raise RuntimeError("No renderer text provider returned output and no free fallback is configured")
         base_url = module.env("FREELLMAPI_BASE_URL", "http://127.0.0.1:3001/v1").rstrip("/")
         free_model = str(module.env("FREELLMAPI_MODEL", "auto:smart") or "auto:smart").strip() or "auto:smart"
         free_models = [free_model]
