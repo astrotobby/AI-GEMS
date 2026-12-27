@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Start a loopback-only, disposable FreeLLMAPI router for manual dry-runs.
+"""Start an opt-in, loopback-only FreeLLMAPI fallback for long-form script generation.
 
-The service is intentionally not started for scheduled/live publishing. It uses
+The service starts only when FREELLMAPI_ENABLED=true. It uses
 only anonymous OVH and AI Horde providers; Kilo is explicitly disabled because
 its provider notes say prompts and outputs may be used for training.
 """
@@ -75,8 +75,12 @@ def cleanup() -> None:
 
 
 def bootstrap() -> bool:
-    if os.environ.get("FREELLMAPI_ENABLED", "true").strip().lower() not in {"1", "true", "yes"}:
+    if os.environ.get("FREELLMAPI_ENABLED", "false").strip().lower() not in {"1", "true", "yes"}:
         print("FreeLLMAPI sidecar disabled by configuration.")
+        output = os.environ.get("GITHUB_OUTPUT")
+        if output:
+            with open(output, "a", encoding="utf-8") as stream:
+                stream.write("ready=false\n")
         return False
 
     runner_temp = os.environ.get("RUNNER_TEMP")
@@ -195,11 +199,36 @@ def bootstrap() -> bool:
         if model_count < MODEL_COUNT_REQUIRED:
             raise RuntimeError(f"FreeLLMAPI catalog exposed {model_count} models after 60s; skipping optional sidecar")
 
+        # Confirm that the gateway can complete a tiny inference, not merely list models.
+        smoke = request_json(
+            "/v1/chat/completions",
+            method="POST",
+            payload={
+                "model": "auto:smart",
+                "messages": [
+                    {"role": "system", "content": "You are a short provider health check."},
+                    {"role": "user", "content": "Return exactly READY."},
+                ],
+                "max_tokens": 8,
+            },
+            bearer=api_key,
+            timeout=75,
+        )
+        choices = smoke.get("choices") or []
+        message = (choices[0].get("message") or {}) if choices else {}
+        if not str(message.get("content") or "").strip():
+            raise RuntimeError("FreeLLMAPI model catalogue passed but live inference returned no text")
+
         print(f"::add-mask::{api_key}")
         with open(github_env, "a", encoding="utf-8") as stream:
             stream.write(f"FREELLMAPI_API_KEY={api_key}\n")
             stream.write(f"FREELLMAPI_BASE_URL={BASE_URL}/v1\n")
             stream.write("FREELLMAPI_MODEL=auto:smart\n")
+            stream.write("FREELLMAPI_READY=true\n")
+        github_output = os.environ.get("GITHUB_OUTPUT")
+        if github_output:
+            with open(github_output, "a", encoding="utf-8") as stream:
+                stream.write("ready=true\n")
 
         # Once the server has loaded its boot-time config, remove the mounted
         # host copies. The database and generated client key remain only inside
@@ -213,9 +242,13 @@ def bootstrap() -> bool:
         return True
     except Exception as exc:
         print(
-            "::warning::FreeLLMAPI sidecar unavailable; existing Gemini/OpenCode/"
-            f"Anthropic fallbacks remain active ({type(exc).__name__})."
+            "::warning::FreeLLMAPI sidecar unavailable; the remaining configured "
+            f"script providers remain active ({type(exc).__name__})."
         )
+        github_output = os.environ.get("GITHUB_OUTPUT")
+        if github_output:
+            with open(github_output, "a", encoding="utf-8") as stream:
+                stream.write("ready=false\n")
         try:
             docker(["rm", "--force", CONTAINER], timeout=30)
         except Exception:
