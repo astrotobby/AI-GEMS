@@ -72,6 +72,9 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
                 {(row["platform"], row.get("enabled", True)) for row in keys},
                 {("ovh", True), ("aihorde", True), ("kilo", False)},
             )
+            horde = next(row for row in keys if row["platform"] == "aihorde")
+            self.assertEqual(horde["key"], "0000000000")
+            self.assertIsNone(next(row for row in keys if row["platform"] == "ovh").get("key"))
             self.assertNotIn("provider", seen["config"])
             self.assertEqual(seen["config"]["routing"]["strategy"], "reliable")
 
