@@ -1,10 +1,10 @@
 {
-  "purpose": "Confirm FreeLLMAPI v0.16.88 config is readable by node UID; exercise anonymous OVH/Horde inference, provider fallbacks, research, narration, footage, render and quality checks only; no upload.",
+  "purpose": "Validate FreeLLMAPI v0.16.88 anonymous inference with supported auto:reliable alias, then run longform research, script, narration, moving footage, render and QA only. No YouTube upload.",
   "channel": "astrotobby",
   "slot": "10:00",
   "dry_run": true,
   "publish_now": false,
   "quality_check_only": false,
   "created": "2026-12-27",
-  "retry": 11
+  "retry": 12
 }
