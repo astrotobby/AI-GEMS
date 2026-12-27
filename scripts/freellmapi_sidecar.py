@@ -241,9 +241,13 @@ def bootstrap() -> bool:
         )
         return True
     except Exception as exc:
+        # The sidecar receives no provider secrets. Surface its bounded failure
+        # reason so a live run can distinguish image, health, catalog, and inference
+        # failures instead of reporting only an opaque exception type.
+        reason = " ".join(str(exc).split())[:240] or "no diagnostic message"
         print(
             "::warning::FreeLLMAPI sidecar unavailable; the remaining configured "
-            f"script providers remain active ({type(exc).__name__})."
+            f"script providers remain active ({type(exc).__name__}: {reason})."
         )
         github_output = os.environ.get("GITHUB_OUTPUT")
         if github_output:
