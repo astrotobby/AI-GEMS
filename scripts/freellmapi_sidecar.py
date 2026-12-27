@@ -54,7 +54,29 @@ def request_json(
         with urllib.request.urlopen(req, timeout=timeout) as response:
             return json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
-        raise RuntimeError(f"FreeLLMAPI returned HTTP {exc.code} for {path}") from None
+        raw = exc.read().decode("utf-8", errors="replace").strip()
+        detail = raw
+        try:
+            parsed = json.loads(raw)
+            detail = (
+                parsed.get("detail")
+                or (parsed.get("error") or {}).get("message")
+                or parsed.get("message")
+                or raw
+            )
+        except (TypeError, ValueError):
+            pass
+        detail = " ".join(str(detail).split())
+        if bearer:
+            detail = detail.replace(bearer, "[REDACTED]")
+        detail = re.sub(
+            r"(?i)(bearer\\s+|api[_-]?key[=:]\\s*)[^\\s,;]+",
+            r"\\1[REDACTED]",
+            detail,
+        )[:260]
+        raise RuntimeError(
+            f"FreeLLMAPI returned HTTP {exc.code} for {path}: {detail or 'empty error response'}"
+        ) from None
 
 
 def write_private(path: Path, content: str) -> None:
@@ -286,7 +308,7 @@ def bootstrap() -> bool:
             "/v1/chat/completions",
             method="POST",
             payload={
-                "model": "auto:smart",
+                "model": "auto:reliable",
                 "messages": [
                     {"role": "system", "content": "You are a short provider health check."},
                     {"role": "user", "content": "Return exactly READY."},
@@ -307,7 +329,7 @@ def bootstrap() -> bool:
         with open(github_env, "a", encoding="utf-8") as stream:
             stream.write(f"FREELLMAPI_API_KEY={api_key}\n")
             stream.write(f"FREELLMAPI_BASE_URL={BASE_URL}/v1\n")
-            stream.write("FREELLMAPI_MODEL=auto:smart\n")
+            stream.write("FREELLMAPI_MODEL=auto:reliable\n")
             stream.write("FREELLMAPI_READY=true\n")
         github_output = os.environ.get("GITHUB_OUTPUT")
         if github_output:
