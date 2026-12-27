@@ -83,6 +83,10 @@ def prepare_config_for_node(config_path: Path) -> tuple[int, int]:
     except (TypeError, ValueError):
         raise RuntimeError("FreeLLMAPI image returned an invalid node UID/GID") from None
 
+    # Set the restrictive mode while the GitHub runner still owns the file,
+    # then transfer ownership to the container user. The runner cannot chmod
+    # it after chown changes the owner to UID 1000.
+    config_path.chmod(0o400)
     changed = subprocess.run(
         ["sudo", "chown", f"{uid}:{gid}", str(config_path)],
         capture_output=True,
@@ -96,7 +100,6 @@ def prepare_config_for_node(config_path: Path) -> tuple[int, int]:
             f"Could not set mounted config ownership for FreeLLMAPI node user "
             f"{uid}:{gid}: {detail or 'sudo chown failed'}"
         )
-    config_path.chmod(0o400)
     return uid, gid
 
 
