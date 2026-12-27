@@ -92,20 +92,26 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
                     self.assertEqual(bearer, "session-test-only")
                     seen["profile_update"] = payload
                     return {"id": 7, "auto_include_new_models": True}
-                if path == "/api/models":
-                    self.assertEqual(method, "POST")
+                if path == "/api/models" and method == "POST":
                     self.assertEqual(bearer, "session-test-only")
                     self.assertEqual(payload["platform"], "aihorde")
                     self.assertEqual(payload["modelId"], horde_model["id"])
                     self.assertFalse(payload["supportsTools"])
                     seen["model_registration"] = payload
                     return {"success": True, "id": 42}
+                if path == "/api/models" and method == "GET":
+                    self.assertEqual(bearer, "session-test-only")
+                    seen["admin_catalog_read"] = True
+                    return [{
+                        "id": 42,
+                        "platform": "aihorde",
+                        "modelId": horde_model["id"],
+                        "enabled": True,
+                        "fallbackEnabled": True,
+                    }]
                 if path == "/api/client-profiles":
                     self.assertEqual(bearer, "session-test-only")
                     return {"key": "sk-cp-test-only"}
-                if path == "/v1/models":
-                    self.assertEqual(bearer, "sk-cp-test-only")
-                    return {"data": [{"id": horde_model["id"]}]}
                 if path == "/v1/chat/completions":
                     self.assertEqual(method, "POST")
                     self.assertEqual(bearer, "sk-cp-test-only")
@@ -144,6 +150,7 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             self.assertEqual(seen["profile_update"], {"auto_include_new_models": True})
             self.assertEqual(seen["model_registration"]["modelId"], horde_model["id"])
             self.assertEqual(seen["model_registration"]["platform"], "aihorde")
+            self.assertTrue(seen["admin_catalog_read"])
             self.assertEqual(seen["smoke_payload"]["model"], horde_model["id"])
 
             written = Path(github_env).read_text(encoding="utf-8")
