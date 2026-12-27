@@ -58,11 +58,12 @@ def request_json(
         detail = raw
         try:
             parsed = json.loads(raw)
-            detail = (
-                parsed.get("detail")
-                or (parsed.get("error") or {}).get("message")
-                or parsed.get("message")
-                or raw
+            if isinstance(parsed, dict):
+                error = parsed.get("error")
+                error_message = error.get("message") if isinstance(error, dict) else error
+                detail = parsed.get("detail") or error_message or parsed.get("message") or raw
+            else:
+                detail = raw
             )
         except (TypeError, ValueError):
             pass
@@ -70,8 +71,8 @@ def request_json(
         if bearer:
             detail = detail.replace(bearer, "[REDACTED]")
         detail = re.sub(
-            r"(?i)(bearer\\s+|api[_-]?key[=:]\\s*)[^\\s,;]+",
-            r"\\1[REDACTED]",
+            r"(?i)(bearer\s+|api[_-]?key[=:]\s*)[^\s,;]+",
+            r"\1[REDACTED]",
             detail,
         )[:260]
         raise RuntimeError(
