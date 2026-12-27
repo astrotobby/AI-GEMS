@@ -81,7 +81,7 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
     def test_opencode_probe_exports_readiness_without_aborting_the_fallback_chain(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         start = workflow.index("      - name: Probe and select a responding free OpenCode model")
-        end = workflow.index("      - name: Require a live zero-cost text provider before research", start)
+        end = workflow.index("      - name: Require a live configured text provider before research", start)
         step = workflow[start:end]
         self.assertIn("id: opencode_preflight", step)
         self.assertIn("continue-on-error: true", step)
@@ -91,7 +91,7 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
     def test_opencode_smoke_test_requires_exact_ready_response(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         start = workflow.index("      - name: Probe and select a responding free OpenCode model")
-        end = workflow.index("      - name: Require a live zero-cost text provider before research", start)
+        end = workflow.index("      - name: Require a live configured text provider before research", start)
         step = workflow[start:end]
         self.assertIn('normalized="$(printf', step)
         self.assertIn('[ "$normalized" = "READY" ]', step)
@@ -100,9 +100,11 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
     def test_provider_gate_requires_live_provider_and_blocks_research(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("id: provider_gate", workflow)
-        for provider in ("manus_preflight", "gemini_preflight", "openrouter_preflight", "xkiro_preflight", "opencode_preflight"):
+        for provider in ("manus_preflight", "gemini_preflight", "openrouter_preflight", "xkiro_preflight", "opencode_preflight", "groq_preflight"):
             self.assertIn(f"steps.{provider}", workflow)
-        self.assertIn("No zero-cost text provider passed live inference", workflow)
+        self.assertIn("No configured text-generation provider passed live inference", workflow)
+        self.assertIn("GROQ_MAX_RUN_USD", workflow)
+        self.assertIn("ALLOW_GROQ_API", workflow)
         self.assertIn("steps.provider_gate.outputs.provider_ready == 'true'", workflow)
 
     def test_generation_receives_only_live_preflighted_provider_credentials(self):
