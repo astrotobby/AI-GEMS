@@ -184,19 +184,79 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         self.assertEqual(result["blocked_slots"][0]["job_id"], key)
         self.assertNotEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
 
-    def test_failed_job_without_upload_evidence_can_be_retried(self):
+    def test_failed_job_without_upload_evidence_can_retry_after_backoff(self):
         key = self.key("astrotobby", "10:00")
         ledger = {
             "jobs": {
                 key: {
                     "status": "failed",
-                    "failure": {"message": "render failed before upload"},
+                    "attempt_count": 1,
+                    "failure": {
+                        "message": "render failed before upload",
+                        "failed_at": (self.now - timedelta(minutes=45)).isoformat(),
+                        "retry_after": (self.now - timedelta(minutes=15)).isoformat(),
+                    },
                 }
             }
         }
         result = select_next_slot(ledger, self.target, self.now)
         self.assertEqual(result["action"], "dispatch")
         self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
+
+    def test_failed_job_waits_until_retry_backoff_expires(self):
+        key = self.key("astrotobby", "10:00")
+        completed = {
+            self.key(channel, slot): {"status": "scheduled"}
+            for channel, slot in SLOTS
+            if (channel, slot) != ("astrotobby", "10:00")
+        }
+        completed[key] = {
+            "status": "failed",
+            "attempt_count": 1,
+            "failure": {
+                "message": "Gemini generation failed before render",
+                "failed_at": (self.now - timedelta(minutes=10)).isoformat(),
+                "retry_after": (self.now + timedelta(minutes=20)).isoformat(),
+            },
+        }
+        result = select_next_slot({"jobs": completed}, self.target, self.now)
+        self.assertEqual(result["action"], "blocked")
+        self.assertEqual(result["blocked_slots"][0]["job_id"], key)
+        self.assertIn("retry backoff", result["blocked_slots"][0]["reason"])
+
+    def test_failed_job_after_two_attempts_requires_manual_review(self):
+        key = self.key("astrotobby", "10:00")
+        completed = {
+            self.key(channel, slot): {"status": "scheduled"}
+            for channel, slot in SLOTS
+            if (channel, slot) != ("astrotobby", "10:00")
+        }
+        completed[key] = {
+            "status": "failed",
+            "attempt_count": 2,
+            "failure": {
+                "message": "Gemini and all fallbacks unavailable",
+                "failed_at": (self.now - timedelta(hours=1)).isoformat(),
+                "retry_after": None,
+            },
+        }
+        result = select_next_slot({"jobs": completed}, self.target, self.now)
+        self.assertEqual(result["action"], "blocked")
+        self.assertEqual(result["blocked_slots"][0]["job_id"], key)
+        self.assertIn("retries exhausted", result["blocked_slots"][0]["reason"])
+
+    def test_researching_state_waits_instead_of_dispatching_another_run(self):
+        key = self.key("digital_nomad", "12:00")
+        ledger = {"jobs": {
+            key: {
+                "status": "researching",
+                "attempt_count": 1,
+                "updated_at": (self.now - timedelta(minutes=5)).isoformat(),
+            }
+        }}
+        result = select_next_slot(ledger, self.target, self.now)
+        self.assertEqual(result["action"], "wait")
+        self.assertEqual(result["job_id"], key)
 
     def test_dry_run_record_is_not_mistaken_for_a_live_schedule(self):
         ledger = {
@@ -217,7 +277,12 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
             "jobs": {
                 key: {
                     "status": "failed",
-                    "failure": {"message": "render failed before upload"},
+                    "attempt_count": 1,
+                    "failure": {
+                        "message": "render failed before upload",
+                        "failed_at": (now - timedelta(minutes=45)).isoformat(),
+                        "retry_after": (now - timedelta(minutes=15)).isoformat(),
+                    },
                 }
             }
         }
