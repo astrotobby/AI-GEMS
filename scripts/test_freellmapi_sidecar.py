@@ -93,6 +93,20 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             for name in ("RUNNER_TEMP", "GITHUB_ENV", "FREELLMAPI_ENABLED"):
                 os.environ.pop(name, None)
 
+    def test_ready_models_alternate_providers_for_smoke_tests(self):
+        rows = {
+            "data": [
+                {"id": "ovh-one", "available": True, "execution_status": "ready", "owned_by": "ovh", "context_length": 8192},
+                {"id": "horde-one", "available": True, "execution_status": "ready", "owned_by": "aihorde", "context_length": 16384},
+                {"id": "ovh-two", "available": True, "execution_status": "ready", "owned_by": "ovh", "context_length": 32768},
+                {"id": "unavailable", "available": False, "execution_status": "needsKey", "owned_by": "ovh"},
+            ]
+        }
+        self.assertEqual(
+            sidecar.ready_model_ids(rows),
+            ["ovh-two", "horde-one", "ovh-one"],
+        )
+
     def test_disabled_bootstrap_does_not_touch_docker(self):
         os.environ["FREELLMAPI_ENABLED"] = "false"
         try:

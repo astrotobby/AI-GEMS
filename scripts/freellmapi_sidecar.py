@@ -103,15 +103,35 @@ def ready_model_ids(model_list: dict) -> list[str]:
                 "id": model_id,
                 "context": context,
                 # Prefer a route that will not spend the output budget on
-                # reasoning, then OVH's anonymous OpenAI-compatible endpoint.
+                # reasoning, while retaining the platform for smoke-test
+                # diversification.
                 "reasoning": "reasoning" in model_id.casefold(),
-                "ovh": "ovh" in owned_by,
+                "platform": owned_by or "unknown",
             }
         )
     candidates.sort(
-        key=lambda row: (row["reasoning"], not row["ovh"], -row["context"], row["id"].casefold())
+        key=lambda row: (
+            row["platform"] != "ovh",
+            row["reasoning"],
+            -row["context"],
+            row["id"].casefold(),
+        )
     )
-    return [row["id"] for row in candidates]
+    # Round-robin providers instead of spending every smoke attempt on OVH
+    # when its anonymous quota is exhausted.  OVH remains first when present.
+    groups = {}
+    for row in candidates:
+        groups.setdefault(row["platform"], []).append(row)
+    platform_order = sorted(groups, key=lambda platform: (platform != "ovh", platform))
+    ordered = []
+    while groups:
+        for platform in platform_order:
+            if platform not in groups:
+                continue
+            ordered.append(groups[platform].pop(0)["id"])
+            if not groups[platform]:
+                del groups[platform]
+    return ordered
 
 
 def smoke_chat(api_key: str, model_id: str) -> str:
@@ -299,7 +319,7 @@ def bootstrap() -> bool:
         # explicit routes and export only one that returned visible text.
         selected_model = None
         smoke_errors = []
-        for model_id in model_ids[:3]:
+        for model_id in model_ids[:4]:
             try:
                 smoke_chat(api_key, model_id)
                 selected_model = model_id
@@ -326,13 +346,15 @@ def bootstrap() -> bool:
         )
         return True
     except Exception as exc:
-        for line in container_logs():
-            print(f"::warning::FreeLLMAPI container log: {line}")
         detail = sanitize(exc)[:500]
+        # Report the actionable error first; GitHub can retain only a bounded
+        # number of annotations from this step.
         print(
             "::warning::FreeLLMAPI sidecar unavailable; existing Gemini/OpenCode/"
             f"Anthropic fallbacks remain active ({type(exc).__name__}: {detail or 'no error detail'})."
         )
+        for line in container_logs():
+            print(f"::warning::FreeLLMAPI container log: {line}")
         try:
             docker(["rm", "--force", CONTAINER], timeout=30)
         except Exception:

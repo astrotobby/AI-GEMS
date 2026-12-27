@@ -857,9 +857,44 @@ jobs:
           text = re.sub(r"(?i)(bearer\s+)[^\s]+", r"\1[REDACTED]", text)
           text = re.sub(r"(?i)((?:api[_-]?key|token|secret|authorization)\s*[:=]\s*)[^\s,;]+", r"\1[REDACTED]", text)
           lines = [re.sub(r"\s+", " ", line).strip() for line in text.splitlines() if line.strip()]
-          # Keep terminal diagnostics separate: combining lines truncates the
-          # editorial score and provider route needed to repair the failure.
-          for line in (lines[-12:] or ["No pipeline output was captured."]):
+          # GitHub retains a bounded number of annotations per step.  Put the
+          # final exception first, then retain editorial/provider diagnostics.
+          failure_markers = (
+              "LONGFORM PIPELINE FAILED",
+              "FreeLLMAPI fallback failed",
+              "Renderer returned exit status",
+              "NarrativeQualityGateError",
+          )
+          diagnostic_markers = (
+              "Engagement gate requested",
+              "Engagement quality gate passed",
+              "Engagement revision produced",
+              "Revision continuation",
+              "OpenRouter completed",
+              "OpenRouter free route",
+              "Research candidate check",
+              "Topic did not clear",
+              "Renderer provider chain failed",
+          )
+          def failure_rank(line):
+              if "LONGFORM PIPELINE FAILED" in line:
+                  return 0
+              if "FreeLLMAPI fallback failed" in line:
+                  return 1
+              if "NarrativeQualityGateError" in line:
+                  return 2
+              return 3
+
+          failures = sorted(
+              (line for line in lines if any(marker in line for marker in failure_markers)),
+              key=failure_rank,
+          )
+          diagnostics = [line for line in lines if any(marker in line for marker in diagnostic_markers)]
+          ordered = []
+          for line in failures[:4] + diagnostics[-6:] + lines[-4:]:
+              if line not in ordered:
+                  ordered.append(line)
+          for line in (ordered[:10] or ["No pipeline output was captured."]):
               line = line.replace("[blog2video]", "blog2video:")
               print("::error::Long-form pipeline terminal output: " + line[:700])
           PY
