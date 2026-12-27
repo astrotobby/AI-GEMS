@@ -67,7 +67,7 @@
     "astrotobby:2026-12-27:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-27T15:36:24.355313+00:00",
+      "last_attempt_at": "2026-12-27T16:29:28.573950+00:00",
       "recovery_attempts": 0,
       "marker": "AI-GEMS-SHORT:3fecfff73c3bb09d",
       "source_video_id": "y0iDxn04VVE",
@@ -76,7 +76,7 @@
       "short_video_id": null,
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-27T15:36:52.293396+00:00"
+      "last_failure_at": "2026-12-27T16:29:56.655854+00:00"
     }
   }
 }
