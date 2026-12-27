@@ -792,6 +792,13 @@ jobs:
           ALLOW_GEMINI_API: ${{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}
           GEMINI_API_KEY: ${{ steps.gemini_preflight.outcome == 'success' && secrets.GEMINI_API_KEY || '' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API }}
+          # Additional existing free-only provider tiers for quota exhaustion.
+          # The renderer verifies each live catalogue before using a model.
+          EXPLABS_API_KEY: ${{ secrets.EXPLABS_API_KEY || secrets.EXPERIENTIAL_API_KEY || secrets.EXPERIENTIAL_API }}
+          XKIRO_API_KEY: ${{ secrets.XKIRO_API_KEY || secrets.XKIRO_API }}
+          EXPLABS_FREE_MODELS: ${{ vars.EXPLABS_FREE_MODELS || 'deepseek-v4.1-flash-uncensored:free,deepseek-v4.1-flash-1214-uncensored:free,gpt-6-luna:free' }}
+          XKIRO_FREE_MODELS: ${{ vars.XKIRO_FREE_MODELS || 'qwen/qwen3.8-max:free,qwen/qwen3.7-plus:free,qwen/qwen3.6-plus:free,qwen/qwen3.5-plus:free,qwen/qwen3.8-omni-flash:free,stealth/crux-alpha:free,recursive/flint-v1.1:free,cohere/command-a-reasoning,cohere/north-mini-code' }}
+          GATEWAY_MAX_OUTPUT_TOKENS: '8192'
           # Route to free OpenRouter models only. Paid routes require deliberate opt-in.
           # The renderer caps requests at 8,192 tokens; retain headroom for the
           # complete JSON package while keeping both attempt ceilings bounded.

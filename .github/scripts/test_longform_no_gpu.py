@@ -65,6 +65,9 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         self.assertIn("ALLOW_PAID_OPENROUTER_FALLBACK: 'false'", workflow)
         self.assertIn("OPENROUTER_MAX_TOKENS: '8192'", workflow)
         self.assertIn("OPENROUTER_TRUNCATION_RETRY_MAX_TOKENS: '6144'", workflow)
+        self.assertIn("GATEWAY_MAX_OUTPUT_TOKENS: '8192'", workflow)
+        self.assertIn("EXPLABS_FREE_MODELS:", workflow)
+        self.assertIn("XKIRO_FREE_MODELS:", workflow)
 
     def test_renderer_checkout_is_independent_of_orchestrator_branch(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
