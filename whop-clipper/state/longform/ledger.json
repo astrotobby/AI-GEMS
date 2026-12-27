@@ -34337,10 +34337,10 @@
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "researching",
+      "status": "failed",
       "attempt_count": 2,
       "created_at": "2026-12-27T14:04:39.090721+00:00",
-      "updated_at": "2026-12-27T14:45:18.063736+00:00",
+      "updated_at": "2026-12-27T14:49:30.417207+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -34350,7 +34350,15 @@
           "retry_after": "2026-12-27T14:35:41.309339+00:00",
           "attempt_count": 1
         }
-      ]
+      ],
+      "failure": {
+        "stage": "researching",
+        "type": "RuntimeError",
+        "message": "Could not find a fresh story with a substantive full-text lead, at least three independent, topic-matched full-text reports and 6,000 source-evidence characters. Headline-only leads and tangential corroboration are skipped so the script generator never has to invent detail or purchase web-search access. Last checks: We made some big predictions for 2026 in spaceflight. How did we do?: 1 independent reports, 12000 evidence chars, lead_full_text=True; One of the most intricate planetary missions e",
+        "failed_at": "2026-12-27T14:49:30.417047+00:00",
+        "retry_after": null,
+        "attempt_count": 2
+      }
     },
     "20261228_astrotobby_1500": {
       "job_id": "20261228_astrotobby_1500",
