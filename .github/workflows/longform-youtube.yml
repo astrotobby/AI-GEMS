@@ -138,6 +138,22 @@ jobs:
       FIRECRAWL_BASE_URL: ${{ vars.FIRECRAWL_BASE_URL }}
       FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+      # Groq is a separately preflighted script-generation fallback.
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
+      ALLOW_GROQ_API: ${{ vars.ALLOW_GROQ_API || 'true' }}
+      GROQ_MAX_OUTPUT_TOKENS: '12000'
+      # VEED Clean Audio is credit-metered and therefore opt-in.
+      VEED_API_KEY: ${{ secrets.VEED_API_KEY }}
+      VEED_CLEAN_AUDIO_ENABLED: ${{ vars.VEED_CLEAN_AUDIO_ENABLED || 'false' }}
+      # ContentStudio is used for media ingress and non-publishing social drafts.
+      CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY }}
+      CONTENTSTUDIO_WORKSPACE_ID: ${{ vars.CONTENTSTUDIO_WORKSPACE_ID || secrets.CONTENTSTUDIO_WORKSPACE_ID }}
+      CONTENTSTUDIO_DRAFTS_ENABLED: ${{ vars.CONTENTSTUDIO_DRAFTS_ENABLED || 'false' }}
+      CONTENTSTUDIO_ACCOUNT_IDS_ASTRO_TOBBY: ${{ secrets.CONTENTSTUDIO_ACCOUNT_IDS_ASTRO_TOBBY }}
+      CONTENTSTUDIO_ACCOUNT_IDS_DIJITOL_NOMAD: ${{ secrets.CONTENTSTUDIO_ACCOUNT_IDS_DIJITOL_NOMAD }}
+      # Strict long-form never uses ContentStudio-generated video as source footage.
+      CONTENTSTUDIO_AI_VIDEO_ENABLED: 'false'
       OPENCODE_REQUEST_TIMEOUT: '240'
       OPENCODE_MAX_FREE_MODEL_ATTEMPTS: '5'
       OPENCODE_FALLBACK_MODELS: 'opencode/deepseek-v4.1-flash-free,opencode/hy4-flash-free,opencode/big-pickle,opencode/mimo-v2.6-flash-free,opencode/muse-ember-1.1-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/subq-savant-1.4-free,opencode/iceman-free,opencode/flint-v1.1-free'
@@ -905,6 +921,54 @@ jobs:
           done
           echo "ready=false" >> "$GITHUB_OUTPUT"
           echo "::warning::No configured free OpenCode model responded."
+      - name: Verify Groq script-generation fallback
+        id: groq_preflight
+        if: steps.slot.outputs.qa_package_path == '' && env.ALLOW_GROQ_API == 'true'
+        continue-on-error: true
+        shell: bash
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
+          ALLOW_GROQ_API: ${{ vars.ALLOW_GROQ_API || 'true' }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          from scripts.external_providers import groq_healthcheck
+
+          result = groq_healthcheck()
+          print("Groq preflight: " + json.dumps({
+              "configured": result.get("configured", False),
+              "ready": result.get("ready", False),
+              "model": result.get("model"),
+              "reason": result.get("reason", ""),
+          }))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"ready={'true' if result.get('ready') else 'false'}\n")
+          PY
+
+      - name: Verify ContentStudio workspace access
+        id: contentstudio_preflight
+        if: env.CONTENTSTUDIO_API_KEY != ''
+        continue-on-error: true
+        shell: bash
+        env:
+          CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY }}
+          CONTENTSTUDIO_WORKSPACE_ID: ${{ vars.CONTENTSTUDIO_WORKSPACE_ID || secrets.CONTENTSTUDIO_WORKSPACE_ID }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          from scripts.external_providers import contentstudio_healthcheck
+
+          result = contentstudio_healthcheck()
+          print("ContentStudio preflight: " + json.dumps(result))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"ready={'true' if result.get('ready') else 'false'}\n")
+          PY
+
       - name: Require a live zero-cost text provider before research
         id: provider_gate
         if: steps.slot.outputs.qa_package_path == '' && steps.slot.outputs.repair_job_ids == ''
@@ -915,18 +979,19 @@ jobs:
           OPENROUTER_READY: ${{ steps.openrouter_preflight.outputs.ready == 'true' && 'true' || 'false' }}
           XKIRO_READY: ${{ steps.xkiro_preflight.outputs.ready == 'true' && 'true' || 'false' }}
           OPENCODE_READY: ${{ steps.opencode_preflight.outputs.ready == 'true' && 'true' || 'false' }}
+          GROQ_READY: ${{ steps.groq_preflight.outputs.ready == 'true' && 'true' || 'false' }}
         run: |
           set -euo pipefail
-          printf 'Provider smoke-test results: Manus=%s Gemini=%s OpenRouter=%s xKiro=%s OpenCode=%s\n' \
-            "$MANUS_READY" "$GEMINI_READY" "$OPENROUTER_READY" "$XKIRO_READY" "$OPENCODE_READY"
+          printf 'Provider smoke-test results: Manus=%s Gemini=%s OpenRouter=%s xKiro=%s OpenCode=%s Groq=%s\n' \
+            "$MANUS_READY" "$GEMINI_READY" "$OPENROUTER_READY" "$XKIRO_READY" "$OPENCODE_READY" "$GROQ_READY"
           if [ "$MANUS_READY" = "true" ] || [ "$GEMINI_READY" = "true" ] || \
              [ "$OPENROUTER_READY" = "true" ] || [ "$XKIRO_READY" = "true" ] || \
-             [ "$OPENCODE_READY" = "true" ]; then
+             [ "$OPENCODE_READY" = "true" ] || [ "$GROQ_READY" = "true" ]; then
             echo "provider_ready=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           echo "provider_ready=false" >> "$GITHUB_OUTPUT"
-          echo "::error::No zero-cost text provider passed live inference. Research and rendering are stopped before work is wasted. Check the Gemini API key and provider quota/cooldowns."
+          echo "::error::No configured text provider passed live inference. Research and rendering are stopped before work is wasted. Check provider keys, quotas and rate limits."
           exit 1
 
       - name: Run end-to-end long-form pipeline
@@ -950,6 +1015,17 @@ jobs:
           MANUS_API_KEY_4: ${{ steps.manus_preflight.outputs.ready == 'true' && secrets.MANUS_API_KEY_4 || '' }}
           OPENROUTER_API_KEY: ${{ steps.openrouter_preflight.outputs.ready == 'true' && (secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API) || '' }}
           OPENCODE_API_KEY: ${{ steps.opencode_preflight.outputs.ready == 'true' && secrets.OPENCODE_API_KEY || '' }}
+          GROQ_API_KEY: ${{ steps.groq_preflight.outputs.ready == 'true' && secrets.GROQ_API_KEY || '' }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
+          ALLOW_GROQ_API: ${{ steps.groq_preflight.outputs.ready == 'true' && 'true' || 'false' }}
+          VEED_API_KEY: ${{ secrets.VEED_API_KEY }}
+          VEED_CLEAN_AUDIO_ENABLED: ${{ vars.VEED_CLEAN_AUDIO_ENABLED || 'false' }}
+          CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY }}
+          CONTENTSTUDIO_WORKSPACE_ID: ${{ vars.CONTENTSTUDIO_WORKSPACE_ID || secrets.CONTENTSTUDIO_WORKSPACE_ID }}
+          CONTENTSTUDIO_DRAFTS_ENABLED: ${{ vars.CONTENTSTUDIO_DRAFTS_ENABLED || 'false' }}
+          CONTENTSTUDIO_ACCOUNT_IDS_ASTRO_TOBBY: ${{ secrets.CONTENTSTUDIO_ACCOUNT_IDS_ASTRO_TOBBY }}
+          CONTENTSTUDIO_ACCOUNT_IDS_DIJITOL_NOMAD: ${{ secrets.CONTENTSTUDIO_ACCOUNT_IDS_DIJITOL_NOMAD }}
+          CONTENTSTUDIO_AI_VIDEO_ENABLED: 'false'
           XKIRO_API_KEY: ${{ steps.xkiro_preflight.outputs.ready == 'true' && (secrets.XKIRO_API_KEY || secrets.XKIRO_API) || '' }}
           XKIRO_FREE_MODELS: ${{ steps.xkiro_preflight.outputs.ready == 'true' && steps.xkiro_preflight.outputs.xkiro_models || '' }}
           # Route to free OpenRouter models only. Paid routes require deliberate opt-in.
