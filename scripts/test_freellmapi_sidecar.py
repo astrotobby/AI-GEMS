@@ -1,6 +1,7 @@
 """Offline safety tests for the optional FreeLLMAPI GitHub Actions sidecar."""
 import json
 import os
+import stat
 import sys
 import tempfile
 import unittest
@@ -31,6 +32,7 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
                 if path == "/api/ping":
                     config = json.loads(config_path.read_text(encoding="utf-8"))
                     seen["config"] = config
+                    seen["config_mode"] = stat.S_IMODE(config_path.stat().st_mode)
                     return {"status": "ok"}
                 if path == "/api/auth/login":
                     return {"token": "session-test-only"}
@@ -49,11 +51,19 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
                     return {"choices": [{"message": {"content": "READY"}}]}
                 raise AssertionError(f"Unexpected FreeLLMAPI endpoint: {path}")
 
-            with patch.object(sidecar, "docker", return_value=CompletedProcess([], 0, "", "")) as docker:
-                with patch.object(sidecar, "request_json", side_effect=fake_request):
-                    with patch.object(sidecar.time, "sleep"):
-                        with patch("builtins.print") as output:
-                            self.assertTrue(sidecar.bootstrap())
+            def fake_docker(args, timeout=300):
+                if args[:4] == ["run", "--rm", "--entrypoint", "sh"]:
+                    return CompletedProcess(args, 0, "1000:1000\\n", "")
+                if args[:2] == ["inspect", "--format"]:
+                    return CompletedProcess(args, 0, "running\\n", "")
+                return CompletedProcess(args, 0, "container-id\\n", "")
+
+            with patch.object(sidecar, "docker", side_effect=fake_docker) as docker:
+                with patch.object(sidecar.subprocess, "run", return_value=CompletedProcess([], 0, "", "")) as chown:
+                    with patch.object(sidecar, "request_json", side_effect=fake_request):
+                        with patch.object(sidecar.time, "sleep"):
+                            with patch("builtins.print"):
+                                self.assertTrue(sidecar.bootstrap())
 
             keys = seen["config"]["keys"]
             self.assertEqual(
@@ -75,13 +85,37 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             self.assertEqual(seen["smoke_payload"]["max_tokens"], 32)
             self.assertGreaterEqual(seen["smoke_timeout"], 120)
             self.assertTrue(sidecar.IMAGE.endswith(":v0.16.88"))
+            self.assertEqual(seen["config_mode"], 0o400)
+            chown.assert_called_once()
+            self.assertEqual(chown.call_args.args[0][:3], ["sudo", "chown", "1000:1000"])
             pull_call = next(call for call in docker.call_args_list if call.args[0][0] == "pull")
             self.assertEqual(pull_call.args[0][1], sidecar.IMAGE)
-            run_call = next(call for call in docker.call_args_list if call.args[0][0] == "run")
+            inspect_node = next(call for call in docker.call_args_list if call.args[0][:4] == ["run", "--rm", "--entrypoint", "sh"])
+            self.assertIn("id -u node", inspect_node.args[0][-1])
+            run_call = next(call for call in docker.call_args_list if call.args[0][0] == "run" and "--detach" in call.args[0])
             self.assertIn("127.0.0.1:3001:3001", run_call.args[0])
 
             for name in ("RUNNER_TEMP", "GITHUB_ENV", "GITHUB_OUTPUT", "FREELLMAPI_ENABLED"):
                 os.environ.pop(name, None)
+
+    def test_container_diagnostics_include_state_and_redact_secrets(self):
+        outcomes = [
+            CompletedProcess([], 0, "exited|1|", ""),
+            CompletedProcess(
+                [],
+                0,
+                "startup failed; password=super-secret; ENCRYPTION_KEY=abc123; first-run setup code: 445566",
+                "",
+            ),
+        ]
+        with patch.object(sidecar, "docker", side_effect=outcomes):
+            detail = sidecar.container_diagnostics(("super-secret", "abc123", "445566"))
+        self.assertIn("exited|1|", detail)
+        self.assertIn("startup failed", detail)
+        self.assertNotIn("super-secret", detail)
+        self.assertNotIn("abc123", detail)
+        self.assertNotIn("445566", detail)
+        self.assertIn("[REDACTED]", detail)
 
     def test_disabled_bootstrap_does_not_touch_docker(self):
         os.environ["FREELLMAPI_ENABLED"] = "false"
