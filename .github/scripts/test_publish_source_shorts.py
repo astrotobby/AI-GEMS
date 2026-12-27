@@ -176,7 +176,6 @@ class SourceShortsTests(unittest.TestCase):
             restored = work / "older-retained.mp4"
             restored.write_bytes(b"x" * 2_000_000)
             with patch.object(module, "public_longform_sources", return_value=candidates), patch.object(module, "resolve_saved_longform_source", side_effect=[None] * 14 + [restored]) as resolve:
-                              side_effect=[None] * 14 + [restored]) as resolve:
                 source, source_file = module.latest_source_with_media(
                     object(), "digital_nomad", work
                 )
