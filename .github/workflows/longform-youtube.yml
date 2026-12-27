@@ -490,6 +490,9 @@ jobs:
           MANUS_API_KEY_2: ${{ secrets.MANUS_API_KEY_2 }}
           MANUS_API_KEY_3: ${{ secrets.MANUS_API_KEY_3 }}
           MANUS_API_KEY_4: ${{ secrets.MANUS_API_KEY_4 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ALLOW_GROQ_API: ${{ vars.ALLOW_GROQ_API || 'false' }}
+          GROQ_MAX_RUN_USD: ${{ vars.GROQ_MAX_RUN_USD || '0.25' }}
         run: |
           python - <<'PY'
           import os, tomllib
@@ -499,14 +502,24 @@ jobs:
           openrouter_ready = bool(os.environ.get("OPENROUTER_API_KEY"))
           xkiro_ready = bool(os.environ.get("XKIRO_API_KEY"))
           opencode_ready = bool(os.environ.get("OPENCODE_API_KEY"))
+          try:
+              groq_budget = float(os.environ.get("GROQ_MAX_RUN_USD", "0.25") or "0")
+          except ValueError:
+              groq_budget = 0.0
+          groq_ready = bool(
+              os.environ.get("GROQ_API_KEY")
+              and os.environ.get("ALLOW_GROQ_API", "false").strip().lower() == "true"
+              and groq_budget > 0
+          )
           free_models = [
               item.strip() for item in os.environ.get("OPENCODE_FALLBACK_MODELS", "").split(",")
               if item.strip().casefold().endswith("-free")
           ]
           if not any((manus_ready, gemini_ready, openrouter_ready, xkiro_ready,
-                      opencode_ready and free_models)):
+                      opencode_ready and free_models, groq_ready)):
               raise SystemExit(
-                  "Configure a supported text provider: Manus, Gemini, OpenRouter, xKiro, or free OpenCode."
+                  "Configure a supported text provider: Manus, Gemini, OpenRouter, xKiro, free OpenCode, "
+                  "or explicitly enable paid Groq with GROQ_MAX_RUN_USD."
               )
           if openrouter_ready:
               print("OpenRouter API fallback credential is configured.")
@@ -518,6 +531,8 @@ jobs:
               print("Four-account Manus Lite pool available for the long-form editorial workflow.")
           if opencode_ready and free_models:
               print("Zero-cost OpenCode fallback remains available.")
+          if groq_ready:
+              print(f"Paid Groq fallback explicitly enabled; per-process ceiling is ${groq_budget:.2f}.")
           channel = os.environ["CHANNEL"]
           expected = {"astrotobby": ("Astro Tobby", "goodlucktobby@gmail.com"),
                       "digital_nomad": ("DIJITOL NOMAD", "chanzera3@gmail.com")}
