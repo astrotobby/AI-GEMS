@@ -34451,10 +34451,18 @@
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "researching",
+      "status": "failed",
       "attempt_count": 1,
       "created_at": "2026-12-27T21:16:27.099440+00:00",
-      "updated_at": "2026-12-27T21:16:27.099635+00:00"
+      "updated_at": "2026-12-27T21:18:44.287491+00:00",
+      "failure": {
+        "stage": "researching",
+        "type": "RuntimeError",
+        "message": "Engagement revision produced 1091 words; curated source-grounded repair chain produced 373 words; expected 1,500-2,200",
+        "failed_at": "2026-12-27T21:18:44.287291+00:00",
+        "retry_after": "2026-12-27T21:48:44.287291+00:00",
+        "attempt_count": 1
+      }
     }
   },
   "recent_topics": [
