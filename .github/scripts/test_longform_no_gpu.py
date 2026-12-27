@@ -94,7 +94,7 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         end = workflow.index("      - name: Require a live configured text provider before research", start)
         step = workflow[start:end]
         self.assertIn('normalized="$(printf', step)
-        self.assertIn('[ "$normalized" = "READY" ]', step)
+        self.assertIn('[ "$normalized" != "READY" ]', step)
         self.assertIn("for probe_number in 1 2", step)
         self.assertIn('probe_failed=false', step)
         self.assertIn("two consecutive exact READY responses", step)
