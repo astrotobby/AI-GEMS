@@ -824,8 +824,8 @@ jobs:
                   available = []
                   print("xKiro: no configured free model passed inference.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"xkiro_models={','.join(available)}\\n")
-              output.write(f"ready={'true' if available else 'false'}\\n")
+              output.write(f"xkiro_models={','.join(available)}\n")
+              output.write(f"ready={'true' if available else 'false'}\n")
           PY
 
       - name: Probe and select a responding free OpenCode model
@@ -884,8 +884,8 @@ jobs:
           ALLOW_GEMINI_API: ${{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}
           GEMINI_API_KEY: ${{ steps.gemini_preflight.outcome == 'success' && secrets.GEMINI_API_KEY || '' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API }}
-          XKIRO_API_KEY: ${{ secrets.XKIRO_API_KEY || secrets.XKIRO_API }}
-          XKIRO_FREE_MODELS: ${{ steps.xkiro_preflight.outputs.xkiro_models || vars.XKIRO_FREE_MODELS || 'qwen/qwen3.8-max:free,qwen/qwen3.7-plus:free,qwen/qwen3.6-plus:free,qwen/qwen3.5-plus:free,qwen/qwen3.8-omni-flash:free,stealth/crux-alpha:free,recursive/flint-v1.1:free,cohere/command-a-reasoning,cohere/north-mini-code' }}
+          XKIRO_API_KEY: ${{ steps.xkiro_preflight.outputs.ready == 'true' && (secrets.XKIRO_API_KEY || secrets.XKIRO_API) || '' }}
+          XKIRO_FREE_MODELS: ${{ steps.xkiro_preflight.outputs.ready == 'true' && steps.xkiro_preflight.outputs.xkiro_models || '' }}
           # Route to free OpenRouter models only. Paid routes require deliberate opt-in.
           OPENROUTER_MODEL: 'openrouter/free'
           OPENROUTER_FALLBACK_MODELS: 'openrouter/free'
@@ -1064,12 +1064,12 @@ jobs:
           {
             echo "## Long-form YouTube job"
             echo ""
-            printf "%s\\n" "- Channel: ${CHANNEL}"
-            printf "%s\\n" "- Publication slot: ${SLOT} Kenya time"
-            printf "%s\\n" "- Target date: ${TARGET_DATE:-next future slot}"
-            printf "%s\\n" "- Private quality-check only: ${QUALITY_CHECK_ONLY}"
-            printf "%s\\n" "- Same-topic repair job IDs: ${REPAIR_JOB_IDS:-none}"
-            printf "%s\\n" "- Dry run: ${DRY_RUN}"
+            printf "%s\n" "- Channel: ${CHANNEL}"
+            printf "%s\n" "- Publication slot: ${SLOT} Kenya time"
+            printf "%s\n" "- Target date: ${TARGET_DATE:-next future slot}"
+            printf "%s\n" "- Private quality-check only: ${QUALITY_CHECK_ONLY}"
+            printf "%s\n" "- Same-topic repair job IDs: ${REPAIR_JOB_IDS:-none}"
+            printf "%s\n" "- Dry run: ${DRY_RUN}"
             echo ""
             if [ -f "$RUNNER_TEMP/longform-result.txt" ]; then
               echo '```json'
