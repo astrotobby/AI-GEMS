@@ -1,10 +1,10 @@
 {
-  "purpose": "Verify the 9-minute AI Horde upstream / 10-minute renderer timeout and end-to-end script generation; dry-run only, no YouTube upload.",
+  "purpose": "Verify FreeLLMAPI ten-minute AI Horde queue budget plus bounded retry for transient 502/503/504 during full multi-stage script generation; dry-run only, no YouTube upload.",
   "channel": "astrotobby",
   "slot": "10:00",
   "dry_run": true,
   "publish_now": false,
   "quality_check_only": false,
   "created": "2026-12-27",
-  "retry": 17
+  "retry": 18
 }
