@@ -942,7 +942,7 @@ jobs:
       - name: Verify Groq script-generation fallback
         id: groq_preflight
         working-directory: astro-blog
-        if: steps.slot.outputs.qa_package_path == '' && env.ALLOW_GROQ_API == 'true'
+        if: steps.slot.outputs.qa_package_path == '' && env.ALLOW_GROQ_API == 'true' && steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success' && steps.openrouter_preflight.outputs.ready != 'true' && steps.xkiro_preflight.outputs.ready != 'true' && steps.opencode_preflight.outputs.ready != 'true'
         continue-on-error: true
         shell: bash
         env:
