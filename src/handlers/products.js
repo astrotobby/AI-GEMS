@@ -20,8 +20,9 @@ export async function pickProduct(env, region, visitorId) {
   }
 
   const pool = eligible(region);
-  // randomly select from 3-5 candidates to avoid banner fatigue
-  const candidates = pool.slice().sort(() => Math.random() - 0.5).slice(0, Math.min(5, pool.length));
+  // Randomly select from up to 5 candidates to avoid banner fatigue. Fisher-Yates
+  // instead of sort(() => Math.random() - 0.5), which biases the order.
+  const candidates = shuffle(pool).slice(0, Math.min(5, pool.length));
   const chosen = candidates[Math.floor(Math.random() * candidates.length)];
 
   try {
@@ -30,6 +31,15 @@ export async function pickProduct(env, region, visitorId) {
     console.log(`pickProduct cache write failed: ${err}`);
   }
   return chosen;
+}
+
+function shuffle(items) {
+  const out = items.slice();
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
 }
 
 // Renders a self-contained, mobile-first product card.

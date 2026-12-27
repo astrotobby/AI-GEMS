@@ -1,45 +1,90 @@
 // TASK 5 — Tracking beacon + analytics dashboard endpoint.
 import { CONFIG } from "../../config.js";
-import { bump, bumpDim, logEvent, sumMetric, topDim } from "../lib/kv.js";
+import { bump, bumpDim, logEvent, sumMetric, topDim, safeSegment } from "../lib/kv.js";
+import { readSecret, isConfigured, tokensMatch, bearerToken } from "../lib/secrets.js";
 import { markCartView } from "./cart.js";
 
+// Only these beacon types are counted. An open beacon endpoint that accepts any
+// string lets a client mint unlimited KV keys and inflate the dashboard.
+const BEACON_TYPES = new Set([
+  "pageview",
+  "ad_impression",
+  "ad_fallback",
+  "ad_click",
+  "product_click",
+  "cart_view",
+  "video_view",
+]);
+
+const MAX_BEACON_BYTES = 2048;
+
+function dashboardToken(env) {
+  return readSecret(env, "DASHBOARD_TOKEN", CONFIG.DASHBOARD_TOKEN);
+}
+
 // POST /mz/track — generic beacon. Body: { type, ... }.
-// Accepts: pageview, ad_impression, ad_fallback, ad_click, product_click,
-//          cart_view, video_view (plus optional pid/network/videoId).
+// Accepts the BEACON_TYPES above (plus optional pid/network/videoId).
 export async function handleTrack(request, env, ctx, visitorId) {
   let body = {};
   try {
     const text = await request.text(); // sendBeacon sends text/plain
+    if (text.length > MAX_BEACON_BYTES) return new Response("ok");
     body = text ? JSON.parse(text) : {};
   } catch {
     body = {};
   }
-  const type = String(body.type || "").slice(0, 40);
-  if (!type) return new Response("ok"); // never error a beacon
+  const type = safeSegment(body.type, 40);
+  if (!type || !BEACON_TYPES.has(type)) return new Response("ok"); // never error a beacon
 
   const jobs = [bump(env, type)];
-  if (body.network) jobs.push(bumpDim(env, "network", `${body.network}:${type}`));
-  if (body.pid) jobs.push(bumpDim(env, "product", body.pid));
-  if (body.videoId) jobs.push(bumpDim(env, "video", body.videoId));
-  jobs.push(logEvent(env, type, { visitorId, ...body }, CONFIG.EVENT_KV_TTL_SECONDS));
+  const network = safeSegment(body.network, 32);
+  const pid = safeSegment(body.pid, 32);
+  const videoId = safeSegment(body.videoId, 64);
+  if (network) jobs.push(bumpDim(env, "network", `${network}:${type}`));
+  if (pid) jobs.push(bumpDim(env, "product", pid));
+  if (videoId) jobs.push(bumpDim(env, "video", videoId));
+  jobs.push(
+    logEvent(
+      env,
+      type,
+      {
+        visitorId,
+        network: network || undefined,
+        pid: pid || undefined,
+        videoId: videoId || undefined,
+      },
+      CONFIG.EVENT_KV_TTL_SECONDS
+    )
+  );
 
   // A product view starts an abandoned-cart timer.
-  if (type === "cart_view" && body.pid) {
-    jobs.push(markCartView(env, visitorId, body.pid));
+  if (type === "cart_view" && pid) {
+    jobs.push(markCartView(env, visitorId, pid));
   }
 
   ctx.waitUntil(Promise.all(jobs));
   return new Response("ok", { headers: { "Cache-Control": "no-store" } });
 }
 
-// GET /analytics/dashboard?token=...&days=7  -> JSON metrics (for make.com pull)
+// GET /analytics/dashboard?days=7  -> JSON metrics
+// Auth: Authorization: Bearer <DASHBOARD_TOKEN> (also accepts ?token= for the
+// existing make.com module). Fails closed when the token was never configured.
 export async function handleDashboard(request, env) {
   const url = new URL(request.url);
-  const token = url.searchParams.get("token");
-  if (!token || token !== CONFIG.DASHBOARD_TOKEN) {
+  const expected = dashboardToken(env);
+  if (!isConfigured(expected)) {
+    return json(
+      { ok: false, error: "dashboard_token_not_configured" },
+      503
+    );
+  }
+  const provided = bearerToken(request) || url.searchParams.get("token") || "";
+  if (!tokensMatch(provided, expected)) {
     return json({ ok: false, error: "unauthorized" }, 401);
   }
-  const days = Math.min(parseInt(url.searchParams.get("days") || "7", 10) || 7, 90);
+
+  const requested = parseInt(url.searchParams.get("days") || "7", 10);
+  const days = Math.min(Math.max(Number.isFinite(requested) ? requested : 7, 1), 90);
 
   const [pageviews, productClicks, leads, adClicks, adImpr, videoViews, cartViews, cartRecovered] =
     await Promise.all([

@@ -1,13 +1,18 @@
 {
   "name": "blog-monetization-worker",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "tail": "wrangler tail",
-    "seed-video": "node -e \"console.log('use: wrangler kv key put --binding=MZ_VIDEOS')\""
+    "test": "node --test test/*.test.mjs",
+    "test:watch": "node --test --watch test/*.test.mjs",
+    "seed-video": "node seed-videos.mjs"
   },
   "devDependencies": {
     "wrangler": "^3.78.0"
