@@ -1,0 +1,43 @@
+version: 2
+# The workflows install tooling from several ecosystems without lockfiles; this
+# keeps the pins in one place and surfaces upstream security advisories.
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "deps"
+    groups:
+      worker-tooling:
+        patterns: ["*"]
+
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "deps"
+    groups:
+      test-dependencies:
+        patterns: ["*"]
+
+  - package-ecosystem: pip
+    directory: "/whop-clipper"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "deps"
+    groups:
+      clipper:
+        patterns: ["*"]

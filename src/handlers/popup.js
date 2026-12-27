@@ -88,15 +88,20 @@ export async function handleLead(request, env, visitorId) {
   } catch {
     return json({ ok: false, error: "invalid_json" }, 400);
   }
-  const email = (body.email || "").trim().toLowerCase();
+  const email = String(body.email || "").trim().toLowerCase().slice(0, 254);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return json({ ok: false, error: "invalid_email" }, 400);
   }
 
+  // category/path are forwarded to make.com and rendered into email templates,
+  // so they are bounded and stripped of control characters here.
+  const clean = (value, max) =>
+    String(value || "").replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max);
+
   const record = {
     email,
-    category: body.category || "blog",
-    path: body.path || "",
+    category: clean(body.category, 40) || "blog",
+    path: clean(body.path, 300),
     visitorId,
     ts: Date.now(),
   };
@@ -133,6 +138,6 @@ export async function handleLead(request, env, visitorId) {
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), {
     status,
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
 }

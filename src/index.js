@@ -7,6 +7,7 @@ import { CONFIG } from "../config.js";
 import { detectCountry, detectRegion } from "./lib/geo.js";
 import { getVisitor, buildCookie } from "./lib/session.js";
 import { bump, bumpDim } from "./lib/kv.js";
+import { readSecret, isConfigured, tokensMatch, bearerToken } from "./lib/secrets.js";
 
 import { pickProduct, renderProductCard, shopifyUrl } from "./handlers/products.js";
 import { renderPopup, classifyCategory, handleLead } from "./handlers/popup.js";
@@ -23,7 +24,7 @@ export default {
     } catch (err) {
       console.log(`unhandled error: ${err && err.stack ? err.stack : err}`);
       // On any failure, fall back to the raw origin so the site never breaks.
-      return fetch(new Request(CONFIG.ORIGIN + new URL(request.url).pathname, request));
+      return proxyRaw(request);
     }
   },
 
@@ -33,6 +34,32 @@ export default {
   },
 };
 
+// Last-resort passthrough. Preserves the query string (the old version dropped
+// it) and never throws, so a single bad cookie cannot take the page down.
+async function proxyRaw(request) {
+  try {
+    const url = new URL(request.url);
+    const target = CONFIG.ORIGIN + url.pathname + url.search;
+    const method = request.method;
+    const headers = new Headers(request.headers);
+    headers.delete("Host");
+    const init = { method, headers, redirect: "manual" };
+    if (method !== "GET" && method !== "HEAD") {
+      // The body may already be consumed by the failed route; cloning is safe
+      // only if it has not been read.
+      try {
+        init.body = request.clone().body;
+      } catch {
+        return new Response("Bad gateway", { status: 502, headers: { "Cache-Control": "no-store" } });
+      }
+    }
+    return await fetch(target, init);
+  } catch (err) {
+    console.log(`origin fallback failed: ${err}`);
+    return new Response("Bad gateway", { status: 502, headers: { "Cache-Control": "no-store" } });
+  }
+}
+
 async function route(request, env, ctx) {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -41,15 +68,13 @@ async function route(request, env, ctx) {
   // ---- API endpoints -------------------------------------------------------
   if (path === "/mz/track") return withVid(await handleTrack(request, env, ctx, visitorId), visitorId, isNew);
   if (path === "/mz/lead") {
+    if (request.method !== "POST") return methodNotAllowed(["POST"]);
     const resp = await handleLead(request, env, visitorId); // also attaches email to cart
     if (resp.status === 200) ctx.waitUntil(bump(env, "lead"));
     return withVid(resp, visitorId, isNew);
   }
   if (path === "/mz/click") return handleClickRedirect(request, env, ctx, visitorId, isNew);
-  if (path === "/mz/purchased") {
-    ctx.waitUntil(markPurchased(env, url.searchParams.get("vid") || visitorId));
-    return new Response("ok");
-  }
+  if (path === "/mz/purchased") return handlePurchased(request, env, ctx, url, visitorId);
   if (path === "/analytics/dashboard") return handleDashboard(request, env);
   if (path === "/mz/video-upsert") return handleVideoUpsert(request, env);
 
@@ -84,6 +109,33 @@ async function handleClickRedirect(request, env, ctx, visitorId, isNew) {
   return withVid(resp, visitorId, isNew);
 }
 
+// GET/POST /mz/purchased?vid=<visitorId> — Shopify order webhook target.
+// Requires the same shared secret as the ingest endpoint; without it anyone
+// could clear another visitor's abandoned-cart recovery record.
+async function handlePurchased(request, env, ctx, url, visitorId) {
+  const expected = readSecret(env, "INGEST_TOKEN", CONFIG.INGEST_TOKEN);
+  if (!isConfigured(expected)) {
+    return new Response("purchase tracking is not configured", {
+      status: 503,
+      headers: { "Cache-Control": "no-store" },
+    });
+  }
+  const provided = bearerToken(request) || url.searchParams.get("token") || "";
+  if (!tokensMatch(provided, expected)) {
+    return new Response("unauthorized", { status: 401, headers: { "Cache-Control": "no-store" } });
+  }
+  const vid = url.searchParams.get("vid") || visitorId;
+  ctx.waitUntil(markPurchased(env, vid));
+  return new Response("ok", { headers: { "Cache-Control": "no-store" } });
+}
+
+function methodNotAllowed(allowed) {
+  return new Response("Method not allowed", {
+    status: 405,
+    headers: { Allow: allowed.join(", "), "Cache-Control": "no-store" },
+  });
+}
+
 // Fetch the page from origin and inject components via HTMLRewriter.
 async function proxyAndInject(request, env, ctx, visitorId, isNew) {
   const url = new URL(request.url);
@@ -100,7 +152,7 @@ async function proxyAndInject(request, env, ctx, visitorId, isNew) {
   // Per-visitor ad view counter (drives rotation).
   let viewCount = 0;
   try {
-    viewCount = parseInt((await env.MZ_SESSIONS.get(`views:${visitorId}`)) || "0", 10);
+    viewCount = parseInt((await env.MZ_SESSIONS.get(`views:${visitorId}`)) || "0", 10) || 0;
     ctx.waitUntil(env.MZ_SESSIONS.put(`views:${visitorId}`, String(viewCount + 1), { expirationTtl: CONFIG.SESSION_TTL_SECONDS }));
   } catch (err) {
     console.log(`view counter failed: ${err}`);
@@ -152,7 +204,7 @@ function cartClickScript() {
 
 // Attach the visitor-id cookie to any response when the visitor is new.
 function withVid(resp, visitorId, isNew) {
-  if (!isNew) return resp;
+  if (!isNew || !resp) return resp;
   const r = new Response(resp.body, resp);
   r.headers.append("Set-Cookie", buildCookie("mz_vid", visitorId, CONFIG.SESSION_TTL_SECONDS * 30));
   return r;

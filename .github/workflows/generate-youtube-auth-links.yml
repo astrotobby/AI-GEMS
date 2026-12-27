@@ -1,61 +1,86 @@
 name: Generate temporary YouTube re-authorization links
 
+# Helper workflow: prints per-channel Google consent links for the channel owner.
+#
+# The links, and the owner email addresses they carry, used to be committed to
+# the repository as youtube-auth-links.tmp.md. They are now written to the runner
+# and uploaded as a short-lived artifact instead, so no personal data and no
+# stale credentials land in git history.
+#
+# Channel owners are configured with repository *variables* (not secrets - they
+# are addresses, not credentials):
+#   YOUTUBE_OWNER_EMAIL_ASTRO_TOBBY
+#   YOUTUBE_OWNER_EMAIL_DIJITOL_NOMAD
+# Leave a variable unset to get a link without a login_hint.
+
 on:
+  workflow_dispatch:
   push:
     paths:
       - ".github/workflows/generate-youtube-auth-links.yml"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   generate-links:
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
       - name: Generate owner-specific Google sign-in links
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          OWNER_ASTRO_TOBBY: ${{ vars.YOUTUBE_OWNER_EMAIL_ASTRO_TOBBY }}
+          OWNER_DIJITOL_NOMAD: ${{ vars.YOUTUBE_OWNER_EMAIL_DIJITOL_NOMAD }}
         run: |
           python - <<'PY'
           import os
-          from urllib.parse import urlencode
           from pathlib import Path
+          from urllib.parse import urlencode
 
           client_id = os.environ.get("YOUTUBE_CLIENT_ID", "").strip()
           if not client_id:
               raise SystemExit("Missing YOUTUBE_CLIENT_ID secret")
 
           channels = [
-              ("Astro Tobby", "goodlucktobby@gmail.com"),
-              ("DIJITOL NOMAD", "chanzera3@gmail.com"),
+              ("Astro Tobby", os.environ.get("OWNER_ASTRO_TOBBY", "").strip()),
+              ("DIJITOL NOMAD", os.environ.get("OWNER_DIJITOL_NOMAD", "").strip()),
           ]
           lines = [
               "# Temporary YouTube re-authorization links",
               "",
-              "Open each link using the Google account that owns that channel, approve the requested YouTube permission,",
-              "then copy the full localhost callback address from the browser address bar.",
+              "Open each link with the Google account that owns that channel, approve the",
+              "requested YouTube permission, then copy the full localhost callback address",
+              "from the browser address bar.",
               "",
               "Requested scope: https://www.googleapis.com/auth/youtube",
               "",
           ]
           for name, email in channels:
-              query = urlencode({
+              params = {
                   "client_id": client_id,
                   "redirect_uri": "http://localhost",
                   "response_type": "code",
                   "scope": "https://www.googleapis.com/auth/youtube",
                   "access_type": "offline",
                   "prompt": "consent select_account",
-                  "login_hint": email,
-              })
-              lines += [f"## {name}", "", f"https://accounts.google.com/o/oauth2/v2/auth?{query}", ""]
-          Path("youtube-auth-links.tmp.md").write_text("\n".join(lines), encoding="utf-8")
+              }
+              if email:
+                  params["login_hint"] = email
+              lines += [f"## {name}", "", f"https://accounts.google.com/o/oauth2/v2/auth?{urlencode(params)}", ""]
+
+          output = Path(os.environ["RUNNER_TEMP"]) / "youtube-auth-links.md"
+          output.write_text("\n".join(lines), encoding="utf-8")
+          print(f"Wrote {output}")
+          for line in lines:
+              if line.startswith("## "):
+                  print(line)
           PY
-      - name: Store links temporarily for delivery
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add youtube-auth-links.tmp.md
-          git commit -m "auth: temporary channel re-authorization links [skip ci]"
-          git push
+
+      - name: Upload the links for the owner
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-auth-links
+          path: ${{ runner.temp }}/youtube-auth-links.md
+          retention-days: 1
+          if-no-files-found: error

@@ -3,3 +3,27 @@ node_modules/
 .dev.vars
 *.log
 .DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Pipeline scratch/output
+.shorts-work/
+whop-clipper/work/
+*.srt.tmp
+
+# State must never be committed while mid-write
+whop-clipper/state/**/*.tmp
+whop-clipper/state/**/*.bak
+whop-clipper/state/**/*.partial
+
+# Local env
+.env
+.env.*
+!.env.example

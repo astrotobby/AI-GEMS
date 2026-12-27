@@ -6,13 +6,40 @@
 import { CONFIG, PRODUCTS } from "../../config.js";
 import { renderProductCard, escapeHtml } from "./products.js";
 import { bump, bumpDim } from "../lib/kv.js";
+import { readSecret, isConfigured, tokensMatch, bearerToken } from "../lib/secrets.js";
+
+// YouTube ids are [A-Za-z0-9_-] (11 chars in practice). Validating instead of
+// escaping keeps the value safe in iframe/thumbnail URLs and JSON-LD.
+const YOUTUBE_ID = /^[A-Za-z0-9_-]{6,32}$/;
+const VIDEO_SLUG = /^[a-z0-9-]{1,80}$/;
+
+// Escape a JSON payload for safe embedding inside a <script> block.
+// JSON.stringify alone does not stop a "</script>" breakout, which turns an
+// ingested title into stored XSS on the public video page.
+export function jsonForScript(value) {
+  return JSON.stringify(value)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
+export function isValidVideoSlug(value) {
+  return typeof value === "string" && VIDEO_SLUG.test(value);
+}
 
 export async function handleVideoPage(request, env, ctx, videoId) {
+  if (!isValidVideoSlug(videoId)) {
+    return new Response("Video not found", { status: 404 });
+  }
+
   let meta;
   try {
     const raw = await env.MZ_VIDEOS.get(`video:${videoId}`);
     if (!raw) return new Response("Video not found", { status: 404 });
     meta = JSON.parse(raw);
+    if (!meta || typeof meta !== "object") throw new Error("video record is not an object");
   } catch (err) {
     console.log(`video meta read failed: ${err}`);
     return new Response("Error loading video", { status: 500 });
@@ -23,6 +50,7 @@ export async function handleVideoPage(request, env, ctx, videoId) {
 
   const products = PRODUCTS.filter((p) => (meta.productIds || []).includes(p.id)).slice(0, 3);
   const pageUrl = `https://${CONFIG.SITE_DOMAIN}/video/${videoId}`;
+  const youtubeId = YOUTUBE_ID.test(String(meta.youtubeId || "")) ? String(meta.youtubeId) : "";
   const title = escapeHtml(meta.title || "Video");
   const desc = escapeHtml((meta.summary || "").slice(0, 155));
 
@@ -33,15 +61,15 @@ export async function handleVideoPage(request, env, ctx, videoId) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    name: meta.title || "Video",
-    description: meta.summary || "",
-    thumbnailUrl: `https://i.ytimg.com/vi/${meta.youtubeId}/hqdefault.jpg`,
+    name: String(meta.title || "Video"),
+    description: String(meta.summary || ""),
+    thumbnailUrl: youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg` : "",
     uploadDate: meta.uploadDate || new Date().toISOString(),
-    embedUrl: `https://www.youtube.com/embed/${meta.youtubeId}`,
-    contentUrl: `https://www.youtube.com/watch?v=${meta.youtubeId}`,
+    embedUrl: youtubeId ? `https://www.youtube.com/embed/${youtubeId}` : "",
+    contentUrl: youtubeId ? `https://www.youtube.com/watch?v=${youtubeId}` : "",
   };
 
-  const share = shareButtons(meta, pageUrl);
+  const share = shareButtons(meta, pageUrl, youtubeId);
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -50,14 +78,14 @@ export async function handleVideoPage(request, env, ctx, videoId) {
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>${title}</title>
 <meta name="description" content="${desc}"/>
-<link rel="canonical" href="${pageUrl}"/>
+<link rel="canonical" href="${escapeHtml(pageUrl)}"/>
 <meta property="og:type" content="video.other"/>
 <meta property="og:title" content="${title}"/>
 <meta property="og:description" content="${desc}"/>
-<meta property="og:url" content="${pageUrl}"/>
-<meta property="og:image" content="https://i.ytimg.com/vi/${escapeHtml(meta.youtubeId)}/hqdefault.jpg"/>
+<meta property="og:url" content="${escapeHtml(pageUrl)}"/>
+${youtubeId ? `<meta property="og:image" content="https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg"/>` : ""}
 <meta name="twitter:card" content="player"/>
-<script type="application/ld+json">${JSON.stringify(schema)}</script>
+<script type="application/ld+json">${jsonForScript(schema)}</script>
 <style>
 body{font-family:system-ui,sans-serif;margin:0;color:#1a1a1a;background:#fafafa}
 .mz-wrap{max-width:760px;margin:0 auto;padding:18px}
@@ -73,7 +101,7 @@ h1{font-size:24px;margin:18px 0 10px}
 </head>
 <body>
 <div class="mz-wrap">
-  <div class="mz-video"><iframe src="https://www.youtube.com/embed/${escapeHtml(meta.youtubeId)}" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  ${youtubeId ? `<div class="mz-video"><iframe src="https://www.youtube.com/embed/${youtubeId}" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>` : ""}
   <h1>${title}</h1>
   <p class="mz-summary">${escapeHtml(meta.summary || "")}</p>
   <div class="mz-share">${share}</div>
@@ -88,13 +116,17 @@ h1{font-size:24px;margin:18px 0 10px}
 }
 
 // POST /mz/video-upsert — called by make.com to create/update a video page.
-// Auth: header  Authorization: Bearer <CONFIG.INGEST_TOKEN>
+// Auth: header  Authorization: Bearer <INGEST_TOKEN>
 // Body: { videoId?, youtubeId, title, summary?, productIds?, tiktok?, instagram?, facebook?, uploadDate? }
 //   productIds may be an array OR a comma-separated string (make.com friendly).
 export async function handleVideoUpsert(request, env) {
-  const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
-  if (!CONFIG.INGEST_TOKEN || CONFIG.INGEST_TOKEN.startsWith("REPLACE_") || token !== CONFIG.INGEST_TOKEN) {
+  const expected = readSecret(env, "INGEST_TOKEN", CONFIG.INGEST_TOKEN);
+  const token = bearerToken(request);
+  if (!isConfigured(expected) || !tokensMatch(token, expected)) {
     return upsertJson({ ok: false, error: "unauthorized" }, 401);
+  }
+  if (request.method !== "POST") {
+    return upsertJson({ ok: false, error: "method_not_allowed" }, 405);
   }
 
   let body;
@@ -103,23 +135,29 @@ export async function handleVideoUpsert(request, env) {
   } catch {
     return upsertJson({ ok: false, error: "invalid_json" }, 400);
   }
+  if (!body || typeof body !== "object") {
+    return upsertJson({ ok: false, error: "invalid_json" }, 400);
+  }
 
   const youtubeId = String(body.youtubeId || "").trim();
   const title = String(body.title || "").trim();
-  if (!youtubeId || !title) return upsertJson({ ok: false, error: "missing youtubeId or title" }, 400);
+  if (!YOUTUBE_ID.test(youtubeId)) {
+    return upsertJson({ ok: false, error: "invalid youtubeId" }, 400);
+  }
+  if (!title) return upsertJson({ ok: false, error: "missing title" }, 400);
 
   const videoId = slugify(body.videoId || body.slug || title);
-  if (!videoId) return upsertJson({ ok: false, error: "could not derive slug" }, 400);
+  if (!isValidVideoSlug(videoId)) return upsertJson({ ok: false, error: "could not derive slug" }, 400);
 
   let productIds = [];
-  if (Array.isArray(body.productIds)) productIds = body.productIds;
+  if (Array.isArray(body.productIds)) productIds = body.productIds.map(String);
   else if (typeof body.productIds === "string" && body.productIds.trim())
     productIds = body.productIds.split(",").map((s) => s.trim()).filter(Boolean);
 
   const record = {
     youtubeId,
-    title,
-    summary: String(body.summary || ""),
+    title: title.slice(0, 200),
+    summary: String(body.summary || "").slice(0, 2000),
     productIds: productIds.slice(0, 3),
     tiktok: String(body.tiktok || ""),
     instagram: String(body.instagram || ""),
@@ -153,14 +191,22 @@ function upsertJson(obj, status = 200) {
   });
 }
 
-function shareButtons(meta, pageUrl) {
+function safeExternalUrl(value) {
+  const text = String(value || "").trim();
+  if (!/^https?:\/\//i.test(text)) return "";
+  return escapeHtml(text);
+}
+
+function shareButtons(meta, pageUrl, youtubeId) {
   const enc = encodeURIComponent(pageUrl);
-  const yt = meta.youtubeId ? `https://www.youtube.com/watch?v=${meta.youtubeId}` : pageUrl;
+  const yt = youtubeId ? `https://www.youtube.com/watch?v=${youtubeId}` : pageUrl;
   const out = [
     `<a class="mz-yt" href="${escapeHtml(yt)}" target="_blank" rel="noopener">YouTube</a>`,
     `<a class="mz-fb" href="https://www.facebook.com/sharer/sharer.php?u=${enc}" target="_blank" rel="noopener">Facebook</a>`,
   ];
-  if (meta.tiktok) out.push(`<a class="mz-tt" href="${escapeHtml(meta.tiktok)}" target="_blank" rel="noopener">TikTok</a>`);
-  if (meta.instagram) out.push(`<a class="mz-ig" href="${escapeHtml(meta.instagram)}" target="_blank" rel="noopener">Instagram</a>`);
+  const tiktok = safeExternalUrl(meta.tiktok);
+  if (tiktok) out.push(`<a class="mz-tt" href="${tiktok}" target="_blank" rel="noopener">TikTok</a>`);
+  const instagram = safeExternalUrl(meta.instagram);
+  if (instagram) out.push(`<a class="mz-ig" href="${instagram}" target="_blank" rel="noopener">Instagram</a>`);
   return out.join("");
 }

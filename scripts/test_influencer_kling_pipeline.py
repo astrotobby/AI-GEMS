@@ -1,11 +1,16 @@
 import unittest
 from unittest.mock import patch
 
-from scripts.influencer_kling_pipeline import (
-    account_video_pack,
-    parse_key_pool,
-    select_one_key,
-)
+try:
+    from scripts.influencer_kling_pipeline import (
+        account_video_pack,
+        parse_key_pool,
+        select_one_key,
+    )
+except ModuleNotFoundError as exc:  # optional dev dependency (requests/Pillow)
+    raise unittest.SkipTest(
+        f"optional dependency missing ({exc}); pip install -r requirements-dev.txt"
+    ) from exc
 
 
 class _Response:

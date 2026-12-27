@@ -5,7 +5,8 @@
 // run a Cron-triggered scan (every 15 min) that finds views older than the
 // delay that have not converted, fires the make.com webhook, and marks them
 // recovered. This is implemented below in scanAbandonedCarts().
-import { CONFIG, webhookConfigured } from "../../config.js";
+import { CONFIG, PRODUCTS, webhookConfigured } from "../../config.js";
+import { shopifyUrl } from "./products.js";
 import { bump } from "../lib/kv.js";
 
 // Called when a visitor clicks/views a product but we have no purchase signal.
@@ -65,6 +66,19 @@ export async function markPurchased(env, visitorId) {
   }
 }
 
+// Build a real product URL for the recovery email. The previous version always
+// pointed at the bare store root because the handle was never included.
+export function cartProductUrl(productId) {
+  const product = PRODUCTS.find((p) => p.id === productId);
+  if (!product) return `https://${CONFIG.SHOPIFY_STORE}/`;
+  try {
+    return shopifyUrl(product);
+  } catch (err) {
+    console.log(`cartProductUrl failed for ${productId}: ${err}`);
+    return `https://${CONFIG.SHOPIFY_STORE}/`;
+  }
+}
+
 // Cron entrypoint. Scans pending carts older than the delay and fires webhooks.
 export async function scanAbandonedCarts(env) {
   // No recovery webhook configured -> nothing to do. Cart views are still
@@ -92,7 +106,7 @@ export async function scanAbandonedCarts(env) {
           productId: rec.productId,
           email: rec.email, // may be null — make.com can branch on this
           abandonedAt: new Date(rec.ts).toISOString(),
-          productUrl: `https://${CONFIG.SHOPIFY_STORE}/products/`,
+          productUrl: cartProductUrl(rec.productId),
         };
 
         const resp = await fetch(CONFIG.MAKE_CART_WEBHOOK, {

@@ -1,6 +1,14 @@
 // =============================================================================
-// config.js — EDIT THIS FILE ONCE. All site-specific values live here.
-// Everything marked REPLACE_ must be filled in before deploying.
+// config.js — site defaults. Everything marked REPLACE_ must be filled in
+// before deploying, and the two secrets below are rejected while they still
+// carry a REPLACE_ placeholder (fail closed, not fail open).
+//
+// SECRETS BELONG IN WRANGLER, NOT IN THIS FILE:
+//   npx wrangler secret put DASHBOARD_TOKEN
+//   npx wrangler secret put INGEST_TOKEN
+// Values set with `wrangler secret put` (or `[vars]` in wrangler.toml) are read
+// from `env` first; the strings here are only a local-dev fallback. Keep this
+// file free of real credentials so it stays safe to commit.
 // =============================================================================
 
 export const CONFIG = {
@@ -21,10 +29,12 @@ export const CONFIG = {
 
   // Long random string. Required to read /analytics/dashboard.
   // Generate one with:  node -e "console.log(crypto.randomUUID()+crypto.randomUUID())"
+  // Prefer: npx wrangler secret put DASHBOARD_TOKEN   (env wins over this value)
   DASHBOARD_TOKEN: "REPLACE_WITH_LONG_RANDOM_STRING",
 
-  // Shared secret make.com sends to POST /mz/video-upsert (auto-creates video pages).
+  // Shared secret for POST /mz/video-upsert and GET /mz/purchased.
   // Use a DIFFERENT long random string than DASHBOARD_TOKEN.
+  // Prefer: npx wrangler secret put INGEST_TOKEN   (env wins over this value)
   INGEST_TOKEN: "REPLACE_WITH_DIFFERENT_LONG_RANDOM_STRING",
 
   // Behaviour tuning ----------------------------------------------------------

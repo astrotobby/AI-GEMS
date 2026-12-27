@@ -7,7 +7,12 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "whop-clipper"))
 sys.path.insert(0, str(ROOT / ".github" / "scripts"))
 
-import reconcile_existing_longform_upload as recovery
+try:
+    import reconcile_existing_longform_upload as recovery
+except ModuleNotFoundError as exc:  # optional dev dependency
+    raise unittest.SkipTest(
+        f"google-api-python-client not installed ({exc}); pip install -r requirements-dev.txt"
+    ) from exc
 
 
 class ReconciliationHelperTests(unittest.TestCase):
