@@ -138,6 +138,8 @@ jobs:
       FIRECRAWL_BASE_URL: ${{ vars.FIRECRAWL_BASE_URL }}
       FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+      EXPLABS_API_KEY: ${{ secrets.EXPLABS_API_KEY || secrets.EXPERIENTIAL_API_KEY || secrets.EXPERIENTIAL_API }}
+      EXPLABS_FREE_MODELS: ${{ vars.EXPLABS_FREE_MODELS || 'deepseek-v4.1-flash-uncensored:free,deepseek-v4.1-flash-1214-uncensored:free,gpt-6-luna:free' }}
       # Groq is a paid fallback. It stays OFF until the owner explicitly sets ALLOW_GROQ_API=true.
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
@@ -491,6 +493,8 @@ jobs:
         env:
           CHANNEL: ${{ steps.slot.outputs.channel }}
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          EXPLABS_API_KEY: ${{ secrets.EXPLABS_API_KEY || secrets.EXPERIENTIAL_API_KEY || secrets.EXPERIENTIAL_API }}
+          EXPLABS_FREE_MODELS: ${{ vars.EXPLABS_FREE_MODELS || 'deepseek-v4.1-flash-uncensored:free,deepseek-v4.1-flash-1214-uncensored:free,gpt-6-luna:free' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           XKIRO_API_KEY: ${{ secrets.XKIRO_API_KEY || secrets.XKIRO_API }}
@@ -516,6 +520,7 @@ jobs:
           openrouter_ready = bool(os.environ.get("OPENROUTER_API_KEY"))
           xkiro_ready = bool(os.environ.get("XKIRO_API_KEY"))
           opencode_ready = bool(os.environ.get("OPENCODE_API_KEY"))
+          explabs_ready = bool(os.environ.get("EXPLABS_API_KEY") and any(item.strip().casefold().endswith(":free") for item in os.environ.get("EXPLABS_FREE_MODELS", "").split(",")))
           freellmapi_ready = bool(os.environ.get("FREELLMAPI_API_KEY"))
           contentstudio_ready = bool(os.environ.get("CONTENTSTUDIO_API_KEY") and os.environ.get("CONTENTSTUDIO_AI_TEXT_ENABLED", "false").strip().lower() == "true")
           try:
@@ -532,7 +537,7 @@ jobs:
               if item.strip().casefold().endswith("-free")
           ]
           if not any((manus_ready, gemini_ready, openrouter_ready, xkiro_ready,
-                      opencode_ready and free_models, freellmapi_ready, contentstudio_ready, groq_ready)):
+                      opencode_ready and free_models, explabs_ready, freellmapi_ready, contentstudio_ready, groq_ready)):
               raise SystemExit(
                   "Configure Manus, Gemini, OpenRouter, xKiro, free OpenCode, FreeLLMAPI, "
                   "ContentStudio AI text, or an explicitly budgeted Groq route."
@@ -547,6 +552,8 @@ jobs:
               print("Four-account Manus Lite pool available for the long-form editorial workflow.")
           if opencode_ready and free_models:
               print("Zero-cost OpenCode fallback remains available.")
+          if explabs_ready:
+              print("Experiential Labs credential and free-model allowlist are configured; live inference preflight follows.")
           if groq_ready:
               print(f"Paid Groq fallback explicitly enabled; per-process ceiling is ${groq_budget:.2f}.")
           channel = os.environ["CHANNEL"]
@@ -911,6 +918,53 @@ jobs:
               output.write(f"ready={'true' if available else 'false'}\n")
           PY
 
+      - name: Verify Experiential Labs free inference route
+        id: explabs_preflight
+        if: steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success' && steps.openrouter_preflight.outputs.ready != 'true' && steps.xkiro_preflight.outputs.ready != 'true' && steps.explabs_preflight.outputs.ready != 'true' && steps.slot.outputs.qa_package_path == ''
+        continue-on-error: true
+        shell: bash
+        env:
+          EXPLABS_API_KEY: ${{ secrets.EXPLABS_API_KEY || secrets.EXPERIENTIAL_API_KEY || secrets.EXPERIENTIAL_API }}
+          EXPLABS_FREE_MODELS: ${{ vars.EXPLABS_FREE_MODELS || 'deepseek-v4.1-flash-uncensored:free,deepseek-v4.1-flash-1214-uncensored:free,gpt-6-luna:free' }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os
+          import requests
+          key = os.environ.get("EXPLABS_API_KEY", "").strip()
+          requested = list(dict.fromkeys(item.strip() for item in os.environ.get("EXPLABS_FREE_MODELS", "").split(",") if item.strip().casefold().endswith(":free")))
+          available = []
+          selected = ""
+          if not key:
+              print("Experiential Labs: credential not configured; skipping.")
+          else:
+              try:
+                  response = requests.get("https://api.experientiallabs.ai/v1/models", headers={"Authorization": f"Bearer {key}", "Accept": "application/json"}, timeout=(10, 25))
+                  response.raise_for_status()
+                  rows = response.json().get("data") or []
+                  catalogue = {str(row.get("id") or "").strip() for row in rows if isinstance(row, dict) and str(row.get("id") or "").strip().casefold().endswith(":free")}
+                  available = [model for model in requested if model in catalogue]
+              except Exception as exc:
+                  status = getattr(getattr(exc, "response", None), "status_code", None)
+                  print(f"Experiential Labs: free catalogue unavailable (HTTP {status or type(exc).__name__}); skipping.")
+              for model_id in available[:4]:
+                  try:
+                      result = requests.post("https://api.experientiallabs.ai/v1/chat/completions", headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json", "Accept": "application/json"}, json={"model": model_id, "messages": [{"role": "system", "content": "You are a short provider connectivity check."}, {"role": "user", "content": "Return exactly READY."}], "max_tokens": 8}, timeout=(10, 35))
+                      result.raise_for_status()
+                      choices = result.json().get("choices") or []
+                      message = (choices[0].get("message") or {}) if choices else {}
+                      if str(message.get("content") or "").strip():
+                          selected = model_id
+                          break
+                  except Exception as exc:
+                      status = getattr(getattr(exc, "response", None), "status_code", None)
+                      print(f"Experiential Labs: free model unavailable (HTTP {status or type(exc).__name__}); trying next.")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"explabs_model={selected}\\n")
+              output.write(f"ready={'true' if selected else 'false'}\\n")
+          print(f"Experiential Labs: {'PASS (' + selected + ')' if selected else 'no configured free model passed live inference'}.")
+          PY
+
       - name: Probe and select a responding free OpenCode model
         id: opencode_preflight
         if: steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success' && steps.openrouter_preflight.outputs.ready != 'true' && steps.xkiro_preflight.outputs.ready != 'true' && steps.slot.outputs.qa_package_path == ''
@@ -958,7 +1012,7 @@ jobs:
       - name: Verify Groq script-generation fallback
         id: groq_preflight
         working-directory: astro-blog
-        if: steps.slot.outputs.qa_package_path == '' && env.ALLOW_GROQ_API == 'true' && steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success' && steps.openrouter_preflight.outputs.ready != 'true' && steps.xkiro_preflight.outputs.ready != 'true' && steps.opencode_preflight.outputs.ready != 'true'
+        if: steps.slot.outputs.qa_package_path == '' && env.ALLOW_GROQ_API == 'true' && steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success' && steps.openrouter_preflight.outputs.ready != 'true' && steps.xkiro_preflight.outputs.ready != 'true' && steps.explabs_preflight.outputs.ready != 'true' && steps.opencode_preflight.outputs.ready != 'true'
         continue-on-error: true
         shell: bash
         env:
@@ -1037,17 +1091,18 @@ jobs:
           GEMINI_READY: ${{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}
           OPENROUTER_READY: ${{ steps.openrouter_preflight.outputs.ready == 'true' && 'true' || 'false' }}
           XKIRO_READY: ${{ steps.xkiro_preflight.outputs.ready == 'true' && 'true' || 'false' }}
+          EXPLABS_READY: ${{ steps.explabs_preflight.outputs.ready == 'true' && 'true' || 'false' }}
           OPENCODE_READY: ${{ steps.opencode_preflight.outputs.ready == 'true' && 'true' || 'false' }}
           FREELLMAPI_READY: ${{ steps.freellmapi_preflight.outputs.ready == 'true' && 'true' || 'false' }}
           CONTENTSTUDIO_READY: ${{ steps.contentstudio_script_preflight.outputs.ready == 'true' && 'true' || 'false' }}
           GROQ_READY: ${{ steps.groq_preflight.outputs.ready == 'true' && 'true' || 'false' }}
         run: |
           set -euo pipefail
-          printf 'Provider smoke-test results: Manus=%s Gemini=%s OpenRouter=%s xKiro=%s OpenCode=%s Groq_paid_opt_in=%s\n' \
-            "$MANUS_READY" "$GEMINI_READY" "$OPENROUTER_READY" "$XKIRO_READY" "$OPENCODE_READY" "$GROQ_READY"
+          printf 'Provider smoke-test results: Manus=%s Gemini=%s OpenRouter=%s xKiro=%s ExperientialLabs=%s OpenCode=%s FreeLLMAPI=%s ContentStudio=%s Groq_paid_opt_in=%s\n' \
+            "$MANUS_READY" "$GEMINI_READY" "$OPENROUTER_READY" "$XKIRO_READY" "$EXPLABS_READY" "$OPENCODE_READY" "$FREELLMAPI_READY" "$CONTENTSTUDIO_READY" "$GROQ_READY"
           if [ "$MANUS_READY" = "true" ] || [ "$GEMINI_READY" = "true" ] || \
              [ "$OPENROUTER_READY" = "true" ] || [ "$XKIRO_READY" = "true" ] || \
-             [ "$OPENCODE_READY" = "true" ] || [ "$FREELLMAPI_READY" = "true" ] || [ "$CONTENTSTUDIO_READY" = "true" ] || [ "$GROQ_READY" = "true" ]; then
+             [ "$EXPLABS_READY" = "true" ] || [ "$OPENCODE_READY" = "true" ] || [ "$FREELLMAPI_READY" = "true" ] || [ "$CONTENTSTUDIO_READY" = "true" ] || [ "$GROQ_READY" = "true" ]; then
             echo "provider_ready=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -1098,6 +1153,8 @@ jobs:
           CONTENTSTUDIO_MCP_URL: ${{ vars.CONTENTSTUDIO_MCP_URL || 'https://mcp.contentstudio.io/mcp' }}
           XKIRO_API_KEY: ${{ steps.xkiro_preflight.outputs.ready == 'true' && (secrets.XKIRO_API_KEY || secrets.XKIRO_API) || '' }}
           XKIRO_FREE_MODELS: ${{ steps.xkiro_preflight.outputs.ready == 'true' && steps.xkiro_preflight.outputs.xkiro_models || '' }}
+          EXPLABS_API_KEY: ${{ steps.explabs_preflight.outputs.ready == 'true' && (secrets.EXPLABS_API_KEY || secrets.EXPERIENTIAL_API_KEY || secrets.EXPERIENTIAL_API) || '' }}
+          EXPLABS_FREE_MODELS: ${{ steps.explabs_preflight.outputs.ready == 'true' && steps.explabs_preflight.outputs.explabs_model || '' }}
           # Route to free OpenRouter models only. Paid routes require deliberate opt-in.
           OPENROUTER_MODEL: 'openrouter/free'
           OPENROUTER_FALLBACK_MODELS: 'openrouter/free'
