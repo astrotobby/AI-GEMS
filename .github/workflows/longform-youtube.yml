@@ -1000,17 +1000,24 @@ jobs:
               opencode/big-pickle|opencode/*-free) ;;
               *) echo "Skipping non-free or unverified model identifier: $model"; continue ;;
             esac
-            echo "Probing free model $model with a short smoke request."
+            echo "Probing free model $model with two consecutive smoke requests."
             log_file="$(mktemp)"
-            set +e
-            output="$(timeout 60s opencode run --standalone --model "$model" "Return exactly the text READY." 2>"$log_file")"
-            code=$?
-            set -e
-            normalized="$(printf '%s' "$output" | sed -E 's/\x1B\[[0-9;]*[[:alpha:]]//g' | tr -d '[:space:]')"
-            if [ "$code" -eq 0 ] && [ "$normalized" = "READY" ]; then
+            probe_failed=false
+            for probe_number in 1 2; do
+              set +e
+              output="$(timeout 60s opencode run --standalone --model "$model" "Return exactly the text READY. Unique capacity probe $probe_number." 2>>"$log_file")"
+              code=$?
+              set -e
+              normalized="$(printf '%s' "$output" | sed -E 's/\x1B\[[0-9;]*[[:alpha:]]//g' | tr -d '[:space:]')"
+              if [ "$code" -ne 0 ] || [ "$normalized" != "READY" ]; then
+                probe_failed=true
+                break
+              fi
+            done
+            if [ "$probe_failed" = "false" ]; then
               printf 'OPENCODE_PRODUCTION_MODEL=%s\n' "$model" >> "$GITHUB_ENV"
               echo "ready=true" >> "$GITHUB_OUTPUT"
-              echo "Selected free model after exact READY response: $model"
+              echo "Selected free model after two consecutive exact READY responses: $model"
               rm -f "$log_file"
               exit 0
             fi
@@ -1018,7 +1025,7 @@ jobs:
             if [ -z "$detail" ]; then
               detail="$(printf '%s' "$output" | tr '\r\n' ' ' | cut -c1-300)"
             fi
-            echo "Free model probe did not complete (exit $code). Provider detail: $detail"
+            echo "Free model failed sustained-capacity probe (exit $code). Provider detail: $detail"
             rm -f "$log_file"
           done
           echo "ready=false" >> "$GITHUB_OUTPUT"
