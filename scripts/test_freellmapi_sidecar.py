@@ -53,10 +53,10 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
 
             def fake_docker(args, timeout=300):
                 if args[:4] == ["run", "--rm", "--entrypoint", "sh"]:
-                    return CompletedProcess(args, 0, "1000:1000\\n", "")
+                    return CompletedProcess(args, 0, "1000:1000", "")
                 if args[:2] == ["inspect", "--format"]:
-                    return CompletedProcess(args, 0, "running\\n", "")
-                return CompletedProcess(args, 0, "container-id\\n", "")
+                    return CompletedProcess(args, 0, "running", "")
+                return CompletedProcess(args, 0, "container-id", "")
 
             with patch.object(sidecar, "docker", side_effect=fake_docker) as docker:
                 with patch.object(sidecar.subprocess, "run", return_value=CompletedProcess([], 0, "", "")) as chown:
@@ -118,13 +118,23 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
         self.assertIn("[REDACTED]", detail)
 
     def test_disabled_bootstrap_does_not_touch_docker(self):
-        os.environ["FREELLMAPI_ENABLED"] = "false"
-        try:
-            with patch.object(sidecar, "docker") as docker:
-                self.assertFalse(sidecar.bootstrap())
-                docker.assert_not_called()
-        finally:
-            os.environ.pop("FREELLMAPI_ENABLED", None)
+        with tempfile.TemporaryDirectory() as temp:
+            output_path = Path(temp) / "github_output"
+            output_path.write_text("", encoding="utf-8")
+            previous_output = os.environ.get("GITHUB_OUTPUT")
+            os.environ["GITHUB_OUTPUT"] = str(output_path)
+            os.environ["FREELLMAPI_ENABLED"] = "false"
+            try:
+                with patch.object(sidecar, "docker") as docker:
+                    self.assertFalse(sidecar.bootstrap())
+                    docker.assert_not_called()
+                self.assertIn("ready=false", output_path.read_text(encoding="utf-8"))
+            finally:
+                os.environ.pop("FREELLMAPI_ENABLED", None)
+                if previous_output is None:
+                    os.environ.pop("GITHUB_OUTPUT", None)
+                else:
+                    os.environ["GITHUB_OUTPUT"] = previous_output
 
     def test_cleanup_is_best_effort(self):
         with tempfile.TemporaryDirectory() as temp:
