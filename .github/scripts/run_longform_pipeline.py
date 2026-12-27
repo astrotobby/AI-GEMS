@@ -187,59 +187,78 @@ def _install_freellmapi_adapter(module) -> None:
         if not api_key:
             raise RuntimeError("No renderer text provider returned output and FreeLLMAPI is not configured")
         base_url = module.env("FREELLMAPI_BASE_URL", "http://127.0.0.1:3001/v1").rstrip("/")
-        free_model = module.env("FREELLMAPI_MODEL", "auto:smart")
+        free_model = str(module.env("FREELLMAPI_MODEL", "auto:smart") or "auto:smart").strip() or "auto:smart"
+        free_models = [free_model]
+        for value in module.env("FREELLMAPI_FALLBACK_MODELS", "").split(","):
+            value = value.strip()
+            if not value or value in free_models:
+                continue
+            # The sidecar supplies explicit ready models.  Do not silently
+            # re-enter the unreliable automatic router as a fallback.
+            if value.casefold() in {"auto", "fusion"} or value.casefold().startswith("auto:"):
+                continue
+            free_models.append(value)
+        free_models = free_models[:4]
         try:
             max_tokens = int(module.env("FREELLMAPI_MAX_TOKENS", "8500"))
         except (TypeError, ValueError):
             max_tokens = 8500
         max_tokens = max(16, min(max_tokens, 8500))
-        try:
-            response = module.requests.post(
-                base_url + "/chat/completions",
-                headers={
-                    "Authorization": f"Bearer {api_key}",
-                    "Content-Type": "application/json",
-                    "Accept": "application/json",
-                },
-                json={
-                    "model": free_model,
-                    "messages": [
-                        {"role": "system", "content": system},
-                        {"role": "user", "content": prompt},
-                    ],
-                    "max_tokens": max_tokens,
-                },
-                timeout=(15, 600),
-            )
-            response.raise_for_status()
-            payload = response.json()
-            choices = payload.get("choices") or []
-            choice = choices[0] if choices else {}
-            finish = str(choice.get("finish_reason") or "").casefold()
-            if finish in {"length", "max_tokens"}:
-                raise RuntimeError("FreeLLMAPI returned a truncated completion; refusing incomplete editorial output")
-            output = _content_text((choice.get("message") or {}).get("content", ""))
-            if not output:
-                raise RuntimeError("FreeLLMAPI returned an empty completion")
-            routed_via = response.headers.get("X-Routed-Via") or payload.get("_routed_via")
-            if isinstance(routed_via, dict):
-                routed_via = f"{routed_via.get('platform', 'unknown')}/{routed_via.get('model', 'unknown')}"
-            module.log(f"FreeLLMAPI completed text generation via {routed_via or 'router fallback'}.")
-            return output
-        except Exception as exc:
-            detail = _safe_error(exc)
-            response_obj = getattr(exc, "response", None)
-            if response_obj is not None:
-                body = getattr(response_obj, "text", "") or ""
-                if body:
-                    detail += f"; response={_safe_error(body)}"
-                routed = getattr(response_obj, "headers", {}).get("X-Routed-Via")
-                if routed:
-                    detail += f"; routed_via={_safe_error(routed)}"
-            raise RuntimeError(
-                f"FreeLLMAPI model {free_model} fallback failed "
-                f"({type(exc).__name__}: {detail})"
-            ) from exc
+        failures = []
+        for free_model in free_models:
+            try:
+                response = module.requests.post(
+                    base_url + "/chat/completions",
+                    headers={
+                        "Authorization": f"Bearer {api_key}",
+                        "Content-Type": "application/json",
+                        "Accept": "application/json",
+                    },
+                    json={
+                        "model": free_model,
+                        "messages": [
+                            {"role": "system", "content": system},
+                            {"role": "user", "content": prompt},
+                        ],
+                        "max_tokens": max_tokens,
+                    },
+                    timeout=(15, 600),
+                )
+                response.raise_for_status()
+                payload = response.json()
+                choices = payload.get("choices") or []
+                choice = choices[0] if choices else {}
+                finish = str(choice.get("finish_reason") or "").casefold()
+                if finish in {"length", "max_tokens"}:
+                    raise RuntimeError("FreeLLMAPI returned a truncated completion; refusing incomplete editorial output")
+                output = _content_text((choice.get("message") or {}).get("content", ""))
+                if not output:
+                    raise RuntimeError("FreeLLMAPI returned an empty completion")
+                routed_via = response.headers.get("X-Routed-Via") or payload.get("_routed_via")
+                if isinstance(routed_via, dict):
+                    routed_via = f"{routed_via.get('platform', 'unknown')}/{routed_via.get('model', 'unknown')}"
+                module.log(f"FreeLLMAPI completed text generation via {routed_via or 'router fallback'}.")
+                return output
+            except Exception as exc:
+                detail = _safe_error(exc)
+                response_obj = getattr(exc, "response", None)
+                if response_obj is not None:
+                    body = getattr(response_obj, "text", "") or ""
+                    if body:
+                        detail += f"; response={_safe_error(body)}"
+                    routed = getattr(response_obj, "headers", {}).get("X-Routed-Via")
+                    if routed:
+                        detail += f"; routed_via={_safe_error(routed)}"
+                failures.append((free_model, exc, detail))
+                module.log(
+                    f"FreeLLMAPI model {free_model} failed ({type(exc).__name__}: {detail}); "
+                    "trying the next explicit route."
+                )
+        last_model, last_exc, detail = failures[-1]
+        raise RuntimeError(
+            f"FreeLLMAPI fallback failed across {len(failures)} explicit model(s); "
+            f"last model {last_model} failed ({type(last_exc).__name__}: {detail})"
+        ) from last_exc
 
     def generate_with_length_guard(prompt, system, model):
         output = generate_once(prompt, system, model)

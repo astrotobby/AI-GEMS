@@ -331,11 +331,16 @@ def bootstrap() -> bool:
                 "No ready FreeLLMAPI chat route responded; " + "; ".join(smoke_errors)
             )
 
+        fallback_models = [selected_model] + [
+            model_id for model_id in model_ids if model_id != selected_model
+        ]
+        fallback_models = fallback_models[:4]
         print(f"::add-mask::{api_key}")
         with open(github_env, "a", encoding="utf-8") as stream:
             stream.write(f"FREELLMAPI_API_KEY={api_key}\n")
             stream.write(f"FREELLMAPI_BASE_URL={BASE_URL}/v1\n")
             stream.write(f"FREELLMAPI_MODEL={selected_model}\n")
+            stream.write("FREELLMAPI_FALLBACK_MODELS=" + ",".join(fallback_models) + "\n")
 
         # The database and generated client key remain only inside the
         # disposable container until the always() cleanup step.

@@ -121,6 +121,25 @@ class LongformProviderAdapterTests(unittest.TestCase):
         self.assertEqual(len(module.requests.calls), 1)
         self.assertEqual(module.requests.calls[0][0], "http://127.0.0.1:3001/v1/chat/completions")
 
+    def test_freellmapi_rate_limit_tries_the_next_explicit_model(self):
+        module = FakeModule(
+            {
+                "FREELLMAPI_API_KEY": "test-client-key",
+                "FREELLMAPI_MODEL": "one",
+                "FREELLMAPI_FALLBACK_MODELS": "two,three",
+            },
+            [
+                FakeResponse({"error": {"message": "rate limited"}}, status=429),
+                FakeResponse({}),
+            ],
+        )
+        adapter._install_freellmapi_adapter(module)
+        self.assertEqual(module._generate_text("prompt", "system", "model"), '{"ok": true}')
+        self.assertEqual(
+            [call[1]["json"]["model"] for call in module.requests.calls],
+            ["one", "two"],
+        )
+
     def test_freellmapi_truncated_completion_is_not_returned(self):
         module = FakeModule(
             {"FREELLMAPI_API_KEY": "test-client-key"},
