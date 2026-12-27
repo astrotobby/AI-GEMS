@@ -22,7 +22,8 @@ from pathlib import Path
 CONTAINER = "freellmapi-longform"
 IMAGE = "ghcr.io/tashfeenahmed/freellmapi:v0.16.88"
 BASE_URL = "http://127.0.0.1:3001"
-MODEL_COUNT_REQUIRED = 1
+HORDE_MODELS_URL = "https://oai.aihorde.net/v1/models"
+HORDE_SENTINEL_KEY = "0000000000"
 
 
 def docker(args: list[str], timeout: int = 300) -> subprocess.CompletedProcess[str]:
@@ -77,6 +78,53 @@ def request_json(
         raise RuntimeError(
             f"FreeLLMAPI returned HTTP {exc.code} for {path}: {detail or 'empty error response'}"
         ) from None
+
+
+def select_horde_model(catalog: dict) -> dict:
+    """Choose a currently staffed text model from the live anonymous AI Horde catalogue."""
+    rows = catalog.get("data") if isinstance(catalog, dict) else None
+    eligible = []
+    for row in rows or []:
+        if not isinstance(row, dict) or not str(row.get("id") or "").strip():
+            continue
+        architecture = row.get("architecture") or {}
+        inputs = architecture.get("input_modalities") or []
+        outputs = architecture.get("output_modalities") or []
+        horde = row.get("x_horde") or {}
+        try:
+            workers = int(horde.get("workers") or 0)
+            queue = float(horde.get("queued") or 0)
+            context = int(row.get("context_length") or 0)
+            completion = int((row.get("top_provider") or {}).get("max_completion_tokens") or 0)
+        except (TypeError, ValueError):
+            continue
+        if workers < 1 or "text" not in inputs or "text" not in outputs:
+            continue
+        if context < 8192 or completion < 512:
+            continue
+        eligible.append((queue / workers, -context, -completion, str(row["id"]), row))
+    if not eligible:
+        raise RuntimeError("AI Horde currently exposes no staffed text model with a usable context window")
+    eligible.sort(key=lambda item: item[:4])
+    return eligible[0][4]
+
+
+def fetch_horde_model() -> dict:
+    """Read AI Horde's live OpenAI-compatible model list and select a staffed route."""
+    request = urllib.request.Request(
+        HORDE_MODELS_URL,
+        headers={
+            "Accept": "application/json",
+            "Authorization": f"Bearer {HORDE_SENTINEL_KEY}",
+            "User-Agent": "AI-GEMS-longform-provider-preflight/1.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=25) as response:
+            catalog = json.loads(response.read().decode("utf-8"))
+    except Exception as exc:
+        raise RuntimeError(f"AI Horde model catalogue unavailable ({type(exc).__name__})") from None
+    return select_horde_model(catalog)
 
 
 def write_private(path: Path, content: str) -> None:
@@ -188,18 +236,37 @@ def bootstrap() -> bool:
     # chat providers. Kilo gets a disabled row so FreeLLMAPI's first-install
     # keyless auto-enable cannot turn on a provider that logs prompts/outputs
     # for training.
+    horde_model = fetch_horde_model()
+    horde_model_id = str(horde_model["id"])
+    horde_context = int(horde_model.get("context_length") or 8192)
+    horde_name = horde_model_id.rsplit("/", 1)[-1]
     config = {
         "admin": {"email": admin_email, "password": admin_password},
         "keys": [
             {"platform": "ovh", "label": "anonymous-dry-run"},
-            # AI Horde requires its documented anonymous sentinel key.
-            {"platform": "aihorde", "key": "0000000000", "label": "anonymous-dry-run"},
+            {"platform": "aihorde", "key": HORDE_SENTINEL_KEY, "label": "anonymous-dry-run"},
             {
                 "platform": "kilo",
                 "key": "disabled-by-policy",
                 "label": "excluded-privacy-policy",
                 "enabled": False,
             },
+        ],
+        # A key alone is insufficient: FreeLLMAPI routes only model rows it
+        # knows about. Register the exact live Horde model chosen above.
+        "models": [
+            {
+                "platform": "aihorde",
+                "modelId": horde_model_id,
+                "displayName": f"AI Horde {horde_name}",
+                "intelligenceRank": 55,
+                "speedRank": 35,
+                "sizeLabel": "Community",
+                "contextWindow": horde_context,
+                "enabled": True,
+                "supportsTools": False,
+                "fallbackEnabled": True,
+            }
         ],
         "routing": {"strategy": "reliable"},
     }
@@ -288,28 +355,34 @@ def bootstrap() -> bool:
         if not api_key:
             raise RuntimeError("FreeLLMAPI client key could not be created")
 
-        # Do not hand the model an API key unless this fresh catalog actually
-        # contains models. It avoids routing into an empty/free catalog snapshot.
+        # The selected upstream model must be present in FreeLLMAPI's own
+        # model table, not merely in the upstream /v1/models response.
         models_deadline = time.monotonic() + 90
-        model_count = 0
+        model_ids: set[str] = set()
         while time.monotonic() < models_deadline:
             try:
                 model_list = request_json("/v1/models", bearer=api_key, timeout=20)
-                model_count = len(model_list.get("data") or [])
-                if model_count >= MODEL_COUNT_REQUIRED:
+                model_ids = {
+                    str(item.get("id") or "")
+                    for item in (model_list.get("data") or [])
+                    if isinstance(item, dict)
+                }
+                if horde_model_id in model_ids:
                     break
             except Exception:
                 pass
             time.sleep(5)
-        if model_count < MODEL_COUNT_REQUIRED:
-            raise RuntimeError(f"FreeLLMAPI catalog exposed {model_count} models after 60s; skipping optional sidecar")
+        if horde_model_id not in model_ids:
+            raise RuntimeError(
+                f"FreeLLMAPI did not register selected AI Horde model {horde_model_id!r}"
+            )
 
-        # Confirm that the gateway can complete a tiny inference, not merely list models.
+        # Confirm that this exact model has a working provider key and can infer.
         smoke = request_json(
             "/v1/chat/completions",
             method="POST",
             payload={
-                "model": "auto:reliable",
+                "model": horde_model_id,
                 "messages": [
                     {"role": "system", "content": "You are a short provider health check."},
                     {"role": "user", "content": "Return exactly READY."},
@@ -330,7 +403,7 @@ def bootstrap() -> bool:
         with open(github_env, "a", encoding="utf-8") as stream:
             stream.write(f"FREELLMAPI_API_KEY={api_key}\n")
             stream.write(f"FREELLMAPI_BASE_URL={BASE_URL}/v1\n")
-            stream.write("FREELLMAPI_MODEL=auto:reliable\n")
+            stream.write(f"FREELLMAPI_MODEL={horde_model_id}\n")
             stream.write("FREELLMAPI_READY=true\n")
         github_output = os.environ.get("GITHUB_OUTPUT")
         if github_output:
@@ -343,7 +416,7 @@ def bootstrap() -> bool:
         config_path.unlink(missing_ok=True)
         env_path.unlink(missing_ok=True)
         print(
-            f"FreeLLMAPI ready for this dry-run: {model_count} catalog models visible; "
+            f"FreeLLMAPI ready for this dry-run: AI Horde model={horde_model_id}; "
             "OVH and AI Horde anonymous routes only; Kilo disabled."
         )
         return True
