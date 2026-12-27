@@ -1,10 +1,10 @@
 {
-  "purpose": "Validate FreeLLMAPI v0.16.88 anonymous inference with supported auto:reliable alias, then run longform research, script, narration, moving footage, render and QA only. No YouTube upload.",
+  "purpose": "Safe end-to-end validation after correcting AI Horde anonymous provider configuration; dry-run only, no YouTube upload.",
   "channel": "astrotobby",
   "slot": "10:00",
   "dry_run": true,
   "publish_now": false,
   "quality_check_only": false,
   "created": "2026-12-27",
-  "retry": 12
+  "retry": 13
 }
