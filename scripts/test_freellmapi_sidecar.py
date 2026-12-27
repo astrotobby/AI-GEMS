@@ -1,4 +1,5 @@
 """Offline safety tests for the optional FreeLLMAPI GitHub Actions sidecar."""
+import io
 import json
 import os
 import stat
@@ -7,6 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from subprocess import CompletedProcess
+from urllib.error import HTTPError
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -99,11 +101,14 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
                 os.environ.pop(name, None)
 
     def test_request_json_exposes_safe_http_error_detail(self):
-        class FakeHTTPError(Exception):
-            code = 400
-            def read(self):
-                return b'{"error":{"message":"unknown auto profile auto:smart"}}'
-        with patch("urllib.request.urlopen", side_effect=FakeHTTPError()):
+        error = HTTPError(
+            url="http://127.0.0.1:3001/v1/chat/completions",
+            code=400,
+            msg="Bad Request",
+            hdrs={},
+            fp=io.BytesIO(b'{"error":{"message":"unknown auto profile auto:smart"}}'),
+        )
+        with patch("urllib.request.urlopen", side_effect=error):
             with self.assertRaisesRegex(RuntimeError, "unknown auto profile auto:smart"):
                 sidecar.request_json("/v1/chat/completions", bearer="sk-test-only")
 
