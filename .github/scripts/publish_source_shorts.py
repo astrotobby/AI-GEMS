@@ -253,28 +253,50 @@ def latest_source_with_media(yt, channel: str, work: Path, candidate_limit: int 
     )
 
 
-def select_source_for_slot(yt, channel: str, work: Path, source_file: str) -> tuple[dict, Path | None]:
-    """Select the newest eligible public long-form source, preferring its archived MP4.
+def select_source_for_slot(
+    yt,
+    channel: str,
+    work: Path,
+    source_file: str,
+    source_video_id: str | None = None,
+) -> tuple[dict, Path | None]:
+    """Bind the chosen retained MP4 to the exact authenticated YouTube source ID.
 
-    The authenticated YouTube listing is authoritative for channel and video identity.
-    A missing retained MP4 is not a reason to choose an older/unrelated source: return
-    the same source with no local file so the configured downloader can try that video.
+    Scheduled/overdue runs default to the newest public source with a verified
+    retained MP4. They never scrape YouTube when a release or artifact is absent.
+    An explicit source_video_id is used by the workflow after it resolves the
+    retained asset and prevents pairing an older MP4 with newer video metadata.
     """
-    source = latest_source(yt, channel)
-    if source_file == "__yt_dlp__":
-        restored = resolve_saved_longform_source(channel, source, work)
-        if restored and restored.is_file() and restored.stat().st_size > 1_000_000:
-            print(
-                f"ARCHIVED_PUBLIC_SOURCE_SELECTED channel={channel} "
-                f"video={source['id']} published={source['published_at']}"
-            )
-            return source, restored
-        print(
-            f"NO_RETAINED_SOURCE_ASSET channel={channel} video={source['id']}; "
-            "using the configured authenticated downloader fallback for this exact video"
+    candidates = public_longform_sources(yt, channel)
+    if not candidates:
+        raise RuntimeError("No public long-form source video is available on this channel")
+
+    if source_video_id:
+        source = next(
+            (item for item in candidates if str(item.get("id")) == str(source_video_id)),
+            None,
         )
+        if source is None:
+            raise RuntimeError(
+                f"Requested source video {source_video_id} is not an eligible public "
+                f"long-form upload on {channel}"
+            )
+        if source_file == "__yt_dlp__":
+            restored = resolve_saved_longform_source(channel, source, work)
+            if not restored or not restored.is_file() or restored.stat().st_size <= 1_000_000:
+                raise RuntimeError(
+                    f"No retained original MP4 is available for requested source {source_video_id}; "
+                    "the Shorts worker will not scrape YouTube."
+                )
+            return source, restored
         return source, None
-    return source, None
+
+    if source_file == "__yt_dlp__":
+        # Backward-compatible CLI default now means "restore the newest verified
+        # retained source", never "download from YouTube anonymously".
+        return latest_source_with_media(yt, channel, work)
+
+    return candidates[0], None
 
 
 def load_ledger():
@@ -856,7 +878,8 @@ def publish_slot(args) -> int:
     work.mkdir(exist_ok=True)
     recovered_source = None
     source, recovered_source = select_source_for_slot(
-        yt, args.channel, work, args.source_file
+        yt, args.channel, work, args.source_file,
+        getattr(args, "source_video_id", None),
     )
 
     # Search for a prior upload carrying this attempt's hidden idempotency marker.
@@ -1114,7 +1137,8 @@ def main():
     ap.add_argument("--date", help="Kenya local date YYYY-MM-DD")
     ap.add_argument("--slot", choices=("first", "second"))
     ap.add_argument("--dry-run", action="store_true", help="render and validate without uploading")
-    ap.add_argument("--source-file", default="__yt_dlp__", help="original render MP4 path, or __yt_dlp__ to fetch the public source")
+    ap.add_argument("--source-file", default="__yt_dlp__", help="retained original render MP4 path; omitted means restore the newest archived public source")
+    ap.add_argument("--source-video-id", default="", help="exact authenticated YouTube source ID when the workflow resolves an archived MP4")
     ap.add_argument("--recover-overdue", action="store_true", help="process the oldest due but unverified daily slot")
     args = ap.parse_args()
 
@@ -1135,6 +1159,7 @@ def main():
             slot=slot["slot"],
             dry_run=False,
             source_file="__yt_dlp__",
+            source_video_id=None,
             recovery=True,
         )
         # Reserve the retry timestamp before external calls so a failed credential,
