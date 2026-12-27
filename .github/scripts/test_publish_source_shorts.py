@@ -87,22 +87,23 @@ class SourceShortsTests(unittest.TestCase):
             self.assertEqual(source_file.read_bytes(), payload)
             self.assertIn("permanent-job-1", str(source_file))
 
-    def test_missing_archive_keeps_latest_public_source_for_downloader_fallback(self):
+    def test_missing_archive_uses_newest_source_with_verified_retained_media(self):
         from unittest.mock import patch
         source = {
-            "id": "latest-public-video",
-            "title": "Latest verified public long-form",
+            "id": "latest-archived-video",
+            "title": "Latest archived long-form",
             "published_at": "2026-12-27T08:00:00Z",
         }
-        with tempfile.TemporaryDirectory() as directory:
-            with patch.object(module, "latest_source", return_value=source), \
-                 patch.object(module, "resolve_saved_longform_source", return_value=None) as resolve:
-                selected, local_file = module.select_source_for_slot(
-                    object(), "digital_nomad", Path(directory), "__yt_dlp__"
-                )
+        archived = Path(tempfile.gettempdir()) / "retained-source.mp4"
+        yt = object()
+        work = Path(tempfile.gettempdir())
+        with patch.object(module, "latest_source_with_media", return_value=(source, archived)) as resolve:
+            selected, local_file = module.select_source_for_slot(
+                yt, "digital_nomad", work, "__latest_retained__"
+            )
         self.assertEqual(selected, source)
-        self.assertIsNone(local_file)
-        resolve.assert_called_once_with("digital_nomad", source, Path(directory))
+        self.assertEqual(local_file, archived)
+        resolve.assert_called_once_with(yt, "digital_nomad", work)
 
     def test_existing_archive_is_preferred_for_latest_public_source(self):
         from unittest.mock import patch
@@ -114,22 +115,37 @@ class SourceShortsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             archived = Path(directory) / "video_16x9.mp4"
             archived.write_bytes(b"x" * 1_100_000)
-            with patch.object(module, "latest_source", return_value=source), \
+            with patch.object(module, "public_longform_sources", return_value=[source]), \
                  patch.object(module, "resolve_saved_longform_source", return_value=archived):
-                selected, local_file = module.select_source_for_slot(
-                    object(), "digital_nomad", Path(directory), "__yt_dlp__"
+                selected, local_file = module.latest_source_with_media(
+                    object(), "digital_nomad", Path(directory)
                 )
         self.assertEqual(selected, source)
         self.assertEqual(local_file, archived)
 
-    def test_source_workflow_falls_back_when_public_upload_has_no_ledger_entry(self):
+    def test_no_retained_archive_fails_closed_without_youtube_scraping(self):
+        from unittest.mock import patch
+        candidates = [
+            {"id": "newest", "title": "Newest public upload", "published_at": "2026-12-27T08:00:00Z"},
+            {"id": "older", "title": "Older public upload", "published_at": "2026-12-26T08:00:00Z"},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(module, "public_longform_sources", return_value=candidates), \
+                 patch.object(module, "resolve_saved_longform_source", return_value=None):
+                with self.assertRaisesRegex(RuntimeError, "will not scrape YouTube"):
+                    module.latest_source_with_media(object(), "astrotobby", Path(directory))
+
+    def test_source_workflow_requires_retained_media_and_passes_exact_video_identity(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        start = workflow.index("      - name: Resolve and verify the permanent source media")
+        start = workflow.index("      - name: Resolve the newest public long-form source with retained original MP4")
         end = workflow.index("      - name: Require live-publishing master switch", start)
         step = workflow[start:end]
-        self.assertIn("No matching long-form ledger entry", step)
-        self.assertIn('echo "source_file=__yt_dlp__"', step)
-        self.assertNotIn("exit 1", step)
+        self.assertIn("latest_source_with_media", step)
+        self.assertIn("source_video_id=", step)
+        self.assertIn("source_file=", step)
+        self.assertNotIn("__latest_retained__", step)
+        worker = workflow[workflow.index("      - name: Run source selection"):workflow.index("      - name: Persist Shorts idempotency")]
+        self.assertIn("--source-video-id", worker)
 
     def test_latest_public_source_skips_uploads_without_retained_original_media(self):
         from unittest.mock import patch
@@ -148,6 +164,46 @@ class SourceShortsTests(unittest.TestCase):
         self.assertEqual(source["id"], "archived")
         self.assertEqual(source_file, restored)
         self.assertEqual(resolve.call_count, 2)
+
+    def test_explicit_source_video_id_cannot_pair_latest_metadata_with_older_file(self):
+        from unittest.mock import patch
+        candidates = [
+            {"id": "newest", "title": "Newest public upload", "published_at": "2026-12-27T08:00:00Z"},
+            {"id": "archived", "title": "Archived source", "published_at": "2026-12-26T08:00:00Z"},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(module, "public_longform_sources", return_value=candidates):
+                selected, local_file = module.select_source_for_slot(
+                    object(), "astrotobby", Path(directory), "/runner/source.mp4",
+                    source_video_id="archived",
+                )
+        self.assertEqual(selected["id"], "archived")
+        self.assertIsNone(local_file)
+
+    def test_explicit_source_video_id_must_be_a_public_longform_upload(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(module, "public_longform_sources", return_value=[
+                {"id": "newest", "title": "Newest public upload"},
+            ]):
+                with self.assertRaisesRegex(RuntimeError, "not an eligible public"):
+                    module.select_source_for_slot(
+                        object(), "astrotobby", Path(directory), "/runner/source.mp4",
+                        source_video_id="wrong-video",
+                    )
+
+    def test_worker_does_not_use_ytdlp_or_youtube_cookie_fallback(self):
+        source = SCRIPT.read_text(encoding="utf-8")
+        self.assertNotIn("import yt_dlp", source)
+        self.assertNotIn("YOUTUBE_COOKIES_B64", source)
+        self.assertNotIn("YOUTUBE_COOKIES", source)
+
+    def test_shorts_workflow_does_not_install_ytdlp_or_depend_on_cookies(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertNotIn("yt-dlp", workflow)
+        self.assertNotIn("YOUTUBE_COOKIES_B64", workflow)
+        self.assertNotIn("YOUTUBE_COOKIES:", workflow)
+
 
     def test_clip_selection_avoids_used_source_ranges(self):
         words = []

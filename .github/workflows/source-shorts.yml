@@ -60,8 +60,6 @@ jobs:
       SHORTS_WHISPER_MODEL: tiny
       YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
       YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
-      YOUTUBE_COOKIES_B64: ${{ secrets.YOUTUBE_COOKIES_B64 }}
-      YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
     steps:
       - name: Checkout scheduler and persistent publication ledger
         uses: actions/checkout@v4
@@ -85,7 +83,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check \
             google-api-python-client google-auth google-auth-httplib2 \
-            faster-whisper==1.0.3 yt-dlp
+            faster-whisper==1.0.3
 
       - name: Restore durable OAuth credentials for both channels
         run: python .github/scripts/youtube_oauth_secret_storage.py --restore
@@ -148,7 +146,7 @@ jobs:
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
           echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
 
-      - name: Resolve and verify the permanent source media for the latest public long-form video
+      - name: Resolve the newest public long-form source with retained original MP4
         id: source
         env:
           CHANNEL: ${{ steps.slot.outputs.channel }}
@@ -156,85 +154,28 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          SOURCE_VIDEO_ID="$(python - <<'PY'
+          python - <<'PY'
+          import os
           import sys
+          from pathlib import Path
           sys.path.insert(0, ".github/scripts")
-          from publish_source_shorts import load_credentials, latest_source
-          channel = "${{ steps.slot.outputs.channel }}"
+          from publish_source_shorts import load_credentials, latest_source_with_media
+
+          channel = os.environ["CHANNEL"]
           yt = load_credentials(channel)
-          print(latest_source(yt, channel)["id"])
+          source, source_file = latest_source_with_media(
+              yt, channel, Path(os.environ["RUNNER_TEMP"]) / "shorts-source-resolution"
+          )
+          if not source_file.is_file() or source_file.stat().st_size <= 1_000_000:
+              raise SystemExit("Resolved Shorts source MP4 is missing or too small")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"source_video_id={source['id']}\n")
+              output.write(f"source_file={source_file}\n")
+          print(
+              f"SHORTS_SOURCE_VERIFIED channel={channel} video={source['id']} "
+              f"title={source['title']} mp4_bytes={source_file.stat().st_size}"
+          )
           PY
-          )"
-          echo "Latest eligible public long-form source: $SOURCE_VIDEO_ID"
-          JOB_JSON="$(jq -c --arg id "$SOURCE_VIDEO_ID" --arg channel "$CHANNEL" \
-            '.jobs[] | select(.video_id == $id and .channel == $channel)' \
-            whop-clipper/state/longform/ledger.json | head -n1)"
-          if [ -z "$JOB_JSON" ]; then
-            echo "::warning::No matching long-form ledger entry for $CHANNEL / $SOURCE_VIDEO_ID; using the configured YouTube downloader for this exact authenticated channel upload."
-            echo "source_video_id=$SOURCE_VIDEO_ID" >> "$GITHUB_OUTPUT"
-            echo "source_file=__yt_dlp__" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          JOB_ID="$(printf '%s' "$JOB_JSON" | jq -r '.job_id // empty')"
-          RUN_ID="$(printf '%s' "$JOB_JSON" | jq -r '.workflow_run_id // empty')"
-          ARTIFACT_NAME="$(printf '%s' "$JOB_JSON" | jq -r '.artifact_name // empty')"
-          if [ -z "$JOB_ID" ] || [ "$JOB_ID" = "null" ]; then
-            echo "::warning::Long-form ledger entry has no stable job_id; using the configured YouTube downloader for the exact authenticated channel upload."
-            echo "source_video_id=$SOURCE_VIDEO_ID" >> "$GITHUB_OUTPUT"
-            echo "source_file=__yt_dlp__" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          FOUND=""
-
-          # Preferred path: durable per-job source release, checksum-verified and channel-bound.
-          SOURCE_TAG="longform-source-$JOB_ID"
-          if gh release view "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" --json assets >/dev/null 2>&1; then
-            DEST="$RUNNER_TEMP/short-source-permanent-$JOB_ID"
-            rm -rf "$DEST"
-            mkdir -p "$DEST"
-            gh release download "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" --dir "$DEST"
-            python .github/scripts/resolve_longform_source_media.py \
-              --release-dir "$DEST" --job-id "$JOB_ID" --channel "$CHANNEL" \
-              --video-id "$SOURCE_VIDEO_ID" --output "$DEST/video_16x9.mp4"
-            FOUND="$DEST/video_16x9.mp4"
-            echo "Permanent source release verified: $SOURCE_TAG"
-          fi
-
-          # Legacy fallback: a still-retained Actions artifact from the original render run.
-          if [ -z "$FOUND" ] && [ -n "$RUN_ID" ] && [ -n "$ARTIFACT_NAME" ] && [ "$RUN_ID" != "null" ]; then
-            DEST="$RUNNER_TEMP/short-source-$RUN_ID"
-            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" \
-              --jq '.artifacts[].name' | grep -Fxq "$ARTIFACT_NAME"; then
-              rm -rf "$DEST"
-              gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" \
-                --name "$ARTIFACT_NAME" --dir "$DEST"
-              LEDGER="$(find "$DEST" -type f -name ledger.json -print -quit)"
-              VIDEO="$(find "$DEST" -type f -name video_16x9.mp4 -print -quit)"
-              if [ -n "$LEDGER" ] && [ -n "$VIDEO" ] && \
-                jq -e --arg id "$SOURCE_VIDEO_ID" --arg run "$RUN_ID" --arg artifact "$ARTIFACT_NAME" \
-                  '[.jobs[] | select(.video_id == $id and .workflow_run_id == $run and .artifact_name == $artifact)] | length > 0' "$LEDGER" >/dev/null; then
-                FOUND="$VIDEO"
-              fi
-            fi
-          fi
-
-          # Compatibility fallback: the separate social handoff release used by older jobs.
-          if [ -z "$FOUND" ]; then
-            DEST="$RUNNER_TEMP/short-source-social-$JOB_ID"
-            mkdir -p "$DEST"
-            if gh release download "social-handoff-$JOB_ID" --repo "$GITHUB_REPOSITORY" \
-              --pattern "video_16x9.mp4" --dir "$DEST"; then
-              FOUND="$(find "$DEST" -type f -name video_16x9.mp4 -print -quit)"
-            fi
-          fi
-
-          if [ -z "$FOUND" ]; then
-            echo "No retained source asset found; using the configured YouTube downloader fallback."
-            FOUND="__yt_dlp__"
-          fi
-          echo "source_video_id=$SOURCE_VIDEO_ID" >> "$GITHUB_OUTPUT"
-          echo "source_file=$FOUND" >> "$GITHUB_OUTPUT"
-          echo "Matched original render asset: $FOUND"
 
       - name: Require live-publishing master switch for real uploads
         if: steps.slot.outputs.dry_run != 'true'
@@ -255,7 +196,8 @@ jobs:
           SOURCE_FILE: ${{ steps.source.outputs.source_file }}
         run: |
           set -euo pipefail
-          ARGS=(--channel "$CHANNEL" --date "$TARGET_DATE" --slot "$SLOT" --source-file "$SOURCE_FILE")
+          SOURCE_VIDEO_ID="${{ steps.source.outputs.source_video_id }}"
+          ARGS=(--channel "$CHANNEL" --date "$TARGET_DATE" --slot "$SLOT" --source-file "$SOURCE_FILE" --source-video-id "$SOURCE_VIDEO_ID")
           if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
           python .github/scripts/publish_source_shorts.py "${ARGS[@]}"
 
@@ -310,8 +252,6 @@ jobs:
       YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
       GH_TOKEN: ${{ github.token }}
       YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
-      YOUTUBE_COOKIES_B64: ${{ secrets.YOUTUBE_COOKIES_B64 }}
-      YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
     steps:
       - name: Checkout scheduler and persistent Shorts ledger
         uses: actions/checkout@v4
@@ -335,7 +275,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check \
             google-api-python-client google-auth google-auth-httplib2 \
-            faster-whisper==1.0.3 yt-dlp
+            faster-whisper==1.0.3
 
       - name: Restore durable OAuth credentials
         run: python .github/scripts/youtube_oauth_secret_storage.py --restore

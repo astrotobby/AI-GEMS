@@ -7,7 +7,6 @@ upload, and the durable ledger records the source and resulting YouTube video ID
 from __future__ import annotations
 
 import argparse
-import base64
 import hashlib
 import json
 import os
@@ -253,28 +252,50 @@ def latest_source_with_media(yt, channel: str, work: Path, candidate_limit: int 
     )
 
 
-def select_source_for_slot(yt, channel: str, work: Path, source_file: str) -> tuple[dict, Path | None]:
-    """Select the newest eligible public long-form source, preferring its archived MP4.
+def select_source_for_slot(
+    yt,
+    channel: str,
+    work: Path,
+    source_file: str,
+    source_video_id: str | None = None,
+) -> tuple[dict, Path | None]:
+    """Bind the chosen retained MP4 to the exact authenticated YouTube source ID.
 
-    The authenticated YouTube listing is authoritative for channel and video identity.
-    A missing retained MP4 is not a reason to choose an older/unrelated source: return
-    the same source with no local file so the configured downloader can try that video.
+    Scheduled/overdue runs default to the newest public source with a verified
+    retained MP4. They never scrape YouTube when a release or artifact is absent.
+    An explicit source_video_id is used by the workflow after it resolves the
+    retained asset and prevents pairing an older MP4 with newer video metadata.
     """
-    source = latest_source(yt, channel)
-    if source_file == "__yt_dlp__":
-        restored = resolve_saved_longform_source(channel, source, work)
-        if restored and restored.is_file() and restored.stat().st_size > 1_000_000:
-            print(
-                f"ARCHIVED_PUBLIC_SOURCE_SELECTED channel={channel} "
-                f"video={source['id']} published={source['published_at']}"
-            )
-            return source, restored
-        print(
-            f"NO_RETAINED_SOURCE_ASSET channel={channel} video={source['id']}; "
-            "using the configured authenticated downloader fallback for this exact video"
+    if not source_video_id and source_file == "__latest_retained__":
+        # The resolver performs the single authenticated channel listing and
+        # returns source metadata together with its matching retained MP4.
+        return latest_source_with_media(yt, channel, work)
+
+    candidates = public_longform_sources(yt, channel)
+    if not candidates:
+        raise RuntimeError("No public long-form source video is available on this channel")
+
+    if source_video_id:
+        source = next(
+            (item for item in candidates if str(item.get("id")) == str(source_video_id)),
+            None,
         )
+        if source is None:
+            raise RuntimeError(
+                f"Requested source video {source_video_id} is not an eligible public "
+                f"long-form upload on {channel}"
+            )
+        if source_file == "__latest_retained__":
+            restored = resolve_saved_longform_source(channel, source, work)
+            if not restored or not restored.is_file() or restored.stat().st_size <= 1_000_000:
+                raise RuntimeError(
+                    f"No retained original MP4 is available for requested source {source_video_id}; "
+                    "the Shorts worker will not scrape YouTube."
+                )
+            return source, restored
         return source, None
-    return source, None
+
+    return candidates[0], None
 
 
 def load_ledger():
@@ -856,7 +877,8 @@ def publish_slot(args) -> int:
     work.mkdir(exist_ok=True)
     recovered_source = None
     source, recovered_source = select_source_for_slot(
-        yt, args.channel, work, args.source_file
+        yt, args.channel, work, args.source_file,
+        getattr(args, "source_video_id", None),
     )
 
     # Search for a prior upload carrying this attempt's hidden idempotency marker.
@@ -907,87 +929,16 @@ def publish_slot(args) -> int:
 
     if recovered_source is not None:
         source_file = recovered_source
-    elif args.source_file != "__yt_dlp__":
+    elif args.source_file != "__latest_retained__":
         source_file = Path(args.source_file).expanduser().resolve()
         if not source_file.is_file() or source_file.stat().st_size < 1_000_000:
             raise RuntimeError(f"Original long-form render artifact is missing or invalid: {source_file}")
     else:
-        import yt_dlp
-        source_file = work / f"{source['id']}.mp4"
-        cookie_file = None
-        cookie_b64 = os.environ.get("YOUTUBE_COOKIES_B64", "").strip()
-        cookie_text = os.environ.get("YOUTUBE_COOKIES", "").strip()
-        if cookie_b64 or cookie_text:
-            cookie_file = work / ".youtube-cookies.txt"
-            try:
-                cookie_bytes = base64.b64decode("".join(cookie_b64.split()), validate=True) if cookie_b64 else cookie_text.encode("utf-8")
-                if b"\n" not in cookie_bytes or b"youtube.com" not in cookie_bytes.lower():
-                    raise ValueError("cookie export does not look like a Netscape cookies.txt file")
-                cookie_file.write_bytes(cookie_bytes)
-                try:
-                    cookie_file.chmod(0o600)
-                except OSError:
-                    pass
-            except Exception as exc:
-                raise RuntimeError(f"Configured YOUTUBE_COOKIES export is invalid: {exc}") from exc
-
-        # GitHub-hosted runner IPs can receive anonymous-player bot challenges.
-        # Try several official YouTube player clients and an optional user-provided
-        # cookies.txt export before declaring the source unavailable.
-        client_groups = (
-            ["android_creator", "ios", "tv_embedded"],
-            ["android_vr", "web_embedded", "mweb"],
-            ["tv", "web_safari"],
+        raise RuntimeError(
+            f"No retained original MP4 is available for source {source['id']}; "
+            "the Shorts worker does not scrape YouTube. Preserve the long-form MP4 "
+            "in its checksum-verified source release before generating Shorts."
         )
-        last_error = None
-        downloaded = False
-        for clients in client_groups:
-            for stale in work.glob(source["id"] + ".*"):
-                try:
-                    stale.unlink()
-                except OSError:
-                    pass
-            options = {
-                "format": "bv*[height<=1080]+ba/b[height<=1080]",
-                "merge_output_format": "mp4",
-                "outtmpl": str(source_file),
-                "noplaylist": True,
-                "quiet": True,
-                "max_filesize": 2 * 1024 * 1024 * 1024,
-                "extractor_args": {"youtube": {"player_client": clients}},
-                "sleep_interval_requests": 2,
-                "sleep_interval": 3,
-                "max_sleep_interval": 8,
-                "retries": 2,
-                "fragment_retries": 2,
-            }
-            if cookie_file:
-                options["cookiefile"] = str(cookie_file)
-            try:
-                with yt_dlp.YoutubeDL(options) as ydl:
-                    ydl.download([f"https://www.youtube.com/watch?v={source['id']}"])
-                if source_file.exists() and source_file.stat().st_size > 1_000_000:
-                    downloaded = True
-                    break
-                matches = list(work.glob(source["id"] + ".*"))
-                if matches:
-                    source_file = matches[0]
-                    if source_file.stat().st_size > 1_000_000:
-                        downloaded = True
-                        break
-                last_error = RuntimeError(f"client group {clients} returned no usable MP4")
-            except Exception as exc:
-                last_error = exc
-        if not downloaded:
-            cookie_hint = " (configure YOUTUBE_COOKIES_B64 or YOUTUBE_COOKIES for an authenticated export)" if not cookie_file else ""
-            raise RuntimeError(
-                f"Could not fetch public source video with available YouTube player clients{cookie_hint}: {last_error}"
-            ) from last_error
-        if cookie_file:
-            try:
-                cookie_file.unlink()
-            except OSError:
-                pass
 
     words = transcribe(source_file)
     # A failed attempt for this same slot may reuse its own segment. Segments from
@@ -1114,7 +1065,8 @@ def main():
     ap.add_argument("--date", help="Kenya local date YYYY-MM-DD")
     ap.add_argument("--slot", choices=("first", "second"))
     ap.add_argument("--dry-run", action="store_true", help="render and validate without uploading")
-    ap.add_argument("--source-file", default="__yt_dlp__", help="original render MP4 path, or __yt_dlp__ to fetch the public source")
+    ap.add_argument("--source-file", default="__latest_retained__", help="retained original render MP4 path; omitted means restore the newest archived public source")
+    ap.add_argument("--source-video-id", default="", help="exact authenticated YouTube source ID when the workflow resolves an archived MP4")
     ap.add_argument("--recover-overdue", action="store_true", help="process the oldest due but unverified daily slot")
     args = ap.parse_args()
 
@@ -1134,7 +1086,8 @@ def main():
             date=slot["date"],
             slot=slot["slot"],
             dry_run=False,
-            source_file="__yt_dlp__",
+            source_file="__latest_retained__",
+            source_video_id=None,
             recovery=True,
         )
         # Reserve the retry timestamp before external calls so a failed credential,
