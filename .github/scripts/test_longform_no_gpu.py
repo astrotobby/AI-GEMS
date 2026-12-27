@@ -95,6 +95,9 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         step = workflow[start:end]
         self.assertIn('normalized="$(printf', step)
         self.assertIn('[ "$normalized" = "READY" ]', step)
+        self.assertIn("for probe_number in 1 2", step)
+        self.assertIn('probe_failed=false', step)
+        self.assertIn("two consecutive exact READY responses", step)
         self.assertNotIn('[ -n "${output//[[:space:]]/}" ]', step)
 
     def test_provider_gate_requires_live_provider_and_blocks_research(self):
