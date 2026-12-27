@@ -1,10 +1,10 @@
 {
-  "purpose": "Safe end-to-end validation after correcting AI Horde anonymous provider configuration; dry-run only, no YouTube upload.",
+  "purpose": "Dry-run validation of FreeLLMAPI live AI Horde model registration and end-to-end rendering; uploads disabled.",
   "channel": "astrotobby",
   "slot": "10:00",
   "dry_run": true,
   "publish_now": false,
   "quality_check_only": false,
   "created": "2026-12-27",
-  "retry": 13
+  "retry": 14
 }
