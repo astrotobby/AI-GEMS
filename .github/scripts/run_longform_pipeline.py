@@ -16,6 +16,7 @@ live publication continue to use the renderer's normal provider policy.
 from __future__ import annotations
 
 import importlib.util
+import json
 import os
 from pathlib import Path
 import re
@@ -157,6 +158,50 @@ def _aihorde_enabled(module) -> bool:
     return module.env("AI_HORDE_ENABLED", "false").strip().lower() in {"1", "true", "yes"}
 
 
+def _json_requested(prompt) -> bool:
+    text = str(prompt or "").casefold()
+    return any(
+        marker in text
+        for marker in (
+            "return only valid json",
+            "return only the exact json schema",
+            "return json with",
+            "return one json object",
+            "return a json object",
+            "return json:",
+        )
+    )
+
+
+def _json_object_text(output) -> str:
+    """Keep a valid JSON object, or reject prose instead of inventing fields."""
+    text = str(output or "").strip()
+    try:
+        value = json.loads(text)
+        if isinstance(value, dict):
+            return text
+    except (TypeError, ValueError, json.JSONDecodeError):
+        pass
+
+    # Some AI Horde workers add a short preamble or a code fence. Accept only
+    # one complete object with no non-fence trailing commentary. If the object
+    # itself is malformed, return it unchanged so the renderer's existing JSON
+    # repair path can make its normal validation decision.
+    start = text.find("{")
+    if start < 0:
+        raise RuntimeError("AI Horde returned prose instead of the requested JSON object")
+    try:
+        value, end = json.JSONDecoder().raw_decode(text[start:])
+    except (TypeError, ValueError, json.JSONDecodeError):
+        return text
+    if not isinstance(value, dict):
+        raise RuntimeError("AI Horde returned a JSON value instead of an object")
+    remainder = text[start + end:].strip()
+    if remainder not in {"", "```"}:
+        raise RuntimeError("AI Horde returned ambiguous JSON with trailing content")
+    return text[start:start + end]
+
+
 def _aihorde_models(module) -> list[dict]:
     """Return only live AI Horde models with an online chat worker."""
     cached = getattr(module, "_aihorde_model_catalog_cache", None)
@@ -217,14 +262,24 @@ def _aihorde_models(module) -> list[dict]:
                 "max_completion": max_completion,
                 "reasoning": any(word in model_name for word in ("reasoning", "think", "deepseek-r1")),
                 "supports_reasoning_effort": "reasoning_effort" in supported,
+                "supports_response_format": "response_format" in supported,
             }
         )
+    # Long-form narration needs more than a small chat completion. Prefer
+    # workers that can actually hold the source bundle and a complete script;
+    # retain the full catalogue only when no such worker is currently online.
+    longform = [
+        row for row in candidates
+        if row["max_completion"] >= 4096 and row["context"] >= 16384
+    ]
+    if longform:
+        candidates = longform
     candidates.sort(
         key=lambda row: (
             row["reasoning"],
-            -row["workers"],
-            -row["context"],
             -row["max_completion"],
+            -row["context"],
+            -row["workers"],
             row["id"].casefold(),
         )
     )
@@ -254,10 +309,17 @@ def _generate_aihorde(module, prompt, system=""):
         request_tokens = max_tokens
         if model["max_completion"] >= 16:
             request_tokens = min(request_tokens, model["max_completion"])
+        json_requested = _json_requested(prompt)
+        system_text = str(system or "Follow the user's instructions exactly. Use only supplied evidence.")
+        if json_requested:
+            system_text += (
+                "\n\nOUTPUT CONTRACT: Return exactly one JSON object with the requested fields. "
+                "Do not return prose, Markdown, a code fence, or multiple objects."
+            )
         body = {
             "model": model["id"],
             "messages": [
-                {"role": "system", "content": str(system or "Follow the user's instructions exactly. Use only supplied evidence.")},
+                {"role": "system", "content": system_text},
                 {"role": "user", "content": str(prompt)},
             ],
             "max_tokens": request_tokens,
@@ -265,6 +327,8 @@ def _generate_aihorde(module, prompt, system=""):
         }
         if model["supports_reasoning_effort"]:
             body["reasoning_effort"] = "none"
+        if json_requested and model["supports_response_format"]:
+            body["response_format"] = {"type": "json_object"}
         try:
             response = module.requests.post(
                 "https://oai.aihorde.net/v1/chat/completions",
@@ -287,6 +351,8 @@ def _generate_aihorde(module, prompt, system=""):
             output = _content_text((choice.get("message") or {}).get("content", ""))
             if not output:
                 raise RuntimeError("AI Horde returned an empty completion")
+            if json_requested:
+                output = _json_object_text(output)
             module.log(f"AI Horde completed text generation via {payload.get('model') or model['id']}.")
             return output
         except Exception as exc:

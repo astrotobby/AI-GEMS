@@ -2,6 +2,7 @@
 """Offline regression tests for the dry-run renderer provider adapter."""
 from __future__ import annotations
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -170,6 +171,12 @@ class LongformProviderAdapterTests(unittest.TestCase):
                 {"id": "offline/model", "x_horde": {"workers": 0}},
                 {"id": "variant:free", "x_horde": {"workers": 4}},
                 {
+                    "id": "small/model",
+                    "x_horde": {"workers": 9},
+                    "context_length": 4096,
+                    "top_provider": {"max_completion_tokens": 128},
+                },
+                {
                     "id": "worker/one",
                     "x_horde": {"workers": 2},
                     "context_length": 8192,
@@ -214,6 +221,39 @@ class LongformProviderAdapterTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "truncated"):
             adapter._generate_aihorde(module, "prompt", "system")
         self.assertEqual(len(module.requests.calls), 1)
+
+    def test_aihorde_enforces_json_object_contract(self):
+        catalog = {
+            "data": [{
+                "id": "worker/json",
+                "x_horde": {"workers": 1},
+                "top_provider": {"max_completion_tokens": 8192},
+                "supported_parameters": ["response_format"],
+            }]
+        }
+        content = '```json\n{"title":"T","description":"D","tags":[],"narration":"N"}\n```'
+        module = FakeModule(
+            {"AI_HORDE_ENABLED": "true"},
+            [FakeResponse({}, content=content)],
+            [FakeResponse(catalog)],
+        )
+        output = adapter._generate_aihorde(
+            module, "Return ONLY valid JSON: title, description, tags, narration", "system"
+        )
+        self.assertEqual(json.loads(output)["title"], "T")
+        body = module.requests.calls[0][1]["json"]
+        self.assertEqual(body["response_format"], {"type": "json_object"})
+        self.assertIn("OUTPUT CONTRACT", body["messages"][0]["content"])
+
+    def test_aihorde_does_not_turn_prose_into_json(self):
+        catalog = {"data": [{"id": "worker/prose", "x_horde": {"workers": 1}}]}
+        module = FakeModule(
+            {"AI_HORDE_ENABLED": "true"},
+            [FakeResponse({}, content="I cannot provide the requested object")],
+            [FakeResponse(catalog)],
+        )
+        with self.assertRaisesRegex(RuntimeError, "prose"):
+            adapter._generate_aihorde(module, "Return ONLY valid JSON: title", "system")
 
     def test_short_revision_requests_a_bounded_continuation(self):
         initial = " ".join(["initial"] * 900)
