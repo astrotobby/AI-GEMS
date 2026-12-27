@@ -64,7 +64,6 @@ def request_json(
                 detail = parsed.get("detail") or error_message or parsed.get("message") or raw
             else:
                 detail = raw
-            )
         except (TypeError, ValueError):
             pass
         detail = " ".join(str(detail).split())
