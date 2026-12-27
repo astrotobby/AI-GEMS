@@ -119,8 +119,8 @@ def container_diagnostics(redact: tuple[str, ...] = ()) -> str:
         if secret:
             raw = raw.replace(secret, "[REDACTED]")
     raw = re.sub(
-        r"(?i)(password|secret|token|api[_-]?key|bearer|setup code)(\\s*[=:]\\s*)[^\\s,;]+",
-        r"\\1\\2[REDACTED]",
+        r"(?i)(password|secret|token|api[_-]?key|bearer|setup code)(\s*[=:]\s*)[^\s,;]+",
+        r"\1\2[REDACTED]",
         raw,
     )
     return " ".join(raw.split())[-1200:] or "container returned no state or logs"
