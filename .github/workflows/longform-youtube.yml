@@ -960,8 +960,8 @@ jobs:
                       status = getattr(getattr(exc, "response", None), "status_code", None)
                       print(f"Experiential Labs: free model unavailable (HTTP {status or type(exc).__name__}); trying next.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"explabs_model={selected}\\n")
-              output.write(f"ready={'true' if selected else 'false'}\\n")
+              output.write(f"explabs_model={selected}\n")
+              output.write(f"ready={'true' if selected else 'false'}\n")
           print(f"Experiential Labs: {'PASS (' + selected + ')' if selected else 'no configured free model passed live inference'}.")
           PY
 
