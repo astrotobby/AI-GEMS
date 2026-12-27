@@ -149,6 +149,7 @@ jobs:
       # VEED Clean Audio is credit-metered and therefore opt-in.
       VEED_API_KEY: ${{ secrets.VEED_API_KEY }}
       VEED_CLEAN_AUDIO_ENABLED: ${{ vars.VEED_CLEAN_AUDIO_ENABLED || 'false' }}
+      VEED_CLEAN_AUDIO_MAX_USD: ${{ vars.VEED_CLEAN_AUDIO_MAX_USD || '0.25' }}
       # ContentStudio is used for media ingress and non-publishing social drafts.
       CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY }}
       CONTENTSTUDIO_WORKSPACE_ID: ${{ vars.CONTENTSTUDIO_WORKSPACE_ID || secrets.CONTENTSTUDIO_WORKSPACE_ID }}
@@ -1044,6 +1045,7 @@ jobs:
           GROQ_MAX_OUTPUT_TOKENS: '12000'
           VEED_API_KEY: ${{ secrets.VEED_API_KEY }}
           VEED_CLEAN_AUDIO_ENABLED: ${{ vars.VEED_CLEAN_AUDIO_ENABLED || 'false' }}
+          VEED_CLEAN_AUDIO_MAX_USD: ${{ vars.VEED_CLEAN_AUDIO_MAX_USD || '0.25' }}
           CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY }}
           CONTENTSTUDIO_WORKSPACE_ID: ${{ vars.CONTENTSTUDIO_WORKSPACE_ID || secrets.CONTENTSTUDIO_WORKSPACE_ID }}
           CONTENTSTUDIO_DRAFTS_ENABLED: ${{ vars.CONTENTSTUDIO_DRAFTS_ENABLED || 'false' }}
