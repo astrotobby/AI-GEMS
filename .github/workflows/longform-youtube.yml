@@ -943,7 +943,12 @@ jobs:
           # A stale/invalid secret must not be retried for every narration/review call.
           ALLOW_GEMINI_API: ${{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}
           GEMINI_API_KEY: ${{ steps.gemini_preflight.outcome == 'success' && secrets.GEMINI_API_KEY || '' }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API }}
+          MANUS_API_KEY_1: ${{ steps.manus_preflight.outputs.ready == 'true' && secrets.MANUS_API_KEY_1 || '' }}
+          MANUS_API_KEY_2: ${{ steps.manus_preflight.outputs.ready == 'true' && secrets.MANUS_API_KEY_2 || '' }}
+          MANUS_API_KEY_3: ${{ steps.manus_preflight.outputs.ready == 'true' && secrets.MANUS_API_KEY_3 || '' }}
+          MANUS_API_KEY_4: ${{ steps.manus_preflight.outputs.ready == 'true' && secrets.MANUS_API_KEY_4 || '' }}
+          OPENROUTER_API_KEY: ${{ steps.openrouter_preflight.outputs.ready == 'true' && (secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API) || '' }}
+          OPENCODE_API_KEY: ${{ steps.opencode_preflight.outputs.ready == 'true' && secrets.OPENCODE_API_KEY || '' }}
           XKIRO_API_KEY: ${{ steps.xkiro_preflight.outputs.ready == 'true' && (secrets.XKIRO_API_KEY || secrets.XKIRO_API) || '' }}
           XKIRO_FREE_MODELS: ${{ steps.xkiro_preflight.outputs.ready == 'true' && steps.xkiro_preflight.outputs.xkiro_models || '' }}
           # Route to free OpenRouter models only. Paid routes require deliberate opt-in.

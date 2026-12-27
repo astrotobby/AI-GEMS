@@ -87,7 +87,50 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         self.assertIn('"ready=false"', step)
         self.assertIn('"ready=true"', step)
 
-    def test_provider_gate_requires_live_provider_and_blocks_research(self):
+    def test_generation_receives_only_live_preflighted_provider_credentials(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        start = workflow.index("      - name: Run end-to-end long-form pipeline")
+        end = workflow.index("      - name: Repair existing video", start)
+        step = workflow[start:end]
+        for provider, credential in (
+            ("manus_preflight", "MANUS_API_KEY_1"),
+            ("manus_preflight", "MANUS_API_KEY_4"),
+            ("openrouter_preflight", "OPENROUTER_API_KEY"),
+            ("opencode_preflight", "OPENCODE_API_KEY"),
+        ):
+            self.assertIn(f"steps.{provider}.outputs.ready == 'true'", step)
+            self.assertIn(credential + ":", step)
+        self.assertIn("steps.xkiro_preflight.outputs.ready == 'true'", step)
+
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("id: provider_gate", workflow)
+        for provider in ("manus_preflight", "gemini_preflight", "openrouter_preflight", "xkiro_preflight", "opencode_preflight"):
+            self.assertIn(f"steps.{provider}", workflow)
+        self.assertIn("No zero-cost text provider passed live inference", workflow)
+        self.assertIn("steps.provider_gate.outputs.provider_ready == 'true'", workflow)
+
+    def test_private_qa_push_trigger_is_path_scoped_and_never_publishes(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        trigger_path = ROOT / ".github" / "triggers" / "longform-private-qa.json"
+        trigger = json.loads(trigger_path.read_text(encoding="utf-8"))
+        self.assertIn('".github/triggers/longform-private-qa.json"', workflow)
+        self.assertIn('QUALITY_CHECK_ONLY="${trigger_values[5]}"', workflow)
+        self.assertIn('e.get("head_commit") or {}', workflow)
+        self.assertEqual(trigger["channel"], "astrotobby")
+        self.assertEqual(trigger["slot"], "10:00")
+        self.assertEqual(trigger["dry_run"], False)
+        self.assertEqual(trigger["publish_now"], False)
+        self.assertEqual(trigger["quality_check_only"], True)
+
+    @unittest.skipUnless(RENDERER_AVAILABLE, RENDERER_HINT)
+    def test_pipeline_does_not_raise_on_missing_kaggle_tokens(self):
+        pipeline = PIPELINE.read_text(encoding="utf-8")
+        self.assertNotIn("MuseTalk production requires", pipeline)
+        self.assertNotIn("KAGGLE_API_TOKEN", pipeline)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("id: provider_gate", workflow)
         for provider in ("manus_preflight", "gemini_preflight", "openrouter_preflight", "xkiro_preflight", "opencode_preflight"):
