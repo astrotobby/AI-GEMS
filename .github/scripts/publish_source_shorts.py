@@ -82,19 +82,55 @@ def parse_duration(value: str) -> int:
     return h * 3600 + minute * 60 + sec
 
 
+UPLOAD_PLAYLIST_PAGE_SIZE = 50
+UPLOAD_PLAYLIST_MAX_PAGES = 6
+SHORTS_SOURCE_CANDIDATE_LIMIT = 100
+
+
 def public_longform_sources(yt, channel: str) -> list[dict]:
-    """Return public long-form uploads, newest first, for one verified channel."""
+    """Return public long-form uploads newest first, paginating beyond recent Shorts."""
     channel_id = CHANNELS[channel]["id"]
     channel_data = yt.channels().list(part="contentDetails", id=channel_id).execute().get("items", [])
     if not channel_data:
         raise RuntimeError("Configured YouTube channel was not returned")
     playlist = channel_data[0]["contentDetails"]["relatedPlaylists"]["uploads"]
-    page = yt.playlistItems().list(part="snippet,contentDetails", playlistId=playlist, maxResults=50).execute()
-    ids = [x.get("contentDetails", {}).get("videoId") for x in page.get("items", [])]
-    ids = [x for x in ids if x]
+
+    # The uploads playlist interleaves Shorts and long forms. One page of 50
+    # entries may contain only a handful of eligible long forms, hiding older
+    # videos whose original MP4 is still retained. Walk a bounded number of
+    # pages and batch videos.list at its 50-ID request limit.
+    ids: list[str] = []
+    page_token = None
+    for _ in range(UPLOAD_PLAYLIST_MAX_PAGES):
+        params = {
+            "part": "snippet,contentDetails",
+            "playlistId": playlist,
+            "maxResults": UPLOAD_PLAYLIST_PAGE_SIZE,
+        }
+        if page_token:
+            params["pageToken"] = page_token
+        page = yt.playlistItems().list(**params).execute()
+        ids.extend(
+            video_id
+            for item in page.get("items", [])
+            if (video_id := item.get("contentDetails", {}).get("videoId"))
+        )
+        page_token = page.get("nextPageToken")
+        if not page_token:
+            break
+
+    ids = list(dict.fromkeys(ids))
     if not ids:
         raise RuntimeError("Channel uploads playlist is empty")
-    rows = yt.videos().list(part="snippet,contentDetails,status", id=",".join(ids)).execute().get("items", [])
+
+    rows = []
+    for offset in range(0, len(ids), 50):
+        batch = ids[offset:offset + 50]
+        response = yt.videos().list(
+            part="snippet,contentDetails,status", id=",".join(batch)
+        ).execute()
+        rows.extend(response.get("items", []))
+
     eligible = []
     for row in rows:
         snippet, status = row.get("snippet", {}), row.get("status", {})
@@ -230,7 +266,7 @@ def resolve_saved_longform_source(channel: str, source: dict, work: Path) -> Pat
     return None
 
 
-def latest_source_with_media(yt, channel: str, work: Path, candidate_limit: int = 50) -> tuple[dict, Path]:
+def latest_source_with_media(yt, channel: str, work: Path, candidate_limit: int = SHORTS_SOURCE_CANDIDATE_LIMIT) -> tuple[dict, Path]:
     """Choose the newest public long-form upload whose original MP4 can be restored."""
     candidates = public_longform_sources(yt, channel)[:max(1, candidate_limit)]
     if not candidates:
