@@ -888,7 +888,283 @@ jobs:
             output="$(timeout 60s opencode run --standalone --model "$model" "Return exactly the text READY." 2>"$log_file")"
             code=$?
             set -e
-            if [ "$code" -eq 0 ] && [ -n "${output//[[:space:]]/}" ]; then
+            normalized="$(printf '%s' "$output" | sed -E 
+              printf 'OPENCODE_PRODUCTION_MODEL=%s\n' "$model" >> "$GITHUB_ENV"
+              echo "ready=true" >> "$GITHUB_OUTPUT"
+              echo "Selected free model after exact READY response: $model"
+              rm -f "$log_file"
+              exit 0
+            fi
+            detail="$(tail -n 2 "$log_file" 2>/dev/null | tr '\r\n' ' ' | sed -E 's/(Bearer[[:space:]]+)[^[:space:]]+/\1[REDACTED]/Ig; s/(sk-|opk_)[A-Za-z0-9_-]{12,}/[REDACTED]/g' | cut -c1-300)"
+            if [ -z "$detail" ]; then
+              detail="$(printf '%s' "$output" | tr '\r\n' ' ' | cut -c1-300)"
+            fi
+            echo "Free model probe did not complete (exit $code). Provider detail: $detail"
+            rm -f "$log_file"
+          done
+          echo "ready=false" >> "$GITHUB_OUTPUT"
+          echo "::warning::No configured free OpenCode model responded."
+      - name: Require a live zero-cost text provider before research
+        id: provider_gate
+        if: steps.slot.outputs.qa_package_path == '' && steps.slot.outputs.repair_job_ids == ''
+        shell: bash
+        env:
+          MANUS_READY: ${{ steps.manus_preflight.outputs.ready == 'true' && 'true' || 'false' }}
+          GEMINI_READY: ${{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}
+          OPENROUTER_READY: ${{ steps.openrouter_preflight.outputs.ready == 'true' && 'true' || 'false' }}
+          XKIRO_READY: ${{ steps.xkiro_preflight.outputs.ready == 'true' && 'true' || 'false' }}
+          OPENCODE_READY: ${{ steps.opencode_preflight.outputs.ready == 'true' && 'true' || 'false' }}
+        run: |
+          set -euo pipefail
+          printf 'Provider smoke-test results: Manus=%s Gemini=%s OpenRouter=%s xKiro=%s OpenCode=%s\n' \
+            "$MANUS_READY" "$GEMINI_READY" "$OPENROUTER_READY" "$XKIRO_READY" "$OPENCODE_READY"
+          if [ "$MANUS_READY" = "true" ] || [ "$GEMINI_READY" = "true" ] || \
+             [ "$OPENROUTER_READY" = "true" ] || [ "$XKIRO_READY" = "true" ] || \
+             [ "$OPENCODE_READY" = "true" ]; then
+            echo "provider_ready=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "provider_ready=false" >> "$GITHUB_OUTPUT"
+          echo "::error::No zero-cost text provider passed live inference. Research and rendering are stopped before work is wasted. Check the Gemini API key and provider quota/cooldowns."
+          exit 1
+
+      - name: Run end-to-end long-form pipeline
+        if: steps.slot.outputs.repair_job_ids == '' && (steps.slot.outputs.qa_package_path != '' || steps.provider_gate.outputs.provider_ready == 'true')
+        working-directory: whop-clipper
+        env:
+          CHANNEL: ${{ steps.slot.outputs.channel }}
+          SLOT: ${{ steps.slot.outputs.slot }}
+          TARGET_DATE: ${{ steps.slot.outputs.target_date }}
+          DRY_RUN: ${{ steps.slot.outputs.dry_run }}
+          PUBLISH_NOW: ${{ steps.slot.outputs.publish_now }}
+          QUALITY_CHECK_ONLY: ${{ steps.slot.outputs.quality_check_only }}
+          QUALITY_CHECK_PACKAGE_PATH: ${{ steps.slot.outputs.qa_package_path }}
+          # Only pass Gemini to generation after its live preflight succeeded.
+          # A stale/invalid secret must not be retried for every narration/review call.
+          ALLOW_GEMINI_API: ${{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}
+          GEMINI_API_KEY: ${{ steps.gemini_preflight.outcome == 'success' && secrets.GEMINI_API_KEY || '' }}
+          MANUS_API_KEY_1: ${{ steps.manus_preflight.outputs.ready == 'true' && secrets.MANUS_API_KEY_1 || '' }}
+          MANUS_API_KEY_2: ${{ steps.manus_preflight.outputs.ready == 'true' && secrets.MANUS_API_KEY_2 || '' }}
+          MANUS_API_KEY_3: ${{ steps.manus_preflight.outputs.ready == 'true' && secrets.MANUS_API_KEY_3 || '' }}
+          MANUS_API_KEY_4: ${{ steps.manus_preflight.outputs.ready == 'true' && secrets.MANUS_API_KEY_4 || '' }}
+          OPENROUTER_API_KEY: ${{ steps.openrouter_preflight.outputs.ready == 'true' && (secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API) || '' }}
+          OPENCODE_API_KEY: ${{ steps.opencode_preflight.outputs.ready == 'true' && secrets.OPENCODE_API_KEY || '' }}
+          XKIRO_API_KEY: ${{ steps.xkiro_preflight.outputs.ready == 'true' && (secrets.XKIRO_API_KEY || secrets.XKIRO_API) || '' }}
+          XKIRO_FREE_MODELS: ${{ steps.xkiro_preflight.outputs.ready == 'true' && steps.xkiro_preflight.outputs.xkiro_models || '' }}
+          # Route to free OpenRouter models only. Paid routes require deliberate opt-in.
+          OPENROUTER_MODEL: 'openrouter/free'
+          OPENROUTER_FALLBACK_MODELS: 'openrouter/free'
+          ALLOW_PAID_OPENROUTER_FALLBACK: 'false'
+          OPENROUTER_MAX_TOKENS: '4096'
+          OPENROUTER_TRUNCATION_RETRY_MAX_TOKENS: '3072'
+
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARGS=(--channel "$CHANNEL" --slot "$SLOT")
+          if [ -n "$TARGET_DATE" ]; then ARGS+=(--target-date "$TARGET_DATE"); fi
+          if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
+          if [ "$PUBLISH_NOW" = "true" ]; then ARGS+=(--publish-now); fi
+          if [ "$QUALITY_CHECK_ONLY" = "true" ]; then ARGS+=(--quality-check-only); fi
+          if [ -n "$QUALITY_CHECK_PACKAGE_PATH" ]; then
+            if [ "$QUALITY_CHECK_ONLY" != "true" ]; then
+              echo "A QA package path is accepted only in private quality-check mode." >&2
+              exit 1
+            fi
+            case "$QUALITY_CHECK_PACKAGE_PATH" in
+              /*) echo "Absolute QA package paths are not accepted." >&2; exit 1 ;;
+            esac
+            if [[ "$QUALITY_CHECK_PACKAGE_PATH" == *".."* ]]; then
+              echo "Path traversal in QA package path rejected." >&2
+              exit 1
+            fi
+            export LONGFORM_QA_PACKAGE_PATH="$GITHUB_WORKSPACE/$QUALITY_CHECK_PACKAGE_PATH"
+            test -f "$LONGFORM_QA_PACKAGE_PATH" || {
+              echo "QA package file does not exist: $QUALITY_CHECK_PACKAGE_PATH" >&2
+              exit 1
+            }
+          fi
+          python ../astro-blog/scripts/longform_pipeline.py "${ARGS[@]}" 2>&1 | tee "$RUNNER_TEMP/longform-result.txt"
+
+      - name: Repair existing video using its saved topic and narration
+        if: steps.slot.outputs.repair_job_ids != ''
+        working-directory: whop-clipper
+        env:
+          REPAIR_JOB_IDS: ${{ steps.slot.outputs.repair_job_ids }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python ../astro-blog/scripts/repair_longform_visuals.py --job-ids "$REPAIR_JOB_IDS" 2>&1 | tee "$RUNNER_TEMP/longform-result.txt"
+
+      - name: Create public handoff asset for Facebook and manual Rumble handoff
+        if: success() && steps.slot.outputs.repair_job_ids == '' && steps.slot.outputs.dry_run != 'true' && steps.slot.outputs.quality_check_only != 'true'
+        working-directory: whop-clipper
+        env:
+          CHANNEL: ${{ steps.slot.outputs.channel }}
+          SLOT: ${{ steps.slot.outputs.slot }}
+          TARGET_DATE: ${{ steps.slot.outputs.target_date }}
+          GH_TOKEN: ${{ github.token }}
+        run: python ../astro-blog/scripts/create_longform_social_release.py
+
+      # Persist canonical visual history to Git as well as the best-effort Actions cache.
+      # Contains public asset IDs and perceptual hashes only; never credentials.
+      - name: Commit canonical cross-channel visual registry
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE="astro-blog/.pipeline/state/footage_history.json"
+          REGISTRY="whop-clipper/state/longform/visual_registry.json"
+          SNAPSHOT="$RUNNER_TEMP/rendered-visual-registry.json"
+          REMOTE_SNAPSHOT="$RUNNER_TEMP/remote-visual-registry.json"
+          mkdir -p whop-clipper/state/longform
+
+          if [ ! -f "$SOURCE" ]; then
+            echo "No rendered visual-history file exists; nothing to persist."
+            exit 0
+          fi
+
+          # Freeze this run's full history before syncing Git. It includes the
+          # restored canonical registry, ledger seeding, and any newly accepted visuals.
+          cp "$SOURCE" "$SNAPSHOT"
+          python .github/scripts/merge_visual_registry.py \
+            --output "$RUNNER_TEMP/validated-visual-registry.json" "$SNAPSHOT"
+          cp "$RUNNER_TEMP/validated-visual-registry.json" "$SNAPSHOT"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "$SNAPSHOT" "$REGISTRY"
+          git add "$REGISTRY"
+          if ! git diff --cached --quiet; then
+            git commit -m "Persist global visual no-reuse registry"
+          fi
+
+          # A run may finish after another video render or a repository merge.
+          # Merge the latest branch and union registry entries before every push.
+          for attempt in 1 2 3 4 5; do
+            echo "Synchronizing canonical visual history (attempt $attempt/5)"
+            git fetch origin "+refs/heads/${GITHUB_REF_NAME}:refs/remotes/origin/${GITHUB_REF_NAME}"
+
+            if ! git merge --no-edit --no-ff "refs/remotes/origin/${GITHUB_REF_NAME}"; then
+              unresolved="$(git diff --name-only --diff-filter=U)"
+              if [ "$unresolved" != "$REGISTRY" ]; then
+                echo "Unexpected merge conflict outside the visual registry:"
+                printf '%s\n' "$unresolved"
+                git merge --abort || true
+                exit 1
+              fi
+
+              git show "refs/remotes/origin/${GITHUB_REF_NAME}:$REGISTRY" > "$REMOTE_SNAPSHOT"
+              python .github/scripts/merge_visual_registry.py \
+                --output "$REGISTRY" "$REMOTE_SNAPSHOT" "$SNAPSHOT"
+              git add "$REGISTRY"
+              if [ -n "$(git diff --name-only --diff-filter=U)" ]; then
+                echo "Visual registry merge did not resolve every conflict." >&2
+                git merge --abort || true
+                exit 1
+              fi
+              git -c core.editor=true commit --no-edit
+            fi
+
+            git show "refs/remotes/origin/${GITHUB_REF_NAME}:$REGISTRY" > "$REMOTE_SNAPSHOT"
+            python .github/scripts/merge_visual_registry.py \
+              --output "$REGISTRY" "$REMOTE_SNAPSHOT" "$SNAPSHOT" "$REGISTRY"
+            git add "$REGISTRY"
+            if ! git diff --cached --quiet; then
+              git commit -m "Merge cross-channel visual asset history"
+            fi
+
+            if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+              echo "Canonical cross-channel visual registry persisted successfully."
+              exit 0
+            fi
+            echo "Push raced with another branch update; fetching and merging again."
+          done
+
+          echo "Could not persist visual history after five synchronization attempts." >&2
+          exit 1
+      # Save only non-secret visual search/history files; leave OAuth and other state untouched.
+      - name: Persist cross-run visual asset history
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            astro-blog/.pipeline/state/footage_history.json
+            astro-blog/.pipeline/state/footage_search_cache.json
+          key: visual-assets-${{ github.ref_name }}-${{ github.run_id }}
+
+      - name: Persist resumable Manus task state
+        if: always() && hashFiles('whop-clipper/state/longform/manus_tasks.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: whop-clipper/state/longform/manus_tasks.json
+          key: manus-tasks-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Preserve rendered video and job result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: longform-${{ steps.slot.outputs.channel || 'manual' }}-${{ github.run_id }}
+          path: |
+            astro-blog/.pipeline/out/video_16x9.mp4
+            astro-blog/.pipeline/out/thumb-*.jpg
+            astro-blog/.pipeline/out/repair-*-thumbnail.jpg
+            astro-blog/.pipeline/out/longform_*.json
+            whop-clipper/state/longform/ledger.json
+            whop-clipper/state/longform/manus_tasks.json
+          if-no-files-found: ignore
+          retention-days: 90
+
+      - name: Write workflow summary
+        if: always()
+        env:
+          CHANNEL: ${{ steps.slot.outputs.channel }}
+          SLOT: ${{ steps.slot.outputs.slot }}
+          TARGET_DATE: ${{ steps.slot.outputs.target_date }}
+          DRY_RUN: ${{ steps.slot.outputs.dry_run }}
+          QUALITY_CHECK_ONLY: ${{ steps.slot.outputs.quality_check_only }}
+          REPAIR_JOB_IDS: ${{ steps.slot.outputs.repair_job_ids }}
+        run: |
+          {
+            echo "## Long-form YouTube job"
+            echo ""
+            printf "%s\n" "- Channel: ${CHANNEL}"
+            printf "%s\n" "- Publication slot: ${SLOT} Kenya time"
+            printf "%s\n" "- Target date: ${TARGET_DATE:-next future slot}"
+            printf "%s\n" "- Private quality-check only: ${QUALITY_CHECK_ONLY}"
+            printf "%s\n" "- Same-topic repair job IDs: ${REPAIR_JOB_IDS:-none}"
+            printf "%s\n" "- Dry run: ${DRY_RUN}"
+            echo ""
+            if [ -f "$RUNNER_TEMP/longform-result.txt" ]; then
+              echo '```json'
+              cat "$RUNNER_TEMP/longform-result.txt"
+              echo '```'
+            else
+              echo "Pipeline did not produce a result JSON. Check the failed step logs."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove expired social handoff releases
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release list --repo astrotobby/AI-GEMS --limit 100 --json tagName,createdAt \
+            | jq -r '.[] | select(.tagName | startswith("social-handoff-")) | select((now - (.createdAt | fromdateiso8601)) > 7776000) | .tagName' \
+            | while IFS= read -r tag; do
+                [ -z "$tag" ] && continue
+                gh release delete "$tag" --repo astrotobby/AI-GEMS --yes --cleanup-tag || true
+              done
+
+      - name: Stop and remove temporary FreeLLMAPI sidecar
+        if: always()
+        run: python scripts/freellmapi_sidecar.py --cleanup
+s/\\x1B\\[[0-9;]*[[:alpha:]]//g' | tr -d '[:space:]')"
+            if [ "$code" -eq 0 ] && [ "$normalized" = "READY" ]; then
               printf 'OPENCODE_PRODUCTION_MODEL=%s\n' "$model" >> "$GITHUB_ENV"
               echo "ready=true" >> "$GITHUB_OUTPUT"
               echo "Selected responding free model: $model"

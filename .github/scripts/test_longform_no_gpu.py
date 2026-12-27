@@ -88,6 +88,15 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         self.assertIn('"ready=false"', step)
         self.assertIn('"ready=true"', step)
 
+    def test_opencode_smoke_test_requires_exact_ready_response(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        start = workflow.index("      - name: Probe and select a responding free OpenCode model")
+        end = workflow.index("      - name: Require a live zero-cost text provider before research", start)
+        step = workflow[start:end]
+        self.assertIn('normalized="$(printf', step)
+        self.assertIn('[ "$normalized" = "READY" ]', step)
+        self.assertNotIn('[ -n "${output//[[:space:]]/}" ]', step)
+
     def test_provider_gate_requires_live_provider_and_blocks_research(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("id: provider_gate", workflow)
