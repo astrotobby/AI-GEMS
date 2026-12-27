@@ -920,7 +920,7 @@ jobs:
 
       - name: Verify Experiential Labs free inference route
         id: explabs_preflight
-        if: steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success' && steps.openrouter_preflight.outputs.ready != 'true' && steps.xkiro_preflight.outputs.ready != 'true' && steps.explabs_preflight.outputs.ready != 'true' && steps.slot.outputs.qa_package_path == ''
+        if: steps.slot.outputs.qa_package_path == ''
         continue-on-error: true
         shell: bash
         env:
@@ -967,7 +967,7 @@ jobs:
 
       - name: Probe and select a responding free OpenCode model
         id: opencode_preflight
-        if: steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success' && steps.openrouter_preflight.outputs.ready != 'true' && steps.slot.outputs.qa_package_path == ''
+        if: steps.slot.outputs.qa_package_path == ''
         continue-on-error: true
         shell: bash
         env:
@@ -1012,7 +1012,7 @@ jobs:
       - name: Verify Groq script-generation fallback
         id: groq_preflight
         working-directory: astro-blog
-        if: steps.slot.outputs.qa_package_path == '' && env.ALLOW_GROQ_API == 'true' && steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success' && steps.openrouter_preflight.outputs.ready != 'true' && steps.xkiro_preflight.outputs.ready != 'true' && steps.explabs_preflight.outputs.ready != 'true' && steps.opencode_preflight.outputs.ready != 'true'
+        if: steps.slot.outputs.qa_package_path == '' && env.ALLOW_GROQ_API == 'true'
         continue-on-error: true
         shell: bash
         env:
