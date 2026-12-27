@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import secrets
 import shutil
 import subprocess
@@ -62,6 +63,67 @@ def write_private(path: Path, content: str) -> None:
         path.chmod(0o600)
     except OSError:
         pass
+
+
+def prepare_config_for_node(config_path: Path) -> tuple[int, int]:
+    """Make the read-only bind mount readable only by the image's unprivileged node user."""
+    identity = docker(
+        [
+            "run", "--rm", "--entrypoint", "sh", IMAGE, "-c",
+            "printf '%s:%s\\n' \"$(id -u node)\" \"$(id -g node)\"",
+        ],
+        timeout=90,
+    )
+    if identity.returncode != 0:
+        detail = " ".join((identity.stderr or identity.stdout or "").split())[:180]
+        raise RuntimeError(f"Could not determine FreeLLMAPI node UID/GID: {detail or 'no Docker output'}")
+    try:
+        uid_text, gid_text = identity.stdout.strip().split(":", 1)
+        uid, gid = int(uid_text), int(gid_text)
+    except (TypeError, ValueError):
+        raise RuntimeError("FreeLLMAPI image returned an invalid node UID/GID") from None
+
+    changed = subprocess.run(
+        ["sudo", "chown", f"{uid}:{gid}", str(config_path)],
+        capture_output=True,
+        text=True,
+        timeout=20,
+        check=False,
+    )
+    if changed.returncode != 0:
+        detail = " ".join((changed.stderr or changed.stdout or "").split())[:180]
+        raise RuntimeError(
+            f"Could not set mounted config ownership for FreeLLMAPI node user "
+            f"{uid}:{gid}: {detail or 'sudo chown failed'}"
+        )
+    config_path.chmod(0o400)
+    return uid, gid
+
+
+def container_diagnostics(redact: tuple[str, ...] = ()) -> str:
+    """Return bounded, credential-redacted Docker state and startup logs."""
+    state = docker(
+        ["inspect", "--format", "{{.State.Status}}|{{.State.ExitCode}}|{{.State.Error}}", CONTAINER],
+        timeout=15,
+    )
+    logs = docker(["logs", "--tail", "80", CONTAINER], timeout=30)
+    raw = " ".join(
+        value for value in (
+            (state.stdout or "").strip(),
+            (state.stderr or "").strip(),
+            (logs.stdout or "").strip(),
+            (logs.stderr or "").strip(),
+        ) if value
+    )
+    for secret in redact:
+        if secret:
+            raw = raw.replace(secret, "[REDACTED]")
+    raw = re.sub(
+        r"(?i)(password|secret|token|api[_-]?key|bearer|setup code)(\\s*[=:]\\s*)[^\\s,;]+",
+        r"\\1\\2[REDACTED]",
+        raw,
+    )
+    return " ".join(raw.split())[-1200:] or "container returned no state or logs"
 
 
 def cleanup() -> None:
@@ -138,6 +200,9 @@ def bootstrap() -> bool:
                 f"FreeLLMAPI image pull failed (exit {pulled.returncode}): {detail or 'no Docker output'}"
             )
 
+        node_uid, node_gid = prepare_config_for_node(config_path)
+        print(f"FreeLLMAPI config mounted read-only for node user {node_uid}:{node_gid}.")
+
         started = docker(
             [
                 "run",
@@ -166,9 +231,17 @@ def bootstrap() -> bool:
                 request_json("/api/ping", timeout=5)
                 break
             except Exception:
+                state = docker(
+                    ["inspect", "--format", "{{.State.Status}}", CONTAINER],
+                    timeout=10,
+                )
+                if state.returncode == 0 and state.stdout.strip() in {"exited", "dead"}:
+                    detail = container_diagnostics((admin_password, encryption_key, admin_email))
+                    raise RuntimeError(f"FreeLLMAPI container exited before health check: {detail}")
                 time.sleep(3)
         else:
-            raise RuntimeError("FreeLLMAPI health check did not become ready")
+            detail = container_diagnostics((admin_password, encryption_key, admin_email))
+            raise RuntimeError(f"FreeLLMAPI health check did not become ready: {detail}")
 
         login = request_json(
             "/api/auth/login",
