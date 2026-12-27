@@ -105,6 +105,115 @@ class SourceShortsTests(unittest.TestCase):
         self.assertEqual(local_file, archived)
         resolve.assert_called_once_with(yt, "digital_nomad", work)
 
+    def test_public_longform_sources_paginates_and_batches_uploads_playlist(self):
+        from types import SimpleNamespace
+
+        channel_id = module.CHANNELS["astrotobby"]["id"]
+        page_calls = []
+        video_calls = []
+        first_page_ids = [f"recent-{index:02d}" for index in range(50)]
+        second_page_ids = ["older-retained", "private-video", "short-video"]
+        page_by_token = {
+            None: {
+                "items": [{"contentDetails": {"videoId": item}} for item in first_page_ids],
+                "nextPageToken": "page-2",
+            },
+            "page-2": {
+                "items": [{"contentDetails": {"videoId": item}} for item in second_page_ids],
+            },
+        }
+        published = {}
+        for index, video_id in enumerate(first_page_ids):
+            published[video_id] = {
+                "id": video_id,
+                "snippet": {
+                    "channelId": channel_id,
+                    "title": video_id,
+                    "publishedAt": f"2026-12-27T{index % 24:02d}:00:00Z",
+                },
+                "contentDetails": {"duration": "PT10M"},
+                "status": {"privacyStatus": "public"},
+            }
+        published["older-retained"] = {
+            "id": "older-retained",
+            "snippet": {
+                "channelId": channel_id,
+                "title": "December 5 retained upload",
+                "publishedAt": "2026-12-05T10:00:00Z",
+            },
+            "contentDetails": {"duration": "PT10M45S"},
+            "status": {"privacyStatus": "public"},
+        }
+        published["private-video"] = {
+            "id": "private-video",
+            "snippet": {
+                "channelId": channel_id,
+                "title": "Private upload",
+                "publishedAt": "2026-12-05T09:00:00Z",
+            },
+            "contentDetails": {"duration": "PT10M"},
+            "status": {"privacyStatus": "private"},
+        }
+        published["short-video"] = {
+            "id": "short-video",
+            "snippet": {
+                "channelId": channel_id,
+                "title": "Short upload",
+                "publishedAt": "2026-12-05T08:00:00Z",
+            },
+            "contentDetails": {"duration": "PT59S"},
+            "status": {"privacyStatus": "public"},
+        }
+
+        class Request:
+            def __init__(self, payload):
+                self.payload = payload
+
+            def execute(self):
+                return self.payload
+
+        class Endpoint:
+            def __init__(self, handler):
+                self.handler = handler
+
+            def list(self, **kwargs):
+                return Request(self.handler(kwargs))
+
+        class FakeYouTube:
+            def channels(self):
+                return Endpoint(
+                    lambda kwargs: {
+                        "items": [{
+                            "contentDetails": {
+                                "relatedPlaylists": {"uploads": "uploads-playlist"}
+                            }
+                        }]
+                    }
+                )
+
+            def playlistItems(self):
+                def handle(kwargs):
+                    page_calls.append(kwargs)
+                    return page_by_token.get(kwargs.get("pageToken"))
+                return Endpoint(handle)
+
+            def videos(self):
+                def handle(kwargs):
+                    requested = kwargs["id"].split(",")
+                    video_calls.append(requested)
+                    return {"items": [published[item] for item in requested if item in published]}
+                return Endpoint(handle)
+
+        sources = module.public_longform_sources(FakeYouTube(), "astrotobby")
+        self.assertEqual([call.get("pageToken") for call in page_calls], [None, "page-2"])
+        self.assertTrue(all(call["maxResults"] == 50 for call in page_calls))
+        self.assertEqual([len(batch) for batch in video_calls], [50, 3])
+        self.assertIn("older-retained", [source["id"] for source in sources])
+        self.assertNotIn("private-video", [source["id"] for source in sources])
+        self.assertNotIn("short-video", [source["id"] for source in sources])
+        self.assertEqual(sources[0]["id"], "recent-23")
+        self.assertEqual(module.SHORTS_SOURCE_CANDIDATE_LIMIT, 100)
+
     def test_existing_archive_is_preferred_for_latest_public_source(self):
         from unittest.mock import patch
         source = {
