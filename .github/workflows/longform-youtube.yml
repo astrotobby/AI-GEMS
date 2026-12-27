@@ -161,7 +161,7 @@ jobs:
       CONTENTSTUDIO_AI_TEXT_MODEL: ${{ vars.CONTENTSTUDIO_AI_TEXT_MODEL || '' }}
       CONTENTSTUDIO_MCP_URL: ${{ vars.CONTENTSTUDIO_MCP_URL || 'https://mcp.contentstudio.io/mcp' }}
       CONTENTSTUDIO_AI_VIDEO_ENABLED: 'false'
-      FREELLMAPI_ENABLED: ${{ vars.FREELLMAPI_ENABLED || 'false' }}
+      FREELLMAPI_ENABLED: ${{ vars.FREELLMAPI_ENABLED || 'true' }}
       OPENCODE_REQUEST_TIMEOUT: '240'
       OPENCODE_MAX_FREE_MODEL_ATTEMPTS: '10'
       OPENCODE_FALLBACK_MODELS: 'opencode/deepseek-v4.1-flash-free,opencode/hy4-flash-free,opencode/big-pickle,opencode/mimo-v2.6-flash-free,opencode/muse-ember-1.1-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/subq-savant-1.4-free,opencode/iceman-free,opencode/flint-v1.1-free'
@@ -504,7 +504,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           ALLOW_GROQ_API: ${{ vars.ALLOW_GROQ_API || 'false' }}
           GROQ_MAX_RUN_USD: ${{ vars.GROQ_MAX_RUN_USD || '0.25' }}
-          FREELLMAPI_ENABLED: ${{ vars.FREELLMAPI_ENABLED || 'false' }}
+          FREELLMAPI_ENABLED: ${{ vars.FREELLMAPI_ENABLED || 'true' }}
           CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY }}
           CONTENTSTUDIO_AI_TEXT_ENABLED: ${{ vars.CONTENTSTUDIO_AI_TEXT_ENABLED || 'false' }}
         run: |
