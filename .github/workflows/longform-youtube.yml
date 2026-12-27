@@ -967,7 +967,7 @@ jobs:
 
       - name: Probe and select a responding free OpenCode model
         id: opencode_preflight
-        if: steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success' && steps.openrouter_preflight.outputs.ready != 'true' && steps.xkiro_preflight.outputs.ready != 'true' && steps.slot.outputs.qa_package_path == ''
+        if: steps.manus_preflight.outputs.ready != 'true' && steps.gemini_preflight.outcome != 'success' && steps.openrouter_preflight.outputs.ready != 'true' && steps.slot.outputs.qa_package_path == ''
         continue-on-error: true
         shell: bash
         env:
