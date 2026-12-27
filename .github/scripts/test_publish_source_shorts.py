@@ -95,15 +95,15 @@ class SourceShortsTests(unittest.TestCase):
             "published_at": "2026-12-27T08:00:00Z",
         }
         archived = Path(tempfile.gettempdir()) / "retained-source.mp4"
+        yt = object()
+        work = Path(tempfile.gettempdir())
         with patch.object(module, "latest_source_with_media", return_value=(source, archived)) as resolve:
             selected, local_file = module.select_source_for_slot(
-                object(), "digital_nomad", Path(tempfile.gettempdir()), "__yt_dlp__"
+                yt, "digital_nomad", work, "__yt_dlp__"
             )
         self.assertEqual(selected, source)
         self.assertEqual(local_file, archived)
-        resolve.assert_called_once_with(
-            object(), "digital_nomad", Path(tempfile.gettempdir())
-        )
+        resolve.assert_called_once_with(yt, "digital_nomad", work)
 
     def test_existing_archive_is_preferred_for_latest_public_source(self):
         from unittest.mock import patch
