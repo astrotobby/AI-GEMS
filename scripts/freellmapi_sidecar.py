@@ -408,8 +408,9 @@ def bootstrap() -> bool:
                 "max_tokens": 32,
             },
             bearer=api_key,
-            # AI Horde is queue-based and may need its documented 120s window.
-            timeout=150,
+            # Match the nine-minute upstream Horde timeout, with a small
+            # client-side margin so a healthy queued response is not cut off.
+            timeout=570,
         )
         choices = smoke.get("choices") or []
         message = (choices[0].get("message") or {}) if choices else {}
