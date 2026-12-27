@@ -263,6 +263,9 @@ def bootstrap() -> bool:
                     f"ENCRYPTION_KEY={encryption_key}",
                     "NODE_ENV=production",
                     "PORT=3001",
+                    # AI Horde is queue-based. The long-form client has a slightly
+                    # longer read budget so it does not race the gateway timeout.
+                    "PROVIDER_TIMEOUT_AIHORDE=270000",
                     "FREEAPI_CONFIG_PATH=/app/freellmapi.config.json",
                     "",
                 ]
