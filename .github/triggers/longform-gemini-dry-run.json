@@ -1,10 +1,10 @@
 {
-  "purpose": "Validate long-form end-to-end after FreeLLMAPI config ownership fix: provider probes, research, voice, moving footage, render and quality checks only; upload disabled.",
+  "purpose": "Confirm FreeLLMAPI v0.16.88 config is readable by node UID; exercise anonymous OVH/Horde inference, provider fallbacks, research, narration, footage, render and quality checks only; no upload.",
   "channel": "astrotobby",
   "slot": "10:00",
   "dry_run": true,
   "publish_now": false,
   "quality_check_only": false,
   "created": "2026-12-27",
-  "retry": 10
+  "retry": 11
 }
