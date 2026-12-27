@@ -172,17 +172,17 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
             next_step = workflow.find("\n      - name:", start + 1)
             step = workflow[start: next_step if next_step >= 0 else len(workflow)]
             self.assertIn("if: steps.slot.outputs.qa_package_path == ''", step)
-            self.assertNotIn("steps.manus_preflight.outputs.ready", step.splitlines()[3])
-            self.assertNotIn("steps.gemini_preflight.outcome", step.splitlines()[3])
-            self.assertNotIn("steps.openrouter_preflight.outputs.ready", step.splitlines()[3])
-            self.assertNotIn("steps.xkiro_preflight.outputs.ready", step.splitlines()[3])
+            self.assertNotIn("steps.manus_preflight.outputs.ready", step.splitlines()[2])
+            self.assertNotIn("steps.gemini_preflight.outcome", step.splitlines()[2])
+            self.assertNotIn("steps.openrouter_preflight.outputs.ready", step.splitlines()[2])
+            self.assertNotIn("steps.xkiro_preflight.outputs.ready", step.splitlines()[2])
 
         groq_start = workflow.index("      - name: Verify Groq script-generation fallback")
         groq_end = workflow.find("\n      - name:", groq_start + 1)
         groq_step = workflow[groq_start: groq_end if groq_end >= 0 else len(workflow)]
         self.assertIn("env.ALLOW_GROQ_API == 'true'", groq_step)
-        self.assertNotIn("steps.manus_preflight.outputs.ready", groq_step.splitlines()[3])
-        self.assertNotIn("steps.opencode_preflight.outputs.ready", groq_step.splitlines()[3])
+        self.assertNotIn("steps.manus_preflight.outputs.ready", groq_step.splitlines()[2])
+        self.assertNotIn("steps.opencode_preflight.outputs.ready", groq_step.splitlines()[2])
 
 
 
