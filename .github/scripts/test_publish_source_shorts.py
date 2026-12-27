@@ -130,7 +130,7 @@ class SourceShortsTests(unittest.TestCase):
             {"id": "older", "title": "Older public upload", "published_at": "2026-12-26T08:00:00Z"},
         ]
         with tempfile.TemporaryDirectory() as directory:
-            with patch.object(module, "public_longform_sources", return_value=candidates), patch.object(module, "resolve_saved_longform_source", side_effect=[None] * 14 + [restored]) as resolve:
+            with patch.object(module, "public_longform_sources", return_value=candidates), patch.object(module, "resolve_saved_longform_source", return_value=None):
                 with self.assertRaisesRegex(RuntimeError, "will not scrape YouTube"):
                     module.latest_source_with_media(object(), "astrotobby", Path(directory))
 

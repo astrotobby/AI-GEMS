@@ -1,10 +1,10 @@
 {
-  "purpose": "Validate current main end-to-end: provider preflights, research, source selection, render and quality gates; do not upload or publish.",
+  "purpose": "Final current-main end-to-end dry-run after trigger and Shorts source fixes; execute provider checks, research, rendering and QA without YouTube upload.",
   "channel": "astrotobby",
   "slot": "10:00",
   "dry_run": true,
   "publish_now": false,
   "quality_check_only": false,
   "created": "2026-12-27",
-  "retry": 7
+  "retry": 8
 }
