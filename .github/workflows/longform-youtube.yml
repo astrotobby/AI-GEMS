@@ -795,8 +795,11 @@ jobs:
           # Route to free OpenRouter models only. Paid routes require deliberate opt-in.
           # The renderer caps requests at 8,192 tokens; retain headroom for the
           # complete JSON package while keeping both attempt ceilings bounded.
-          OPENROUTER_MODEL: 'openrouter/free'
-          OPENROUTER_FALLBACK_MODELS: 'openrouter/free'
+          # Prefer the explicit route that previously produced complete output.
+          # The dynamic alias can select a reasoning-oriented model with weaker
+          # editorial results; retain it only if the explicit route is unavailable.
+          OPENROUTER_MODEL: 'nvidia/nemotron-3.5-lightning:free'
+          OPENROUTER_FALLBACK_MODELS: 'nvidia/nemotron-3.5-lightning:free,openrouter/free'
           ALLOW_PAID_OPENROUTER_FALLBACK: 'false'
           OPENROUTER_MAX_TOKENS: '8192'
           OPENROUTER_TRUNCATION_RETRY_MAX_TOKENS: '6144'
@@ -854,12 +857,11 @@ jobs:
           text = re.sub(r"(?i)(bearer\s+)[^\s]+", r"\1[REDACTED]", text)
           text = re.sub(r"(?i)((?:api[_-]?key|token|secret|authorization)\s*[:=]\s*)[^\s,;]+", r"\1[REDACTED]", text)
           lines = [re.sub(r"\s+", " ", line).strip() for line in text.splitlines() if line.strip()]
-          # GitHub retains only a small number of annotations per step.  Keep
-          # the final four lines in one annotation so an exception cannot be
-          # hidden behind earlier provider retries or the annotation limit.
-          terminal = lines[-4:] or ["No pipeline output was captured."]
-          terminal_text = " | ".join(line.replace("[blog2video]", "blog2video:")[:220] for line in terminal)
-          print("::error::Long-form pipeline terminal output: " + terminal_text[:950])
+          # Keep terminal diagnostics separate: combining lines truncates the
+          # editorial score and provider route needed to repair the failure.
+          for line in (lines[-12:] or ["No pipeline output was captured."]):
+              line = line.replace("[blog2video]", "blog2video:")
+              print("::error::Long-form pipeline terminal output: " + line[:700])
           PY
 
       - name: Repair existing video using its saved topic and narration

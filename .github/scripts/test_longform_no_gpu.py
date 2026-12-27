@@ -57,8 +57,11 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
 
     def test_openrouter_generation_is_free_only_and_token_bounded(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("OPENROUTER_MODEL: 'openrouter/free'", workflow)
-        self.assertIn("OPENROUTER_FALLBACK_MODELS: 'openrouter/free'", workflow)
+        self.assertIn("OPENROUTER_MODEL: 'nvidia/nemotron-3.5-lightning:free'", workflow)
+        self.assertIn(
+            "OPENROUTER_FALLBACK_MODELS: 'nvidia/nemotron-3.5-lightning:free,openrouter/free'",
+            workflow,
+        )
         self.assertIn("ALLOW_PAID_OPENROUTER_FALLBACK: 'false'", workflow)
         self.assertIn("OPENROUTER_MAX_TOKENS: '8192'", workflow)
         self.assertIn("OPENROUTER_TRUNCATION_RETRY_MAX_TOKENS: '6144'", workflow)
