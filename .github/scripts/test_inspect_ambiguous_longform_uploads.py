@@ -4,9 +4,14 @@ from __future__ import annotations
 
 import unittest
 
-from inspect_ambiguous_longform_uploads import (
-    ROOT, configure_token_directory, parse_job_ids, summarize_private_video
-)
+try:
+    from inspect_ambiguous_longform_uploads import (
+        ROOT, configure_token_directory, parse_job_ids, summarize_private_video
+    )
+except ModuleNotFoundError as exc:  # optional dev dependency
+    raise unittest.SkipTest(
+        f"google-api-python-client not installed ({exc}); pip install -r requirements-dev.txt"
+    ) from exc
 
 
 class AmbiguousUploadInspectorTests(unittest.TestCase):

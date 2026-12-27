@@ -333,5 +333,106 @@ class SourceShortsTests(unittest.TestCase):
         self.assertNotEqual((a[1], a[2]), (b[1], b[2]))
 
 
+    def test_upload_writes_the_idempotency_marker_into_tags_and_description(self):
+        """YouTube can drop tags, and find_existing_marker() accepts a description hit.
+
+        Writing the marker only to tags would let a recovery run re-upload the same
+        slot when the tags were normalised away.
+        """
+        import sys
+        import types
+
+        captured = {}
+
+        class FakeRequest:
+            def next_chunk(self):
+                return None, {"id": "short-123"}
+
+        class FakeVideos:
+            def insert(self, part=None, body=None, media_body=None):
+                captured["body"] = body
+                captured["part"] = part
+                return FakeRequest()
+
+        class FakeYouTube:
+            def videos(self):
+                return FakeVideos()
+
+        fake_http = types.ModuleType("googleapiclient.http")
+        fake_http.MediaFileUpload = lambda *args, **kwargs: object()
+        fake_google = types.ModuleType("googleapiclient")
+        fake_google.http = fake_http
+
+        saved = {name: sys.modules.get(name) for name in ("googleapiclient", "googleapiclient.http")}
+        sys.modules["googleapiclient"] = fake_google
+        sys.modules["googleapiclient.http"] = fake_http
+        try:
+            with tempfile.TemporaryDirectory() as directory:
+                clip = Path(directory) / "clip.mp4"
+                clip.write_bytes(b"0" * 32)
+                marker_value = module.marker("astrotobby", "2026-12-27", "first", "video123")
+                module.upload(
+                    FakeYouTube(),
+                    "astrotobby",
+                    clip,
+                    {"id": "video123", "title": "A long-form source title"},
+                    "astrotobby:2026-12-27:first",
+                    marker_value,
+                    1,
+                )
+        finally:
+            for name, value in saved.items():
+                if value is None:
+                    sys.modules.pop(name, None)
+                else:
+                    sys.modules[name] = value
+
+        snippet = captured["body"]["snippet"]
+        self.assertIn(marker_value, snippet["tags"])
+        self.assertIn(marker_value, snippet["description"])
+        self.assertTrue(snippet["description"].startswith(marker_value),
+                        "marker must survive the description length cap")
+
+
+
+    def test_corrupt_shorts_ledger_recovers_from_the_backup(self):
+        with tempfile.TemporaryDirectory() as directory:
+            state = Path(directory)
+            ledger = state / "ledger.json"
+            backup = Path(str(ledger) + ".bak")
+            ledger.write_text("{ truncated", encoding="utf-8")
+            backup.write_text(
+                json.dumps({"slots": {"astrotobby:2026-12-27:first": {"status": "verified_public"}}}),
+                encoding="utf-8",
+            )
+            original = (module.LEDGER, module.STATE)
+            module.LEDGER, module.STATE = ledger, state
+            try:
+                data = module.load_ledger()
+                self.assertIn("astrotobby:2026-12-27:first", data["slots"])
+                # The primary file is healed so the next write starts from good state.
+                self.assertEqual(
+                    json.loads(ledger.read_text(encoding="utf-8"))["slots"]["astrotobby:2026-12-27:first"]["status"],
+                    "verified_public",
+                )
+            finally:
+                module.LEDGER, module.STATE = original
+
+    def test_two_corrupt_ledgers_still_fail_closed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            state = Path(directory)
+            ledger = state / "ledger.json"
+            backup = Path(str(ledger) + ".bak")
+            ledger.write_text("{ truncated", encoding="utf-8")
+            backup.write_text("also broken", encoding="utf-8")
+            original = (module.LEDGER, module.STATE)
+            module.LEDGER, module.STATE = ledger, state
+            try:
+                with self.assertRaises(RuntimeError):
+                    module.load_ledger()
+            finally:
+                module.LEDGER, module.STATE = original
+
+
 if __name__ == "__main__":
     unittest.main()

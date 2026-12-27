@@ -2,13 +2,22 @@
 """Regression guards for the zero-GPU long-form production path."""
 from pathlib import Path
 import json
+import os
 import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github" / "workflows" / "longform-youtube.yml"
-PIPELINE = ROOT / "astro-blog" / "scripts" / "longform_pipeline.py"
+# The renderer lives in astrotobby/astro-blog. CI checks it out as ./astro-blog;
+# set ASTRO_BLOG_ROOT to point at a local checkout when running these tests.
+ASTRO_BLOG_ROOT = Path(os.environ.get("ASTRO_BLOG_ROOT", str(ROOT / "astro-blog")))
+PIPELINE = ASTRO_BLOG_ROOT / "scripts" / "longform_pipeline.py"
 OPENCODE_CONFIG = ROOT / "whop-clipper" / "opencode.json"
+
+# Tests that inspect the renderer skip (instead of crashing) when the sibling
+# checkout is absent, so `python -m unittest` is usable without cloning it.
+RENDERER_AVAILABLE = PIPELINE.is_file()
+RENDERER_HINT = f"renderer checkout not found at {PIPELINE}; set ASTRO_BLOG_ROOT"
 
 
 class LongformNoGpuPolicyTests(unittest.TestCase):
@@ -25,6 +34,7 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         ):
             self.assertNotIn(forbidden, workflow, f"Long-form workflow must not depend on {forbidden}")
 
+    @unittest.skipUnless(RENDERER_AVAILABLE, RENDERER_HINT)
     def test_pipeline_forces_voiceover_montage_without_external_presenter(self):
         pipeline = PIPELINE.read_text(encoding="utf-8")
         self.assertIn("def configure_reliable_longform_render(cfg):", pipeline)
@@ -70,6 +80,7 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         self.assertEqual(trigger["publish_now"], False)
         self.assertEqual(trigger["quality_check_only"], True)
 
+    @unittest.skipUnless(RENDERER_AVAILABLE, RENDERER_HINT)
     def test_pipeline_does_not_raise_on_missing_kaggle_tokens(self):
         pipeline = PIPELINE.read_text(encoding="utf-8")
         self.assertNotIn("MuseTalk production requires", pipeline)

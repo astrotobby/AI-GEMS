@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -253,18 +254,40 @@ def latest_source_with_media(yt, channel: str, work: Path, candidate_limit: int 
 
 
 def load_ledger():
-    if not LEDGER.exists():
+    """Read the Shorts ledger, falling back to the last good backup.
+
+    The ledger is the only record that stops a slot being published twice, so a
+    truncated write must be recoverable instead of forcing a blind re-upload.
+    """
+    backup = LEDGER.with_suffix(LEDGER.suffix + ".bak")
+    for path, is_backup in ((LEDGER, False), (backup, True)):
+        if not path.exists():
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(data, dict) or not isinstance(data.get("slots"), dict):
+            continue
+        if is_backup:
+            print(f"SHORTS_LEDGER_RECOVERED_FROM_BACKUP path={backup}", flush=True)
+            save_ledger(data)
+        return data
+    if not LEDGER.exists() and not backup.exists():
         return {"slots": {}}
-    data = json.loads(LEDGER.read_text(encoding="utf-8"))
-    if not isinstance(data, dict) or not isinstance(data.get("slots"), dict):
-        raise RuntimeError("Shorts ledger is corrupt; refusing to upload")
-    return data
+    raise RuntimeError("Shorts ledger is corrupt; refusing to upload")
 
 
 def save_ledger(data):
+    """Write atomically and keep the previous good copy as a backup."""
     STATE.mkdir(parents=True, exist_ok=True)
     tmp = LEDGER.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    backup = LEDGER.with_suffix(LEDGER.suffix + ".bak")
+    try:
+        shutil.copyfile(LEDGER if LEDGER.exists() else tmp, backup)
+    except OSError:
+        pass
     tmp.replace(LEDGER)
 
 
@@ -623,7 +646,13 @@ def render_clip(source: Path, words, start: int, end: int, out: Path, work: Path
 def upload(yt, channel, clip: Path, source, slot_key, marker_value, clip_number):
     from googleapiclient.http import MediaFileUpload
     title = f"{source['title'][:65]} — Key Moment {clip_number} #Shorts"
+    # The idempotency marker goes in the description as well as the tags. Tags are
+    # normalised (and sometimes dropped) by YouTube, and find_existing_marker()
+    # already accepts a description hit, so relying on tags alone could let a
+    # recovery run upload the same Short twice. The marker is emitted first so it
+    # survives the length cap below.
     description = (
+        f"{marker_value}\n\n"
         f"A key moment from: {source['title']}\n"
         f"Watch the full video: https://youtu.be/{source['id']}\n\n"
         f"#Shorts #AI #Technology"

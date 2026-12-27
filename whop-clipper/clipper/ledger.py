@@ -1,8 +1,16 @@
 """JSON ledger: one job per campaign clip, so each run resumes where the last stopped
-and nothing is ever posted or submitted twice."""
+and nothing is ever posted or submitted twice.
+
+The ledger is the only dedupe record in the system, so writes are atomic:
+serialise -> write `<path>.tmp` -> fsync -> os.replace. A crash mid-write can
+therefore never leave a truncated ledger, and the previous good copy stays
+available as `<path>.bak` and is used automatically if the main file is corrupt.
+"""
 from __future__ import annotations
 
 import json
+import os
+import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -28,12 +36,45 @@ def now() -> str:
 
 class Ledger:
     def __init__(self, path: Path):
-        self.path = path
-        self.data = json.loads(path.read_text()) if path.exists() else {"jobs": {}, "seen": {}}
+        self.path = Path(path)
+        self.data = self._load()
+
+    def _load(self) -> dict:
+        """Read the ledger, falling back to the last good backup, never raising on corruption."""
+        backup = self.path.with_suffix(self.path.suffix + ".bak")
+        for candidate, is_backup in ((self.path, False), (backup, True)):
+            if not candidate.exists():
+                continue
+            try:
+                data = json.loads(candidate.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if not isinstance(data, dict):
+                continue
+            data.setdefault("jobs", {})
+            data.setdefault("seen", {})
+            if is_backup:
+                print(f"[ledger] primary ledger unreadable; recovered from {backup}", flush=True)
+            return data
+        return {"jobs": {}, "seen": {}}
 
     def save(self) -> None:
+        """Write atomically so a crash cannot truncate the only dedupe record."""
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(self.data, indent=2, sort_keys=True))
+        payload = json.dumps(self.data, indent=2, sort_keys=True)
+        tmp = self.path.with_suffix(self.path.suffix + ".tmp")
+        with tmp.open("w", encoding="utf-8") as handle:
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        backup = self.path.with_suffix(self.path.suffix + ".bak")
+        try:
+            # Keep the previous good copy; on the very first save the payload we
+            # just wrote is itself a valid backup.
+            shutil.copyfile(self.path if self.path.exists() else tmp, backup)
+        except OSError:
+            pass
+        os.replace(tmp, self.path)
 
     @property
     def jobs(self) -> dict[str, dict]:
@@ -59,7 +100,10 @@ class Ledger:
         taken = 0
         for jid, theirs in other.get("jobs", {}).items():
             mine = self.jobs.get(jid)
-            stamp = lambda j: j.get("updated") or j.get("created") or ""
+
+            def stamp(job: dict) -> str:
+                return str(job.get("updated") or job.get("created") or "")
+
             if mine is None or stamp(theirs) > stamp(mine):
                 self.jobs[jid] = theirs
                 taken += 1
