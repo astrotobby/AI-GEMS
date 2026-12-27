@@ -34451,10 +34451,10 @@
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "researching",
+      "status": "failed",
       "attempt_count": 2,
       "created_at": "2026-12-27T21:16:27.099440+00:00",
-      "updated_at": "2026-12-27T22:00:59.161783+00:00",
+      "updated_at": "2026-12-27T22:04:04.791194+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -34464,7 +34464,15 @@
           "retry_after": "2026-12-27T21:48:44.287291+00:00",
           "attempt_count": 1
         }
-      ]
+      ],
+      "failure": {
+        "stage": "researching",
+        "type": "RuntimeError",
+        "message": "Engagement revision produced 474 words; curated source-grounded repair chain produced 1436 words; expected 1,500-2,200",
+        "failed_at": "2026-12-27T22:04:04.791011+00:00",
+        "retry_after": null,
+        "attempt_count": 2
+      }
     },
     "20261229_digital_nomad_1200": {
       "job_id": "20261229_digital_nomad_1200",
