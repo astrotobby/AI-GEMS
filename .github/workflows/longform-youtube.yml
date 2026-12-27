@@ -636,25 +636,26 @@ jobs:
             exit 1
           fi
           python - <<'PY'
-          import json
           import os
           import sys
           import requests
 
-          key = os.environ["GEMINI_API_KEY"]
+          key = os.environ["GEMINI_API_KEY"].strip()
           model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
           allowed_models = {"gemini-3.5-flash-lite", "gemini-3.1-flash-lite"}
           if model not in allowed_models:
               raise SystemExit(f"Refusing non-Free-Tier Gemini model in preflight: {model}")
           response = requests.post(
-              "https://generativelanguage.googleapis.com/v1beta/interactions",
+              f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
               headers={"x-goog-api-key": key, "Content-Type": "application/json"},
               json={
-                  "model": model,
-                  "input": "Return exactly READY.",
-                  "system_instruction": "You are a short provider connectivity check. Return exactly READY.",
-                  "store": False,
-                  "generation_config": {"max_output_tokens": 8, "thinking_level": "low"},
+                  "systemInstruction": {
+                      "parts": [{"text": "You are a short provider connectivity check. Return exactly READY."}]
+                  },
+                  "contents": [
+                      {"role": "user", "parts": [{"text": "Return exactly READY."}]}
+                  ],
+                  "generationConfig": {"maxOutputTokens": 8},
               },
               timeout=(10, 30),
           )
@@ -673,37 +674,27 @@ jobs:
                   detail = payload
               detail = str(detail).replace(key, "[REDACTED]")
               print(
-                  f"Gemini Free Tier preflight failed: HTTP {response.status_code}: {detail[:280]}",
+                  f"Gemini generateContent preflight failed: HTTP {response.status_code}: {detail[:280]}",
                   file=sys.stderr,
               )
               raise SystemExit(1)
 
           output_parts = []
-          steps = payload.get("steps", []) if isinstance(payload, dict) else (
-              payload if isinstance(payload, list) else []
-          )
-          for step in steps:
-              if not isinstance(step, dict) or step.get("type") != "model_output":
+          candidates = payload.get("candidates", []) if isinstance(payload, dict) else []
+          for candidate in candidates:
+              if not isinstance(candidate, dict):
                   continue
-              content = step.get("content")
-              if isinstance(content, list):
-                  output_parts.extend(
-                      str(part.get("text") or "")
-                      for part in content
-                      if isinstance(part, dict) and part.get("type") == "text"
-                  )
-          if not output_parts and isinstance(payload, dict):
-              outputs = payload.get("outputs")
-              if isinstance(outputs, list):
-                  output_parts.extend(
-                      str(part.get("text") or "")
-                      for part in outputs
-                      if isinstance(part, dict) and part.get("type") == "text"
-                  )
+              candidate_content = candidate.get("content") or {}
+              parts = candidate_content.get("parts") or []
+              output_parts.extend(
+                  str(part.get("text") or "")
+                  for part in parts
+                  if isinstance(part, dict) and part.get("text")
+              )
           if not "".join(output_parts).strip():
               shape = list(payload.keys()) if isinstance(payload, dict) else type(payload).__name__
-              raise SystemExit(f"Gemini Free Tier preflight returned no text output; response shape={shape}.")
-          print(f"Gemini text inference smoke test passed on {model}.")
+              raise SystemExit(f"Gemini generateContent returned no text output; response shape={shape}.")
+          print(f"Gemini generateContent smoke test passed on {model}.")
           PY
 
       - name: Verify OpenRouter API key and available key budget
