@@ -395,21 +395,22 @@ def bootstrap() -> bool:
             )
 
         # Confirm that this exact model has a working provider key and can infer.
+        routing_model = "auto:reliable"
         smoke = request_json(
             "/v1/chat/completions",
             method="POST",
             payload={
-                "model": horde_model_id,
+                "model": routing_model,
                 "messages": [
                     {"role": "system", "content": "You are a short provider health check."},
                     {"role": "user", "content": "Return exactly READY."},
                 ],
-                # AI Horde rejects requests below 16 output tokens.
+                # AI Horde rejects requests below 16 output tokens. The reliable
+                # alias may select either anonymous OVH or AI Horde from the live
+                # enabled chain, and the router can fail over after a quota event.
                 "max_tokens": 32,
             },
             bearer=api_key,
-            # Match the nine-minute upstream Horde timeout, with a small
-            # client-side margin so a healthy queued response is not cut off.
             timeout=570,
         )
         choices = smoke.get("choices") or []
@@ -421,7 +422,7 @@ def bootstrap() -> bool:
         with open(github_env, "a", encoding="utf-8") as stream:
             stream.write(f"FREELLMAPI_API_KEY={api_key}\n")
             stream.write(f"FREELLMAPI_BASE_URL={BASE_URL}/v1\n")
-            stream.write(f"FREELLMAPI_MODEL={horde_model_id}\n")
+            stream.write(f"FREELLMAPI_MODEL={routing_model}\n")
             stream.write("FREELLMAPI_READY=true\n")
         github_output = os.environ.get("GITHUB_OUTPUT")
         if github_output:
@@ -434,8 +435,8 @@ def bootstrap() -> bool:
         config_path.unlink(missing_ok=True)
         env_path.unlink(missing_ok=True)
         print(
-            f"FreeLLMAPI ready for this dry-run: AI Horde model={horde_model_id}; "
-            "OVH and AI Horde anonymous routes only; Kilo disabled."
+            f"FreeLLMAPI ready for this dry-run: AI Horde candidate={horde_model_id}; "
+            "auto:reliable routing across enabled anonymous OVH/AI Horde models; Kilo disabled."
         )
         return True
     except Exception as exc:
