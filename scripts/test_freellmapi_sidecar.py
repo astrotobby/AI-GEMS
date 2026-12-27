@@ -124,6 +124,9 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             def fake_docker(args, timeout=300):
                 if args[:4] == ["run", "--rm", "--entrypoint", "sh"]:
                     return CompletedProcess(args, 0, "1000:1000", "")
+                if args and args[0] == "run" and "--detach" in args:
+                    env_file = Path(args[args.index("--env-file") + 1])
+                    seen["container_env"] = env_file.read_text(encoding="utf-8")
                 if args[:2] == ["inspect", "--format"]:
                     return CompletedProcess(args, 0, "running", "")
                 return CompletedProcess(args, 0, "container-id", "")
@@ -158,6 +161,7 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             self.assertIn("FREELLMAPI_BASE_URL=http://127.0.0.1:3001/v1", written)
             self.assertIn(f"FREELLMAPI_MODEL={horde_model['id']}", written)
             self.assertIn("FREELLMAPI_READY=true", written)
+            self.assertIn("PROVIDER_TIMEOUT_AIHORDE=270000", seen["container_env"])
             # A fresh sidecar smoke test writes readiness to both GitHub channels.
             self.assertIn("ready=true", Path(github_output).read_text(encoding="utf-8"))
             self.assertNotIn("ENCRYPTION_KEY", written)
