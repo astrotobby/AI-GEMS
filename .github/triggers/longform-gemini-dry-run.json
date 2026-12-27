@@ -1,10 +1,10 @@
 {
-  "purpose": "Post-provider-fix end-to-end dry run: verify FreeLLMAPI v0.16.88 anonymous inference, two-call OpenCode capacity check, research, narration, moving footage, render and QA. YouTube upload disabled.",
+  "purpose": "Validate long-form end-to-end after FreeLLMAPI config ownership fix: provider probes, research, voice, moving footage, render and quality checks only; upload disabled.",
   "channel": "astrotobby",
   "slot": "10:00",
   "dry_run": true,
   "publish_now": false,
   "quality_check_only": false,
   "created": "2026-12-27",
-  "retry": 9
+  "retry": 10
 }
