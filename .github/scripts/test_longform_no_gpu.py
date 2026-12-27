@@ -67,6 +67,34 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         self.assertIn("OPENROUTER_MAX_TOKENS: '4096'", workflow)
         self.assertIn("OPENROUTER_TRUNCATION_RETRY_MAX_TOKENS: '3072'", workflow)
 
+    def test_openrouter_readiness_requires_a_live_free_inference_request(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        start = workflow.index("      - name: Verify OpenRouter free inference route")
+        end = workflow.index("      - name: Verify xKiro free inference route", start)
+        step = workflow[start:end]
+        self.assertIn("https://openrouter.ai/api/v1/chat/completions", step)
+        self.assertIn('"model": "openrouter/free"', step)
+        self.assertIn("choices", step)
+        self.assertIn('output.write(f"ready=', step)
+
+    def test_opencode_probe_exports_readiness_without_aborting_the_fallback_chain(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        start = workflow.index("      - name: Probe and select a responding free OpenCode model")
+        end = workflow.index("      - name: Require a live zero-cost text provider before research", start)
+        step = workflow[start:end]
+        self.assertIn("id: opencode_preflight", step)
+        self.assertIn("continue-on-error: true", step)
+        self.assertIn('"ready=false"', step)
+        self.assertIn('"ready=true"', step)
+
+    def test_provider_gate_requires_live_provider_and_blocks_research(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("id: provider_gate", workflow)
+        for provider in ("manus_preflight", "gemini_preflight", "openrouter_preflight", "xkiro_preflight", "opencode_preflight"):
+            self.assertIn(f"steps.{provider}", workflow)
+        self.assertIn("No zero-cost text provider passed live inference", workflow)
+        self.assertIn("steps.provider_gate.outputs.provider_ready == 'true'", workflow)
+
     def test_private_qa_push_trigger_is_path_scoped_and_never_publishes(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         trigger_path = ROOT / ".github" / "triggers" / "longform-private-qa.json"
