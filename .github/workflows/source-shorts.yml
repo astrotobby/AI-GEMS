@@ -146,37 +146,6 @@ jobs:
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
           echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
 
-      - name: Resolve the newest public long-form source with retained original MP4
-        id: source
-        env:
-          CHANNEL: ${{ steps.slot.outputs.channel }}
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import os
-          import sys
-          from pathlib import Path
-          sys.path.insert(0, ".github/scripts")
-          from publish_source_shorts import load_credentials, latest_source_with_media
-
-          channel = os.environ["CHANNEL"]
-          yt = load_credentials(channel)
-          source, source_file = latest_source_with_media(
-              yt, channel, Path(os.environ["RUNNER_TEMP"]) / "shorts-source-resolution"
-          )
-          if not source_file.is_file() or source_file.stat().st_size <= 1_000_000:
-              raise SystemExit("Resolved Shorts source MP4 is missing or too small")
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"source_video_id={source['id']}\n")
-              output.write(f"source_file={source_file}\n")
-          print(
-              f"SHORTS_SOURCE_VERIFIED channel={channel} video={source['id']} "
-              f"title={source['title']} mp4_bytes={source_file.stat().st_size}"
-          )
-          PY
-
       - name: Require live-publishing master switch for real uploads
         if: steps.slot.outputs.dry_run != 'true'
         env:
@@ -193,11 +162,12 @@ jobs:
           TARGET_DATE: ${{ steps.slot.outputs.date }}
           SLOT: ${{ steps.slot.outputs.slot }}
           DRY_RUN: ${{ steps.slot.outputs.dry_run }}
-          SOURCE_FILE: ${{ steps.source.outputs.source_file }}
         run: |
           set -euo pipefail
-          SOURCE_VIDEO_ID="${{ steps.source.outputs.source_video_id }}"
-          ARGS=(--channel "$CHANNEL" --date "$TARGET_DATE" --slot "$SLOT" --source-file "$SOURCE_FILE" --source-video-id "$SOURCE_VIDEO_ID")
+          # Resolve the exact public source and checksum-verified retained MP4
+          # inside execute_slot(). This ensures missing media is persisted as
+          # retry_pending instead of failing in a preflight before ledger writes.
+          ARGS=(--channel "$CHANNEL" --date "$TARGET_DATE" --slot "$SLOT" --source-file "__latest_retained__")
           if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
           python .github/scripts/publish_source_shorts.py "${ARGS[@]}"
 
