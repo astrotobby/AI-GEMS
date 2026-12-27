@@ -15,6 +15,6 @@
     "seed-video": "node seed-videos.mjs"
   },
   "devDependencies": {
-    "wrangler": "^3.78.0"
+    "wrangler": "^4.177.0"
   }
 }
