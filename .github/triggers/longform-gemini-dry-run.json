@@ -1,10 +1,10 @@
 {
-  "purpose": "Verify FreeLLMAPI ten-minute AI Horde queue budget plus bounded retry for transient 502/503/504 during full multi-stage script generation; dry-run only, no YouTube upload.",
+  "purpose": "Verify nine-minute AI Horde upstream timeout plus 570-second FreeLLMAPI smoke window and transient 502 retries during full long-form generation; dry-run only.",
   "channel": "astrotobby",
   "slot": "10:00",
   "dry_run": true,
   "publish_now": false,
   "quality_check_only": false,
   "created": "2026-12-27",
-  "retry": 18
+  "retry": 19
 }
