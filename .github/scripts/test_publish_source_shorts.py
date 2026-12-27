@@ -99,7 +99,7 @@ class SourceShortsTests(unittest.TestCase):
         work = Path(tempfile.gettempdir())
         with patch.object(module, "latest_source_with_media", return_value=(source, archived)) as resolve:
             selected, local_file = module.select_source_for_slot(
-                yt, "digital_nomad", work, "__yt_dlp__"
+                yt, "digital_nomad", work, "__latest_retained__"
             )
         self.assertEqual(selected, source)
         self.assertEqual(local_file, archived)
@@ -118,7 +118,7 @@ class SourceShortsTests(unittest.TestCase):
             with patch.object(module, "latest_source", return_value=source), \
                  patch.object(module, "resolve_saved_longform_source", return_value=archived):
                 selected, local_file = module.select_source_for_slot(
-                    object(), "digital_nomad", Path(directory), "__yt_dlp__"
+                    object(), "digital_nomad", Path(directory), "__latest_retained__"
                 )
         self.assertEqual(selected, source)
         self.assertEqual(local_file, archived)
@@ -131,7 +131,7 @@ class SourceShortsTests(unittest.TestCase):
         self.assertIn("latest_source_with_media", step)
         self.assertIn("source_video_id=", step)
         self.assertIn("source_file=", step)
-        self.assertNotIn("__yt_dlp__", step)
+        self.assertNotIn("__latest_retained__", step)
         worker = workflow[workflow.index("      - name: Run source selection"):workflow.index("      - name: Persist Shorts idempotency")]
         self.assertIn("--source-video-id", worker)
 
