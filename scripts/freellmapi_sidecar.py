@@ -236,55 +236,55 @@ def bootstrap() -> bool:
     # chat providers. Kilo gets a disabled row so FreeLLMAPI's first-install
     # keyless auto-enable cannot turn on a provider that logs prompts/outputs
     # for training.
-    horde_model = fetch_horde_model()
-    horde_model_id = str(horde_model["id"])
-    horde_context = int(horde_model.get("context_length") or 8192)
-    horde_name = horde_model_id.rsplit("/", 1)[-1]
-    config = {
-        "admin": {"email": admin_email, "password": admin_password},
-        "keys": [
-            {"platform": "ovh", "label": "anonymous-dry-run"},
-            {"platform": "aihorde", "key": HORDE_SENTINEL_KEY, "label": "anonymous-dry-run"},
-            {
-                "platform": "kilo",
-                "key": "disabled-by-policy",
-                "label": "excluded-privacy-policy",
-                "enabled": False,
-            },
-        ],
-        # A key alone is insufficient: FreeLLMAPI routes only model rows it
-        # knows about. Register the exact live Horde model chosen above.
-        "models": [
-            {
-                "platform": "aihorde",
-                "modelId": horde_model_id,
-                "displayName": f"AI Horde {horde_name}",
-                "intelligenceRank": 55,
-                "speedRank": 35,
-                "sizeLabel": "Community",
-                "contextWindow": horde_context,
-                "enabled": True,
-                "supportsTools": False,
-                "fallbackEnabled": True,
-            }
-        ],
-        "routing": {"strategy": "reliable"},
-    }
-    write_private(config_path, json.dumps(config, separators=(",", ":")) + "\n")
-    write_private(
-        env_path,
-        "\n".join(
-            [
-                f"ENCRYPTION_KEY={encryption_key}",
-                "NODE_ENV=production",
-                "PORT=3001",
-                "FREEAPI_CONFIG_PATH=/app/freellmapi.config.json",
-                "",
-            ]
-        ),
-    )
-
     try:
+        horde_model = fetch_horde_model()
+        horde_model_id = str(horde_model["id"])
+        horde_context = int(horde_model.get("context_length") or 8192)
+        horde_name = horde_model_id.rsplit("/", 1)[-1]
+        config = {
+            "admin": {"email": admin_email, "password": admin_password},
+            "keys": [
+                {"platform": "ovh", "label": "anonymous-dry-run"},
+                {"platform": "aihorde", "key": HORDE_SENTINEL_KEY, "label": "anonymous-dry-run"},
+                {
+                    "platform": "kilo",
+                    "key": "disabled-by-policy",
+                    "label": "excluded-privacy-policy",
+                    "enabled": False,
+                },
+            ],
+            # A key alone is insufficient: FreeLLMAPI routes only model rows it
+            # knows about. Register the exact live Horde model chosen above.
+            "models": [
+                {
+                    "platform": "aihorde",
+                    "modelId": horde_model_id,
+                    "displayName": f"AI Horde {horde_name}",
+                    "intelligenceRank": 55,
+                    "speedRank": 35,
+                    "sizeLabel": "Community",
+                    "contextWindow": horde_context,
+                    "enabled": True,
+                    "supportsTools": False,
+                    "fallbackEnabled": True,
+                }
+            ],
+            "routing": {"strategy": "reliable"},
+        }
+        write_private(config_path, json.dumps(config, separators=(",", ":")) + "\n")
+        write_private(
+            env_path,
+            "\n".join(
+                [
+                    f"ENCRYPTION_KEY={encryption_key}",
+                    "NODE_ENV=production",
+                    "PORT=3001",
+                    "FREEAPI_CONFIG_PATH=/app/freellmapi.config.json",
+                    "",
+                ]
+            ),
+        )
+
         docker(["rm", "--force", CONTAINER], timeout=30)
         pulled = docker(["pull", IMAGE], timeout=420)
         if pulled.returncode != 0:

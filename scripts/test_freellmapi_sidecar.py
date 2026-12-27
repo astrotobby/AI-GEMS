@@ -186,6 +186,36 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
         self.assertNotIn("445566", detail)
         self.assertIn("[REDACTED]", detail)
 
+    def test_horde_catalogue_failure_skips_optional_sidecar_cleanly(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output_path = Path(temp) / "github_output"
+            env_path = Path(temp) / "github_env"
+            output_path.write_text("", encoding="utf-8")
+            env_path.write_text("", encoding="utf-8")
+            previous = {
+                "RUNNER_TEMP": os.environ.get("RUNNER_TEMP"),
+                "GITHUB_ENV": os.environ.get("GITHUB_ENV"),
+                "GITHUB_OUTPUT": os.environ.get("GITHUB_OUTPUT"),
+                "FREELLMAPI_ENABLED": os.environ.get("FREELLMAPI_ENABLED"),
+            }
+            os.environ["RUNNER_TEMP"] = temp
+            os.environ["GITHUB_ENV"] = str(env_path)
+            os.environ["GITHUB_OUTPUT"] = str(output_path)
+            os.environ["FREELLMAPI_ENABLED"] = "true"
+            try:
+                with patch.object(sidecar, "fetch_horde_model", side_effect=RuntimeError("catalog unavailable")):
+                    with patch.object(sidecar, "docker", return_value=CompletedProcess([], 0, "", "")):
+                        with patch("builtins.print"):
+                            self.assertFalse(sidecar.bootstrap())
+                self.assertIn("ready=false", output_path.read_text(encoding="utf-8"))
+                self.assertEqual(env_path.read_text(encoding="utf-8"), "")
+            finally:
+                for name, value in previous.items():
+                    if value is None:
+                        os.environ.pop(name, None)
+                    else:
+                        os.environ[name] = value
+
     def test_disabled_bootstrap_does_not_touch_docker(self):
         with tempfile.TemporaryDirectory() as temp:
             output_path = Path(temp) / "github_output"
