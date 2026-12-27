@@ -100,7 +100,7 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
     def test_provider_gate_requires_live_provider_and_blocks_research(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("id: provider_gate", workflow)
-        for provider in ("manus_preflight", "gemini_preflight", "openrouter_preflight", "xkiro_preflight", "opencode_preflight", "groq_preflight"):
+        for provider in ("manus_preflight", "gemini_preflight", "openrouter_preflight", "explabs_preflight", "xkiro_preflight", "opencode_preflight", "groq_preflight"):
             self.assertIn(f"steps.{provider}", workflow)
         self.assertIn("No configured text-generation provider passed live inference", workflow)
         self.assertIn("GROQ_MAX_RUN_USD", workflow)
@@ -118,6 +118,7 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
             ("manus_preflight", "MANUS_API_KEY_3"),
             ("manus_preflight", "MANUS_API_KEY_4"),
             ("openrouter_preflight", "OPENROUTER_API_KEY"),
+            ("explabs_preflight", "EXPLABS_API_KEY"),
             ("opencode_preflight", "OPENCODE_API_KEY"),
         ):
             self.assertIn(f"steps.{provider}.outputs.ready == 'true'", step)
@@ -142,6 +143,23 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         pipeline = PIPELINE.read_text(encoding="utf-8")
         self.assertNotIn("MuseTalk production requires", pipeline)
         self.assertNotIn("KAGGLE_API_TOKEN", pipeline)
+
+
+    def test_experiential_labs_preflight_only_selects_free_models_and_passes_key_after_success(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        start = workflow.index("      - name: Verify Experiential Labs free inference route")
+        end = workflow.index("      - name: Probe and select a responding free OpenCode model", start)
+        step = workflow[start:end]
+        self.assertIn("https://api.experientiallabs.ai/v1/models", step)
+        self.assertIn("https://api.experientiallabs.ai/v1/chat/completions", step)
+        self.assertIn('endswith(":free")', step)
+        self.assertIn("ready={'true' if selected else 'false'}", step)
+        generation_start = workflow.index("      - name: Run end-to-end long-form pipeline")
+        generation_end = workflow.index("      - name: Repair existing video", generation_start)
+        generation = workflow[generation_start:generation_end]
+        self.assertIn("steps.explabs_preflight.outputs.ready == 'true'", generation)
+        self.assertIn("steps.explabs_preflight.outputs.explabs_model", generation)
+
 
 
 if __name__ == "__main__":
