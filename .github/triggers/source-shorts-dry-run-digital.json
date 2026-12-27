@@ -1,1 +1,5 @@
-{"purpose":"DIJITOL NOMAD Shorts production dry-run; no YouTube upload","created":"2026-12-24","retry":3}
+{
+  "purpose": "DIJITOL NOMAD live source resolver validation: scan up to 50 public long-form uploads for checksum-verified retained master, render a Short locally, no YouTube upload.",
+  "created": "2026-12-27",
+  "retry": 4
+}
