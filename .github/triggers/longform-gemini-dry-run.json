@@ -1,10 +1,10 @@
 {
-  "purpose": "Validate long-form rendering with the newly verified free xKiro LLM route; dry-run only, no YouTube upload.",
+  "purpose": "Post-merge validation of the complete long-form production engine; render and validate only, no YouTube upload.",
   "channel": "astrotobby",
   "slot": "10:00",
-  "target_date": "2026-12-27",
   "dry_run": true,
+  "publish_now": false,
   "quality_check_only": false,
-  "created": "2026-12-26",
-  "retry": 4
+  "created": "2026-12-27",
+  "retry": 5
 }
