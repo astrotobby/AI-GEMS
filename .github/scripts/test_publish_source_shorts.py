@@ -130,8 +130,7 @@ class SourceShortsTests(unittest.TestCase):
             {"id": "older", "title": "Older public upload", "published_at": "2026-12-26T08:00:00Z"},
         ]
         with tempfile.TemporaryDirectory() as directory:
-            with patch.object(module, "public_longform_sources", return_value=candidates), \
-                 patch.object(module, "resolve_saved_longform_source", return_value=None):
+            with patch.object(module, "public_longform_sources", return_value=candidates), patch.object(module, "resolve_saved_longform_source", side_effect=[None] * 14 + [restored]) as resolve:
                 with self.assertRaisesRegex(RuntimeError, "will not scrape YouTube"):
                     module.latest_source_with_media(object(), "astrotobby", Path(directory))
 
@@ -164,6 +163,25 @@ class SourceShortsTests(unittest.TestCase):
         self.assertEqual(source["id"], "archived")
         self.assertEqual(source_file, restored)
         self.assertEqual(resolve.call_count, 2)
+
+    def test_latest_retained_source_searches_beyond_first_twelve_uploads(self):
+        from unittest.mock import patch
+        candidates = [
+            {"id": f"video-{index}", "title": f"Public upload {index}",
+             "published_at": f"2026-12-{27-index:02d}T08:00:00Z"}
+            for index in range(20)
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            restored = work / "older-retained.mp4"
+            restored.write_bytes(b"x" * 2_000_000)
+            with patch.object(module, "public_longform_sources", return_value=candidates), patch.object(module, "resolve_saved_longform_source", side_effect=[None] * 14 + [restored]) as resolve:
+                source, source_file = module.latest_source_with_media(
+                    object(), "digital_nomad", work
+                )
+        self.assertEqual(source["id"], "video-14")
+        self.assertEqual(source_file, restored)
+        self.assertEqual(resolve.call_count, 15)
 
     def test_explicit_source_video_id_cannot_pair_latest_metadata_with_older_file(self):
         from unittest.mock import patch

@@ -230,7 +230,7 @@ def resolve_saved_longform_source(channel: str, source: dict, work: Path) -> Pat
     return None
 
 
-def latest_source_with_media(yt, channel: str, work: Path, candidate_limit: int = 12) -> tuple[dict, Path]:
+def latest_source_with_media(yt, channel: str, work: Path, candidate_limit: int = 50) -> tuple[dict, Path]:
     """Choose the newest public long-form upload whose original MP4 can be restored."""
     candidates = public_longform_sources(yt, channel)[:max(1, candidate_limit)]
     if not candidates:
