@@ -34565,10 +34565,18 @@
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "researching",
+      "status": "failed",
       "attempt_count": 1,
       "created_at": "2026-12-27T23:01:25.358018+00:00",
-      "updated_at": "2026-12-27T23:01:25.358154+00:00"
+      "updated_at": "2026-12-27T23:06:05.092421+00:00",
+      "failure": {
+        "stage": "researching",
+        "type": "RuntimeError",
+        "message": "Model response JSON repair did not produce an object",
+        "failed_at": "2026-12-27T23:06:05.092254+00:00",
+        "retry_after": "2026-12-27T23:36:05.092254+00:00",
+        "attempt_count": 1
+      }
     }
   },
   "recent_topics": [
