@@ -227,8 +227,18 @@ def _install_freellmapi_adapter(module) -> None:
             module.log(f"FreeLLMAPI completed text generation via {routed_via or 'router fallback'}.")
             return output
         except Exception as exc:
+            detail = _safe_error(exc)
+            response_obj = getattr(exc, "response", None)
+            if response_obj is not None:
+                body = getattr(response_obj, "text", "") or ""
+                if body:
+                    detail += f"; response={_safe_error(body)}"
+                routed = getattr(response_obj, "headers", {}).get("X-Routed-Via")
+                if routed:
+                    detail += f"; routed_via={_safe_error(routed)}"
             raise RuntimeError(
-                f"FreeLLMAPI fallback failed ({type(exc).__name__}: {_safe_error(exc)})"
+                f"FreeLLMAPI model {free_model} fallback failed "
+                f"({type(exc).__name__}: {detail})"
             ) from exc
 
     def generate_with_length_guard(prompt, system, model):

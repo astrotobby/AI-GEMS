@@ -57,7 +57,12 @@ def request_json(
         with urllib.request.urlopen(req, timeout=timeout) as response:
             return json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
-        raise RuntimeError(f"FreeLLMAPI returned HTTP {exc.code} for {path}") from None
+        try:
+            detail = exc.read().decode("utf-8", errors="replace")
+        except Exception:
+            detail = ""
+        suffix = f": {sanitize(detail)[:300]}" if detail else ""
+        raise RuntimeError(f"FreeLLMAPI returned HTTP {exc.code} for {path}{suffix}") from None
 
 
 def sanitize(text: object) -> str:
@@ -73,6 +78,68 @@ def sanitize(text: object) -> str:
         value,
     )
     return re.sub(r"\s+", " ", value).strip()
+
+
+def ready_model_ids(model_list: dict) -> list[str]:
+    """Select only models the router says can serve a request right now."""
+    candidates = []
+    for row in model_list.get("data") or []:
+        if not isinstance(row, dict) or row.get("available") is not True:
+            continue
+        if row.get("execution_status") not in (None, "ready"):
+            continue
+        model_id = str(row.get("id") or "").strip()
+        if not model_id or model_id.casefold() in {"auto", "fusion"}:
+            continue
+        if model_id.casefold().startswith("auto:"):
+            continue
+        try:
+            context = int(row.get("context_length") or row.get("context_window") or 0)
+        except (TypeError, ValueError):
+            context = 0
+        owned_by = str(row.get("owned_by") or "").casefold()
+        candidates.append(
+            {
+                "id": model_id,
+                "context": context,
+                # Prefer a route that will not spend the output budget on
+                # reasoning, then OVH's anonymous OpenAI-compatible endpoint.
+                "reasoning": "reasoning" in model_id.casefold(),
+                "ovh": "ovh" in owned_by,
+            }
+        )
+    candidates.sort(
+        key=lambda row: (row["reasoning"], not row["ovh"], -row["context"], row["id"].casefold())
+    )
+    return [row["id"] for row in candidates]
+
+
+def smoke_chat(api_key: str, model_id: str) -> str:
+    """Prove that an explicit model returns visible text before using it."""
+    payload = request_json(
+        "/v1/chat/completions",
+        method="POST",
+        payload={
+            "model": model_id,
+            "messages": [{"role": "user", "content": "Reply with exactly OK"}],
+            "max_tokens": 32,
+        },
+        bearer=api_key,
+        timeout=75,
+    )
+    choices = payload.get("choices") or []
+    choice = choices[0] if choices else {}
+    content = (choice.get("message") or {}).get("content") or ""
+    if isinstance(content, list):
+        content = "".join(
+            str(part.get("text") or "")
+            for part in content
+            if isinstance(part, dict) and part.get("type") in ("text", None)
+        )
+    output = str(content or "").strip()
+    if not output:
+        raise RuntimeError(f"FreeLLMAPI model {model_id} returned an empty smoke completion")
+    return output
 
 
 def container_logs() -> list[str]:
@@ -209,33 +276,53 @@ def bootstrap() -> bool:
         if not api_key:
             raise RuntimeError("FreeLLMAPI client key could not be created")
 
-        # Do not hand the model an API key unless this fresh catalog actually
-        # contains models. It avoids routing into an empty/free catalog snapshot.
+        # Do not hand the model an API key unless the fresh catalog contains a
+        # model that is actually available.  The unfiltered catalog also lists
+        # disabled/no-key rows and is not a readiness signal.
         models_deadline = time.monotonic() + 60
-        model_count = 0
+        model_ids = []
         while time.monotonic() < models_deadline:
             try:
-                model_list = request_json("/v1/models", bearer=api_key, timeout=20)
-                model_count = len(model_list.get("data") or [])
-                if model_count >= MODEL_COUNT_REQUIRED:
+                model_list = request_json("/v1/models?available=true", bearer=api_key, timeout=20)
+                model_ids = ready_model_ids(model_list)
+                if len(model_ids) >= MODEL_COUNT_REQUIRED:
                     break
             except Exception:
                 pass
             time.sleep(5)
-        if model_count < MODEL_COUNT_REQUIRED:
-            raise RuntimeError(f"FreeLLMAPI catalog exposed {model_count} models after 60s; skipping optional sidecar")
+        if len(model_ids) < MODEL_COUNT_REQUIRED:
+            raise RuntimeError(
+                f"FreeLLMAPI exposed {len(model_ids)} ready models after 60s; skipping optional sidecar"
+            )
+
+        # A catalog row is not proof of inference.  Try a small, bounded set of
+        # explicit routes and export only one that returned visible text.
+        selected_model = None
+        smoke_errors = []
+        for model_id in model_ids[:3]:
+            try:
+                smoke_chat(api_key, model_id)
+                selected_model = model_id
+                break
+            except Exception as exc:
+                smoke_errors.append(f"{model_id}: {sanitize(exc)[:220]}")
+        if not selected_model:
+            raise RuntimeError(
+                "No ready FreeLLMAPI chat route responded; " + "; ".join(smoke_errors)
+            )
 
         print(f"::add-mask::{api_key}")
         with open(github_env, "a", encoding="utf-8") as stream:
             stream.write(f"FREELLMAPI_API_KEY={api_key}\n")
             stream.write(f"FREELLMAPI_BASE_URL={BASE_URL}/v1\n")
-            stream.write("FREELLMAPI_MODEL=auto:smart\n")
+            stream.write(f"FREELLMAPI_MODEL={selected_model}\n")
 
         # The database and generated client key remain only inside the
         # disposable container until the always() cleanup step.
         print(
             "::notice::FreeLLMAPI ready for this dry-run: "
-            f"{model_count} catalog models visible; OVH and AI Horde anonymous routes only; Kilo disabled."
+            f"{len(model_ids)} ready models visible; explicit route {selected_model} passed a chat smoke test; "
+            "OVH and AI Horde anonymous routes only; Kilo disabled."
         )
         return True
     except Exception as exc:

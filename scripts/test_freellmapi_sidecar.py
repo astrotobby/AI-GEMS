@@ -38,9 +38,26 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
                 if path == "/api/client-profiles":
                     self.assertEqual(bearer, "session-test-only")
                     return {"key": "sk-cp-test-only"}
-                if path == "/v1/models":
+                if path == "/v1/models?available=true":
                     self.assertEqual(bearer, "sk-cp-test-only")
-                    return {"data": [{"id": "test-free-model"}]}
+                    return {
+                        "data": [{
+                            "id": "test-free-model",
+                            "available": True,
+                            "execution_status": "ready",
+                            "context_length": 32768,
+                            "owned_by": "ovh",
+                        }]
+                    }
+                if path == "/v1/chat/completions":
+                    self.assertEqual(bearer, "sk-cp-test-only")
+                    self.assertEqual(payload["model"], "test-free-model")
+                    return {
+                        "choices": [{
+                            "finish_reason": "stop",
+                            "message": {"content": "OK"},
+                        }]
+                    }
                 raise AssertionError(f"Unexpected FreeLLMAPI endpoint: {path}")
 
             with patch.object(sidecar, "docker", side_effect=fake_docker) as docker:
@@ -60,7 +77,7 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             written = Path(github_env).read_text(encoding="utf-8")
             self.assertIn("FREELLMAPI_API_KEY=sk-cp-test-only", written)
             self.assertIn("FREELLMAPI_BASE_URL=http://127.0.0.1:3001/v1", written)
-            self.assertIn("FREELLMAPI_MODEL=auto:smart", written)
+            self.assertIn("FREELLMAPI_MODEL=test-free-model", written)
             self.assertNotIn("ENCRYPTION_KEY", written)
             self.assertNotIn("longform-", written)
             pull_call = next(call for call in docker.call_args_list if call.args[0][0] == "pull")
