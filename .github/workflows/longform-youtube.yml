@@ -1011,7 +1011,7 @@ jobs:
             exit 0
           fi
           echo "provider_ready=false" >> "$GITHUB_OUTPUT"
-          echo "::error::No configured text-generation provider passed live inference. Research and rendering are stopped before work is wasted. Check provider keys, quotas, rate limits and the explicit Groq opt-in/budget settings."
+          echo "::error::No configured text-generation provider passed live inference. The zero-cost routes were exhausted and the explicitly enabled budgeted Groq route did not pass. Research and rendering are stopped before work is wasted. Check provider keys, quotas, rate limits and the Groq opt-in/budget settings."
           exit 1
 
       - name: Run end-to-end long-form pipeline
