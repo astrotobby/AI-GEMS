@@ -1,10 +1,10 @@
 {
-  "purpose": "Post-fix long-form end-to-end dry-run: provider preflights, research, render and full quality validation; no YouTube upload.",
+  "purpose": "Validate current main end-to-end: provider preflights, research, source selection, render and quality gates; do not upload or publish.",
   "channel": "astrotobby",
   "slot": "10:00",
   "dry_run": true,
   "publish_now": false,
   "quality_check_only": false,
   "created": "2026-12-27",
-  "retry": 6
+  "retry": 7
 }
