@@ -1,10 +1,10 @@
 {
-  "purpose": "Dry-run after fixing AI Horde model profile membership in FreeLLMAPI; validate live script generation and render without any YouTube upload.",
+  "purpose": "Validate FreeLLMAPI exact AI Horde admin catalog record, active-profile readiness, and live script inference; dry-run only.",
   "channel": "astrotobby",
   "slot": "10:00",
   "dry_run": true,
   "publish_now": false,
   "quality_check_only": false,
   "created": "2026-12-27",
-  "retry": 15
+  "retry": 16
 }
