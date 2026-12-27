@@ -170,7 +170,7 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             self.assertNotIn("ENCRYPTION_KEY", written)
             self.assertNotIn("longform-", written)
             self.assertEqual(seen["smoke_payload"]["max_tokens"], 32)
-            self.assertGreaterEqual(seen["smoke_timeout"], 120)
+            self.assertEqual(seen["smoke_timeout"], 570)
             self.assertTrue(sidecar.IMAGE.endswith(":v0.16.88"))
             self.assertEqual(seen["config_mode"], 0o400)
             chown.assert_called_once()
