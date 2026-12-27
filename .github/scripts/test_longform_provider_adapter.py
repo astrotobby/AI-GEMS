@@ -203,7 +203,7 @@ class LongformProviderAdapterTests(unittest.TestCase):
             ["worker/one", "worker/two"],
         )
         for _, kwargs in module.requests.calls:
-            self.assertLessEqual(kwargs["json"]["max_tokens"], 8192)
+            self.assertEqual(kwargs["json"]["max_tokens"], 4096)
 
     def test_aihorde_rejects_truncated_completion(self):
         catalog = {
@@ -242,7 +242,8 @@ class LongformProviderAdapterTests(unittest.TestCase):
         )
         self.assertEqual(json.loads(output)["title"], "T")
         body = module.requests.calls[0][1]["json"]
-        self.assertEqual(body["response_format"], {"type": "json_object"})
+        self.assertNotIn("response_format", body)
+        self.assertNotIn("reasoning_effort", body)
         self.assertIn("OUTPUT CONTRACT", body["messages"][0]["content"])
 
     def test_aihorde_does_not_turn_prose_into_json(self):

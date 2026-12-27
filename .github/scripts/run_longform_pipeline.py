@@ -158,6 +158,11 @@ def _aihorde_enabled(module) -> bool:
     return module.env("AI_HORDE_ENABLED", "false").strip().lower() in {"1", "true", "yes"}
 
 
+def _longform_requested(prompt) -> bool:
+    text = str(prompt or "").casefold()
+    return "spoken words" in text or "narration must be" in text or "word count" in text
+
+
 def _json_requested(prompt) -> bool:
     text = str(prompt or "").casefold()
     return any(
@@ -240,6 +245,11 @@ def _aihorde_models(module) -> list[dict]:
                 continue
         else:
             workers = 1
+        queued = horde.get("queued", 0) if isinstance(horde, dict) else 0
+        try:
+            queued = max(0, int(float(queued or 0)))
+        except (TypeError, ValueError):
+            queued = 0
         try:
             context = int(row.get("context_length") or 0)
         except (TypeError, ValueError):
@@ -250,57 +260,58 @@ def _aihorde_models(module) -> list[dict]:
             max_completion = int(max_completion or 0)
         except (TypeError, ValueError):
             max_completion = 0
-        supported = row.get("supported_parameters") or []
-        if not isinstance(supported, list):
-            supported = []
         model_name = model_id.casefold()
         candidates.append(
             {
                 "id": model_id,
                 "workers": workers,
+                "queued": queued,
                 "context": context,
                 "max_completion": max_completion,
                 "reasoning": any(word in model_name for word in ("reasoning", "think", "deepseek-r1")),
-                "supports_reasoning_effort": "reasoning_effort" in supported,
-                "supports_response_format": "response_format" in supported,
             }
         )
-    # Long-form narration needs more than a small chat completion. Prefer
-    # workers that can actually hold the source bundle and a complete script;
-    # retain the full catalogue only when no such worker is currently online.
-    longform = [
-        row for row in candidates
-        if row["max_completion"] >= 4096 and row["context"] >= 16384
-    ]
-    if longform:
-        candidates = longform
     candidates.sort(
         key=lambda row: (
             row["reasoning"],
+            row["queued"] > 0,
+            row["queued"],
             -row["max_completion"],
             -row["context"],
             -row["workers"],
             row["id"].casefold(),
         )
     )
-    # Keep each generation bounded even when a volunteer worker returns a large
-    # catalogue.  Never use an automatic alias or a paid provider.
-    models = candidates[:4]
-    module._aihorde_model_catalog_cache = models
-    return models
+    # The caller applies the prompt-specific bound and keeps at most four
+    # attempts. Never use an automatic alias or a paid provider.
+    module._aihorde_model_catalog_cache = candidates
+    return candidates
 
 
 def _generate_aihorde(module, prompt, system=""):
     """Generate through AI Horde's anonymous, worker-backed chat front."""
     models = _aihorde_models(module)
+    if _longform_requested(prompt):
+        longform = [
+            row for row in models
+            if row["max_completion"] >= 4096 and row["context"] >= 16384
+        ]
+        if longform:
+            models = longform
+    models = models[:4]
     if not models:
         raise RuntimeError("AI Horde exposed no online chat models")
     api_key = module.env("AI_HORDE_API_KEY", "0000000000").strip() or "0000000000"
+    anonymous = api_key == "0000000000"
+    # Anonymous AI Horde workers currently require kudos above 4,096 tokens.
+    # A registered key can use the higher ceiling, but never exceed 8,192.
+    token_ceiling = 4096 if anonymous else 8192
     try:
-        max_tokens = int(module.env("AI_HORDE_MAX_TOKENS", "8192"))
+        max_tokens = int(module.env("AI_HORDE_MAX_TOKENS", str(token_ceiling)))
     except (TypeError, ValueError):
-        max_tokens = 8192
-    max_tokens = max(16, min(max_tokens, 8192))
+        max_tokens = token_ceiling
+    max_tokens = max(16, min(max_tokens, token_ceiling))
+    json_requested = _json_requested(prompt)
     failures = []
     for model in models:
         # Respect a worker's declared completion limit, but never raise the
@@ -309,7 +320,6 @@ def _generate_aihorde(module, prompt, system=""):
         request_tokens = max_tokens
         if model["max_completion"] >= 16:
             request_tokens = min(request_tokens, model["max_completion"])
-        json_requested = _json_requested(prompt)
         system_text = str(system or "Follow the user's instructions exactly. Use only supplied evidence.")
         if json_requested:
             system_text += (
@@ -325,10 +335,9 @@ def _generate_aihorde(module, prompt, system=""):
             "max_tokens": request_tokens,
             "temperature": 0.4,
         }
-        if model["supports_reasoning_effort"]:
-            body["reasoning_effort"] = "none"
-        if json_requested and model["supports_response_format"]:
-            body["response_format"] = {"type": "json_object"}
+        # Do not send optional worker features here. AI Horde model cards are
+        # aggregates and can be stale; max_tokens, messages and model are the
+        # portable contract. Strict output validation below remains mandatory.
         try:
             response = module.requests.post(
                 "https://oai.aihorde.net/v1/chat/completions",
@@ -339,7 +348,7 @@ def _generate_aihorde(module, prompt, system=""):
                     "X-Title": "AI-GEMS long-form dry run",
                 },
                 json=body,
-                timeout=(15, 240),
+                timeout=(15, 300),
             )
             response.raise_for_status()
             payload = response.json()

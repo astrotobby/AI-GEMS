@@ -917,7 +917,7 @@ jobs:
           # Direct anonymous AI Horde discovery avoids the gateway's stale
           # catalog and is used only by the dry-run adapter.
           AI_HORDE_ENABLED: 'true'
-          AI_HORDE_MAX_TOKENS: '8192'
+          AI_HORDE_MAX_TOKENS: '4096'
 
         shell: bash
         run: |

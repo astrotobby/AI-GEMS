@@ -89,7 +89,7 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         self.assertIn("PIPELINE=(python ../.github/scripts/run_longform_pipeline.py)", workflow)
         self.assertIn('"${PIPELINE[@]}" "${ARGS[@]}"', workflow)
         self.assertIn("AI_HORDE_ENABLED: 'true'", workflow)
-        self.assertIn("AI_HORDE_MAX_TOKENS: '8192'", workflow)
+        self.assertIn("AI_HORDE_MAX_TOKENS: '4096'", workflow)
 
     def test_dry_run_cannot_delete_social_handoff_releases(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
