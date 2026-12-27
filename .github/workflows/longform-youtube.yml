@@ -504,6 +504,9 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           ALLOW_GROQ_API: ${{ vars.ALLOW_GROQ_API || 'false' }}
           GROQ_MAX_RUN_USD: ${{ vars.GROQ_MAX_RUN_USD || '0.25' }}
+          FREELLMAPI_ENABLED: ${{ vars.FREELLMAPI_ENABLED || 'false' }}
+          CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY }}
+          CONTENTSTUDIO_AI_TEXT_ENABLED: ${{ vars.CONTENTSTUDIO_AI_TEXT_ENABLED || 'false' }}
         run: |
           python - <<'PY'
           import os, tomllib
@@ -513,6 +516,8 @@ jobs:
           openrouter_ready = bool(os.environ.get("OPENROUTER_API_KEY"))
           xkiro_ready = bool(os.environ.get("XKIRO_API_KEY"))
           opencode_ready = bool(os.environ.get("OPENCODE_API_KEY"))
+          freellmapi_ready = bool(os.environ.get("FREELLMAPI_API_KEY"))
+          contentstudio_ready = bool(os.environ.get("CONTENTSTUDIO_API_KEY") and os.environ.get("CONTENTSTUDIO_AI_TEXT_ENABLED", "false").strip().lower() == "true")
           try:
               groq_budget = float(os.environ.get("GROQ_MAX_RUN_USD", "0.25") or "0")
           except ValueError:
@@ -527,10 +532,10 @@ jobs:
               if item.strip().casefold().endswith("-free")
           ]
           if not any((manus_ready, gemini_ready, openrouter_ready, xkiro_ready,
-                      opencode_ready and free_models, groq_ready)):
+                      opencode_ready and free_models, freellmapi_ready, contentstudio_ready, groq_ready)):
               raise SystemExit(
-                  "Configure a supported text provider: Manus, Gemini, OpenRouter, xKiro, free OpenCode, "
-                  "or explicitly enable paid Groq with GROQ_MAX_RUN_USD."
+                  "Configure Manus, Gemini, OpenRouter, xKiro, free OpenCode, FreeLLMAPI, "
+                  "ContentStudio AI text, or an explicitly budgeted Groq route."
               )
           if openrouter_ready:
               print("OpenRouter API fallback credential is configured.")
