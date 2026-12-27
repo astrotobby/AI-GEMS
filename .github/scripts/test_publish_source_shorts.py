@@ -134,17 +134,23 @@ class SourceShortsTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "will not scrape YouTube"):
                     module.latest_source_with_media(object(), "astrotobby", Path(directory))
 
-    def test_source_workflow_requires_retained_media_and_passes_exact_video_identity(self):
+    def test_source_resolution_runs_inside_slot_executor_and_preserves_failure_ledger(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        start = workflow.index("      - name: Resolve the newest public long-form source with retained original MP4")
-        end = workflow.index("      - name: Require live-publishing master switch", start)
-        step = workflow[start:end]
-        self.assertIn("latest_source_with_media", step)
-        self.assertIn("source_video_id=", step)
-        self.assertIn("source_file=", step)
-        self.assertNotIn("__latest_retained__", step)
-        worker = workflow[workflow.index("      - name: Run source selection"):workflow.index("      - name: Persist Shorts idempotency")]
-        self.assertIn("--source-video-id", worker)
+        self.assertNotIn(
+            "      - name: Resolve the newest public long-form source with retained original MP4",
+            workflow,
+        )
+        worker_start = workflow.index("      - name: Run source selection")
+        worker_end = workflow.index("      - name: Persist Shorts idempotency", worker_start)
+        worker = workflow[worker_start:worker_end]
+        self.assertIn('--source-file "__latest_retained__"', worker)
+        self.assertNotIn("--source-video-id", worker)
+        script = SCRIPT.read_text(encoding="utf-8")
+        execute_start = script.index("def execute_slot(args)")
+        execute_end = script.index("def publish_slot(args)", execute_start)
+        executor = script[execute_start:execute_end]
+        self.assertIn("mark_attempt_failed(ledger, key, exc)", executor)
+        self.assertIn("save_ledger(ledger)", executor)
 
     def test_latest_public_source_skips_uploads_without_retained_original_media(self):
         from unittest.mock import patch
