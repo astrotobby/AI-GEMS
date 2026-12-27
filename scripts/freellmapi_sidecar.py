@@ -367,26 +367,28 @@ def bootstrap() -> bool:
         if not api_key:
             raise RuntimeError("FreeLLMAPI client key could not be created")
 
-        # The selected upstream model must be present in FreeLLMAPI's own
-        # model table, not merely in the upstream /v1/models response.
-        models_deadline = time.monotonic() + 90
-        model_ids: set[str] = set()
-        while time.monotonic() < models_deadline:
-            try:
-                model_list = request_json("/v1/models", bearer=api_key, timeout=20)
-                model_ids = {
-                    str(item.get("id") or "")
-                    for item in (model_list.get("data") or [])
-                    if isinstance(item, dict)
-                }
-                if horde_model_id in model_ids:
-                    break
-            except Exception:
-                pass
-            time.sleep(5)
-        if horde_model_id not in model_ids:
+        # The OpenAI /v1/models surface may expose unified canonical model
+        # IDs instead of raw provider IDs. Check the admin catalog for the exact
+        # provider row and its active-chain readiness, then prove it by inference.
+        model_rows = request_json("/api/models", bearer=session)
+        if not isinstance(model_rows, list):
+            raise RuntimeError("FreeLLMAPI admin model catalogue returned an unexpected shape")
+        registered = next(
+            (
+                row for row in model_rows
+                if isinstance(row, dict)
+                and row.get("platform") == "aihorde"
+                and row.get("modelId") == horde_model_id
+            ),
+            None,
+        )
+        if not registered:
             raise RuntimeError(
-                f"FreeLLMAPI did not register selected AI Horde model {horde_model_id!r}"
+                f"FreeLLMAPI admin catalogue did not register selected AI Horde model {horde_model_id!r}"
+            )
+        if not registered.get("enabled") or not registered.get("fallbackEnabled"):
+            raise RuntimeError(
+                f"FreeLLMAPI AI Horde model {horde_model_id!r} is present but not enabled in the active routing chain"
             )
 
         # Confirm that this exact model has a working provider key and can infer.
