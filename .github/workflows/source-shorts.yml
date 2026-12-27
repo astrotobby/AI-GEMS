@@ -169,8 +169,8 @@ jobs:
           if not source_file.is_file() or source_file.stat().st_size <= 1_000_000:
               raise SystemExit("Resolved Shorts source MP4 is missing or too small")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"source_video_id={source['id']}\\n")
-              output.write(f"source_file={source_file}\\n")
+              output.write(f"source_video_id={source['id']}\n")
+              output.write(f"source_file={source_file}\n")
           print(
               f"SHORTS_SOURCE_VERIFIED channel={channel} video={source['id']} "
               f"title={source['title']} mp4_bytes={source_file.stat().st_size}"
