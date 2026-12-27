@@ -138,11 +138,14 @@ jobs:
       FIRECRAWL_BASE_URL: ${{ vars.FIRECRAWL_BASE_URL }}
       FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
-      # Groq is a separately preflighted script-generation fallback.
+      # Groq is a paid fallback. It stays OFF until the owner explicitly sets ALLOW_GROQ_API=true.
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
-      ALLOW_GROQ_API: ${{ vars.ALLOW_GROQ_API || 'true' }}
+      ALLOW_GROQ_API: ${{ vars.ALLOW_GROQ_API || 'false' }}
       GROQ_MAX_OUTPUT_TOKENS: '12000'
+      GROQ_MAX_RUN_USD: ${{ vars.GROQ_MAX_RUN_USD || '0.25' }}
+      GROQ_INPUT_PRICE_PER_MILLION_USD: ${{ vars.GROQ_INPUT_PRICE_PER_MILLION_USD || '0.33' }}
+      GROQ_OUTPUT_PRICE_PER_MILLION_USD: ${{ vars.GROQ_OUTPUT_PRICE_PER_MILLION_USD || '0.71' }}
       # VEED Clean Audio is credit-metered and therefore opt-in.
       VEED_API_KEY: ${{ secrets.VEED_API_KEY }}
       VEED_CLEAN_AUDIO_ENABLED: ${{ vars.VEED_CLEAN_AUDIO_ENABLED || 'false' }}
@@ -930,7 +933,7 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
-          ALLOW_GROQ_API: ${{ vars.ALLOW_GROQ_API || 'true' }}
+          ALLOW_GROQ_API: ${{ vars.ALLOW_GROQ_API || 'false' }}
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -971,7 +974,7 @@ jobs:
               output.write(f"ready={'true' if result.get('ready') else 'false'}\n")
           PY
 
-      - name: Require a live zero-cost text provider before research
+      - name: Require a live configured text provider before research
         id: provider_gate
         if: steps.slot.outputs.qa_package_path == '' && steps.slot.outputs.repair_job_ids == ''
         shell: bash
@@ -984,7 +987,7 @@ jobs:
           GROQ_READY: ${{ steps.groq_preflight.outputs.ready == 'true' && 'true' || 'false' }}
         run: |
           set -euo pipefail
-          printf 'Provider smoke-test results: Manus=%s Gemini=%s OpenRouter=%s xKiro=%s OpenCode=%s Groq=%s\n' \
+          printf 'Provider smoke-test results: Manus=%s Gemini=%s OpenRouter=%s xKiro=%s OpenCode=%s Groq_paid_opt_in=%s\n' \
             "$MANUS_READY" "$GEMINI_READY" "$OPENROUTER_READY" "$XKIRO_READY" "$OPENCODE_READY" "$GROQ_READY"
           if [ "$MANUS_READY" = "true" ] || [ "$GEMINI_READY" = "true" ] || \
              [ "$OPENROUTER_READY" = "true" ] || [ "$XKIRO_READY" = "true" ] || \
@@ -993,7 +996,7 @@ jobs:
             exit 0
           fi
           echo "provider_ready=false" >> "$GITHUB_OUTPUT"
-          echo "::error::No configured text provider passed live inference. Research and rendering are stopped before work is wasted. Check provider keys, quotas and rate limits."
+          echo "::error::No configured text-generation provider passed live inference. Research and rendering are stopped before work is wasted. Check provider keys, quotas, rate limits and the explicit Groq opt-in/budget settings."
           exit 1
 
       - name: Run end-to-end long-form pipeline
@@ -1019,7 +1022,11 @@ jobs:
           OPENCODE_API_KEY: ${{ steps.opencode_preflight.outputs.ready == 'true' && secrets.OPENCODE_API_KEY || '' }}
           GROQ_API_KEY: ${{ steps.groq_preflight.outputs.ready == 'true' && secrets.GROQ_API_KEY || '' }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
-          ALLOW_GROQ_API: ${{ steps.groq_preflight.outputs.ready == 'true' && 'true' || 'false' }}
+          ALLOW_GROQ_API: ${{ steps.groq_preflight.outputs.ready == 'true' && vars.ALLOW_GROQ_API == 'true' && 'true' || 'false' }}
+          GROQ_MAX_RUN_USD: ${{ vars.GROQ_MAX_RUN_USD || '0.25' }}
+          GROQ_INPUT_PRICE_PER_MILLION_USD: ${{ vars.GROQ_INPUT_PRICE_PER_MILLION_USD || '0.33' }}
+          GROQ_OUTPUT_PRICE_PER_MILLION_USD: ${{ vars.GROQ_OUTPUT_PRICE_PER_MILLION_USD || '0.71' }}
+          GROQ_MAX_OUTPUT_TOKENS: '12000'
           VEED_API_KEY: ${{ secrets.VEED_API_KEY }}
           VEED_CLEAN_AUDIO_ENABLED: ${{ vars.VEED_CLEAN_AUDIO_ENABLED || 'false' }}
           CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY }}
