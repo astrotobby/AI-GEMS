@@ -16,6 +16,45 @@ import freellmapi_sidecar as sidecar
 
 
 class FreeLLMApiSidecarTests(unittest.TestCase):
+    def test_select_horde_model_prefers_staffed_text_route_with_low_queue(self):
+        selected = sidecar.select_horde_model({
+            "data": [
+                {
+                    "id": "slow/huge-model",
+                    "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]},
+                    "context_length": 131072,
+                    "top_provider": {"max_completion_tokens": 8192},
+                    "x_horde": {"workers": 1, "queued": 12000},
+                },
+                {
+                    "id": "koboldcpp/RPBizkit-Gemma4-v2-26B-A4B",
+                    "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]},
+                    "context_length": 65536,
+                    "top_provider": {"max_completion_tokens": 16384},
+                    "x_horde": {"workers": 1, "queued": 0},
+                },
+                {
+                    "id": "unavailable/text-model",
+                    "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]},
+                    "context_length": 32768,
+                    "top_provider": {"max_completion_tokens": 4096},
+                    "x_horde": {"workers": 0, "queued": 0},
+                },
+                {
+                    "id": "vision-only",
+                    "architecture": {"input_modalities": ["image"], "output_modalities": ["text"]},
+                    "context_length": 32768,
+                    "top_provider": {"max_completion_tokens": 4096},
+                    "x_horde": {"workers": 5, "queued": 0},
+                },
+            ]
+        })
+        self.assertEqual(selected["id"], "koboldcpp/RPBizkit-Gemma4-v2-26B-A4B")
+
+    def test_select_horde_model_fails_when_no_staffed_text_route(self):
+        with self.assertRaisesRegex(RuntimeError, "no staffed text model"):
+            sidecar.select_horde_model({"data": []})
+
     def test_bootstrap_uses_only_anonymous_ovh_and_horde_and_disables_kilo(self):
         with tempfile.TemporaryDirectory() as temp:
             github_env = str(Path(temp) / "github_env")
@@ -28,6 +67,12 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             os.environ["FREELLMAPI_ENABLED"] = "true"
 
             seen = {}
+            horde_model = {
+                "id": "koboldcpp/RPBizkit-Gemma4-v2-26B-A4B",
+                "context_length": 65536,
+                "top_provider": {"max_completion_tokens": 16384},
+                "x_horde": {"workers": 1, "queued": 0},
+            }
 
             def fake_request(path, method="GET", payload=None, bearer=None, timeout=15):
                 config_path = Path(temp) / "freellmapi-longform" / "config.json"
@@ -43,11 +88,11 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
                     return {"key": "sk-cp-test-only"}
                 if path == "/v1/models":
                     self.assertEqual(bearer, "sk-cp-test-only")
-                    return {"data": [{"id": "test-free-model"}]}
+                    return {"data": [{"id": horde_model["id"]}]}
                 if path == "/v1/chat/completions":
                     self.assertEqual(method, "POST")
                     self.assertEqual(bearer, "sk-cp-test-only")
-                    self.assertEqual(payload["model"], "auto:reliable")
+                    self.assertEqual(payload["model"], horde_model["id"])
                     seen["smoke_payload"] = payload
                     seen["smoke_timeout"] = timeout
                     return {"choices": [{"message": {"content": "READY"}}]}
@@ -63,9 +108,10 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             with patch.object(sidecar, "docker", side_effect=fake_docker) as docker:
                 with patch.object(sidecar.subprocess, "run", return_value=CompletedProcess([], 0, "", "")) as chown:
                     with patch.object(sidecar, "request_json", side_effect=fake_request):
-                        with patch.object(sidecar.time, "sleep"):
-                            with patch("builtins.print"):
-                                self.assertTrue(sidecar.bootstrap())
+                        with patch.object(sidecar, "fetch_horde_model", return_value=horde_model):
+                            with patch.object(sidecar.time, "sleep"):
+                                with patch("builtins.print"):
+                                    self.assertTrue(sidecar.bootstrap())
 
             keys = seen["config"]["keys"]
             self.assertEqual(
@@ -77,11 +123,17 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             self.assertIsNone(next(row for row in keys if row["platform"] == "ovh").get("key"))
             self.assertNotIn("provider", seen["config"])
             self.assertEqual(seen["config"]["routing"]["strategy"], "reliable")
+            self.assertEqual(
+                [row["modelId"] for row in seen["config"]["models"]],
+                [horde_model["id"]],
+            )
+            self.assertTrue(seen["config"]["models"][0]["fallbackEnabled"])
+            self.assertEqual(seen["smoke_payload"]["model"], horde_model["id"])
 
             written = Path(github_env).read_text(encoding="utf-8")
             self.assertIn("FREELLMAPI_API_KEY=sk-cp-test-only", written)
             self.assertIn("FREELLMAPI_BASE_URL=http://127.0.0.1:3001/v1", written)
-            self.assertIn("FREELLMAPI_MODEL=auto:reliable", written)
+            self.assertIn(f"FREELLMAPI_MODEL={horde_model['id']}", written)
             self.assertIn("FREELLMAPI_READY=true", written)
             # A fresh sidecar smoke test writes readiness to both GitHub channels.
             self.assertIn("ready=true", Path(github_output).read_text(encoding="utf-8"))
