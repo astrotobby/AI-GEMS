@@ -45,7 +45,7 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
                 if path == "/v1/chat/completions":
                     self.assertEqual(method, "POST")
                     self.assertEqual(bearer, "sk-cp-test-only")
-                    self.assertEqual(payload["model"], "auto:smart")
+                    self.assertEqual(payload["model"], "auto:reliable")
                     seen["smoke_payload"] = payload
                     seen["smoke_timeout"] = timeout
                     return {"choices": [{"message": {"content": "READY"}}]}
@@ -76,7 +76,7 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             written = Path(github_env).read_text(encoding="utf-8")
             self.assertIn("FREELLMAPI_API_KEY=sk-cp-test-only", written)
             self.assertIn("FREELLMAPI_BASE_URL=http://127.0.0.1:3001/v1", written)
-            self.assertIn("FREELLMAPI_MODEL=auto:smart", written)
+            self.assertIn("FREELLMAPI_MODEL=auto:reliable", written)
             self.assertIn("FREELLMAPI_READY=true", written)
             # A fresh sidecar smoke test writes readiness to both GitHub channels.
             self.assertIn("ready=true", Path(github_output).read_text(encoding="utf-8"))
@@ -97,6 +97,15 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
 
             for name in ("RUNNER_TEMP", "GITHUB_ENV", "GITHUB_OUTPUT", "FREELLMAPI_ENABLED"):
                 os.environ.pop(name, None)
+
+    def test_request_json_exposes_safe_http_error_detail(self):
+        class FakeHTTPError(Exception):
+            code = 400
+            def read(self):
+                return b'{"error":{"message":"unknown auto profile auto:smart"}}'
+        with patch("urllib.request.urlopen", side_effect=FakeHTTPError()):
+            with self.assertRaisesRegex(RuntimeError, "unknown auto profile auto:smart"):
+                sidecar.request_json("/v1/chat/completions", bearer="sk-test-only")
 
     def test_container_diagnostics_include_state_and_redact_secrets(self):
         outcomes = [
