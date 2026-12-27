@@ -267,6 +267,9 @@ def bootstrap() -> bool:
                     # longer read budget so it does not race the gateway timeout.
                     "PROVIDER_TIMEOUT_AIHORDE=270000",
                     "FREEAPI_CONFIG_PATH=/app/freellmapi.config.json",
+                    # AI Horde uses volunteer workers and may queue for several minutes.
+                    # Keep the provider's own abort timer longer than the renderer budget.
+                    "PROVIDER_TIMEOUT_AIHORDE=600000",
                     "",
                 ]
             ),
