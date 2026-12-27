@@ -34443,26 +34443,28 @@
       "owner_account": "goodlucktobby@gmail.com",
       "slot": "10:00",
       "publish_at": "2026-12-29T07:00:00+00:00",
-      "workflow_run_id": "52172378047",
+      "workflow_run_id": "52177632214",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-astrotobby-52172378047",
+      "artifact_name": "longform-astrotobby-52177632214",
       "title": "",
       "topic_title": "",
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "failed",
-      "attempt_count": 1,
+      "status": "researching",
+      "attempt_count": 2,
       "created_at": "2026-12-27T21:16:27.099440+00:00",
-      "updated_at": "2026-12-27T21:18:44.287491+00:00",
-      "failure": {
-        "stage": "researching",
-        "type": "RuntimeError",
-        "message": "Engagement revision produced 1091 words; curated source-grounded repair chain produced 373 words; expected 1,500-2,200",
-        "failed_at": "2026-12-27T21:18:44.287291+00:00",
-        "retry_after": "2026-12-27T21:48:44.287291+00:00",
-        "attempt_count": 1
-      }
+      "updated_at": "2026-12-27T22:00:59.161783+00:00",
+      "attempt_history": [
+        {
+          "stage": "researching",
+          "type": "RuntimeError",
+          "message": "Engagement revision produced 1091 words; curated source-grounded repair chain produced 373 words; expected 1,500-2,200",
+          "failed_at": "2026-12-27T21:18:44.287291+00:00",
+          "retry_after": "2026-12-27T21:48:44.287291+00:00",
+          "attempt_count": 1
+        }
+      ]
     },
     "20261229_digital_nomad_1200": {
       "job_id": "20261229_digital_nomad_1200",
