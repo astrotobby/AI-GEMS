@@ -19,7 +19,7 @@ import urllib.request
 from pathlib import Path
 
 CONTAINER = "freellmapi-longform"
-IMAGE = "ghcr.io/tashfeenahmed/freellmapi:v0.16.34"
+IMAGE = "ghcr.io/tashfeenahmed/freellmapi:v0.16.88"
 BASE_URL = "http://127.0.0.1:3001"
 MODEL_COUNT_REQUIRED = 1
 
@@ -133,7 +133,10 @@ def bootstrap() -> bool:
         docker(["rm", "--force", CONTAINER], timeout=30)
         pulled = docker(["pull", IMAGE], timeout=420)
         if pulled.returncode != 0:
-            raise RuntimeError("pinned FreeLLMAPI container image could not be pulled")
+            detail = " ".join((pulled.stderr or pulled.stdout or "").split())[:180]
+            raise RuntimeError(
+                f"FreeLLMAPI image pull failed (exit {pulled.returncode}): {detail or 'no Docker output'}"
+            )
 
         started = docker(
             [
@@ -152,7 +155,10 @@ def bootstrap() -> bool:
             timeout=90,
         )
         if started.returncode != 0:
-            raise RuntimeError("FreeLLMAPI container failed to start")
+            detail = " ".join((started.stderr or started.stdout or "").split())[:180]
+            raise RuntimeError(
+                f"FreeLLMAPI container start failed (exit {started.returncode}): {detail or 'no Docker output'}"
+            )
 
         deadline = time.monotonic() + 150
         while time.monotonic() < deadline:
@@ -185,7 +191,7 @@ def bootstrap() -> bool:
 
         # Do not hand the model an API key unless this fresh catalog actually
         # contains models. It avoids routing into an empty/free catalog snapshot.
-        models_deadline = time.monotonic() + 60
+        models_deadline = time.monotonic() + 90
         model_count = 0
         while time.monotonic() < models_deadline:
             try:
@@ -209,10 +215,12 @@ def bootstrap() -> bool:
                     {"role": "system", "content": "You are a short provider health check."},
                     {"role": "user", "content": "Return exactly READY."},
                 ],
-                "max_tokens": 8,
+                # AI Horde rejects requests below 16 output tokens.
+                "max_tokens": 32,
             },
             bearer=api_key,
-            timeout=75,
+            # AI Horde is queue-based and may need its documented 120s window.
+            timeout=150,
         )
         choices = smoke.get("choices") or []
         message = (choices[0].get("message") or {}) if choices else {}
