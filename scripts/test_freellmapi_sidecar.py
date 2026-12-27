@@ -115,7 +115,7 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
                 if path == "/v1/chat/completions":
                     self.assertEqual(method, "POST")
                     self.assertEqual(bearer, "sk-cp-test-only")
-                    self.assertEqual(payload["model"], horde_model["id"])
+                    self.assertEqual(payload["model"], "auto:reliable")
                     seen["smoke_payload"] = payload
                     seen["smoke_timeout"] = timeout
                     return {"choices": [{"message": {"content": "READY"}}]}
@@ -154,7 +154,7 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             self.assertEqual(seen["model_registration"]["modelId"], horde_model["id"])
             self.assertEqual(seen["model_registration"]["platform"], "aihorde")
             self.assertTrue(seen["admin_catalog_read"])
-            self.assertEqual(seen["smoke_payload"]["model"], horde_model["id"])
+            self.assertEqual(seen["smoke_payload"]["model"], "auto:reliable")
 
             container_env = seen["container_env"]
             self.assertIn("PROVIDER_TIMEOUT_AIHORDE=540000", container_env)
@@ -163,7 +163,7 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             written = Path(github_env).read_text(encoding="utf-8")
             self.assertIn("FREELLMAPI_API_KEY=sk-cp-test-only", written)
             self.assertIn("FREELLMAPI_BASE_URL=http://127.0.0.1:3001/v1", written)
-            self.assertIn(f"FREELLMAPI_MODEL={horde_model['id']}", written)
+            self.assertIn("FREELLMAPI_MODEL=auto:reliable", written)
             self.assertIn("FREELLMAPI_READY=true", written)
             # A fresh sidecar smoke test writes readiness to both GitHub channels.
             self.assertIn("ready=true", Path(github_output).read_text(encoding="utf-8"))
