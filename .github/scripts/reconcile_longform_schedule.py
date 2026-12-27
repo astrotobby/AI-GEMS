@@ -28,6 +28,8 @@ LEDGER_PATH = Path(
 EAT = ZoneInfo("Africa/Nairobi")
 STALE_JOB_AFTER = timedelta(hours=3)
 MIN_SLOT_LEAD_TIME = timedelta(hours=2)
+AUTO_RETRY_DELAY = timedelta(minutes=30)
+MAX_AUTOMATIC_ATTEMPTS = 2
 SLOTS = (
     ("astrotobby", "10:00"),
     ("digital_nomad", "12:00"),
@@ -35,7 +37,7 @@ SLOTS = (
     ("digital_nomad", "18:00"),
 )
 DONE_STATUSES = {"scheduled", "published", "quality_check_private"}
-IN_PROGRESS_STATUSES = {"scripted", "rendering", "rendered", "validated"}
+IN_PROGRESS_STATUSES = {"researching", "generating_script", "scripted", "rendering", "rendered", "validated"}
 UPLOAD_EVIDENCE_FIELDS = (
     "upload_started_at",
     "upload_response_received_at",
@@ -85,7 +87,7 @@ def select_next_slot(
     target_date: date,
     now: datetime | None = None,
 ) -> dict:
-    """Return the first safe slot on one date, skipping slots too close to publish time."""
+    """Return the first safe slot, using one delayed retry and holding exhausted failures."""
     current = (now or datetime.now(EAT)).astimezone(EAT)
     jobs = ledger.get("jobs") or {}
     blocked_slots: list[dict] = []
@@ -109,6 +111,40 @@ def select_next_slot(
             })
             continue
 
+        # Failed pre-upload jobs get one delayed automatic retry. A second
+        # failure is held for manual review rather than dispatched forever.
+        if status == "failed":
+            attempts = max(1, int(job.get("attempt_count") or 1))
+            failure = job.get("failure") or {}
+            failed_at = parse_timestamp(failure.get("failed_at"))
+            retry_after = parse_timestamp(failure.get("retry_after"))
+            if retry_after is None and failed_at is not None:
+                retry_after = failed_at + AUTO_RETRY_DELAY
+            if attempts >= MAX_AUTOMATIC_ATTEMPTS:
+                blocked_slots.append({
+                    "channel": channel,
+                    "slot": slot,
+                    "job_id": key,
+                    "reason": f"failed after {attempts} attempts; automatic retries exhausted and manual review is required",
+                })
+                continue
+            if retry_after is None:
+                blocked_slots.append({
+                    "channel": channel,
+                    "slot": slot,
+                    "job_id": key,
+                    "reason": "failed job has no trustworthy failure timestamp; manual review is required",
+                })
+                continue
+            if current < retry_after:
+                blocked_slots.append({
+                    "channel": channel,
+                    "slot": slot,
+                    "job_id": key,
+                    "reason": f"failed job is in retry backoff until {retry_after.isoformat()}",
+                })
+                continue
+
         # A recent non-terminal ledger record may belong to a still-running job.
         # Wait rather than start another render for the same channel slot.
         if status in IN_PROGRESS_STATUSES:
@@ -123,6 +159,15 @@ def select_next_slot(
                     "reason": f"ledger status is {status}; waiting for the active render window",
                     "blocked_slots": blocked_slots,
                 }
+            attempts = max(1, int(job.get("attempt_count") or 1))
+            if attempts >= MAX_AUTOMATIC_ATTEMPTS:
+                blocked_slots.append({
+                    "channel": channel,
+                    "slot": slot,
+                    "job_id": key,
+                    "reason": f"stale job after {attempts} attempts; automatic retries exhausted and manual review is required",
+                })
+                continue
 
         # Recover today's missed slots only while there is still a safe window
         # for research, rendering, upload processing, and scheduled publication.
@@ -159,7 +204,7 @@ def select_recovery_slot(
     ledger: dict,
     now: datetime | None = None,
 ) -> dict:
-    """Prefer safe unfilled slots today, then tomorrow; never retry ambiguous uploads."""
+    """Prefer safe slots today, then tomorrow; quarantine uploads and bound failed-job retries."""
     current = (now or datetime.now(EAT)).astimezone(EAT)
     deferred_ambiguous: list[dict] = []
 
