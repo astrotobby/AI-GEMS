@@ -263,13 +263,10 @@ def bootstrap() -> bool:
                     f"ENCRYPTION_KEY={encryption_key}",
                     "NODE_ENV=production",
                     "PORT=3001",
-                    # AI Horde is queue-based. The long-form client has a slightly
-                    # longer read budget so it does not race the gateway timeout.
-                    "PROVIDER_TIMEOUT_AIHORDE=270000",
+                    # AI Horde is volunteer-queued. Stop upstream at nine minutes so
+                    # the ten-minute renderer read deadline has room to receive the result.
+                    "PROVIDER_TIMEOUT_AIHORDE=540000",
                     "FREEAPI_CONFIG_PATH=/app/freellmapi.config.json",
-                    # AI Horde uses volunteer workers and may queue for several minutes.
-                    # Keep the provider's own abort timer longer than the renderer budget.
-                    "PROVIDER_TIMEOUT_AIHORDE=600000",
                     "",
                 ]
             ),
