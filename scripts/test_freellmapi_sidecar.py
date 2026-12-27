@@ -44,6 +44,8 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
                     self.assertEqual(method, "POST")
                     self.assertEqual(bearer, "sk-cp-test-only")
                     self.assertEqual(payload["model"], "auto:smart")
+                    seen["smoke_payload"] = payload
+                    seen["smoke_timeout"] = timeout
                     return {"choices": [{"message": {"content": "READY"}}]}
                 raise AssertionError(f"Unexpected FreeLLMAPI endpoint: {path}")
 
@@ -70,6 +72,9 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             self.assertIn("ready=true", Path(github_output).read_text(encoding="utf-8"))
             self.assertNotIn("ENCRYPTION_KEY", written)
             self.assertNotIn("longform-", written)
+            self.assertEqual(seen["smoke_payload"]["max_tokens"], 32)
+            self.assertGreaterEqual(seen["smoke_timeout"], 120)
+            self.assertTrue(sidecar.IMAGE.endswith(":v0.16.88"))
             pull_call = next(call for call in docker.call_args_list if call.args[0][0] == "pull")
             self.assertEqual(pull_call.args[0][1], sidecar.IMAGE)
             run_call = next(call for call in docker.call_args_list if call.args[0][0] == "run")
