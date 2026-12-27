@@ -253,6 +253,30 @@ def latest_source_with_media(yt, channel: str, work: Path, candidate_limit: int 
     )
 
 
+def select_source_for_slot(yt, channel: str, work: Path, source_file: str) -> tuple[dict, Path | None]:
+    """Select the newest eligible public long-form source, preferring its archived MP4.
+
+    The authenticated YouTube listing is authoritative for channel and video identity.
+    A missing retained MP4 is not a reason to choose an older/unrelated source: return
+    the same source with no local file so the configured downloader can try that video.
+    """
+    source = latest_source(yt, channel)
+    if source_file == "__yt_dlp__":
+        restored = resolve_saved_longform_source(channel, source, work)
+        if restored and restored.is_file() and restored.stat().st_size > 1_000_000:
+            print(
+                f"ARCHIVED_PUBLIC_SOURCE_SELECTED channel={channel} "
+                f"video={source['id']} published={source['published_at']}"
+            )
+            return source, restored
+        print(
+            f"NO_RETAINED_SOURCE_ASSET channel={channel} video={source['id']}; "
+            "using the configured authenticated downloader fallback for this exact video"
+        )
+        return source, None
+    return source, None
+
+
 def load_ledger():
     """Read the Shorts ledger, falling back to the last good backup.
 
@@ -831,10 +855,9 @@ def publish_slot(args) -> int:
     work = ROOT / ".shorts-work"
     work.mkdir(exist_ok=True)
     recovered_source = None
-    if args.source_file == "__yt_dlp__":
-        source, recovered_source = latest_source_with_media(yt, args.channel, work)
-    else:
-        source = latest_source(yt, args.channel)
+    source, recovered_source = select_source_for_slot(
+        yt, args.channel, work, args.source_file
+    )
 
     # Search for a prior upload carrying this attempt's hidden idempotency marker.
     # If a runner died after YouTube accepted the upload but before saving its ID,

@@ -170,15 +170,19 @@ jobs:
             '.jobs[] | select(.video_id == $id and .channel == $channel)' \
             whop-clipper/state/longform/ledger.json | head -n1)"
           if [ -z "$JOB_JSON" ]; then
-            echo "No matching long-form ledger entry for $CHANNEL / $SOURCE_VIDEO_ID." >&2
-            exit 1
+            echo "::warning::No matching long-form ledger entry for $CHANNEL / $SOURCE_VIDEO_ID; using the configured YouTube downloader for this exact authenticated channel upload."
+            echo "source_video_id=$SOURCE_VIDEO_ID" >> "$GITHUB_OUTPUT"
+            echo "source_file=__yt_dlp__" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
           JOB_ID="$(printf '%s' "$JOB_JSON" | jq -r '.job_id // empty')"
           RUN_ID="$(printf '%s' "$JOB_JSON" | jq -r '.workflow_run_id // empty')"
           ARTIFACT_NAME="$(printf '%s' "$JOB_JSON" | jq -r '.artifact_name // empty')"
           if [ -z "$JOB_ID" ] || [ "$JOB_ID" = "null" ]; then
-            echo "Long-form ledger entry has no stable job_id; refusing ambiguous source resolution." >&2
-            exit 1
+            echo "::warning::Long-form ledger entry has no stable job_id; using the configured YouTube downloader for the exact authenticated channel upload."
+            echo "source_video_id=$SOURCE_VIDEO_ID" >> "$GITHUB_OUTPUT"
+            echo "source_file=__yt_dlp__" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
           FOUND=""
 

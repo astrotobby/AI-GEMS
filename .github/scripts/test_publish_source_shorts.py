@@ -87,6 +87,50 @@ class SourceShortsTests(unittest.TestCase):
             self.assertEqual(source_file.read_bytes(), payload)
             self.assertIn("permanent-job-1", str(source_file))
 
+    def test_missing_archive_keeps_latest_public_source_for_downloader_fallback(self):
+        from unittest.mock import patch
+        source = {
+            "id": "latest-public-video",
+            "title": "Latest verified public long-form",
+            "published_at": "2026-12-27T08:00:00Z",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(module, "latest_source", return_value=source), \
+                 patch.object(module, "resolve_saved_longform_source", return_value=None) as resolve:
+                selected, local_file = module.select_source_for_slot(
+                    object(), "digital_nomad", Path(directory), "__yt_dlp__"
+                )
+        self.assertEqual(selected, source)
+        self.assertIsNone(local_file)
+        resolve.assert_called_once_with("digital_nomad", source, Path(directory))
+
+    def test_existing_archive_is_preferred_for_latest_public_source(self):
+        from unittest.mock import patch
+        source = {
+            "id": "latest-public-video",
+            "title": "Latest verified public long-form",
+            "published_at": "2026-12-27T08:00:00Z",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            archived = Path(directory) / "video_16x9.mp4"
+            archived.write_bytes(b"x" * 1_100_000)
+            with patch.object(module, "latest_source", return_value=source), \
+                 patch.object(module, "resolve_saved_longform_source", return_value=archived):
+                selected, local_file = module.select_source_for_slot(
+                    object(), "digital_nomad", Path(directory), "__yt_dlp__"
+                )
+        self.assertEqual(selected, source)
+        self.assertEqual(local_file, archived)
+
+    def test_source_workflow_falls_back_when_public_upload_has_no_ledger_entry(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        start = workflow.index("      - name: Resolve and verify the permanent source media")
+        end = workflow.index("      - name: Require live-publishing master switch", start)
+        step = workflow[start:end]
+        self.assertIn("No matching long-form ledger entry", step)
+        self.assertIn('echo "source_file=__yt_dlp__"', step)
+        self.assertNotIn("exit 1", step)
+
     def test_latest_public_source_skips_uploads_without_retained_original_media(self):
         from unittest.mock import patch
         candidates = [
