@@ -115,13 +115,25 @@ class SourceShortsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             archived = Path(directory) / "video_16x9.mp4"
             archived.write_bytes(b"x" * 1_100_000)
-            with patch.object(module, "latest_source", return_value=source), \
+            with patch.object(module, "public_longform_sources", return_value=[source]), \
                  patch.object(module, "resolve_saved_longform_source", return_value=archived):
-                selected, local_file = module.select_source_for_slot(
-                    object(), "digital_nomad", Path(directory), "__latest_retained__"
+                selected, local_file = module.latest_source_with_media(
+                    object(), "digital_nomad", Path(directory)
                 )
         self.assertEqual(selected, source)
         self.assertEqual(local_file, archived)
+
+    def test_no_retained_archive_fails_closed_without_youtube_scraping(self):
+        from unittest.mock import patch
+        candidates = [
+            {"id": "newest", "title": "Newest public upload", "published_at": "2026-12-27T08:00:00Z"},
+            {"id": "older", "title": "Older public upload", "published_at": "2026-12-26T08:00:00Z"},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(module, "public_longform_sources", return_value=candidates), \
+                 patch.object(module, "resolve_saved_longform_source", return_value=None):
+                with self.assertRaisesRegex(RuntimeError, "will not scrape YouTube"):
+                    module.latest_source_with_media(object(), "astrotobby", Path(directory))
 
     def test_source_workflow_requires_retained_media_and_passes_exact_video_identity(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
