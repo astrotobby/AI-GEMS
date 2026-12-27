@@ -69,6 +69,13 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         self.assertIn("EXPLABS_FREE_MODELS:", workflow)
         self.assertIn("XKIRO_FREE_MODELS:", workflow)
 
+    def test_additional_gateway_preflight_is_free_only(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("- name: Verify additional free gateway routes", workflow)
+        self.assertIn("steps.gateway_preflight.outputs.ready != 'true'", workflow)
+        self.assertIn('endswith(":free")', workflow)
+        self.assertIn('access_tier', workflow)
+
     def test_renderer_checkout_is_independent_of_orchestrator_branch(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertEqual(workflow.count("pipeline_ref:"), 2)
