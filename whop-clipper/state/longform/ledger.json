@@ -34413,10 +34413,10 @@
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "researching",
+      "status": "failed",
       "attempt_count": 2,
       "created_at": "2026-12-27T14:30:20.556635+00:00",
-      "updated_at": "2026-12-27T15:15:08.329532+00:00",
+      "updated_at": "2026-12-27T15:16:43.175253+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -34426,7 +34426,15 @@
           "retry_after": "2026-12-27T15:01:00.399358+00:00",
           "attempt_count": 1
         }
-      ]
+      ],
+      "failure": {
+        "stage": "researching",
+        "type": "RuntimeError",
+        "message": "Gemini is unavailable; the zero-cost policy has no usable Manus, xKiro free, OpenRouter or free OpenCode route; paid Anthropic providers remain disabled.",
+        "failed_at": "2026-12-27T15:16:43.175045+00:00",
+        "retry_after": null,
+        "attempt_count": 2
+      }
     }
   },
   "recent_topics": [
