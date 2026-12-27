@@ -34557,26 +34557,28 @@
       "owner_account": "chanzera3@gmail.com",
       "slot": "18:00",
       "publish_at": "2026-12-29T15:00:00+00:00",
-      "workflow_run_id": "52184672475",
+      "workflow_run_id": "52189850831",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-digital_nomad-52184672475",
+      "artifact_name": "longform-digital_nomad-52189850831",
       "title": "",
       "topic_title": "",
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "failed",
-      "attempt_count": 1,
+      "status": "researching",
+      "attempt_count": 2,
       "created_at": "2026-12-27T23:01:25.358018+00:00",
-      "updated_at": "2026-12-27T23:06:05.092421+00:00",
-      "failure": {
-        "stage": "researching",
-        "type": "RuntimeError",
-        "message": "Model response JSON repair did not produce an object",
-        "failed_at": "2026-12-27T23:06:05.092254+00:00",
-        "retry_after": "2026-12-27T23:36:05.092254+00:00",
-        "attempt_count": 1
-      }
+      "updated_at": "2026-12-27T23:45:57.314293+00:00",
+      "attempt_history": [
+        {
+          "stage": "researching",
+          "type": "RuntimeError",
+          "message": "Model response JSON repair did not produce an object",
+          "failed_at": "2026-12-27T23:06:05.092254+00:00",
+          "retry_after": "2026-12-27T23:36:05.092254+00:00",
+          "attempt_count": 1
+        }
+      ]
     }
   },
   "recent_topics": [
