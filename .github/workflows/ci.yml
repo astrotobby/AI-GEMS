@@ -1,0 +1,118 @@
+name: CI
+
+# One workflow that always runs every suite, so a green check means the whole
+# repository is green. The per-area workflows (source-shorts-ci.yml,
+# youtube-validator-tests.yml, ...) stay for fast path-scoped feedback, but they
+# are path-filtered and therefore cannot be relied on as the only gate.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  worker:
+    name: Worker (node --test)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Syntax-check every JavaScript file
+        run: git ls-files -z '*.js' '*.mjs' | xargs -0 -r -n1 node --check
+      - name: Run Worker tests
+        run: npm test
+
+  python:
+    name: Python automation (unittest + pytest)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONUNBUFFERED: "1"
+      # Renderer tests skip cleanly when this checkout is absent.
+      ASTRO_BLOG_ROOT: ${{ github.workspace }}/astro-blog
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install test dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: Compile every script (syntax gate)
+        run: |
+          python -m py_compile \
+            .github/scripts/*.py \
+            scripts/*.py \
+            whop-clipper/clipper/*.py \
+            whop-clipper/*.py
+      - name: Scheduler and publishing tests
+        run: python -m unittest discover -s .github/scripts -p 'test_*.py' -v
+      - name: Sidecar and social dispatch tests
+        run: python -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Clipper tests
+        run: python -m pytest whop-clipper/tests -q
+
+  hygiene:
+    name: Repository hygiene
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every workflow file parses
+        run: |
+          python - <<'PY'
+          import sys, pathlib
+          try:
+              import yaml
+          except ModuleNotFoundError:
+              print("PyYAML not available; skipping workflow parse check")
+              sys.exit(0)
+          bad = []
+          for path in sorted(pathlib.Path(".github/workflows").glob("*.yml")):
+              try:
+                  yaml.safe_load(path.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  bad.append(f"{path}: {exc}")
+          if bad:
+              print("\n".join(bad))
+              sys.exit(1)
+          print("all workflow files parsed")
+          PY
+      - name: Committed state files stay bounded
+        # The long-form/campaign state is committed so fresh runners resume. Keep
+        # it from silently growing into multi-megabyte blobs.
+        run: |
+          python - <<'PY'
+          import pathlib
+          import sys
+          # Existing committed state is already multi-MB; this gate only stops it
+          # from growing further. Warn above 2 MB, fail above 8 MB.
+          WARN = 2 * 1024 * 1024
+          FAIL = 8 * 1024 * 1024
+          offenders, warnings = [], []
+          for path in pathlib.Path("whop-clipper/state").rglob("*.json"):
+              size = path.stat().st_size
+              if size > FAIL:
+                  offenders.append(f"{path} is {size / 1024 / 1024:.1f} MB (hard limit 8 MB)")
+              elif size > WARN:
+                  warnings.append(f"::warning file={path}::{path} is {size / 1024 / 1024:.1f} MB")
+          for warning in warnings:
+              print(warning)
+          if offenders:
+              print("\n".join(offenders))
+              print("Split per-job state (see docs/architecture.md) or move caches out of git.")
+              sys.exit(1)
+          print(f"state files within budget ({len(warnings)} warning(s))")
+          PY

@@ -1,4 +1,31 @@
-# Blog Monetization Worker
+# AI-GEMS
+
+Two systems live in this repository:
+
+| System | Where | Docs |
+|---|---|---|
+| **Blog monetization Worker** (Cloudflare) — ads, product rotation, popup, video landing pages, analytics, cart recovery | `src/`, `config.js`, `wrangler.toml` | this file |
+| **YouTube publishing automation** — long-form (renderer in `astrotobby/astro-blog`), daily Shorts, Whop clipping, provider preflights | `.github/workflows/`, `.github/scripts/`, `scripts/`, `whop-clipper/` | [docs/architecture.md](docs/architecture.md) |
+
+Start here:
+
+- **[docs/architecture.md](docs/architecture.md)** — how the pieces fit, what owns what, where state lives.
+- **[docs/secrets.md](docs/secrets.md)** — every secret and repository variable, grouped by what it unlocks.
+- **[docs/testing.md](docs/testing.md)** — how to run every suite locally (`npm test`, unittest, pytest) and what is manual.
+- **[SECURITY.md](SECURITY.md)** — how to report a vulnerability, and what is in scope.
+
+Quick verification of a fresh checkout:
+
+```bash
+npm test                                                   # Worker
+pip install -r requirements-dev.txt
+python -m unittest discover -s .github/scripts -p 'test_*.py'
+python -m pytest whop-clipper/tests -q                     # clipper
+```
+
+---
+
+# Part 1 — Cloudflare Worker
 
 One Cloudflare Worker that sits in front of your Cloudflare Pages blog and adds six
 monetization systems. It proxies every page from your Pages origin, injects
@@ -56,13 +83,13 @@ Cron */15m ─▶ scan KV for carts > 60 min old → make.com webhook       (Tas
 ## Deployment checklist
 
 ### 0. Prerequisites
-- Node 18+ installed.
+- Node 20+ installed.
 - A Cloudflare account with your blog domain already on Cloudflare and the site
   served by Cloudflare Pages.
 
 ### 1. Install + log in
-```powershell
-cd C:\Users\Admin\blog-monetization-worker
+```bash
+cd /path/to/AI-GEMS
 npm install
 npx wrangler login        # opens browser → Authorize
 ```
@@ -74,10 +101,21 @@ npx wrangler login        # opens browser → Authorize
 ```
 Copy each printed `id` into the matching `[[kv_namespaces]]` block in `wrangler.toml`.
 
-### 3. Fill in `config.js`
-Set: `SITE_DOMAIN`, `ORIGIN` (your `*.pages.dev` URL), `SHOPIFY_STORE`,
-`MAKE_LEAD_WEBHOOK`, `MAKE_CART_WEBHOOK`, `DASHBOARD_TOKEN`, then the real
+### 3. Fill in `config.js` and set the two secrets
+In `config.js` set: `SITE_DOMAIN`, `ORIGIN` (your `*.pages.dev` URL),
+`SHOPIFY_STORE`, `MAKE_LEAD_WEBHOOK`, `MAKE_CART_WEBHOOK`, then the real
 `PRODUCTS`, `AD_NETWORKS` tags, and `AD_REGION_MAP`.
+
+Keep the two tokens **out of the file** — they are read from the Worker
+environment first and any `REPLACE_…` placeholder is rejected:
+
+```bash
+npx wrangler secret put DASHBOARD_TOKEN   # any long random string
+npx wrangler secret put INGEST_TOKEN      # a different long random string
+```
+
+`/analytics/dashboard` returns **503** until `DASHBOARD_TOKEN` is configured;
+`/mz/video-upsert` and `/mz/purchased` return **401** until `INGEST_TOKEN` is.
 
 ### 4. Point the route at your domain
 In `wrangler.toml`, set `pattern` and `zone_name` to your domain. The Worker
@@ -153,16 +191,24 @@ node seed-videos.mjs    # reads videos.json and POSTs each one
   Branch on whether `email` is null; if present, send the recovery email with a
   discount code + product link.
 - **Pulling analytics (Task 5):** add an *HTTP → Make a request* module:
-  `GET https://astrotobby.site/analytics/dashboard?token=YOUR_DASHBOARD_TOKEN&days=7`.
+  `GET https://astrotobby.site/analytics/dashboard?days=7` with header
+  `Authorization: Bearer YOUR_DASHBOARD_TOKEN` (a `?token=` query parameter still
+  works for compatibility, but a header keeps the token out of logs and referrers).
   Schedule it daily to push the JSON into Airtable/Sheets/Notion.
 - **Purchase confirmation (optional, improves Task 6 accuracy):** a Shopify "order
-  created" webhook → make.com → `GET https://astrotobby.site/mz/purchased?vid={visitorId}`
+  created" webhook → make.com → `GET https://astrotobby.site/mz/purchased?vid={visitorId}&token={INGEST_TOKEN}`
   to mark the cart purchased so no recovery email is sent. (Requires passing the
-  visitor id into checkout, e.g. as a cart attribute.)
+  visitor id into checkout, e.g. as a cart attribute.) The shared token is
+  required — without it anyone could clear another visitor's cart record.
 
 ---
 
 ## Testing
+
+Automated: `npm test` (Worker logic — auth, escaping, cookie handling, routing,
+cart links). Details and the rest of the suites: [docs/testing.md](docs/testing.md).
+
+Manual/browser checks for the injected components:
 
 | Test | How | Expected |
 |------|-----|----------|
@@ -176,7 +222,7 @@ node seed-videos.mjs    # reads videos.json and POSTs each one
 | Click tracking | Click "Buy Now" | Redirect to Shopify product; `product_click` counter rises |
 | Video page | Seed a video, open `/video/{id}` | YouTube embeds, products show, view "Page source" shows JSON-LD |
 | Ad fallback | Put a bad tag in a non-primary network | Slot swaps to region primary after 2.5s |
-| Dashboard | `GET /analytics/dashboard?token=...` | JSON metrics; wrong token → 401 |
+| Dashboard | `GET /analytics/dashboard` with `Authorization: Bearer <token>` | JSON metrics; wrong token → 401; unset token → 503 |
 | Cart scan | Seed a `cart:<id>` with old `ts`, run `npx wrangler dev --test-scheduled` then hit `/__scheduled` | make.com cart webhook fires; `cart_recovered` rises |
 
 Watch live logs while testing: `npx wrangler tail`.
@@ -188,7 +234,8 @@ Watch live logs while testing: `npx wrangler tail`.
   different type), or the page has no `<body>`. Check `wrangler tail`.
 - **Popup never shows:** `mz_sub` cookie already set — clear cookies, or you're past
   it. Exit-intent doesn't fire on touch devices (no mouse); the 30s timer covers them.
-- **Dashboard 401:** token mismatch between the URL and `config.js`.
+- **Dashboard 401:** token mismatch with the `DASHBOARD_TOKEN` Worker secret.
+- **Dashboard 503:** `DASHBOARD_TOKEN` was never set (`wrangler secret put`).
 - **No cart webhooks:** carts younger than `CART_RECOVERY_DELAY_MIN` are skipped;
   wait, or lower the value for testing.
 
@@ -213,8 +260,8 @@ conversion rates, `top_products`, `top_videos`, and `ad_networks` (impressions/c
 per network). Compare `product_ctr_pct`, `signup_rate_pct`, and ad CTR week over week
 to judge the lift targets. Reconcile ad numbers against each network's own dashboard.
 
-**Rotate the dashboard token** — change `DASHBOARD_TOKEN` in `config.js`, redeploy,
-update the make.com HTTP module URL.
+**Rotate the dashboard token** — `npx wrangler secret put DASHBOARD_TOKEN`, then
+update the make.com HTTP module header.
 
 ### Scaling (when KV counters aren't enough)
 Add an Analytics Engine binding in `wrangler.toml`:
