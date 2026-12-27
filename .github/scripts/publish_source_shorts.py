@@ -266,6 +266,11 @@ def select_source_for_slot(
     An explicit source_video_id is used by the workflow after it resolves the
     retained asset and prevents pairing an older MP4 with newer video metadata.
     """
+    if not source_video_id and source_file == "__latest_retained__":
+        # The resolver performs the single authenticated channel listing and
+        # returns source metadata together with its matching retained MP4.
+        return latest_source_with_media(yt, channel, work)
+
     candidates = public_longform_sources(yt, channel)
     if not candidates:
         raise RuntimeError("No public long-form source video is available on this channel")
@@ -289,11 +294,6 @@ def select_source_for_slot(
                 )
             return source, restored
         return source, None
-
-    if source_file == "__latest_retained__":
-        # Backward-compatible CLI default now means "restore the newest verified
-        # retained source", never "download from YouTube anonymously".
-        return latest_source_with_media(yt, channel, work)
 
     return candidates[0], None
 
