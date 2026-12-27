@@ -248,6 +248,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
     def test_researching_state_waits_instead_of_dispatching_another_run(self):
         key = self.key("digital_nomad", "12:00")
         ledger = {"jobs": {
+            self.key("astrotobby", "10:00"): {"status": "scheduled"},
             key: {
                 "status": "researching",
                 "attempt_count": 1,
