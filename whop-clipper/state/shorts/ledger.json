@@ -117,6 +117,16 @@
       "verified_public": false,
       "last_failure_type": "RuntimeError",
       "last_failure_at": "2026-12-28T20:16:00.838829+00:00"
+    },
+    "digital_nomad:2026-12-29:first": {
+      "attempt": 1,
+      "attempt_history": [],
+      "last_attempt_at": "2026-12-28T21:04:04.890641+00:00",
+      "recovery_attempts": 0,
+      "status": "retry_pending",
+      "verified_public": false,
+      "last_failure_type": "RuntimeError",
+      "last_failure_at": "2026-12-28T21:04:15.674515+00:00"
     }
   }
 }
