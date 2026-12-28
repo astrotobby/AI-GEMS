@@ -99,7 +99,7 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
                     self.assertEqual(payload, {
                         "auto_include_new_models": True,
                         "routing_strategy": "reliable",
-                        "exclude_keywords": "guard,classifier,moderation,embedding,rerank,vision",
+                        "exclude_keywords": "guard,safeguard,classifier,moderation,embedding,rerank,vision",
                     })
                     self.assertEqual(bearer, "session-test-only")
                     seen["profile_update"] = payload
@@ -176,6 +176,7 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             self.assertEqual(seen["longform_profile_create"], {"name": "longform", "sourceProfileId": 7})
             self.assertEqual(seen["profile_update"]["routing_strategy"], "reliable")
             self.assertIn("guard", seen["profile_update"]["exclude_keywords"])
+            self.assertIn("safeguard", seen["profile_update"]["exclude_keywords"])
             self.assertEqual(seen["profile_activated"], {"profileId": 8})
             self.assertTrue(seen["chain_models_verified"])
             self.assertEqual(seen["model_registration"]["modelId"], horde_model["id"])
