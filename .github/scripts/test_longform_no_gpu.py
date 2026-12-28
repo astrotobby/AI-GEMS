@@ -151,7 +151,7 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         self.assertIn("id: opencode_preflight", step)
         self.assertIn("continue-on-error: true", step)
         self.assertIn('"ready=false"', step)
-        self.assertIn('"ready=true"', step)
+        self.assertIn('output.write("ready=true\\\\n")', step)
         self.assertIn("OPENCODE_PRODUCTION_MODEL=", step)
 
     def test_opencode_preflight_discovers_models_without_spending_inference_quota(self):
