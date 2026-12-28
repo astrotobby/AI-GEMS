@@ -332,18 +332,64 @@ def bootstrap() -> bool:
         if not session:
             raise RuntimeError("FreeLLMAPI dashboard session could not be created")
 
-        # v0.16.88 declarative model upsert creates fallback_config rows but
-        # omits profile_models membership. The dashboard model API performs
-        # ensureModelInProfiles(), so use it for the selected Horde route.
+        # Build a dedicated named chain from the default/active profile. The
+        # generic catalogue includes guard, classifier, embedding and vision
+        # models; those are not valid long-form narration generators.
         active_profile = request_json("/api/profiles/active", bearer=session)
         active_profile_id = active_profile.get("activeProfileId")
-        if active_profile_id is not None:
-            request_json(
-                f"/api/profiles/{int(active_profile_id)}",
-                method="PUT",
-                payload={"auto_include_new_models": True},
-                bearer=session,
+        available_profiles = request_json("/api/profiles", bearer=session)
+        if not isinstance(available_profiles, list):
+            raise RuntimeError("FreeLLMAPI profile catalogue returned an unexpected shape")
+        if active_profile_id is None:
+            default_profile = next(
+                (
+                    row for row in available_profiles
+                    if isinstance(row, dict) and row.get("type") in {"default", "builtin"}
+                ),
+                None,
             )
+            active_profile_id = default_profile.get("id") if default_profile else None
+
+        longform_profile = next(
+            (
+                row for row in available_profiles
+                if isinstance(row, dict) and str(row.get("name", "")).casefold() == "longform"
+            ),
+            None,
+        )
+        if longform_profile is None:
+            create_payload = {"name": "longform"}
+            if active_profile_id is not None:
+                create_payload["sourceProfileId"] = int(active_profile_id)
+            longform_profile = request_json(
+                "/api/profiles", method="POST", payload=create_payload, bearer=session
+            )
+        longform_profile_id = int(longform_profile.get("id") or 0)
+        if longform_profile_id <= 0:
+            raise RuntimeError("FreeLLMAPI could not create or resolve the longform model chain")
+
+        excluded_model_kinds = "guard,classifier,moderation,embedding,rerank,vision"
+        updated_profile = request_json(
+            f"/api/profiles/{longform_profile_id}",
+            method="PUT",
+            payload={
+                "auto_include_new_models": True,
+                "routing_strategy": "reliable",
+                "exclude_keywords": excluded_model_kinds,
+            },
+            bearer=session,
+        )
+        if not updated_profile or int(updated_profile.get("id") or longform_profile_id) != longform_profile_id:
+            raise RuntimeError("FreeLLMAPI did not confirm the curated longform chain settings")
+
+        activated = request_json(
+            "/api/profiles/active",
+            method="POST",
+            payload={"profileId": longform_profile_id},
+            bearer=session,
+        )
+        if int(activated.get("activeProfileId") or 0) != longform_profile_id:
+            raise RuntimeError("FreeLLMAPI could not activate the curated longform chain")
 
         registered_model = request_json(
             "/api/models",
@@ -359,6 +405,36 @@ def bootstrap() -> bool:
         )
         if not registered_model.get("success"):
             raise RuntimeError("FreeLLMAPI admin API did not register the selected AI Horde model")
+
+        # Verify the active chain itself, not just the global catalogue.
+        chain_models = request_json(
+            f"/api/profiles/{longform_profile_id}/models", bearer=session
+        )
+        if not isinstance(chain_models, list) or not chain_models:
+            raise RuntimeError("FreeLLMAPI curated longform chain contains no enabled models")
+        excluded_terms = tuple(item.strip() for item in excluded_model_kinds.split(","))
+        unsafe_rows = [
+            str(row.get("model_id") or row.get("display_name") or "")
+            for row in chain_models
+            if any(
+                term in str(row.get("model_id") or row.get("display_name") or "").casefold()
+                for term in excluded_terms
+            )
+        ]
+        if unsafe_rows:
+            raise RuntimeError(
+                "FreeLLMAPI longform chain still contains non-generation models: "
+                + ", ".join(unsafe_rows[:5])
+            )
+        selected_horde_in_chain = any(
+            str(row.get("platform") or "") == "aihorde"
+            and str(row.get("model_id") or "") == horde_model_id
+            for row in chain_models
+        )
+        if not selected_horde_in_chain:
+            raise RuntimeError(
+                f"Selected AI Horde text model {horde_model_id!r} is missing from the curated longform chain"
+            )
 
         profile = request_json(
             "/api/client-profiles",
@@ -395,7 +471,7 @@ def bootstrap() -> bool:
             )
 
         # Confirm that this exact model has a working provider key and can infer.
-        routing_model = "auto:reliable"
+        routing_model = "auto:longform"
         smoke = request_json(
             "/v1/chat/completions",
             method="POST",
@@ -423,6 +499,7 @@ def bootstrap() -> bool:
             stream.write(f"FREELLMAPI_API_KEY={api_key}\n")
             stream.write(f"FREELLMAPI_BASE_URL={BASE_URL}/v1\n")
             stream.write(f"FREELLMAPI_MODEL={routing_model}\n")
+            stream.write(f"FREELLMAPI_REPAIR_MODELS={routing_model}\\n")
             stream.write("FREELLMAPI_READY=true\n")
         github_output = os.environ.get("GITHUB_OUTPUT")
         if github_output:
@@ -436,7 +513,7 @@ def bootstrap() -> bool:
         env_path.unlink(missing_ok=True)
         print(
             f"FreeLLMAPI ready for this dry-run: AI Horde candidate={horde_model_id}; "
-            "auto:reliable routing across enabled anonymous OVH/AI Horde models; Kilo disabled."
+            "auto:longform named chain excludes guards/classifiers/embeddings/vision; anonymous OVH/AI Horde only; Kilo disabled."
         )
         return True
     except Exception as exc:
