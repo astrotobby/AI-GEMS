@@ -1,0 +1,36 @@
+# Credentials and private environment
+.env
+.env.*
+!.env.example
+*.token
+*credentials*.json
+*secret*.json
+*providers.json
+
+# Model artefacts are downloaded locally and never committed
+models/
+weights/
+cache/
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.bin
+
+# Local runtime state and logs
+logs/
+state/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.pid
+
+# Python and tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

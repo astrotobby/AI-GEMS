@@ -61,6 +61,29 @@ stored in the repository: the Worker reads `env` first (see
 | `TIKTOK_CLIENT_KEY` / `TIKTOK_CLIENT_SECRET`, `UGC_AFRICA_API_KEY`, `YTDLP_COOKIES_TXT` | optional | Additional platforms/sources. |
 | `ASTRO_BLOG_DISPATCH_TOKEN` | optional | Social relay in `dispatch-published-longform-social.yml`. |
 
+## Chanzera.ai Agent (local user credentials)
+
+Chanzera is packaged in `chanzera-agent/`, but its runtime authentication is
+intentionally separate from this public repository:
+
+| Credential | Where it lives | Required |
+|---|---|---|
+| Hugging Face token | Standard local Hugging Face CLI token cache for the Windows user running Chanzera, or the `HF_TOKEN` / `HUGGINGFACE_HUB_TOKEN` environment variable | Required for hosted Hugging Face model discovery/inference; local Qwen works without it |
+| OpenCode MCP OAuth grants | OpenCode user-level configuration and state on the workstation | Required separately for each connected provider |
+| OpenCode local API password | `%LOCALAPPDATA%\Chanzera.ai\opencode-server.json` | Generated and stored locally by the Chanzera launcher |
+| Custom model API keys | Local Chanzera user config under `%LOCALAPPDATA%\Chanzera.ai\providers.json` | Optional for custom OpenAI-compatible providers |
+
+The existing workstation Hugging Face CLI login is currently usable by Chanzera.
+The AI-GEMS GitHub Actions secret inventory did not contain an `HF_TOKEN` or
+`HUGGINGFACE_HUB_TOKEN` entry when checked on 2026-12-28. Hosted model inference
+from this workstation therefore uses the local CLI token. If a future GitHub
+Actions workflow needs Hugging Face inference, add a repository secret named
+`HF_TOKEN` through GitHub's secret settings; do not write its value to a file,
+workflow YAML, or this document.
+
+Never copy the local Hugging Face token, OpenCode config, OAuth blobs, model
+provider keys, local databases or model weights into `chanzera-agent/`.
+
 ## Repository variables (`vars.*`)
 
 | Variable | Default | Effect |

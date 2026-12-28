@@ -6,6 +6,7 @@ Two systems live in this repository:
 |---|---|---|
 | **Blog monetization Worker** (Cloudflare) — ads, product rotation, popup, video landing pages, analytics, cart recovery | `src/`, `config.js`, `wrangler.toml` | this file |
 | **YouTube publishing automation** — long-form (renderer in `astrotobby/astro-blog`), daily Shorts, Whop clipping, provider preflights | `.github/workflows/`, `.github/scripts/`, `scripts/`, `whop-clipper/` | [docs/architecture.md](docs/architecture.md) |
+| **Chanzera.ai Agent** — local-first chat, OpenCode coding agent, MCP connectors, Hugging Face model routing | `chanzera-agent/` | [chanzera-agent/README.md](chanzera-agent/README.md) |
 
 Start here:
 
@@ -21,6 +22,7 @@ npm test                                                   # Worker
 pip install -r requirements-dev.txt
 python -m unittest discover -s .github/scripts -p 'test_*.py'
 python -m pytest whop-clipper/tests -q                     # clipper
+PYTHONPATH=chanzera-agent/src python -m unittest discover -s chanzera-agent/tests -q
 ```
 
 ---
