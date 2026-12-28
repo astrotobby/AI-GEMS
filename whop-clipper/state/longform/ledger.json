@@ -34489,18 +34489,18 @@
       "owner_account": "chanzera3@gmail.com",
       "slot": "12:00",
       "publish_at": "2026-12-29T09:00:00+00:00",
-      "workflow_run_id": "52179477598",
+      "workflow_run_id": "52260625478",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-digital_nomad-52179477598",
+      "artifact_name": "longform-digital_nomad-52260625478",
       "title": "",
       "topic_title": "",
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "failed",
-      "attempt_count": 2,
+      "status": "researching",
+      "attempt_count": 3,
       "created_at": "2026-12-27T21:30:46.582816+00:00",
-      "updated_at": "2026-12-27T22:27:49.807804+00:00",
+      "updated_at": "2026-12-28T08:55:29.375486+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -34509,16 +34509,16 @@
           "failed_at": "2026-12-27T21:34:31.353047+00:00",
           "retry_after": "2026-12-27T22:04:31.353047+00:00",
           "attempt_count": 1
+        },
+        {
+          "stage": "researching",
+          "type": "RuntimeError",
+          "message": "Engagement revision produced 1227 words; curated source-grounded repair chain produced 1196 words; expected 1,500-2,200",
+          "failed_at": "2026-12-27T22:27:49.807646+00:00",
+          "retry_after": null,
+          "attempt_count": 2
         }
-      ],
-      "failure": {
-        "stage": "researching",
-        "type": "RuntimeError",
-        "message": "Engagement revision produced 1227 words; curated source-grounded repair chain produced 1196 words; expected 1,500-2,200",
-        "failed_at": "2026-12-27T22:27:49.807646+00:00",
-        "retry_after": null,
-        "attempt_count": 2
-      }
+      ]
     },
     "20261229_astrotobby_1500": {
       "job_id": "20261229_astrotobby_1500",
