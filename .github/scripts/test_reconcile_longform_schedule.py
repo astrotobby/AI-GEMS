@@ -224,7 +224,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         self.assertEqual(result["blocked_slots"][0]["job_id"], key)
         self.assertIn("retry backoff", result["blocked_slots"][0]["reason"])
 
-    def test_failed_job_after_two_attempts_requires_manual_review(self):
+    def test_failed_job_after_three_attempts_can_retry_once_after_pipeline_fixes(self):
         key = self.key("astrotobby", "10:00")
         completed = {
             self.key(channel, slot): {"status": "scheduled"}
@@ -233,9 +233,29 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         }
         completed[key] = {
             "status": "failed",
-            "attempt_count": 2,
+            "attempt_count": 3,
             "failure": {
-                "message": "Gemini and all fallbacks unavailable",
+                "message": "A previously fixed render dependency failed",
+                "failed_at": (self.now - timedelta(hours=1)).isoformat(),
+                "retry_after": None,
+            },
+        }
+        result = select_next_slot({"jobs": completed}, self.target, self.now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual(result["blocked_slots"], [])
+
+    def test_failed_job_after_four_attempts_requires_manual_review(self):
+        key = self.key("astrotobby", "10:00")
+        completed = {
+            self.key(channel, slot): {"status": "scheduled"}
+            for channel, slot in SLOTS
+            if (channel, slot) != ("astrotobby", "10:00")
+        }
+        completed[key] = {
+            "status": "failed",
+            "attempt_count": 4,
+            "failure": {
+                "message": "All bounded retries exhausted",
                 "failed_at": (self.now - timedelta(hours=1)).isoformat(),
                 "retry_after": None,
             },
