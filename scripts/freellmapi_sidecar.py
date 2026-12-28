@@ -127,6 +127,56 @@ def fetch_horde_model() -> dict:
     return select_horde_model(catalog)
 
 
+def smoke_test_longform_inference(api_key: str, routing_model: str = "auto:longform", attempts: int = 3) -> dict:
+    """Prove the selected free route can return text, with bounded retries for transient Horde 502s."""
+    max_attempts = max(1, min(int(attempts), 3))
+    last_error: Exception | None = None
+    for attempt in range(max_attempts):
+        try:
+            payload = request_json(
+                "/v1/chat/completions",
+                method="POST",
+                payload={
+                    "model": routing_model,
+                    "messages": [
+                        {"role": "system", "content": "You are a short provider health check."},
+                        {"role": "user", "content": f"Return a short readiness token. Check {attempt + 1}."},
+                    ],
+                    # AI Horde rejects requests below 16 output tokens.
+                    "max_tokens": 64,
+                },
+                bearer=api_key,
+                timeout=570,
+            )
+            choices = payload.get("choices") or []
+            message = (choices[0].get("message") or {}) if choices else {}
+            content = str(message.get("content") or "").strip()
+            if content:
+                return payload
+            last_error = RuntimeError("FreeLLMAPI live inference returned an empty completion")
+        except (RuntimeError, TimeoutError, urllib.error.URLError) as exc:
+            last_error = exc
+        detail = " ".join(str(last_error or "empty completion").split()).casefold()
+        transient = any(marker in detail for marker in (
+            "http 502", "http 503", "http 504", "empty_completion",
+            "empty completion", "upstream provider errors", "timed out",
+            "temporary failure", "connection reset",
+        ))
+        if not transient or attempt + 1 >= max_attempts:
+            break
+        delay = min(15, 5 * (attempt + 1))
+        print(
+            f"FreeLLMAPI free model returned a transient upstream error; "
+            f"retrying its readiness check {attempt + 1}/{max_attempts - 1} in {delay}s."
+        )
+        time.sleep(delay)
+    raise RuntimeError(
+        "FreeLLMAPI longform inference did not return text after "
+        f"{max_attempts} bounded attempt(s): "
+        + " ".join(str(last_error or "empty completion").split())[:220]
+    )
+
+
 def write_private(path: Path, content: str) -> None:
     path.write_text(content, encoding="utf-8")
     try:
@@ -486,29 +536,12 @@ def bootstrap() -> bool:
                 f"FreeLLMAPI AI Horde model {horde_model_id!r} is present but not enabled in the active routing chain"
             )
 
-        # Confirm that this exact model has a working provider key and can infer.
+        # Confirm the isolated, anonymous free generation route has live capacity.
+        # AI Horde can return transient 502 empty_completion errors even while the
+        # model is listed as staffed; retry this readiness check a small bounded
+        # number of times before disabling the optional sidecar.
         routing_model = "auto:longform"
-        smoke = request_json(
-            "/v1/chat/completions",
-            method="POST",
-            payload={
-                "model": routing_model,
-                "messages": [
-                    {"role": "system", "content": "You are a short provider health check."},
-                    {"role": "user", "content": "Return exactly READY."},
-                ],
-                # AI Horde rejects requests below 16 output tokens. The reliable
-                # alias may select either anonymous OVH or AI Horde from the live
-                # enabled chain, and the router can fail over after a quota event.
-                "max_tokens": 32,
-            },
-            bearer=api_key,
-            timeout=570,
-        )
-        choices = smoke.get("choices") or []
-        message = (choices[0].get("message") or {}) if choices else {}
-        if not str(message.get("content") or "").strip():
-            raise RuntimeError("FreeLLMAPI model catalogue passed but live inference returned no text")
+        smoke_test_longform_inference(api_key, routing_model=routing_model, attempts=3)
 
         print(f"::add-mask::{api_key}")
         with open(github_env, "a", encoding="utf-8") as stream:

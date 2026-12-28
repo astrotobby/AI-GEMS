@@ -106,12 +106,30 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         )
         self.assertIn("GROQ_READY: " + chr(36) + "{{ steps.groq_preflight.outputs.ready == 'true' && 'true' || 'false' }}", workflow)
 
-    def test_anthropic_and_claude_subscription_routes_are_wired_but_explicit_opt_in(self):
+    def test_anthropic_and_claude_script_routes_are_enabled_with_budgets(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("ANTHROPIC_API_KEY: " + chr(36) + "{{ secrets.ANTHROPIC_API_KEY }}", workflow)
         self.assertIn(
+            "ANTHROPIC_FALLBACK_MODEL: " + chr(36) + "{{ vars.ANTHROPIC_FALLBACK_MODEL || 'claude-sonnet-5-6' }}",
+            workflow,
+        )
+        self.assertIn(
+            "ANTHROPIC_MAX_RUN_USD: " + chr(36) + "{{ vars.ANTHROPIC_MAX_RUN_USD || '0.50' }}",
+            workflow,
+        )
+        self.assertIn(
+            "ANTHROPIC_INPUT_PRICE_PER_MILLION_USD: "
+            + chr(36) + "{{ vars.ANTHROPIC_INPUT_PRICE_PER_MILLION_USD || '2.0' }}",
+            workflow,
+        )
+        self.assertIn(
+            "ANTHROPIC_OUTPUT_PRICE_PER_MILLION_USD: "
+            + chr(36) + "{{ vars.ANTHROPIC_OUTPUT_PRICE_PER_MILLION_USD || '10.0' }}",
+            workflow,
+        )
+        self.assertIn(
             "ALLOW_PAID_ANTHROPIC_FALLBACK: "
-            + chr(36) + "{{ vars.ALLOW_PAID_ANTHROPIC_FALLBACK || 'false' }}",
+            + chr(36) + "{{ vars.ALLOW_PAID_ANTHROPIC_FALLBACK || 'true' }}",
             workflow,
         )
         self.assertIn(
@@ -121,9 +139,11 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         )
         self.assertIn(
             "ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK: "
-            + chr(36) + "{{ vars.ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK || 'false' }}",
+            + chr(36) + "{{ vars.ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK || 'true' }}",
             workflow,
         )
+        self.assertIn("ANTHROPIC_READY:", workflow)
+        self.assertIn("CLAUDE_OAUTH_READY:", workflow)
 
     def test_openrouter_generation_is_free_only_and_token_bounded(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
@@ -146,35 +166,38 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
     def test_opencode_probe_exports_readiness_without_aborting_the_fallback_chain(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         start = workflow.index("      - name: Probe and select a responding free OpenCode model")
-        end = workflow.index("      - name: Require a live configured text provider before research", start)
+        end = workflow.index("      - name: Verify Groq script-generation fallback", start)
         step = workflow[start:end]
         self.assertIn("id: opencode_preflight", step)
         self.assertIn("continue-on-error: true", step)
         self.assertIn('"ready=false"', step)
-        self.assertIn('"ready=true"', step)
+        self.assertIn("ready=true", step)
+        self.assertIn("OPENCODE_PRODUCTION_MODEL=", step)
 
-    def test_opencode_smoke_test_requires_exact_ready_response(self):
+    def test_opencode_preflight_discovers_models_without_spending_inference_quota(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         start = workflow.index("      - name: Probe and select a responding free OpenCode model")
-        end = workflow.index("      - name: Require a live configured text provider before research", start)
+        end = workflow.index("      - name: Verify Groq script-generation fallback", start)
         step = workflow[start:end]
-        self.assertIn('normalized="$(printf', step)
-        self.assertIn('[ "$normalized" != "READY" ]', step)
-        self.assertIn("for probe_number in 1;", step)
-        self.assertEqual(step.count("opencode run --standalone"), 1)
-        self.assertIn('probe_failed=false', step)
-        self.assertIn("one exact READY response", step)
-        self.assertNotIn("two consecutive exact READY responses", step)
-        self.assertNotIn('[ -n "${output//[[:space:]]/}" ]', step)
+        self.assertIn("https://opencode.ai/inference/v1/models", step)
+        self.assertIn('"Authorization": "Bearer "', step)
+        self.assertIn("payload.get(\"data\")", step)
+        self.assertIn("model.removeprefix(\"opencode/\")", step)
+        self.assertIn("OPENCODE_PRODUCTION_MODEL=", step)
+        self.assertNotIn("opencode run --standalone", step)
+        self.assertNotIn("chat/completions", step)
 
     def test_provider_gate_requires_live_provider_and_blocks_research(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("id: provider_gate", workflow)
         for provider in ("manus_preflight", "gemini_preflight", "openrouter_preflight", "explabs_preflight", "xkiro_preflight", "opencode_preflight", "groq_preflight"):
             self.assertIn(f"steps.{provider}", workflow)
-        self.assertIn("No configured text-generation provider passed live inference", workflow)
+        self.assertIn("No configured text-generation provider is available after credential", workflow)
         self.assertIn("GROQ_MAX_RUN_USD", workflow)
         self.assertIn("ALLOW_GROQ_API", workflow)
+        self.assertIn("ANTHROPIC_READY:", workflow)
+        self.assertIn("CLAUDE_OAUTH_READY:", workflow)
+        self.assertIn("ANTHROPIC_MAX_RUN_USD", workflow)
         self.assertIn("steps.provider_gate.outputs.provider_ready == 'true'", workflow)
 
     def test_generation_receives_only_live_preflighted_provider_credentials(self):
