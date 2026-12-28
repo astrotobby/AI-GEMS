@@ -31,6 +31,11 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         crons = re.findall(r'^\s+- cron:\s+"([^"]+)"', workflow, re.MULTILINE)
         self.assertEqual(crons, ["*/15 * * * *"])
 
+    def test_one_shot_recovery_trigger_is_path_scoped(self):
+        workflow = RECOVERY_WORKFLOW_FILE.read_text(encoding="utf-8")
+        self.assertIn('".github/triggers/longform-recovery-now.json"', workflow)
+        self.assertIn("  push:", workflow)
+
     def test_schedule_matches_four_production_slots(self):
         self.assertEqual(
             list(SLOTS),
