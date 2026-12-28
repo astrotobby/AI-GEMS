@@ -253,7 +253,8 @@ class SourceShortsTests(unittest.TestCase):
         worker_end = workflow.index("      - name: Persist Shorts idempotency", worker_start)
         worker = workflow[worker_start:worker_end]
         self.assertIn('--source-file "__latest_retained__"', worker)
-        self.assertNotIn("--source-video-id", worker)
+        self.assertIn('source_video_id:', workflow)
+        self.assertIn('--source-video-id "$SOURCE_VIDEO_ID"', worker)
         script = SCRIPT.read_text(encoding="utf-8")
         execute_start = script.index("def execute_slot(args)")
         execute_end = script.index("def publish_slot(args)", execute_start)
