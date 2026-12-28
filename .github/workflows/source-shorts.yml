@@ -34,6 +34,10 @@ on:
         description: Kenya local date YYYY-MM-DD (blank = today)
         type: string
         required: false
+      source_video_id:
+        description: Optional exact public long-form source ID; requires a matching retained original MP4
+        type: string
+        required: false
       dry_run:
         description: Render and validate without uploading
         type: boolean
@@ -162,12 +166,16 @@ jobs:
           TARGET_DATE: ${{ steps.slot.outputs.date }}
           SLOT: ${{ steps.slot.outputs.slot }}
           DRY_RUN: ${{ steps.slot.outputs.dry_run }}
+          SOURCE_VIDEO_ID: ${{ github.event.inputs.source_video_id || '' }}
         run: |
           set -euo pipefail
           # Resolve the exact public source and checksum-verified retained MP4
           # inside execute_slot(). This ensures missing media is persisted as
           # retry_pending instead of failing in a preflight before ledger writes.
           ARGS=(--channel "$CHANNEL" --date "$TARGET_DATE" --slot "$SLOT" --source-file "__latest_retained__")
+          # A manually supplied source ID is still checked against the authenticated
+          # channel's public long-form uploads and its matching retained MP4.
+          if [ -n "$SOURCE_VIDEO_ID" ]; then ARGS+=(--source-video-id "$SOURCE_VIDEO_ID"); fi
           if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
           python .github/scripts/publish_source_shorts.py "${ARGS[@]}"
 
