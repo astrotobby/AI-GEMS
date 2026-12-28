@@ -83,38 +83,41 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
                     return {"status": "ok"}
                 if path == "/api/auth/login":
                     return {"token": "session-test-only"}
-                if path == "/api/profiles/active" and method == "GET":
-                    self.assertEqual(bearer, "session-test-only")
-                    return {"activeProfileId": 7}
                 if path == "/api/profiles" and method == "GET":
                     self.assertEqual(bearer, "session-test-only")
                     return [{"id": 7, "name": "Default", "type": "default"}]
                 if path == "/api/profiles" and method == "POST":
                     self.assertEqual(bearer, "session-test-only")
-                    self.assertEqual(payload, {"name": "longform", "sourceProfileId": 7})
+                    self.assertEqual(payload, {"name": "longform", "empty": True})
                     seen["longform_profile_create"] = payload
-                    return {"id": 8, "name": "longform", "type": "custom"}
+                    return {"id": 8, "name": "longform", "type": "custom", "auto_include_new_models": False}
                 if path == "/api/profiles/8":
                     self.assertEqual(method, "PUT")
                     self.assertEqual(payload, {
-                        "auto_include_new_models": True,
+                        "auto_include_new_models": False,
                         "routing_strategy": "reliable",
-                        "exclude_keywords": "guard,safeguard,classifier,moderation,embedding,rerank,vision",
                     })
                     self.assertEqual(bearer, "session-test-only")
                     seen["profile_update"] = payload
-                    return {"id": 8, "auto_include_new_models": True}
+                    return {"id": 8, "auto_include_new_models": False}
                 if path == "/api/profiles/active" and method == "POST":
                     self.assertEqual(payload, {"profileId": 8})
                     seen["profile_activated"] = payload
                     return {"activeProfileId": 8}
-                if path == "/api/profiles/8/models":
+                if path == "/api/fallback?profile=8" and method == "GET":
                     self.assertEqual(bearer, "session-test-only")
-                    seen["chain_models_verified"] = True
-                    return [
-                        {"platform": "ovh", "model_id": "nemotron3-omni-30b", "display_name": "Nemotron"},
-                        {"platform": "aihorde", "model_id": horde_model["id"], "display_name": "AI Horde text"},
-                    ]
+                    enabled = seen.get("selected_enabled", False)
+                    return [{
+                        "modelDbId": 42,
+                        "platform": "aihorde",
+                        "modelId": horde_model["id"],
+                        "enabled": enabled,
+                    }]
+                if path == "/api/fallback?profile=8" and method == "PUT":
+                    self.assertEqual(bearer, "session-test-only")
+                    self.assertEqual(payload, [{"modelDbId": 42, "priority": 1, "enabled": True}])
+                    seen["selected_enabled"] = True
+                    return {"success": True}
                 if path == "/api/models" and method == "POST":
                     self.assertEqual(bearer, "session-test-only")
                     self.assertEqual(payload["platform"], "aihorde")
@@ -173,12 +176,14 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             self.assertNotIn("provider", seen["config"])
             self.assertNotIn("models", seen["config"])
             self.assertEqual(seen["config"]["routing"]["strategy"], "reliable")
-            self.assertEqual(seen["longform_profile_create"], {"name": "longform", "sourceProfileId": 7})
-            self.assertEqual(seen["profile_update"]["routing_strategy"], "reliable")
-            self.assertIn("guard", seen["profile_update"]["exclude_keywords"])
-            self.assertIn("safeguard", seen["profile_update"]["exclude_keywords"])
+            self.assertEqual(seen["longform_profile_create"], {"name": "longform", "empty": True})
+            self.assertEqual(seen["profile_update"], {
+                "auto_include_new_models": False,
+                "routing_strategy": "reliable",
+            })
+            self.assertFalse(seen["profile_update"]["auto_include_new_models"])
             self.assertEqual(seen["profile_activated"], {"profileId": 8})
-            self.assertTrue(seen["chain_models_verified"])
+            self.assertTrue(seen["selected_enabled"])
             self.assertEqual(seen["model_registration"]["modelId"], horde_model["id"])
             self.assertEqual(seen["model_registration"]["platform"], "aihorde")
             self.assertTrue(seen["admin_catalog_read"])
