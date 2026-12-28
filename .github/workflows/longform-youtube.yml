@@ -141,7 +141,7 @@ jobs:
       EXPLABS_API_KEY: ${{ secrets.EXPLABS_API_KEY || secrets.EXPERIENTIAL_API_KEY || secrets.EXPERIENTIAL_API }}
       EXPLABS_FREE_MODELS: ${{ vars.EXPLABS_FREE_MODELS || 'deepseek-v4.1-flash-uncensored:free,deepseek-v4.1-flash-1214-uncensored:free,gpt-6-luna:free' }}
       # Groq is a paid fallback. It stays OFF until the owner explicitly sets ALLOW_GROQ_API=true.
-      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROQ_API || secrets.GROQ_KEY }}
       GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
       ALLOW_GROQ_API: ${{ vars.ALLOW_GROQ_API || 'false' }}
       GROQ_MAX_OUTPUT_TOKENS: '12000'
@@ -153,7 +153,7 @@ jobs:
       VEED_CLEAN_AUDIO_ENABLED: ${{ vars.VEED_CLEAN_AUDIO_ENABLED || 'false' }}
       VEED_CLEAN_AUDIO_MAX_USD: ${{ vars.VEED_CLEAN_AUDIO_MAX_USD || '0.25' }}
       # ContentStudio media/drafts plus the opt-in AI Studio MCP script-writing route.
-      CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY }}
+      CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY || secrets.CONTENTSTUDIO_MCP_API_KEY }}
       CONTENTSTUDIO_WORKSPACE_ID: ${{ vars.CONTENTSTUDIO_WORKSPACE_ID || secrets.CONTENTSTUDIO_WORKSPACE_ID }}
       CONTENTSTUDIO_DRAFTS_ENABLED: ${{ vars.CONTENTSTUDIO_DRAFTS_ENABLED || 'false' }}
       CONTENTSTUDIO_ACCOUNT_IDS_ASTRO_TOBBY: ${{ secrets.CONTENTSTUDIO_ACCOUNT_IDS_ASTRO_TOBBY }}
@@ -510,7 +510,7 @@ jobs:
           EXPLABS_API_KEY: ${{ secrets.EXPLABS_API_KEY || secrets.EXPERIENTIAL_API_KEY || secrets.EXPERIENTIAL_API }}
           EXPLABS_FREE_MODELS: ${{ vars.EXPLABS_FREE_MODELS || 'deepseek-v4.1-flash-uncensored:free,deepseek-v4.1-flash-1214-uncensored:free,gpt-6-luna:free' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY || secrets.GOOGLE_GENERATIVE_AI_API_KEY || secrets.GOOGLE_AI_API_KEY }}
           XKIRO_API_KEY: ${{ secrets.XKIRO_API_KEY || secrets.XKIRO_API }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL || 'openrouter/auto' }}
           OPENROUTER_FALLBACK_MODELS: ${{ vars.OPENROUTER_FALLBACK_MODELS }}
@@ -519,11 +519,11 @@ jobs:
           MANUS_API_KEY_2: ${{ secrets.MANUS_API_KEY_2 }}
           MANUS_API_KEY_3: ${{ secrets.MANUS_API_KEY_3 }}
           MANUS_API_KEY_4: ${{ secrets.MANUS_API_KEY_4 }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROQ_API || secrets.GROQ_KEY }}
           ALLOW_GROQ_API: ${{ vars.ALLOW_GROQ_API || 'false' }}
           GROQ_MAX_RUN_USD: ${{ vars.GROQ_MAX_RUN_USD || '0.25' }}
           FREELLMAPI_ENABLED: ${{ vars.FREELLMAPI_ENABLED || 'true' }}
-          CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY }}
+          CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY || secrets.CONTENTSTUDIO_MCP_API_KEY }}
           CONTENTSTUDIO_AI_TEXT_ENABLED: ${{ vars.CONTENTSTUDIO_AI_TEXT_ENABLED || 'true' }}
         run: |
           python - <<'PY'
@@ -699,73 +699,79 @@ jobs:
         continue-on-error: true
         shell: bash
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_PRIMARY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_GOOGLE: ${{ secrets.GOOGLE_API_KEY }}
+          GEMINI_API_KEY_GOOGLE_GENAI: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
+          GEMINI_API_KEY_GOOGLE_AI: ${{ secrets.GOOGLE_AI_API_KEY }}
         run: |
           set -euo pipefail
-          if [ -z "${GEMINI_API_KEY:-}" ]; then
-            echo "ALLOW_GEMINI_API is true but GEMINI_API_KEY is missing." >&2
-            exit 1
-          fi
           python - <<'PY'
           import os
           import sys
           import requests
 
-          key = os.environ["GEMINI_API_KEY"].strip()
           model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
           allowed_models = {"gemini-3.5-flash-lite", "gemini-3.1-flash-lite"}
           if model not in allowed_models:
               raise SystemExit(f"Refusing non-Free-Tier Gemini model in preflight: {model}")
-          response = requests.post(
-              f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-              headers={"x-goog-api-key": key, "Content-Type": "application/json"},
-              json={
-                  "systemInstruction": {
-                      "parts": [{"text": "You are a short provider connectivity check. Return exactly READY."}]
-                  },
-                  "contents": [
-                      {"role": "user", "parts": [{"text": "Return exactly READY."}]}
-                  ],
-                  "generationConfig": {"maxOutputTokens": 8},
-              },
-              timeout=(10, 30),
-          )
-          try:
-              payload = response.json()
-          except ValueError:
-              payload = {"raw_response": response.text[:280]}
-          if not response.ok:
-              if isinstance(payload, dict):
-                  error = payload.get("error")
-                  if isinstance(error, dict):
-                      detail = error.get("message") or error.get("status") or error
-                  else:
-                      detail = payload
-              else:
-                  detail = payload
-              detail = str(detail).replace(key, "[REDACTED]")
-              print(
-                  f"Gemini generateContent preflight failed: HTTP {response.status_code}: {detail[:280]}",
-                  file=sys.stderr,
-              )
-              raise SystemExit(1)
 
-          output_parts = []
-          candidates = payload.get("candidates", []) if isinstance(payload, dict) else []
-          for candidate in candidates:
-              if not isinstance(candidate, dict):
-                  continue
-              candidate_content = candidate.get("content") or {}
-              parts = candidate_content.get("parts") or []
-              output_parts.extend(
-                  str(part.get("text") or "")
-                  for part in parts
-                  if isinstance(part, dict) and part.get("text")
+          candidates = [
+              ("GEMINI_API_KEY", os.environ.get("GEMINI_API_KEY_PRIMARY", "")),
+              ("GOOGLE_API_KEY", os.environ.get("GEMINI_API_KEY_GOOGLE", "")),
+              ("GOOGLE_GENERATIVE_AI_API_KEY", os.environ.get("GEMINI_API_KEY_GOOGLE_GENAI", "")),
+              ("GOOGLE_AI_API_KEY", os.environ.get("GEMINI_API_KEY_GOOGLE_AI", "")),
+          ]
+          configured = [(name, key.strip()) for name, key in candidates if key and key.strip()]
+          if not configured:
+              raise SystemExit(
+                  "Gemini is enabled but no key is configured. Add GEMINI_API_KEY "
+                  "or one of GOOGLE_API_KEY, GOOGLE_GENERATIVE_AI_API_KEY, GOOGLE_AI_API_KEY."
               )
-          if not "".join(output_parts).strip():
-              shape = list(payload.keys()) if isinstance(payload, dict) else type(payload).__name__
-              raise SystemExit(f"Gemini generateContent returned no text output; response shape={shape}.")
-          print(f"Gemini generateContent smoke test passed on {model}.")
+
+          last_failure = "no usable text returned"
+          for secret_name, key in configured:
+              try:
+                  response = requests.post(
+                      f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                      headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+                      json={
+                          "systemInstruction": {
+                              "parts": [{"text": "You are a short provider connectivity check. Return exactly READY."}]
+                          },
+                          "contents": [
+                              {"role": "user", "parts": [{"text": "Return exactly READY."}]}
+                          ],
+                          "generationConfig": {"maxOutputTokens": 8},
+                      },
+                      timeout=(10, 30),
+                  )
+                  try:
+                      payload = response.json()
+                  except ValueError:
+                      payload = {}
+                  output_parts = []
+                  candidates_payload = payload.get("candidates", []) if isinstance(payload, dict) else []
+                  for candidate in candidates_payload:
+                      if not isinstance(candidate, dict):
+                          continue
+                      candidate_content = candidate.get("content") or {}
+                      parts = candidate_content.get("parts") or []
+                      output_parts.extend(
+                          str(part.get("text") or "")
+                          for part in parts
+                          if isinstance(part, dict) and part.get("text")
+                      )
+                  generated_text = "".join(output_parts).strip()
+                  if response.ok and generated_text:
+                      print("::add-mask::" + key)
+                      with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
+                          stream.write("GEMINI_API_KEY=" + key + "\n")
+                      print(f"Gemini Free Tier preflight passed using {secret_name} on {model}.")
+                      sys.exit(0)
+                  last_failure = f"{secret_name}: HTTP {response.status_code}"
+              except requests.RequestException as exc:
+                  last_failure = f"{secret_name}: {type(exc).__name__}"
+          raise SystemExit("All configured Gemini key aliases failed live preflight (" + last_failure + ").")
           PY
 
       - name: Verify OpenRouter free inference route
@@ -1040,7 +1046,7 @@ jobs:
         continue-on-error: true
         shell: bash
         env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROQ_API || secrets.GROQ_KEY }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
           ALLOW_GROQ_API: ${{ vars.ALLOW_GROQ_API || 'false' }}
         run: |
@@ -1068,7 +1074,7 @@ jobs:
         continue-on-error: true
         shell: bash
         env:
-          CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY }}
+          CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY || secrets.CONTENTSTUDIO_MCP_API_KEY }}
           CONTENTSTUDIO_WORKSPACE_ID: ${{ vars.CONTENTSTUDIO_WORKSPACE_ID || secrets.CONTENTSTUDIO_WORKSPACE_ID }}
         run: |
           set -euo pipefail
@@ -1090,7 +1096,7 @@ jobs:
         continue-on-error: true
         shell: bash
         env:
-          CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY }}
+          CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY || secrets.CONTENTSTUDIO_MCP_API_KEY }}
           CONTENTSTUDIO_AI_TEXT_ENABLED: ${{ vars.CONTENTSTUDIO_AI_TEXT_ENABLED || 'true' }}
           CONTENTSTUDIO_AI_TEXT_MAX_WORDS: ${{ vars.CONTENTSTUDIO_AI_TEXT_MAX_WORDS || '2200' }}
           CONTENTSTUDIO_AI_TEXT_MODEL: ${{ vars.CONTENTSTUDIO_AI_TEXT_MODEL || '' }}
@@ -1145,17 +1151,16 @@ jobs:
           PUBLISH_NOW: ${{ steps.slot.outputs.publish_now }}
           QUALITY_CHECK_ONLY: ${{ steps.slot.outputs.quality_check_only }}
           QUALITY_CHECK_PACKAGE_PATH: ${{ steps.slot.outputs.qa_package_path }}
-          # Only pass Gemini to generation after its live preflight succeeded.
-          # A stale/invalid secret must not be retried for every narration/review call.
+          # The preflight exports only the first Gemini key alias that passed live inference.
+          # Do not override that validated GITHUB_ENV value with an unverified secret.
           ALLOW_GEMINI_API: ${{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}
-          GEMINI_API_KEY: ${{ steps.gemini_preflight.outcome == 'success' && secrets.GEMINI_API_KEY || '' }}
           MANUS_API_KEY_1: ${{ steps.manus_preflight.outputs.ready == 'true' && secrets.MANUS_API_KEY_1 || '' }}
           MANUS_API_KEY_2: ${{ steps.manus_preflight.outputs.ready == 'true' && secrets.MANUS_API_KEY_2 || '' }}
           MANUS_API_KEY_3: ${{ steps.manus_preflight.outputs.ready == 'true' && secrets.MANUS_API_KEY_3 || '' }}
           MANUS_API_KEY_4: ${{ steps.manus_preflight.outputs.ready == 'true' && secrets.MANUS_API_KEY_4 || '' }}
           OPENROUTER_API_KEY: ${{ steps.openrouter_preflight.outputs.ready == 'true' && (secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API) || '' }}
           OPENCODE_API_KEY: ${{ steps.opencode_preflight.outputs.ready == 'true' && secrets.OPENCODE_API_KEY || '' }}
-          GROQ_API_KEY: ${{ steps.groq_preflight.outputs.ready == 'true' && secrets.GROQ_API_KEY || '' }}
+          GROQ_API_KEY: ${{ steps.groq_preflight.outputs.ready == 'true' && (secrets.GROQ_API_KEY || secrets.GROQ_API || secrets.GROQ_KEY) || '' }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
           ALLOW_GROQ_API: ${{ steps.groq_preflight.outputs.ready == 'true' && vars.ALLOW_GROQ_API == 'true' && 'true' || 'false' }}
           GROQ_MAX_RUN_USD: ${{ vars.GROQ_MAX_RUN_USD || '0.25' }}
@@ -1165,7 +1170,7 @@ jobs:
           VEED_API_KEY: ${{ secrets.VEED_API_KEY }}
           VEED_CLEAN_AUDIO_ENABLED: ${{ vars.VEED_CLEAN_AUDIO_ENABLED || 'false' }}
           VEED_CLEAN_AUDIO_MAX_USD: ${{ vars.VEED_CLEAN_AUDIO_MAX_USD || '0.25' }}
-          CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY }}
+          CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY || secrets.CONTENTSTUDIO_MCP_API_KEY }}
           CONTENTSTUDIO_WORKSPACE_ID: ${{ vars.CONTENTSTUDIO_WORKSPACE_ID || secrets.CONTENTSTUDIO_WORKSPACE_ID }}
           CONTENTSTUDIO_DRAFTS_ENABLED: ${{ vars.CONTENTSTUDIO_DRAFTS_ENABLED || 'false' }}
           CONTENTSTUDIO_ACCOUNT_IDS_ASTRO_TOBBY: ${{ secrets.CONTENTSTUDIO_ACCOUNT_IDS_ASTRO_TOBBY }}

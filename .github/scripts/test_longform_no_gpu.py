@@ -55,8 +55,37 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
             "ALLOW_GEMINI_API: " + chr(36) + "{{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}",
             workflow,
         )
-        self.assertIn(
+        for secret_name, env_name in (
+            ("GEMINI_API_KEY", "GEMINI_API_KEY_PRIMARY"),
+            ("GOOGLE_API_KEY", "GEMINI_API_KEY_GOOGLE"),
+            ("GOOGLE_GENERATIVE_AI_API_KEY", "GEMINI_API_KEY_GOOGLE_GENAI"),
+            ("GOOGLE_AI_API_KEY", "GEMINI_API_KEY_GOOGLE_AI"),
+        ):
+            self.assertIn(f"{env_name}: " + chr(36) + "{{ secrets." + secret_name + " }}", workflow)
+        self.assertIn('stream.write("GEMINI_API_KEY=" + key + "\\n")', workflow)
+        self.assertIn('print("::add-mask::" + key)', workflow)
+        self.assertNotIn(
             "GEMINI_API_KEY: " + chr(36) + "{{ steps.gemini_preflight.outcome == 'success' && secrets.GEMINI_API_KEY || '' }}",
+            workflow,
+        )
+        start = workflow.index("      - name: Run end-to-end long-form pipeline")
+        end = workflow.index("      - name: Repair existing video", start)
+        generation_step = workflow[start:end]
+        self.assertNotIn("GEMINI_API_KEY:", generation_step)
+
+    def test_groq_and_contentstudio_support_alternate_script_provider_secrets(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        groq_expression = "GROQ_API_KEY: " + chr(36) + "{{ secrets.GROQ_API_KEY || secrets.GROQ_API || secrets.GROQ_KEY }}"
+        contentstudio_expression = (
+            "CONTENTSTUDIO_API_KEY: " + chr(36)
+            + "{{ secrets.CONTENTSTUDIO_API_KEY || secrets.CONTENTSTUDIO_MCP_API_KEY }}"
+        )
+        self.assertGreaterEqual(workflow.count(groq_expression), 3)
+        self.assertGreaterEqual(workflow.count(contentstudio_expression), 4)
+        self.assertIn("ALLOW_GROQ_API: " + chr(36) + "{{ vars.ALLOW_GROQ_API || 'false' }}", workflow)
+        self.assertIn(
+            "GROQ_API_KEY: " + chr(36)
+            + "{{ steps.groq_preflight.outputs.ready == 'true' && (secrets.GROQ_API_KEY || secrets.GROQ_API || secrets.GROQ_KEY) || '' }}",
             workflow,
         )
 
