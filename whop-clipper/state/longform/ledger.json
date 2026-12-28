@@ -34611,10 +34611,10 @@
           ]
         }
       },
-      "status": "rendering",
+      "status": "failed",
       "attempt_count": 4,
       "created_at": "2026-12-27T14:30:20.556635+00:00",
-      "updated_at": "2026-12-28T11:30:53.977683+00:00",
+      "updated_at": "2026-12-28T11:42:27.514553+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -34641,7 +34641,15 @@
           "attempt_count": 3
         }
       ],
-      "scripted_at": "2026-12-28T10:14:07.105026+00:00"
+      "scripted_at": "2026-12-28T10:14:07.105026+00:00",
+      "failure": {
+        "stage": "rendering",
+        "type": "RuntimeError",
+        "message": "Scene 43 has no sufficiently active unique real-world footage from Coverr, Pexels, Pixabay, or Wikimedia Commons Video. The long-form standard requires genuine moving footage; AI-generated scenes, still images, slideshows, pan/zoom, looped clips, and motion-graphic substitutes are not accepted.",
+        "failed_at": "2026-12-28T11:42:27.514425+00:00",
+        "retry_after": null,
+        "attempt_count": 4
+      }
     },
     "20261229_astrotobby_1000": {
       "job_id": "20261229_astrotobby_1000",
