@@ -368,7 +368,7 @@ def bootstrap() -> bool:
         if longform_profile_id <= 0:
             raise RuntimeError("FreeLLMAPI could not create or resolve the longform model chain")
 
-        excluded_model_kinds = "guard,classifier,moderation,embedding,rerank,vision"
+        excluded_model_kinds = "guard,safeguard,classifier,moderation,embedding,rerank,vision"
         updated_profile = request_json(
             f"/api/profiles/{longform_profile_id}",
             method="PUT",
