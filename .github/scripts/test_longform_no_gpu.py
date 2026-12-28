@@ -106,12 +106,30 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         )
         self.assertIn("GROQ_READY: " + chr(36) + "{{ steps.groq_preflight.outputs.ready == 'true' && 'true' || 'false' }}", workflow)
 
-    def test_anthropic_and_claude_subscription_routes_are_wired_but_explicit_opt_in(self):
+    def test_anthropic_and_claude_script_routes_are_enabled_with_budgets(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("ANTHROPIC_API_KEY: " + chr(36) + "{{ secrets.ANTHROPIC_API_KEY }}", workflow)
         self.assertIn(
+            "ANTHROPIC_FALLBACK_MODEL: " + chr(36) + "{{ vars.ANTHROPIC_FALLBACK_MODEL || 'claude-sonnet-5-6' }}",
+            workflow,
+        )
+        self.assertIn(
+            "ANTHROPIC_MAX_RUN_USD: " + chr(36) + "{{ vars.ANTHROPIC_MAX_RUN_USD || '0.50' }}",
+            workflow,
+        )
+        self.assertIn(
+            "ANTHROPIC_INPUT_PRICE_PER_MILLION_USD: "
+            + chr(36) + "{{ vars.ANTHROPIC_INPUT_PRICE_PER_MILLION_USD || '2.0' }}",
+            workflow,
+        )
+        self.assertIn(
+            "ANTHROPIC_OUTPUT_PRICE_PER_MILLION_USD: "
+            + chr(36) + "{{ vars.ANTHROPIC_OUTPUT_PRICE_PER_MILLION_USD || '10.0' }}",
+            workflow,
+        )
+        self.assertIn(
             "ALLOW_PAID_ANTHROPIC_FALLBACK: "
-            + chr(36) + "{{ vars.ALLOW_PAID_ANTHROPIC_FALLBACK || 'false' }}",
+            + chr(36) + "{{ vars.ALLOW_PAID_ANTHROPIC_FALLBACK || 'true' }}",
             workflow,
         )
         self.assertIn(
@@ -121,9 +139,11 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         )
         self.assertIn(
             "ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK: "
-            + chr(36) + "{{ vars.ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK || 'false' }}",
+            + chr(36) + "{{ vars.ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK || 'true' }}",
             workflow,
         )
+        self.assertIn("ANTHROPIC_READY:", workflow)
+        self.assertIn("CLAUDE_OAUTH_READY:", workflow)
 
     def test_openrouter_generation_is_free_only_and_token_bounded(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
