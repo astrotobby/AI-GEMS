@@ -89,6 +89,42 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
             workflow,
         )
 
+    def test_groq_is_available_as_a_budget_capped_script_fallback_when_configured(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn(
+            "GROQ_API_KEY: " + chr(36)
+            + "{{ secrets.GROQ_API_KEY || secrets.GROQ_API || secrets.GROQ_KEY }}",
+            workflow,
+        )
+        self.assertIn(
+            "ALLOW_GROQ_API: " + chr(36) + "{{ vars.ALLOW_GROQ_API || 'true' }}",
+            workflow,
+        )
+        self.assertIn(
+            "GROQ_MAX_RUN_USD: " + chr(36) + "{{ vars.GROQ_MAX_RUN_USD || '0.25' }}",
+            workflow,
+        )
+        self.assertIn("GROQ_READY: " + chr(36) + "{{ steps.groq_preflight.outputs.ready == 'true' && 'true' || 'false' }}", workflow)
+
+    def test_anthropic_and_claude_subscription_routes_are_wired_but_explicit_opt_in(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("ANTHROPIC_API_KEY: " + chr(36) + "{{ secrets.ANTHROPIC_API_KEY }}", workflow)
+        self.assertIn(
+            "ALLOW_PAID_ANTHROPIC_FALLBACK: "
+            + chr(36) + "{{ vars.ALLOW_PAID_ANTHROPIC_FALLBACK || 'false' }}",
+            workflow,
+        )
+        self.assertIn(
+            "CLAUDE_CODE_OAUTH_TOKEN: "
+            + chr(36) + "{{ secrets.CLAUDE_CODE_OAUTH_TOKEN || secrets.CLAUDE_OAUTH_TOKEN }}",
+            workflow,
+        )
+        self.assertIn(
+            "ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK: "
+            + chr(36) + "{{ vars.ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK || 'false' }}",
+            workflow,
+        )
+
     def test_openrouter_generation_is_free_only_and_token_bounded(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("OPENROUTER_MODEL: 'openrouter/free'", workflow)
