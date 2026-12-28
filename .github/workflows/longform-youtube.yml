@@ -1243,7 +1243,29 @@ jobs:
           REGISTRY="whop-clipper/state/longform/visual_registry.json"
           SNAPSHOT="$RUNNER_TEMP/rendered-visual-registry.json"
           REMOTE_SNAPSHOT="$RUNNER_TEMP/remote-visual-registry.json"
+          LEDGER_PATH="whop-clipper/state/longform/ledger.json"
+          LEDGER_SNAPSHOT="$RUNNER_TEMP/run-local-longform-ledger.json"
+          RESTORE_LOCAL_LEDGER=false
           mkdir -p whop-clipper/state/longform
+
+          # A failed render may leave this run's ledger update in the worktree.
+          # The visual-registry sync merges origin/main, so temporarily isolate
+          # that unrelated state file and restore the exact run-local ledger on
+          # every exit. The artifact step later in the job still captures it.
+          restore_run_local_ledger() {
+            if [ "$RESTORE_LOCAL_LEDGER" = "true" ] && [ -f "$LEDGER_SNAPSHOT" ]; then
+              cp "$LEDGER_SNAPSHOT" "$LEDGER_PATH"
+              echo "Restored run-local long-form ledger after visual-registry synchronization."
+            fi
+          }
+          trap restore_run_local_ledger EXIT
+          if [ -f "$LEDGER_PATH" ] && [ -n "$(git status --porcelain -- "$LEDGER_PATH")" ]; then
+            cp "$LEDGER_PATH" "$LEDGER_SNAPSHOT"
+            git restore --staged -- "$LEDGER_PATH" || true
+            git restore --source=HEAD -- "$LEDGER_PATH"
+            RESTORE_LOCAL_LEDGER=true
+            echo "Temporarily isolated run-local ledger changes from the visual-registry merge."
+          fi
 
           if [ ! -f "$SOURCE" ]; then
             echo "No rendered visual-history file exists; nothing to persist."
