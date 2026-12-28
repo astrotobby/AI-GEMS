@@ -34807,9 +34807,9 @@
       "owner_account": "chanzera3@gmail.com",
       "slot": "12:00",
       "publish_at": "2026-12-29T09:00:00+00:00",
-      "workflow_run_id": "52260625478",
+      "workflow_run_id": "52294992703",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-digital_nomad-52260625478",
+      "artifact_name": "longform-digital_nomad-52294992703",
       "title": "Inside Adalat AI: How Code Is Clearing India’s 50 Million Case Backlog",
       "topic_title": "Indian courts have more than 50 million pending cases - can AI help?",
       "lead": {
@@ -34899,10 +34899,10 @@
         },
         "contains_synthetic_media": false
       },
-      "status": "failed",
-      "attempt_count": 3,
+      "status": "scripted",
+      "attempt_count": 4,
       "created_at": "2026-12-27T21:30:46.582816+00:00",
-      "updated_at": "2026-12-28T09:22:06.377458+00:00",
+      "updated_at": "2026-12-28T12:31:56.806325+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -34919,17 +34919,17 @@
           "failed_at": "2026-12-27T22:27:49.807646+00:00",
           "retry_after": null,
           "attempt_count": 2
+        },
+        {
+          "stage": "rendering",
+          "type": "RuntimeError",
+          "message": "Required male Edge TTS narrator (en-US-AndrewNeural) failed; refusing to substitute an unverified voice.",
+          "failed_at": "2026-12-28T09:22:06.377333+00:00",
+          "retry_after": null,
+          "attempt_count": 3
         }
       ],
-      "scripted_at": "2026-12-28T08:58:50.947592+00:00",
-      "failure": {
-        "stage": "rendering",
-        "type": "RuntimeError",
-        "message": "Required male Edge TTS narrator (en-US-AndrewNeural) failed; refusing to substitute an unverified voice.",
-        "failed_at": "2026-12-28T09:22:06.377333+00:00",
-        "retry_after": null,
-        "attempt_count": 3
-      }
+      "scripted_at": "2026-12-28T08:58:50.947592+00:00"
     },
     "20261229_astrotobby_1500": {
       "job_id": "20261229_astrotobby_1500",
