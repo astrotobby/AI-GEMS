@@ -29,7 +29,7 @@ EAT = ZoneInfo("Africa/Nairobi")
 STALE_JOB_AFTER = timedelta(hours=3)
 MIN_SLOT_LEAD_TIME = timedelta(hours=2)
 AUTO_RETRY_DELAY = timedelta(minutes=30)
-MAX_AUTOMATIC_ATTEMPTS = 2
+MAX_AUTOMATIC_ATTEMPTS = 4
 SLOTS = (
     ("astrotobby", "10:00"),
     ("digital_nomad", "12:00"),
