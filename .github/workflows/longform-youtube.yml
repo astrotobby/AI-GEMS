@@ -168,12 +168,18 @@ jobs:
       OPENCODE_REQUEST_TIMEOUT: '240'
       OPENCODE_MAX_FREE_MODEL_ATTEMPTS: '10'
       OPENCODE_FALLBACK_MODELS: 'opencode/deepseek-v4.1-flash-free,opencode/hy4-flash-free,opencode/big-pickle,opencode/mimo-v2.6-flash-free,opencode/muse-ember-1.1-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/subq-savant-1.4-free,opencode/iceman-free,opencode/flint-v1.1-free'
-      # Additional paid/subscription writers are wired but remain opt-in.
+      # Enable configured Claude writers with strict route-level controls:
+      # Anthropic API is capped at $0.50 per render; Claude Code uses the owner's OAuth subscription.
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      ALLOW_PAID_ANTHROPIC_FALLBACK: ${{ vars.ALLOW_PAID_ANTHROPIC_FALLBACK || 'false' }}
-      ANTHROPIC_FALLBACK_MODEL: ${{ vars.ANTHROPIC_FALLBACK_MODEL || 'claude-sonnet-4-5-20250929' }}
+      ALLOW_PAID_ANTHROPIC_FALLBACK: ${{ vars.ALLOW_PAID_ANTHROPIC_FALLBACK || 'true' }}
+      ANTHROPIC_FALLBACK_MODEL: ${{ vars.ANTHROPIC_FALLBACK_MODEL || 'claude-sonnet-5-6' }}
+      ANTHROPIC_MAX_RUN_USD: ${{ vars.ANTHROPIC_MAX_RUN_USD || '0.50' }}
+      ANTHROPIC_INPUT_PRICE_PER_MILLION_USD: ${{ vars.ANTHROPIC_INPUT_PRICE_PER_MILLION_USD || '2.0' }}
+      ANTHROPIC_OUTPUT_PRICE_PER_MILLION_USD: ${{ vars.ANTHROPIC_OUTPUT_PRICE_PER_MILLION_USD || '10.0' }}
+      ANTHROPIC_MAX_OUTPUT_TOKENS: ${{ vars.ANTHROPIC_MAX_OUTPUT_TOKENS || '8500' }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN || secrets.CLAUDE_OAUTH_TOKEN }}
-      ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK: ${{ vars.ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK || 'false' }}
+      ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK: ${{ vars.ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK || 'true' }}
+      CLAUDE_CODE_FALLBACK_MODEL: ${{ vars.CLAUDE_CODE_FALLBACK_MODEL || 'claude-sonnet-5-6' }}
       ELEVENLABS_API_KEY: ''
       ELEVENLABS_VOICE_ID: ''
       COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
@@ -1160,18 +1166,20 @@ jobs:
           FREELLMAPI_READY: ${{ steps.freellmapi_preflight.outputs.ready == 'true' && 'true' || 'false' }}
           CONTENTSTUDIO_READY: ${{ steps.contentstudio_script_preflight.outputs.ready == 'true' && 'true' || 'false' }}
           GROQ_READY: ${{ steps.groq_preflight.outputs.ready == 'true' && 'true' || 'false' }}
+          ANTHROPIC_READY: ${{ env.ALLOW_PAID_ANTHROPIC_FALLBACK == 'true' && env.ANTHROPIC_API_KEY != '' && 'true' || 'false' }}
+          CLAUDE_OAUTH_READY: ${{ env.ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK == 'true' && env.CLAUDE_CODE_OAUTH_TOKEN != '' && 'true' || 'false' }}
         run: |
           set -euo pipefail
-          printf 'Provider smoke-test results: Manus=%s Gemini=%s OpenRouter=%s xKiro=%s ExperientialLabs=%s OpenCode=%s FreeLLMAPI=%s ContentStudio=%s Groq_paid_opt_in=%s\n' \
-            "$MANUS_READY" "$GEMINI_READY" "$OPENROUTER_READY" "$XKIRO_READY" "$EXPLABS_READY" "$OPENCODE_READY" "$FREELLMAPI_READY" "$CONTENTSTUDIO_READY" "$GROQ_READY"
+          printf 'Provider readiness: Manus=%s Gemini=%s OpenRouter=%s xKiro=%s ExperientialLabs=%s OpenCode=%s FreeLLMAPI=%s ContentStudio=%s Groq=%s Anthropic_budgeted=%s Claude_OAuth=%s\n' \
+            "$MANUS_READY" "$GEMINI_READY" "$OPENROUTER_READY" "$XKIRO_READY" "$EXPLABS_READY" "$OPENCODE_READY" "$FREELLMAPI_READY" "$CONTENTSTUDIO_READY" "$GROQ_READY" "$ANTHROPIC_READY" "$CLAUDE_OAUTH_READY"
           if [ "$MANUS_READY" = "true" ] || [ "$GEMINI_READY" = "true" ] || \
              [ "$OPENROUTER_READY" = "true" ] || [ "$XKIRO_READY" = "true" ] || \
-             [ "$EXPLABS_READY" = "true" ] || [ "$OPENCODE_READY" = "true" ] || [ "$FREELLMAPI_READY" = "true" ] || [ "$CONTENTSTUDIO_READY" = "true" ] || [ "$GROQ_READY" = "true" ]; then
+             [ "$EXPLABS_READY" = "true" ] || [ "$OPENCODE_READY" = "true" ] || [ "$FREELLMAPI_READY" = "true" ] || [ "$CONTENTSTUDIO_READY" = "true" ] || [ "$GROQ_READY" = "true" ] || [ "$ANTHROPIC_READY" = "true" ] || [ "$CLAUDE_OAUTH_READY" = "true" ]; then
             echo "provider_ready=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           echo "provider_ready=false" >> "$GITHUB_OUTPUT"
-          echo "::error::No configured text-generation provider passed live inference. The zero-cost routes were exhausted and the explicitly enabled budgeted Groq route did not pass. Research and rendering are stopped before work is wasted. Check provider keys, quotas, rate limits and the Groq opt-in/budget settings."
+          echo "::error::No configured text-generation provider is available after credential, quota and opt-in checks. Research and rendering are stopped before work is wasted. Check provider keys, shared quotas and the configured per-render spend caps."
           exit 1
 
       - name: Run end-to-end long-form pipeline
