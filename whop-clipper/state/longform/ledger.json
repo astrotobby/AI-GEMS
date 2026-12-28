@@ -34946,18 +34946,18 @@
       "owner_account": "goodlucktobby@gmail.com",
       "slot": "15:00",
       "publish_at": "2026-12-29T12:00:00+00:00",
-      "workflow_run_id": "52293405359",
+      "workflow_run_id": "52302430149",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-astrotobby-52293405359",
+      "artifact_name": "longform-astrotobby-52302430149",
       "title": "",
       "topic_title": "",
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "failed",
-      "attempt_count": 3,
+      "status": "researching",
+      "attempt_count": 4,
       "created_at": "2026-12-27T21:47:33.201511+00:00",
-      "updated_at": "2026-12-28T12:21:35.015950+00:00",
+      "updated_at": "2026-12-28T13:16:14.745456+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -34974,16 +34974,16 @@
           "failed_at": "2026-12-27T22:32:45.816418+00:00",
           "retry_after": null,
           "attempt_count": 2
+        },
+        {
+          "stage": "researching",
+          "type": "RuntimeError",
+          "message": "All configured long-form script-generation providers were exhausted; the zero-cost policy remains enforced unless a paid route is explicitly enabled. Gemini status: no Gemini route was live. Check provider credentials, live quotas, opt-in flags, credit budgets and the latest provider availability. The source package was not weakened and no unsupported script was fabricated.",
+          "failed_at": "2026-12-28T12:21:35.015787+00:00",
+          "retry_after": "2026-12-28T12:51:35.015787+00:00",
+          "attempt_count": 3
         }
-      ],
-      "failure": {
-        "stage": "researching",
-        "type": "RuntimeError",
-        "message": "All configured long-form script-generation providers were exhausted; the zero-cost policy remains enforced unless a paid route is explicitly enabled. Gemini status: no Gemini route was live. Check provider credentials, live quotas, opt-in flags, credit budgets and the latest provider availability. The source package was not weakened and no unsupported script was fabricated.",
-        "failed_at": "2026-12-28T12:21:35.015787+00:00",
-        "retry_after": "2026-12-28T12:51:35.015787+00:00",
-        "attempt_count": 3
-      }
+      ]
     },
     "20261229_digital_nomad_1800": {
       "job_id": "20261229_digital_nomad_1800",
