@@ -4,7 +4,9 @@ The Chanzera API (9940) serves the web workspace, local OpenAI-compatible model
 gateway, browser routes, coding-agent session APIs and connector APIs.
 
 - ModelRouter selects the local Qwen model, user-configured OpenAI-compatible
-  remote models, or Hugging Face Inference Provider models.
+  remote models, or Hugging Face Inference Provider models. It recognises the
+  workstation Hugging Face CLI token and the AI-GEMS `HUGGING_FACE_API` secret
+  when injected as an environment variable.
 - HuggingFaceInferenceProvider reads the user's existing HF CLI token and
   discovers models from router.huggingface.co/v1/models. It caches model metadata
   for five minutes and keeps credentials out of the route catalogue returned to

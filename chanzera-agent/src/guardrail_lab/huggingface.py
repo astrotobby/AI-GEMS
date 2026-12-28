@@ -26,7 +26,7 @@ PREFERRED_MODELS = (
 
 def get_huggingface_token() -> tuple[str, str]:
     """Read the user's HF CLI token or an explicitly supplied environment token."""
-    for name in ("HF_TOKEN", "HUGGINGFACE_HUB_TOKEN", "HUGGINGFACEHUB_API_TOKEN"):
+    for name in ("HF_TOKEN", "HUGGINGFACE_HUB_TOKEN", "HUGGINGFACEHUB_API_TOKEN", "HUGGING_FACE_API"):
         value = str(os.environ.get(name) or "").strip()
         if value:
             return value, "environment"

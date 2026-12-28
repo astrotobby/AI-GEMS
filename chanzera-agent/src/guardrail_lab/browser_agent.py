@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import json
 import re
 import threading
@@ -7,6 +8,13 @@ import time
 from typing import Any
 
 from . import mouse_control
+
+ACTION_RESPONSE_FORMAT = {"type": "json_object"}
+
+
+def extract_valid_refs(snapshot_text: str) -> set[str]:
+    """Extract numeric [ref=N] identifiers present in a snapshot."""
+    return set(_REF_PATTERN.findall(snapshot_text or ""))
 
 INTERACTIVE_ROLES = (
     "button",
@@ -91,7 +99,7 @@ def compact_snapshot(
     }
 
 
-def parse_agent_action(raw_reply: str) -> dict[str, Any]:
+def parse_agent_action(raw_reply: str, *, valid_refs: set[str] | None = None) -> dict[str, Any]:
     """Extract and validate a single JSON browser action from model output."""
     text = (raw_reply or "").strip()
     if not text:
@@ -132,6 +140,9 @@ def parse_agent_action(raw_reply: str) -> dict[str, Any]:
         ref = str(data.get("ref") or "").strip()
         if not re.fullmatch(r"\d{1,5}", ref):
             raise ValueError(f"{action} action requires a numeric ref.")
+        if valid_refs is not None and valid_refs and ref not in valid_refs:
+            sample = ", ".join(sorted(valid_refs, key=int)[:12])
+            raise ValueError(f"ref={ref} is not present in the current snapshot. Valid refs include: {sample}")
         normalized["ref"] = ref
         if action == "fill":
             normalized["text"] = str(data.get("text") or "")[:2000]
@@ -144,18 +155,22 @@ def parse_agent_action(raw_reply: str) -> dict[str, Any]:
 class BrowserAgent:
     """Autonomous browser automation loop with real visible mouse pointer control."""
 
-    def __init__(self, bridge, router) -> None:
+    def __init__(self, bridge, router, store: Any = None) -> None:
         self.bridge = bridge
         self.router = router
+        self.store = store
         self._lock = threading.RLock()
         self._stop_event = threading.Event()
         self._thread: threading.Thread | None = None
         self._state: dict[str, Any] = {
             "running": False,
             "status": "idle",
+            "run_id": None,
             "goal": "",
             "route_id": "",
+            "planner_route_id": "",
             "use_real_mouse": True,
+            "use_vision": False,
             "steps": [],
             "last_compact_dom": "",
             "summary": "",
@@ -166,9 +181,12 @@ class BrowserAgent:
             return {
                 "running": self._state["running"],
                 "status": self._state["status"],
+                "run_id": self._state["run_id"],
                 "goal": self._state["goal"],
                 "route_id": self._state["route_id"],
+                "planner_route_id": self._state["planner_route_id"],
                 "use_real_mouse": self._state["use_real_mouse"],
+                "use_vision": self._state["use_vision"],
                 "steps": list(self._state["steps"]),
                 "last_compact_dom": self._state["last_compact_dom"],
                 "summary": self._state["summary"],
@@ -186,40 +204,102 @@ class BrowserAgent:
         goal: str,
         *,
         route_id: str | None = None,
+        planner_route_id: str | None = None,
         max_steps: int = 8,
         use_real_mouse: bool = True,
+        use_vision: bool = False,
+        max_retries: int = 2,
     ) -> dict[str, Any]:
         cleaned_goal = (goal or "").strip()
         if not cleaned_goal:
             raise ValueError("Enter a browser automation goal.")
         capped_steps = max(1, min(int(max_steps), 20))
+        capped_retries = max(0, min(int(max_retries), 4))
         route = self.router.resolve(route_id)
+        planner = self.router.resolve(planner_route_id or route_id)
         with self._lock:
             if self._state["running"]:
                 raise RuntimeError("Browser agent is already running. Stop it first.")
             self._stop_event.clear()
+            run_id = None
+            if self.store is not None:
+                try:
+                    run_id = self.store.record_agent_run(
+                        cleaned_goal,
+                        route["id"],
+                        planner_route_id=planner["id"],
+                        use_real_mouse=bool(use_real_mouse),
+                        use_vision=bool(use_vision),
+                        status="running",
+                    )
+                except Exception:
+                    run_id = None
             self._state = {
                 "running": True,
                 "status": "running",
+                "run_id": run_id,
                 "goal": cleaned_goal,
                 "route_id": route["id"],
+                "planner_route_id": planner["id"],
                 "use_real_mouse": bool(use_real_mouse),
+                "use_vision": bool(use_vision),
                 "steps": [],
                 "last_compact_dom": "",
                 "summary": "",
             }
             self._thread = threading.Thread(
                 target=self._loop,
-                args=(cleaned_goal, route["id"], capped_steps, bool(use_real_mouse)),
+                args=(
+                    cleaned_goal,
+                    route["id"],
+                    planner["id"],
+                    capped_steps,
+                    bool(use_real_mouse),
+                    bool(use_vision),
+                    capped_retries,
+                    run_id,
+                ),
                 name="chanzera-browser-agent",
                 daemon=True,
             )
             self._thread.start()
             return self.status()
 
-    def _record_step(self, step: dict[str, Any]) -> None:
+    def _record_step(self, step: dict[str, Any], run_id: int | None = None) -> None:
         with self._lock:
             self._state["steps"].append(step)
+        if self.store is not None and run_id is not None:
+            try:
+                self.store.record_agent_step(
+                    run_id,
+                    int(step.get("step", 0)),
+                    step.get("action") or {},
+                    str(step.get("outcome") or ""),
+                    targeting_mode=str(step.get("targeting_mode") or ""),
+                    elements_seen=int(step.get("elements_seen", 0)),
+                    retries=int(step.get("retries", 0)),
+                )
+            except Exception:
+                pass
+
+    def _capture_screenshot_data_url(self) -> str | None:
+        """Capture an optional Chrome screenshot as a data URI for vision-capable routes."""
+        try:
+            result = self.bridge.call_tool(
+                "screenshot",
+                {"target": "chrome", "why": "Capture the active tab for hybrid DOM+vision targeting."},
+                timeout=35,
+            )
+            for item in result.get("content", []):
+                if isinstance(item, dict) and item.get("type") == "image" and item.get("data"):
+                    mime = str(item.get("mimeType") or "image/png")
+                    raw = item["data"]
+                    if isinstance(raw, bytes):
+                        raw = base64.b64encode(raw).decode("ascii")
+                    return f"data:{mime};base64,{raw}"
+        except Exception:
+            pass
+        return None
 
     def _get_element_screen_point(self, ref: str) -> tuple[int, int] | None:
         """Ask Chrome via Ui.Vision for the screen-space center of ref=<n>."""
@@ -257,120 +337,195 @@ class BrowserAgent:
             pass
         return None
 
-    def _execute_action(self, action: dict[str, Any], use_real_mouse: bool) -> str:
+    def _execute_action(self, action: dict[str, Any], use_real_mouse: bool) -> tuple[str, str]:
         kind = action["action"]
         if kind == "navigate":
             self.bridge.navigate(action["url"])
-            return f"Navigated to {action['url']}"
+            time.sleep(0.35)
+            return f"Navigated to {action['url']}", "bridge"
         if kind == "scroll":
             delta = action["delta"]
             if use_real_mouse and mouse_control.IS_WINDOWS:
                 mouse_control.scroll(delta)
-                return f"Scrolled real mouse wheel ({delta})"
-            return f"Scroll requested ({delta}), real mouse unavailable"
+                return f"Scrolled real mouse wheel ({delta})", "real_mouse"
+            return f"Scroll requested ({delta}), real mouse unavailable", "dom_fallback"
         if kind == "click":
             ref = action["ref"]
             self.bridge._refresh_and_validate_ref(ref)
             if use_real_mouse and mouse_control.IS_WINDOWS:
                 pt = self._get_element_screen_point(ref)
-                if pt is not None:
+                if pt is not None and mouse_control.is_point_on_screen(pt[0], pt[1]):
                     tx, ty = mouse_control.click_at(pt[0], pt[1], duration=0.4)
-                    return f"Moved real mouse to ({tx}, {ty}) and clicked ref={ref}"
+                    time.sleep(0.2)
+                    return f"Moved real mouse to ({tx}, {ty}) and clicked ref={ref}", "real_mouse"
             self.bridge.click(ref)
-            return f"Clicked ref={ref} via Ui.Vision (coordinates unavailable)"
+            time.sleep(0.2)
+            return f"Clicked ref={ref} via Ui.Vision (DOM fallback)", "dom_fallback"
         if kind == "fill":
             ref = action["ref"]
             text = action["text"]
             self.bridge._refresh_and_validate_ref(ref)
             if use_real_mouse and mouse_control.IS_WINDOWS:
                 pt = self._get_element_screen_point(ref)
-                if pt is not None:
+                if pt is not None and mouse_control.is_point_on_screen(pt[0], pt[1]):
                     tx, ty = mouse_control.click_at(pt[0], pt[1], duration=0.4)
                     time.sleep(0.08)
                     mouse_control.type_text(text)
-                    return f"Moved real mouse to ({tx}, {ty}), clicked ref={ref}, and typed {len(text)} chars"
+                    return f"Moved real mouse to ({tx}, {ty}), clicked ref={ref}, and typed {len(text)} chars", "real_mouse"
             self.bridge.fill(ref, text)
-            return f"Filled ref={ref} via Ui.Vision ({len(text)} chars)"
+            return f"Filled ref={ref} via Ui.Vision ({len(text)} chars)", "dom_fallback"
         if kind == "press":
             ref = action["ref"]
             key = action["key"]
             self.bridge._refresh_and_validate_ref(ref)
             if use_real_mouse and mouse_control.IS_WINDOWS:
                 pt = self._get_element_screen_point(ref)
-                if pt is not None:
+                if pt is not None and mouse_control.is_point_on_screen(pt[0], pt[1]):
                     tx, ty = mouse_control.click_at(pt[0], pt[1], duration=0.35)
                     time.sleep(0.05)
                     mouse_control.press_key(key)
-                    return f"Moved real mouse to ({tx}, {ty}), focused ref={ref}, and pressed {key}"
+                    return f"Moved real mouse to ({tx}, {ty}), focused ref={ref}, and pressed {key}", "real_mouse"
             self.bridge.press(ref, key)
-            return f"Pressed {key} on ref={ref} via Ui.Vision"
-        return action.get("summary") or kind
+            return f"Pressed {key} on ref={ref} via Ui.Vision", "dom_fallback"
+        return action.get("summary") or kind, "none"
 
-    def _loop(self, goal: str, route_id: str, max_steps: int, use_real_mouse: bool) -> None:
+    def _finish_run(self, run_id: int | None, status: str, summary: str) -> None:
+        with self._lock:
+            self._state["status"] = status
+            self._state["summary"] = summary
+        if self.store is not None and run_id is not None:
+            try:
+                self.store.update_agent_run(run_id, status, summary)
+            except Exception:
+                pass
+
+    def _request_valid_action(
+        self,
+        *,
+        user_prompt: str,
+        valid_refs: set[str],
+        active_route_id: str,
+        recovery_route_id: str,
+        max_retries: int,
+        screenshot_url: str | None = None,
+    ) -> tuple[dict[str, Any], int]:
+        user_content: Any = user_prompt
+        if screenshot_url:
+            user_content = [
+                {"type": "text", "text": user_prompt},
+                {"type": "image_url", "image_url": {"url": screenshot_url}},
+            ]
+        messages: list[dict[str, Any]] = [
+            {"role": "system", "content": AGENT_SYSTEM_PROMPT},
+            {"role": "user", "content": user_content},
+        ]
+        last_error: Exception | None = None
+        for attempt in range(max_retries + 1):
+            route_to_use = active_route_id if attempt == 0 else recovery_route_id
+            raw_reply = self.router.chat_completion(
+                messages,
+                route_id=route_to_use,
+                temperature=0.05 if attempt > 0 else 0.1,
+                max_tokens=220,
+                response_format=ACTION_RESPONSE_FORMAT,
+            )
+            try:
+                action = parse_agent_action(raw_reply, valid_refs=valid_refs)
+                return action, attempt
+            except ValueError as exc:
+                last_error = exc
+                if attempt >= max_retries:
+                    break
+                messages.append({"role": "assistant", "content": raw_reply[:600]})
+                messages.append({
+                    "role": "user",
+                    "content": (
+                        f"Your previous reply was invalid: {exc}\n"
+                        "Return ONLY a single valid JSON object matching the allowed action formats."
+                    ),
+                })
+        raise last_error or ValueError("Model failed to return a valid browser action.")
+
+    def _loop(
+        self,
+        goal: str,
+        route_id: str,
+        planner_route_id: str,
+        max_steps: int,
+        use_real_mouse: bool,
+        use_vision: bool,
+        max_retries: int,
+        run_id: int | None,
+    ) -> None:
         history: list[str] = []
         try:
             for step_num in range(1, max_steps + 1):
                 if self._stop_event.is_set():
-                    with self._lock:
-                        self._state["status"] = "stopped"
-                        self._state["summary"] = "Stopped by user."
+                    self._finish_run(run_id, "stopped", "Stopped by user.")
                     return
                 if use_real_mouse and mouse_control.is_failsafe_triggered():
-                    with self._lock:
-                        self._state["status"] = "stopped"
-                        self._state["summary"] = "Stopped by mouse top-left corner failsafe."
+                    self._finish_run(run_id, "stopped", "Stopped by mouse top-left corner failsafe.")
                     return
 
                 snap = self.bridge.snapshot(mode="tree", max_chars=24000)
                 trimmed = compact_snapshot(snap["text"])
+                valid_refs = extract_valid_refs(trimmed["text"])
                 with self._lock:
                     self._state["last_compact_dom"] = trimmed["text"]
 
+                screenshot_url = self._capture_screenshot_data_url() if use_vision else None
                 user_prompt = (
                     f"Goal: {goal}\n"
                     f"Step: {step_num}/{max_steps}\n"
                     + (f"Previous steps:\n" + "\n".join(history[-5:]) + "\n" if history else "")
                     + f"\nInteractive elements:\n{trimmed['text']}"
                 )
-                raw_reply = self.router.chat_completion(
-                    [
-                        {"role": "system", "content": AGENT_SYSTEM_PROMPT},
-                        {"role": "user", "content": user_prompt},
-                    ],
-                    route_id=route_id,
-                    temperature=0.1,
-                    max_tokens=200,
+                active_route = planner_route_id if step_num == 1 else route_id
+                action, retries_used = self._request_valid_action(
+                    user_prompt=user_prompt,
+                    valid_refs=valid_refs,
+                    active_route_id=active_route,
+                    recovery_route_id=planner_route_id,
+                    max_retries=max_retries,
+                    screenshot_url=screenshot_url,
                 )
-                action = parse_agent_action(raw_reply)
                 if action["action"] in ("done", "error"):
-                    self._record_step({
-                        "step": step_num,
-                        "action": action,
-                        "outcome": action["summary"],
-                        "elements_seen": trimmed["kept_elements"],
-                    })
-                    with self._lock:
-                        self._state["status"] = "completed" if action["action"] == "done" else "error"
-                        self._state["summary"] = action["summary"]
+                    self._record_step(
+                        {
+                            "step": step_num,
+                            "action": action,
+                            "outcome": action["summary"],
+                            "targeting_mode": "none",
+                            "elements_seen": trimmed["kept_elements"],
+                            "retries": retries_used,
+                        },
+                        run_id=run_id,
+                    )
+                    self._finish_run(
+                        run_id,
+                        "completed" if action["action"] == "done" else "error",
+                        action["summary"],
+                    )
                     return
 
-                outcome = self._execute_action(action, use_real_mouse)
-                history.append(f"{step_num}. {action['action']} -> {outcome}")
-                self._record_step({
-                    "step": step_num,
-                    "action": action,
-                    "outcome": outcome,
-                    "elements_seen": trimmed["kept_elements"],
-                })
+                outcome, targeting_mode = self._execute_action(action, use_real_mouse)
+                history.append(f"{step_num}. {action['action']} [{targeting_mode}] -> {outcome}")
+                self._record_step(
+                    {
+                        "step": step_num,
+                        "action": action,
+                        "outcome": outcome,
+                        "targeting_mode": targeting_mode,
+                        "elements_seen": trimmed["kept_elements"],
+                        "retries": retries_used,
+                    },
+                    run_id=run_id,
+                )
                 time.sleep(0.5)
 
-            with self._lock:
-                self._state["status"] = "max_steps"
-                self._state["summary"] = f"Reached step limit ({max_steps})."
+            self._finish_run(run_id, "max_steps", f"Reached step limit ({max_steps}).")
         except Exception as exc:
-            with self._lock:
-                self._state["status"] = "error"
-                self._state["summary"] = str(exc)[:500]
+            self._finish_run(run_id, "error", str(exc)[:500])
         finally:
             with self._lock:
                 self._state["running"] = False

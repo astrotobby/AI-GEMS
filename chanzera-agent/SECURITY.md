@@ -20,8 +20,10 @@ Runtime components are local-first:
 - Never return an access token from a status/catalogue API.
 - Do not place API keys in browser localStorage or local model route metadata.
 - Do not store Hugging Face tokens in this repository's providers.json.
-- Use a GitHub Actions secret named HF_TOKEN only for an explicit workflow that
-  requires hosted inference. No token value is needed for repository CI.
+- The AI-GEMS repository credential is named HUGGING_FACE_API. GitHub Actions
+  should map it to the conventional HF_TOKEN environment variable at the job or
+  step that calls Hugging Face. Never print the value; CI only reports token
+  source and model catalogue count.
 
 ## Model supply chain
 

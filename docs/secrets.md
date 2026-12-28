@@ -68,18 +68,20 @@ intentionally separate from this public repository:
 
 | Credential | Where it lives | Required |
 |---|---|---|
-| Hugging Face token | Standard local Hugging Face CLI token cache for the Windows user running Chanzera, or the `HF_TOKEN` / `HUGGINGFACE_HUB_TOKEN` environment variable | Required for hosted Hugging Face model discovery/inference; local Qwen works without it |
+| `HUGGING_FACE_API` | GitHub Actions secret; mapped to `HF_TOKEN` in Chanzera CI. Local Chanzera uses HF CLI cache or `HF_TOKEN` / `HUGGINGFACE_HUB_TOKEN` / `HUGGING_FACE_API` environment variable | Required for hosted Hugging Face model discovery/inference; local Qwen works without it |
 | OpenCode MCP OAuth grants | OpenCode user-level configuration and state on the workstation | Required separately for each connected provider |
 | OpenCode local API password | `%LOCALAPPDATA%\Chanzera.ai\opencode-server.json` | Generated and stored locally by the Chanzera launcher |
 | Custom model API keys | Local Chanzera user config under `%LOCALAPPDATA%\Chanzera.ai\providers.json` | Optional for custom OpenAI-compatible providers |
 
-The existing workstation Hugging Face CLI login is currently usable by Chanzera.
-The AI-GEMS GitHub Actions secret inventory did not contain an `HF_TOKEN` or
-`HUGGINGFACE_HUB_TOKEN` entry when checked on 2026-12-28. Hosted model inference
-from this workstation therefore uses the local CLI token. If a future GitHub
-Actions workflow needs Hugging Face inference, add a repository secret named
-`HF_TOKEN` through GitHub's secret settings; do not write its value to a file,
-workflow YAML, or this document.
+The AI-GEMS repository already has a GitHub Actions secret named
+`HUGGING_FACE_API` (verified by secret name on 2026-12-28; its value was not read).
+The Chanzera provider accepts this exact environment-variable name. The dedicated
+CI workflow maps `secrets.HUGGING_FACE_API` to `HF_TOKEN` for a read-only model
+catalogue check and reports only whether the connection worked and how many
+models are available. The local Chanzera process still uses the workstation's
+Hugging Face CLI token unless the same environment variable is explicitly set.
+GitHub Actions secrets are not automatically exposed to a separate local process;
+do not copy the secret value into the repository or a local source file.
 
 Never copy the local Hugging Face token, OpenCode config, OAuth blobs, model
 provider keys, local databases or model weights into `chanzera-agent/`.

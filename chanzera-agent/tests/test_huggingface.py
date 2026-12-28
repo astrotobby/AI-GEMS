@@ -57,6 +57,14 @@ class HuggingFaceModelTests(unittest.TestCase):
         self.assertEqual(ordered[0]["id"], "deepseek-ai/DeepSeek-V4.1-Flash")
         self.assertEqual(len(ordered), 3)
 
+    def test_ai_gems_hugging_face_api_environment_secret_is_supported(self):
+        provider = HuggingFaceInferenceProvider()
+        with patch.dict("os.environ", {"HUGGING_FACE_API": "hf-from-ai-gems"}, clear=True):
+            from guardrail_lab.huggingface import get_huggingface_token
+            token, source = get_huggingface_token()
+        self.assertEqual(token, "hf-from-ai-gems")
+        self.assertEqual(source, "environment")
+
     def test_missing_token_produces_no_provider_routes(self):
         provider = HuggingFaceInferenceProvider()
         with patch("guardrail_lab.huggingface.get_huggingface_token", return_value=("", "missing")):

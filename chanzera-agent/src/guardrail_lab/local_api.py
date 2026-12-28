@@ -30,8 +30,8 @@ UPSTREAM_TIMEOUT_SECONDS = int(os.environ.get("LOCAL_LLM_TIMEOUT", "720"))
 MAX_BODY_BYTES = 16_000_000
 
 MODEL_ROUTER = ModelRouter(local_upstream=UPSTREAM_BASE_URL)
-BROWSER_AGENT = BrowserAgent(BROWSER_BRIDGE, MODEL_ROUTER)
 STORE = ChanzeraStore()
+BROWSER_AGENT = BrowserAgent(BROWSER_BRIDGE, MODEL_ROUTER, store=STORE)
 
 FORWARDED_HEADERS = {
     "accept",
@@ -68,6 +68,27 @@ def health_payload(upstream_ready: bool) -> dict:
         "upstream_url": UPSTREAM_BASE_URL,
         "api_base_url": f"http://{HOST}:{PORT}/v1",
     }
+
+
+def rewrite_model_request_body(parsed_body: dict | None, selected: dict) -> bytes | None:
+    """Translate a public route ID into the actual provider model ID before forwarding."""
+    if not isinstance(parsed_body, dict):
+        return None
+    payload = dict(parsed_body)
+    payload["model"] = str(selected.get("model") or payload.get("model") or "")
+    if selected.get("kind") == "huggingface":
+        efforts = selected.get("reasoning_efforts") or []
+        requested_effort = str(payload.get("reasoning_effort") or "high").lower()
+        if efforts:
+            if requested_effort not in efforts:
+                requested_effort = selected.get("reasoning_default") or (
+                    "high" if "high" in efforts else efforts[0]
+                )
+            if requested_effort in efforts:
+                payload["reasoning_effort"] = requested_effort
+        else:
+            payload.pop("reasoning_effort", None)
+    return json.dumps(payload, ensure_ascii=False).encode("utf-8")
 
 
 class LocalModelProxyHandler(BaseHTTPRequestHandler):
@@ -141,6 +162,23 @@ class LocalModelProxyHandler(BaseHTTPRequestHandler):
             return
         if parsed.path == "/data/schedule-runs":
             self._send_json(200, {"runs": STORE.list_schedule_runs(40)})
+            return
+        if parsed.path == "/data/search":
+            params = parse_qs(parsed.query)
+            query = (params.get("q") or [""])[0]
+            try:
+                limit = int((params.get("limit") or ["12"])[0])
+            except ValueError:
+                limit = 12
+            self._send_json(200, STORE.search_memory(query, limit=limit))
+            return
+        if parsed.path == "/browser/agent/history":
+            params = parse_qs(parsed.query)
+            try:
+                limit = int((params.get("limit") or ["20"])[0])
+            except ValueError:
+                limit = 20
+            self._send_json(200, {"runs": STORE.list_agent_runs(limit=limit)})
             return
         if parsed.path in ("/chanzera-logo.png", "/favicon.png", "/favicon.ico"):
             web_root = Path(__file__).resolve().parents[2] / "web"
@@ -490,19 +528,10 @@ class LocalModelProxyHandler(BaseHTTPRequestHandler):
                 target_url = f"{selected['base_url']}{self.path}"
                 if selected.get("api_key"):
                     headers["Authorization"] = f"Bearer {selected['api_key']}"
-                if isinstance(parsed_body, dict):
-                    parsed_body["model"] = selected["model"]
-                    if selected.get("kind") == "huggingface":
-                        efforts = selected.get("reasoning_efforts") or []
-                        requested_effort = str(parsed_body.get("reasoning_effort") or "high").lower()
-                        if efforts:
-                            if requested_effort not in efforts:
-                                requested_effort = selected.get("reasoning_default") or ("high" if "high" in efforts else efforts[0])
-                            if requested_effort in efforts:
-                                parsed_body["reasoning_effort"] = requested_effort
-                        else:
-                            parsed_body.pop("reasoning_effort", None)
-                    body = json.dumps(parsed_body, ensure_ascii=False).encode("utf-8")
+            if parsed_body is not None:
+                rewritten = rewrite_model_request_body(parsed_body, selected)
+                if rewritten is not None:
+                    body = rewritten
 
             request = urllib.request.Request(
                 target_url,

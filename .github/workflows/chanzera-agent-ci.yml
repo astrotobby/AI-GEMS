@@ -42,3 +42,9 @@ jobs:
 
       - name: Validate Chanzera browser bundle
         run: python chanzera-agent/scripts/validate-chanzera-build.py
+
+      - name: Verify Hugging Face model catalogue (optional credential)
+        env:
+          HF_TOKEN: ${{ secrets.HUGGING_FACE_API }}
+          PYTHONPATH: chanzera-agent/src
+        run: python chanzera-agent/scripts/verify-huggingface-catalogue.py

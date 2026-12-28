@@ -20,6 +20,11 @@ selector shows the number of live providers and reasoning-effort metadata.
 Provider routing is performed by Hugging Face and may change as provider
 availability changes.
 
+The account's catalogue query succeeded, but its first real inference request
+returned HTTP 402: Hugging Face requires a verified payment card with 3-D Secure
+or prepaid Inference Providers credits. A catalogue listing is not proof that
+paid inference is enabled. CI performs only the non-inference catalogue check.
+
 ## Community abliterated candidates
 
 The community model repositories below are not listed by the current
@@ -35,7 +40,9 @@ the exact quant, template, context setting and runtime before making a selection
 
 ## Authentication
 
-The provider uses the existing local Hugging Face CLI token. It is discovered
-from standard environment variables, huggingface_hub.get_token(), or the
-standard Hugging Face token file. The token value must never be exposed to the
-web UI, logged, or committed.
+The provider uses the existing local Hugging Face CLI token or an injected
+credential. It discovers HF_TOKEN, HUGGINGFACE_HUB_TOKEN, HUGGING_FACE_API,
+huggingface_hub.get_token(), or the standard Hugging Face token file. AI-GEMS
+stores the secret under HUGGING_FACE_API; GitHub Actions maps it to HF_TOKEN
+only for the catalogue verification step. The token value must never be exposed
+to the web UI, logged, or committed.

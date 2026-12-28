@@ -45,15 +45,24 @@ https://router.huggingface.co/v1/models. Chat completions use
 https://router.huggingface.co/v1/chat/completions.
 
 The application obtains the token from the current Windows user's Hugging Face
-CLI login (HF_TOKEN, HUGGINGFACE_HUB_TOKEN, huggingface_hub.get_token(), or the
-standard %USERPROFILE%\.cache\huggingface\token file). The secret is used only in
-memory for the outbound request. It is never serialized into providers.json,
-returned by the API, written to browser storage, or logged.
+CLI login (HF_TOKEN, HUGGINGFACE_HUB_TOKEN, HUGGING_FACE_API, huggingface_hub.get_token(),
+or the standard %USERPROFILE%\.cache\huggingface\token file). The AI-GEMS GitHub
+Actions secret is named HUGGING_FACE_API and is mapped to HF_TOKEN in CI.
+GitHub Actions injects it into the optional, read-only catalogue verification
+step. The secret is used only in memory for outbound requests. It is never
+serialized into providers.json, returned by the API, written to browser storage,
+or logged.
 
 Run hf auth login once for the Windows account that runs Chanzera if no token is
 already cached. Use a fine-grained token with the Inference Providers permission.
 Hosted requests may consume Hugging Face credits or incur provider billing. The
-catalogue is cached for five minutes and can be refreshed from Customize.
+catalogue is cached for five minutes and can be refreshed from Customize. A
+successful catalogue request proves authentication and model discovery only; it
+does not prove hosted inference billing is active. Hugging Face returned HTTP 402
+for the first DeepSeek V4.1 Flash inference request on this account. Model serving
+requires a verified payment card (3-D Secure) or prepaid Inference Providers
+credits at https://huggingface.co/settings/billing/payment. CI checks catalogue
+access only and never sends paid inference requests.
 
 The selector lists only models actually served by the Inference Providers router.
 A community GGUF repo tagged abliterated, heretic or uncensored does not

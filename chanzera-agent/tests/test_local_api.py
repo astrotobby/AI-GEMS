@@ -9,6 +9,7 @@ from guardrail_lab.local_api import (
     build_upstream_url,
     forward_headers,
     health_payload,
+    rewrite_model_request_body,
 )
 
 
@@ -44,6 +45,32 @@ class LocalApiTests(unittest.TestCase):
         self.assertEqual(result["Authorization"], "Bearer local-test")
         self.assertNotIn("Host", result)
         self.assertNotIn("Cookie", result)
+
+    def test_local_route_key_is_rewritten_to_actual_llama_alias(self):
+        import json
+        body = {"model": "local-qwen", "messages": [{"role": "user", "content": "hello"}]}
+        selected = {
+            "id": "local-qwen",
+            "kind": "local",
+            "model": "qwen3-0.6b-heretic-abliterated",
+        }
+        rewritten = json.loads(rewrite_model_request_body(body, selected))
+        self.assertEqual(rewritten["model"], "qwen3-0.6b-heretic-abliterated")
+        self.assertEqual(rewritten["messages"], body["messages"])
+
+    def test_huggingface_route_applies_only_advertised_reasoning_effort(self):
+        import json
+        body = {"model": "hf-deepseek", "reasoning_effort": "xhigh", "messages": []}
+        selected = {
+            "id": "hf-deepseek",
+            "kind": "huggingface",
+            "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "reasoning_efforts": ["max", "high", "low", "none"],
+            "reasoning_default": "high",
+        }
+        rewritten = json.loads(rewrite_model_request_body(body, selected))
+        self.assertEqual(rewritten["model"], "deepseek-ai/DeepSeek-V4.1-Flash")
+        self.assertEqual(rewritten["reasoning_effort"], "high")
 
     def test_health_reports_no_external_classifier(self):
         result = health_payload(True)
