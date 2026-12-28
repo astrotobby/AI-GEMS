@@ -34521,9 +34521,9 @@
       "owner_account": "chanzera3@gmail.com",
       "slot": "18:00",
       "publish_at": "2026-12-28T15:00:00+00:00",
-      "workflow_run_id": "52272788438",
+      "workflow_run_id": "52285566310",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-digital_nomad-52272788438",
+      "artifact_name": "longform-digital_nomad-52285566310",
       "title": "Meta’s Smart Glasses Sales Are Banned in the Netherlands",
       "topic_title": "Sale of Meta smart glasses banned in Netherlands",
       "lead": {
@@ -34611,10 +34611,10 @@
           ]
         }
       },
-      "status": "failed",
-      "attempt_count": 3,
+      "status": "scripted",
+      "attempt_count": 4,
       "created_at": "2026-12-27T14:30:20.556635+00:00",
-      "updated_at": "2026-12-28T10:31:54.474346+00:00",
+      "updated_at": "2026-12-28T11:30:51.918213+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -34631,17 +34631,17 @@
           "failed_at": "2026-12-27T15:16:43.175045+00:00",
           "retry_after": null,
           "attempt_count": 2
+        },
+        {
+          "stage": "rendering",
+          "type": "RuntimeError",
+          "message": "Scene 43 has no sufficiently active unique real-world footage from Coverr, Pexels, Pixabay, or Wikimedia Commons Video. The long-form standard requires genuine moving footage; AI-generated scenes, still images, slideshows, pan/zoom, looped clips, and motion-graphic substitutes are not accepted.",
+          "failed_at": "2026-12-28T10:31:54.474130+00:00",
+          "retry_after": null,
+          "attempt_count": 3
         }
       ],
-      "scripted_at": "2026-12-28T10:14:07.105026+00:00",
-      "failure": {
-        "stage": "rendering",
-        "type": "RuntimeError",
-        "message": "Scene 43 has no sufficiently active unique real-world footage from Coverr, Pexels, Pixabay, or Wikimedia Commons Video. The long-form standard requires genuine moving footage; AI-generated scenes, still images, slideshows, pan/zoom, looped clips, and motion-graphic substitutes are not accepted.",
-        "failed_at": "2026-12-28T10:31:54.474130+00:00",
-        "retry_after": null,
-        "attempt_count": 3
-      }
+      "scripted_at": "2026-12-28T10:14:07.105026+00:00"
     },
     "20261229_astrotobby_1000": {
       "job_id": "20261229_astrotobby_1000",
