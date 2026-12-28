@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import threading
 import time
+from datetime import datetime
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -176,6 +177,198 @@ class OpenCodeAgent:
         }
 
     @staticmethod
+    def shared_provider_config_path() -> Path:
+        configured = str(os.environ.get("OPENCODE_CONFIG") or "").strip()
+        if configured:
+            path = Path(configured).expanduser()
+            if path.suffix.lower() in (".json", ".jsonc"):
+                return path
+            return path / "opencode.json"
+        return Path.home() / ".config" / "opencode" / "opencode.json"
+
+    def configure_shared_brain_provider(self) -> dict[str, Any]:
+        """Register Chanzera's local OpenAI-compatible primary route in OpenCode."""
+        self.ensure_started()
+        config_path = self.shared_provider_config_path()
+        if config_path.suffix.lower() == ".jsonc":
+            raise RuntimeError(
+                "The selected OpenCode config is JSONC. Set OPENCODE_CONFIG to the active opencode.json file "
+                "before enabling the shared brain; the existing config was left untouched."
+            )
+        config: dict[str, Any] = {}
+        if config_path.exists():
+            try:
+                parsed = json.loads(config_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as exc:
+                raise RuntimeError(f"Could not safely parse OpenCode config {config_path.name}: {exc}") from exc
+            if not isinstance(parsed, dict):
+                raise RuntimeError("OpenCode config root must be a JSON object.")
+            config = parsed
+
+        providers = config.get("providers")
+        if providers is None:
+            providers = {}
+        if not isinstance(providers, dict):
+            raise RuntimeError("OpenCode providers config is not an object; left it unchanged.")
+
+        provider_id = "chanzera-shared"
+        provider = providers.get(provider_id)
+        if provider is None:
+            provider = {}
+        if not isinstance(provider, dict):
+            raise RuntimeError(f"OpenCode provider '{provider_id}' is not an object; left it unchanged.")
+
+        settings = provider.get("settings")
+        if settings is None:
+            settings = {}
+        if not isinstance(settings, dict):
+            raise RuntimeError("OpenCode shared provider settings are not an object; left them unchanged.")
+        settings["baseURL"] = "http://127.0.0.1:9940/v1"
+
+        models = provider.get("models")
+        if models is None:
+            models = {}
+        if not isinstance(models, dict):
+            raise RuntimeError("OpenCode shared provider models are not an object; left them unchanged.")
+        model = models.get("primary")
+        if model is None:
+            model = {}
+        if not isinstance(model, dict):
+            raise RuntimeError("OpenCode shared model entry is not an object; left it unchanged.")
+        model.update({
+            "name": "Chanzera Primary Brain",
+            "modelID": "chanzera-primary",
+            "capabilities": {
+                "tools": True,
+                "input": ["text"],
+                "output": ["text"],
+            },
+            "limit": {"context": 32768, "output": 4096},
+        })
+        models["primary"] = model
+        provider.update({
+            "name": "Chanzera Shared Brain",
+            "package": "@opencode/ai/providers/openai-compatible",
+            "settings": settings,
+            "models": models,
+        })
+
+        # Chanzera's current OpenCode profile uses a default-deny provider.use
+        # policy. Add a single explicit allow rule without altering other rules.
+        policies = config.get("policies")
+        if policies is None:
+            policies = []
+        if not isinstance(policies, list):
+            raise RuntimeError("OpenCode policies config is not a list; left it unchanged.")
+        has_allow = any(
+            isinstance(rule, dict)
+            and rule.get("action") == "provider.use"
+            and rule.get("resource") == provider_id
+            and rule.get("effect") == "allow"
+            for rule in policies
+        )
+        if not has_allow:
+            policies.append({
+                "action": "provider.use",
+                "resource": provider_id,
+                "effect": "allow",
+            })
+        config["policies"] = policies
+
+        existing_providers = dict(providers)
+        existing_providers[provider_id] = provider
+        config["providers"] = existing_providers
+        config_path.parent.mkdir(parents=True, exist_ok=True)
+
+        current = json.dumps(config, ensure_ascii=False, sort_keys=True)
+        try:
+            old = config_path.read_text(encoding="utf-8") if config_path.exists() else ""
+        except OSError as exc:
+            raise RuntimeError(f"Could not read OpenCode config {config_path.name}: {exc}") from exc
+        if old:
+            try:
+                old_obj = json.loads(old)
+            except ValueError:
+                old_obj = None
+        else:
+            old_obj = None
+        new_obj = json.loads(current)
+        if old_obj != new_obj:
+            if config_path.exists():
+                backup = config_path.with_name(
+                    config_path.stem + ".pre-chanzera-shared-" + datetime.now().strftime("%Y%m%d-%H%M%S") + config_path.suffix
+                )
+                shutil.copy2(config_path, backup)
+            temp = config_path.with_suffix(config_path.suffix + ".tmp")
+            temp.write_text(json.dumps(new_obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            os.replace(temp, config_path)
+
+        # OpenCode watches its configuration. Verify that the live server sees the provider.
+        try:
+            live = self._data(self._request("GET", "/api/provider", timeout=15))
+            live_text = json.dumps(live, ensure_ascii=False).lower()
+            if provider_id not in live_text:
+                raise RuntimeError(
+                    "The shared provider was written to OpenCode config but is not visible in the live provider catalogue. "
+                    "OpenCode may need a controlled reload before coding sessions can select it."
+                )
+        except RuntimeError:
+            raise
+        except Exception as exc:
+            raise RuntimeError(f"Could not verify Chanzera provider with the live OpenCode server: {exc}") from exc
+
+        return {
+            "provider_id": provider_id,
+            "model_id": "primary",
+            "model_ref": provider_id + "/primary",
+            "base_url": "http://127.0.0.1:9940/v1",
+            "config_path": str(config_path),
+        }
+
+    def switch_session_to_default_model(self, session_id: str) -> dict[str, Any]:
+        """Restore the model configured as OpenCode's global default for this session."""
+        sid = self._validate_session_id(session_id)
+        config_path = self.shared_provider_config_path()
+        try:
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise RuntimeError(f"Could not read OpenCode's configured default model: {exc}") from exc
+        model_ref = str(config.get("model") or "").strip()
+        if "/" not in model_ref:
+            raise RuntimeError("OpenCode's configured default model must use provider/model format.")
+        provider_id, model_id = model_ref.split("/", 1)
+        result = self._request(
+            "POST",
+            f"/api/session/{sid}/model",
+            {"model": {"providerID": provider_id, "id": model_id}},
+            timeout=20,
+        )
+        return {
+            "session_id": sid,
+            "provider_id": provider_id,
+            "model_id": model_id,
+            "model_ref": model_ref,
+            "result": result,
+        }
+
+    def switch_session_to_shared_brain(self, session_id: str) -> dict[str, Any]:
+        sid = self._validate_session_id(session_id)
+        shared = self.configure_shared_brain_provider()
+        result = self._request(
+            "POST",
+            f"/api/session/{sid}/model",
+            {"model": {"providerID": shared["provider_id"], "id": shared["model_id"]}},
+            timeout=20,
+        )
+        return {
+            "session_id": sid,
+            "provider_id": shared["provider_id"],
+            "model_id": shared["model_id"],
+            "model_ref": shared["model_ref"],
+            "result": result,
+        }
+
+    @staticmethod
     def validate_workspace(workspace: str) -> Path:
         value = str(workspace or "").strip().strip('"')
         if not value:
@@ -191,7 +384,9 @@ class OpenCodeAgent:
             raise ValueError("Workspace path must be a directory.")
         return resolved
 
-    def create_session(self, workspace: str, title: str | None = None) -> dict[str, Any]:
+    def create_session(
+        self, workspace: str, title: str | None = None, *, use_shared_brain: bool = False
+    ) -> dict[str, Any]:
         root = self.validate_workspace(workspace)
         self.ensure_started()
         body: dict[str, Any] = {
@@ -203,12 +398,16 @@ class OpenCodeAgent:
         data = self._data(result)
         if not isinstance(data, dict) or not data.get("id"):
             raise RuntimeError("OpenCode created no session ID: " + str(result)[:1200])
-        return {
+        created = {
             "id": data["id"],
             "title": data.get("title") or body["title"],
             "directory": str(root),
             "agent": "build",
+            "model": "Chanzera Primary Brain" if use_shared_brain else "OpenCode configured default",
         }
+        if use_shared_brain:
+            created["shared_brain"] = self.switch_session_to_shared_brain(str(data["id"]))
+        return created
 
     @staticmethod
     def _validate_session_id(session_id: str) -> str:
@@ -219,7 +418,9 @@ class OpenCodeAgent:
             raise ValueError("Invalid coding session ID.")
         return value
 
-    def prompt(self, session_id: str, text: str) -> dict[str, Any]:
+    def prompt(
+        self, session_id: str, text: str, *, use_shared_brain: bool = False
+    ) -> dict[str, Any]:
         sid = self._validate_session_id(session_id)
         instruction = str(text or "").strip()
         if not instruction:
@@ -227,6 +428,10 @@ class OpenCodeAgent:
         if len(instruction) > 30_000:
             raise ValueError("Coding task is too long (maximum 30,000 characters).")
         self.ensure_started()
+        if use_shared_brain:
+            self.switch_session_to_shared_brain(sid)
+        else:
+            self.switch_session_to_default_model(sid)
         return self._request("POST", f"/api/session/{sid}/prompt", {"text": instruction}, timeout=30)
 
     def messages(self, session_id: str, limit: int = 100) -> Any:

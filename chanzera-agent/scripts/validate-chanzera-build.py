@@ -41,6 +41,9 @@ required_html = [
     'id="openCodeWorkspace"',
     'data-panel="heretic"',
     'id="hereticPanel"',
+    'id="primaryBrainSelect"',
+    'id="setPrimaryBrainBtn"',
+    'id="useSharedBrainInCoding"',
     'id="hereticLaunch"',
     "heretic-cloud-runner.ipynb",
     'id="runCodeTask"',
@@ -64,6 +67,9 @@ required_js = [
     'reasoning_effort',
     'loadRoutes(refresh = false)',
     'heretic:"Heretic Model Lab"',
+    'let MODEL = "chanzera-primary";',
+    'fetch("/models/primary"',
+    'use_shared_brain:!!byId("useSharedBrainInCoding")?.checked',
 ]
 for value in required_js:
     if value not in js_text:

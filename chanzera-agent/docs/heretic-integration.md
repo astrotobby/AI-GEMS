@@ -36,6 +36,14 @@ The default output is a LoRA adapter, not a standalone model. It must be paired 
 
 To use the artifact in Chanzera, deploy the base model plus adapter on a compatible GPU host with an OpenAI-compatible endpoint, then add it under **Customize → Multi-Brain Router**. Existing local Qwen, Hugging Face and Abliteration.ai routes remain unchanged.
 
+## Shared primary brain integration
+
+Chanzera now exposes one persistent **Shared Primary Brain** route across chat and the autonomous browser agent. Choose the underlying route in **Customize → Multi-Brain Router → Shared primary brain**. The selection is stored with the provider-route configuration; chat and browser tasks resolve the chanzera-primary alias to that concrete route. Newly added hosted GPU endpoints can become the primary brain without changing the local model.
+
+OpenCode is integrated per coding session. Select **Use Chanzera Primary Brain for this coding session** in the Coding Agent panel to route that session through the Chanzera OpenAI-compatible gateway at http://127.0.0.1:9940/v1. Chanzera registers a chanzera-shared OpenCode provider and adds a narrowly scoped provider.use allow rule when the active OpenCode profile uses a default-deny provider policy. The existing OpenCode default model and other providers are preserved. With the checkbox unchecked, coding prompts restore that session to the model configured as OpenCode's default.
+
+The primary selector changes routing, not model quality. Until the Heretic notebook has completed on a GPU, the local Qwen3-0.6B abliterated model remains the available local primary route and is only a small pilot. The trained adapter must first be uploaded, deployed with its exact base model, and added as an OpenAI-compatible route. Evaluate actual tool execution and verified task completion before relying on it for complex autonomous work.
+
 ## Credentials
 
 Create a Colab Secret named `HF_TOKEN` with read permission for the base model and write permission for your Hub account. The token is never written into the notebook's generated TOML config or printed. GitHub Actions secrets do not automatically become Colab secrets or local Windows environment variables.

@@ -1,3 +1,4 @@
+import json
 import sys
 import tempfile
 import unittest
@@ -13,6 +14,34 @@ from guardrail_lab.model_router import ModelRouter
 
 
 class ModelRouterTests(unittest.TestCase):
+    def test_primary_route_alias_persists_and_resolves_for_agents(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            config_path = Path(tmp) / "providers.json"
+            router = ModelRouter(config_path=config_path, enable_huggingface=False)
+            saved = router.save_route({
+                "label": "Shared Qwen",
+                "base_url": "http://127.0.0.1:9940",
+                "model": "chanzera-primary",
+            })
+            selected = router.set_primary_route(saved["id"])
+            self.assertEqual(selected["id"], saved["id"])
+            self.assertEqual(router.get_primary_route_id(), saved["id"])
+            self.assertEqual(router.resolve("chanzera-primary")["id"], saved["id"])
+            self.assertEqual(router.resolve(None)["id"], saved["id"])
+
+            router.save_route({
+                "label": "Another model",
+                "base_url": "https://example.com/v1",
+                "model": "another-model",
+            })
+            persisted = json.loads(config_path.read_text(encoding="utf-8"))
+            self.assertEqual(persisted["primary_route_id"], saved["id"])
+            self.assertEqual(len(persisted["routes"]), 2)
+
+            self.assertTrue(router.delete_route(saved["id"]))
+            self.assertEqual(router.get_primary_route_id(), "local-qwen")
+            self.assertEqual(router.resolve("chanzera-primary")["id"], "local-qwen")
+
     def test_save_resolve_mask_and_delete_route(self):
         with tempfile.TemporaryDirectory() as tmp:
             router = ModelRouter(config_path=Path(tmp) / "providers.json", enable_huggingface=False)

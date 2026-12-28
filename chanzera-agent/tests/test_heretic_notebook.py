@@ -32,12 +32,19 @@ class HereticNotebookTests(unittest.TestCase):
         self.assertIn("HF_TOKEN", source)
         self.assertIn("heretic.scorers.bert_classifier.BERTClassifier", source)
         self.assertIn("heretic.scorers.kl_divergence.KLDivergence", source)
+        self.assertIn("if free_gb < 8", source)
+        self.assertIn("CLASSIFIER_BATCH_SIZE = 2", source)
+        self.assertIn("CLASSIFIER_MAX_LENGTH = 1024", source)
+        self.assertIn('has_adapter_config = "adapter_config.json" in repo_files', source)
+        self.assertIn("has_adapter_weights", source)
 
     def test_docs_explain_adapter_deployment_and_local_hardware_boundary(self):
         docs = (ROOT / "docs" / "heretic-integration.md").read_text(encoding="utf-8")
         self.assertIn("not a standalone model", docs)
         self.assertIn("Intel HD 520", docs)
         self.assertIn("Multi-Brain Router", docs)
+        self.assertIn("Shared Primary Brain", docs)
+        self.assertIn("chanzera-shared", docs)
 
 
 if __name__ == "__main__":

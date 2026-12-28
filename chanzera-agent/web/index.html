@@ -88,6 +88,7 @@
             <label class="web-switch"><input id="useWeb" type="checkbox"><span>Search web</span></label>
             <span class="composer-divider"></span>
             <select id="chatModel" class="model-picker" aria-label="Chat model">
+              <option value="chanzera-primary" selected>Shared Primary Brain</option>
               <option value="local-qwen">Qwen Local</option>
             </select>
             <select id="reasoningEffort" class="reasoning-picker" aria-label="Reasoning effort" title="Reasoning effort for supported hosted models">
@@ -147,7 +148,7 @@
       </div>
       <div class="agent-row">
         <input id="agentGoal" type="text" placeholder="Goal: e.g. Search for Python tutorials and open the first result">
-        <select id="agentRouteSelect" aria-label="Browser agent brain"><option value="local-qwen">Local Qwen3-0.6B</option></select>
+        <select id="agentRouteSelect" aria-label="Browser agent brain"><option value="chanzera-primary" selected>Shared Primary Brain</option><option value="local-qwen">Local Qwen3-0.6B</option></select>
         <select id="agentMaxSteps" aria-label="Max steps"><option value="4">4 steps</option><option value="8" selected>8 steps</option><option value="12">12 steps</option><option value="20">20 steps</option></select>
         <button id="startAgentBtn" class="primary" type="button">Run agent</button>
         <button id="stopAgentBtn" type="button" disabled>Stop</button>
@@ -221,7 +222,7 @@
       <textarea id="codeTask" placeholder="Describe a coding task. Example: Inspect this repository, identify failing tests, fix the root cause, and run the relevant test suite." rows="4"></textarea>
       <div class="controls">
         <div class="settings">
-          <span>OpenCode uses the providers, model settings, and tools configured on this PC.</span>
+          <label class="checkbox"><input id="useSharedBrainInCoding" type="checkbox"> Use Chanzera Primary Brain for this coding session</label><span>Unchecked keeps the configured OpenCode default model (currently Bedrock Opus 4.6).</span>
         </div>
         <div class="coding-actions">
           <button id="refreshCodeOutput" type="button">Refresh output</button>
@@ -370,6 +371,8 @@
       </section>
       <section class="settings-card brain-card">
         <h3>Multi-Brain Router</h3>
+        <p class="subtle">Select one shared primary brain for chat and browser automation. Coding sessions can opt into it while preserving the configured OpenCode default.</p>
+        <div class="brain-actions"><label>Shared primary brain<select id="primaryBrainSelect"><option value="local-qwen">Local Qwen</option></select></label><button id="setPrimaryBrainBtn" class="primary" type="button">Set shared primary</button><span id="primaryBrainFeedback" class="subtle">Current shared brain: Local Qwen</span></div>
         <p class="subtle">Add OpenAI-compatible remote brains (DeepSeek, GLM, Kimi, OpenRouter, or a private cloud GPU). API keys are saved locally on this PC and never exposed back to the browser.</p>
         <div class="brain-grid">
           <input id="routeLabel" type="text" placeholder="Label (e.g. DeepSeek V3)">

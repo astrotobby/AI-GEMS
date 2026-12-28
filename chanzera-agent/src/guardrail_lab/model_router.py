@@ -73,14 +73,24 @@ class ModelRouter:
             "kind": "local",
         }
 
-    def _load_remote_routes(self) -> list[dict[str, Any]]:
+    def _load_config(self) -> dict[str, Any]:
         if not self.config_path.exists():
-            return []
+            return {}
         try:
             data = json.loads(self.config_path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
-            return []
-        items = data.get("routes", []) if isinstance(data, dict) else []
+            return {}
+        return data if isinstance(data, dict) else {}
+
+    def _save_config(self, data: dict[str, Any]) -> None:
+        self.config_path.parent.mkdir(parents=True, exist_ok=True)
+        temp = self.config_path.with_suffix(".tmp")
+        temp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+        os.replace(temp, self.config_path)
+
+    def _load_remote_routes(self) -> list[dict[str, Any]]:
+        data = self._load_config()
+        items = data.get("routes", [])
         routes: list[dict[str, Any]] = []
         for item in items:
             if not isinstance(item, dict):
@@ -103,11 +113,38 @@ class ModelRouter:
         return routes
 
     def _save_remote_routes(self, routes: list[dict[str, Any]]) -> None:
-        self.config_path.parent.mkdir(parents=True, exist_ok=True)
-        payload = json.dumps({"routes": routes}, indent=2, ensure_ascii=False)
-        temp = self.config_path.with_suffix(".tmp")
-        temp.write_text(payload, encoding="utf-8")
-        os.replace(temp, self.config_path)
+        data = self._load_config()
+        data["routes"] = routes
+        self._save_config(data)
+
+    @staticmethod
+    def _primary_id_for(routes: list[dict[str, Any]], configured: str = "") -> str:
+        if configured and any(route.get("id") == configured for route in routes):
+            return configured
+        return DEFAULT_LOCAL_ID
+
+    def get_primary_route_id(self) -> str:
+        routes = self.list_routes()
+        return self._primary_id_for(routes, str(self._load_config().get("primary_route_id") or ""))
+
+    def set_primary_route(self, route_id: str) -> dict[str, Any]:
+        key = str(route_id or "").strip()
+        if not key or key in ("chanzera-primary", "primary"):
+            raise ValueError("Choose a concrete model route for the shared primary brain.")
+        routes = self.list_routes()
+        selected = next((route for route in routes if route.get("id") == key or route.get("model") == key), None)
+        if selected is None:
+            raise ValueError("The selected model route is not currently available.")
+        data = self._load_config()
+        data["primary_route_id"] = selected["id"]
+        self._save_config(data)
+        return {
+            "id": selected["id"],
+            "label": selected["label"],
+            "model": selected["model"],
+            "kind": selected["kind"],
+            "primary_route_id": selected["id"],
+        }
 
     def list_routes(self) -> list[dict[str, Any]]:
         with self._lock:
@@ -139,14 +176,21 @@ class ModelRouter:
         return public
 
     def resolve(self, identifier: str | None) -> dict[str, Any]:
-        key = (identifier or "").strip()
         routes = self.list_routes()
-        if not key:
-            return routes[0]
-        for r in routes:
-            if r["id"] == key or r["model"] == key:
-                return r
-        return routes[0]
+        key = (identifier or "").strip()
+        if key in ("", "chanzera-primary", "primary"):
+            key = self._primary_id_for(
+                routes, str(self._load_config().get("primary_route_id") or "")
+            )
+        for route in routes:
+            if route["id"] == key or route["model"] == key:
+                return route
+        # A stale UI selection falls back to the configured primary brain, not a
+        # hard-coded provider; the primary resolver itself safely defaults local.
+        fallback_id = self._primary_id_for(
+            routes, str(self._load_config().get("primary_route_id") or "")
+        )
+        return next((route for route in routes if route["id"] == fallback_id), routes[0])
 
     def save_route(self, payload: dict[str, Any]) -> dict[str, Any]:
         with self._lock:
@@ -197,6 +241,10 @@ class ModelRouter:
             if len(kept) == len(routes):
                 return False
             self._save_remote_routes(kept)
+            config = self._load_config()
+            if config.get("primary_route_id") == rid:
+                config["primary_route_id"] = DEFAULT_LOCAL_ID
+                self._save_config(config)
             return True
 
     def chat_completion(

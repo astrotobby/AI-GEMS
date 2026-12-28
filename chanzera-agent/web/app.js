@@ -1,5 +1,5 @@
 (() => {
-  let MODEL = "qwen3-0.6b-heretic-abliterated";
+  let MODEL = "chanzera-primary";
   const chat = document.getElementById("chat");
   const prompt = document.getElementById("prompt");
   const send = document.getElementById("send");
@@ -13,6 +13,7 @@
   let messages = [];
   let busy = false;
   let browserContext = null;
+  let primaryRouteId = "local-qwen";
 
   const byId = id => document.getElementById(id);
   function setStatus(kind, label) { status.className = "status " + kind; statusText.textContent = label; }
@@ -631,7 +632,7 @@
     try {
       const data = await codingRequest("/coding/session", {
         method:"POST", headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({workspace, title:"Chanzera.ai · " + workspace.split(/[\\/]/).filter(Boolean).pop()})
+        body:JSON.stringify({workspace, title:"Chanzera.ai · " + workspace.split(/[\\/]/).filter(Boolean).pop(), use_shared_brain:!!byId("useSharedBrainInCoding")?.checked})
       });
       codeSessionId = data.id;
       try {
@@ -704,7 +705,7 @@
       setCodeStatus("Sending task to OpenCode Build Agent…", "busy");
       await codingRequest("/coding/session/" + encodeURIComponent(codeSessionId) + "/prompt", {
         method:"POST", headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({text:instruction})
+        body:JSON.stringify({text:instruction, use_shared_brain:!!byId("useSharedBrainInCoding")?.checked})
       });
       codeWorking = true;
       codePollStarted = Date.now();
@@ -1238,14 +1239,28 @@
   });
 
   // === Multi-Brain Router ===
-  function renderRoutes(routes) {
+  function renderRoutes(routes, selectedPrimaryId = null) {
     const chatSel = byId("chatModel");
     const agentSel = byId("agentRouteSelect");
-    const prevChat = chatSel?.value || "local-qwen";
-    const prevAgent = agentSel?.value || "local-qwen";
+    const primarySel = byId("primaryBrainSelect");
+    const prevChat = chatSel?.value || "chanzera-primary";
+    const prevAgent = agentSel?.value || "chanzera-primary";
+    if (selectedPrimaryId) primaryRouteId = selectedPrimaryId;
+    const primary = (routes || []).find(route => route.id === primaryRouteId) ||
+      (routes || []).find(route => route.id === "local-qwen") || (routes || [])[0];
+    if (primary) primaryRouteId = primary.id;
+
     for (const sel of [chatSel, agentSel]) {
       if (!sel) continue;
       sel.innerHTML = "";
+      const sharedGroup = document.createElement("optgroup");
+      sharedGroup.label = "Shared primary brain";
+      const sharedOption = document.createElement("option");
+      sharedOption.value = "chanzera-primary";
+      sharedOption.textContent = "Shared Primary Brain · " + (primary?.label || "Local Qwen");
+      sharedGroup.append(sharedOption);
+      sel.append(sharedGroup);
+
       const groups = [
         {label:"Local models", kind:"local"},
         {label:"Hugging Face Inference Providers (hosted)", kind:"huggingface"},
@@ -1253,30 +1268,48 @@
         {label:"Custom remote providers", kind:"remote"}
       ];
       for (const group of groups) {
-        const items = routes.filter(route => route.kind === group.kind);
+        const items = (routes || []).filter(route => route.kind === group.kind);
         if (!items.length) continue;
         const optgroup = document.createElement("optgroup");
         optgroup.label = group.label;
-        for (const r of items) {
+        for (const route of items) {
           const opt = document.createElement("option");
-          opt.value = r.id;
-          opt.textContent = r.kind === "huggingface" ? r.label + " · " + (r.provider_count || 0) + " provider(s)" : r.label + (r.kind === "remote" ? " (remote)" : "");
-          if (r.reasoning_efforts?.length) opt.title = "Reasoning: " + r.reasoning_efforts.join(", ");
+          opt.value = route.id;
+          opt.textContent = route.kind === "huggingface"
+            ? route.label + " · " + (route.provider_count || 0) + " provider(s)"
+            : route.label + (route.kind === "remote" ? " (remote)" : "");
+          if (route.reasoning_efforts?.length) opt.title = "Reasoning: " + route.reasoning_efforts.join(", ");
           optgroup.append(opt);
         }
         sel.append(optgroup);
       }
     }
-    if (chatSel && [...chatSel.options].some(o => o.value === prevChat)) chatSel.value = prevChat;
-    if (agentSel && [...agentSel.options].some(o => o.value === prevAgent)) agentSel.value = prevAgent;
+    if (chatSel) chatSel.value = [...chatSel.options].some(o => o.value === prevChat) ? prevChat : "chanzera-primary";
+    if (agentSel) agentSel.value = [...agentSel.options].some(o => o.value === prevAgent) ? prevAgent : "chanzera-primary";
+
+    if (primarySel) {
+      primarySel.innerHTML = "";
+      for (const route of (routes || [])) {
+        const option = document.createElement("option");
+        option.value = route.id;
+        option.textContent = route.label;
+        primarySel.append(option);
+      }
+      if ([...primarySel.options].some(o => o.value === primaryRouteId)) primarySel.value = primaryRouteId;
+    }
+    const feedback = byId("primaryBrainFeedback");
+    if (feedback) feedback.textContent = "Current shared brain: " + (primary?.label || "Local Qwen");
     const removeButton = byId("deleteRouteBtn");
     if (removeButton) removeButton.disabled = !chatSel || chatSel.value === "local-qwen" || chatSel.value.startsWith("hf-") || chatSel.value.startsWith("ablit-");
+    if (chatSel && byId("activeModelLabel") && chatSel.value === "chanzera-primary") {
+      byId("activeModelLabel").textContent = "Shared · " + (primary?.label || "Local Qwen");
+    }
   }
   async function loadRoutes(refresh = false) {
     try {
       const resp = await fetch("/models/routes" + (refresh ? "?refresh=1" : ""), {cache:"no-store"});
       const data = await resp.json();
-      if (resp.ok && Array.isArray(data.routes)) renderRoutes(data.routes);
+      if (resp.ok && Array.isArray(data.routes)) renderRoutes(data.routes, data.primary_route_id);
       const badge = byId("hfProviderStatus");
       if (badge) {
         badge.textContent = "";
@@ -1326,7 +1359,7 @@
       });
       const data = await resp.json();
       if (!resp.ok) throw new Error(data.error?.message || ("HTTP " + resp.status));
-      renderRoutes(data.routes);
+      renderRoutes(data.routes, data.primary_route_id);
       if (byId("chatModel")) byId("chatModel").value = data.route.id;
       if (byId("agentRouteSelect")) byId("agentRouteSelect").value = data.route.id;
       if (byId("routeApiKey")) byId("routeApiKey").value = "";
@@ -1348,6 +1381,26 @@
       renderRoutes(data.routes);
       if (msg) msg.textContent = "Removed remote brain.";
     } catch (e) { if (msg) msg.textContent = "Error: " + e.message; }
+  });
+
+  byId("setPrimaryBrainBtn")?.addEventListener("click", async () => {
+    const feedback = byId("primaryBrainFeedback");
+    const routeId = byId("primaryBrainSelect")?.value || "";
+    if (feedback) feedback.textContent = "Updating shared primary brain…";
+    try {
+      const response = await fetch("/models/primary", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({route_id:routeId})
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error?.message || ("HTTP " + response.status));
+      primaryRouteId = data.primary_route_id || routeId;
+      renderRoutes(data.routes || [], primaryRouteId);
+      if (feedback) feedback.textContent = "Shared primary brain set to " + (data.primary_route?.label || routeId) + ".";
+    } catch (error) {
+      if (feedback) feedback.textContent = "Could not set primary brain: " + error.message;
+    }
   });
 
   // === Autonomous Browser Agent (Real Mouse Pointer) ===
@@ -1391,7 +1444,7 @@
         method:"POST", headers:{"Content-Type":"application/json"},
         body:JSON.stringify({
           goal,
-          route_id: byId("agentRouteSelect")?.value || "local-qwen",
+          route_id: byId("agentRouteSelect")?.value || "chanzera-primary",
           max_steps: Number(byId("agentMaxSteps")?.value || 8),
           use_real_mouse: !!byId("agentRealMouse")?.checked
         })

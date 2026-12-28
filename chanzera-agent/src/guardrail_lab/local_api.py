@@ -228,7 +228,12 @@ class LocalModelProxyHandler(BaseHTTPRequestHandler):
             refresh = (parse_qs(parsed.query).get("refresh") or ["0"])[0].lower() in ("1", "true", "yes")
             hf_status = MODEL_ROUTER.huggingface.status(refresh=refresh) if MODEL_ROUTER.huggingface else {"connected": False, "models_available": 0, "error": "Hugging Face provider disabled."}
             ab_status = MODEL_ROUTER.abliteration.status(refresh=refresh) if MODEL_ROUTER.abliteration else {"connected": False, "models_available": 0, "error": "Abliteration.ai provider disabled."}
-            self._send_json(200, {"routes": MODEL_ROUTER.list_public(), "huggingface": hf_status, "abliteration": ab_status})
+            self._send_json(200, {
+                "routes": MODEL_ROUTER.list_public(),
+                "primary_route_id": MODEL_ROUTER.get_primary_route_id(),
+                "huggingface": hf_status,
+                "abliteration": ab_status,
+            })
             return
         if parsed.path == "/browser/agent/status":
             self._send_json(200, BROWSER_AGENT.status())
@@ -355,7 +360,10 @@ class LocalModelProxyHandler(BaseHTTPRequestHandler):
             except (ValueError, json.JSONDecodeError) as exc:
                 self._send_json(400, {"error": {"message": str(exc)[:400]}})
             return
-        if parsed.path in ("/models/routes", "/models/routes/delete"):
+        if parsed.path in ("/models/routes", "/models/routes/delete", "/models/primary"):
+            if parsed.path == "/models/primary" and not self._local_mutation_allowed():
+                self._send_json(403, {"error": {"message": "Primary brain changes must originate from the local Chanzera workspace."}})
+                return
             try:
                 length = int(self.headers.get("Content-Length", "0"))
                 if length <= 0 or length > 32_000:
@@ -364,10 +372,25 @@ class LocalModelProxyHandler(BaseHTTPRequestHandler):
                 body = json.loads(self.rfile.read(length).decode("utf-8"))
                 if parsed.path == "/models/routes":
                     saved = MODEL_ROUTER.save_route(body)
-                    self._send_json(200, {"route": saved, "routes": MODEL_ROUTER.list_public()})
+                    self._send_json(200, {
+                        "route": saved,
+                        "routes": MODEL_ROUTER.list_public(),
+                        "primary_route_id": MODEL_ROUTER.get_primary_route_id(),
+                    })
+                elif parsed.path == "/models/primary":
+                    selected = MODEL_ROUTER.set_primary_route(str(body.get("route_id") or ""))
+                    self._send_json(200, {
+                        "primary_route": selected,
+                        "primary_route_id": MODEL_ROUTER.get_primary_route_id(),
+                        "routes": MODEL_ROUTER.list_public(),
+                    })
                 else:
                     deleted = MODEL_ROUTER.delete_route(str(body.get("id", "")))
-                    self._send_json(200 if deleted else 404, {"deleted": deleted, "routes": MODEL_ROUTER.list_public()})
+                    self._send_json(200 if deleted else 404, {
+                        "deleted": deleted,
+                        "routes": MODEL_ROUTER.list_public(),
+                        "primary_route_id": MODEL_ROUTER.get_primary_route_id(),
+                    })
             except (ValueError, json.JSONDecodeError) as exc:
                 self._send_json(400, {"error": {"message": str(exc)[:400]}})
             return
@@ -403,6 +426,7 @@ class LocalModelProxyHandler(BaseHTTPRequestHandler):
                 result = CODING_AGENT.create_session(
                     str(body.get("workspace", "")),
                     str(body.get("title") or "Chanzera.ai coding task"),
+                    use_shared_brain=bool(body.get("use_shared_brain", False)),
                 )
                 self._send_json(200, result)
             except (ValueError, json.JSONDecodeError) as exc:
@@ -420,7 +444,11 @@ class LocalModelProxyHandler(BaseHTTPRequestHandler):
                         return
                     body = json.loads(self.rfile.read(length).decode("utf-8"))
                     if segments[3] == "prompt":
-                        result = CODING_AGENT.prompt(segments[2], str(body.get("text", "")))
+                        result = CODING_AGENT.prompt(
+                            segments[2],
+                            str(body.get("text", "")),
+                            use_shared_brain=bool(body.get("use_shared_brain", False)),
+                        )
                     else:
                         result = CODING_AGENT.interrupt(segments[2])
                     self._send_json(200, result if isinstance(result, dict) else {"data": result})
