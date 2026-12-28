@@ -1,4 +1,4 @@
-name: Coverr API smoke test
+name: Real Footage Provider Smoke Test
 
 on:
   push:
@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  verify-coverr-source:
+  verify-footage-provider:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -25,8 +25,10 @@ jobs:
           python-version: "3.12"
       - name: Install requests and bundled FFmpeg
         run: python -m pip install --disable-pip-version-check requests imageio-ffmpeg
-      - name: Verify Coverr credentials, free filters and MP4 download
+      - name: Verify a real moving-footage provider and fallback chain
         env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
           COVERR_API_KEY_2: ${{ secrets.COVERR_API_KEY_2 || secrets.COVERR_API_KEY2 }}
         run: python .github/scripts/coverr_api_smoke.py
