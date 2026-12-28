@@ -22,9 +22,15 @@ from reconcile_longform_schedule import (  # noqa: E402
 
 
 WORKFLOW_FILE = Path(__file__).resolve().parents[1] / "workflows" / "longform-youtube.yml"
+RECOVERY_WORKFLOW_FILE = Path(__file__).resolve().parents[1] / "workflows" / "longform-scheduler-recovery.yml"
 
 
 class LongformScheduleRecoveryTests(unittest.TestCase):
+    def test_recovery_heartbeat_runs_every_fifteen_minutes(self):
+        workflow = RECOVERY_WORKFLOW_FILE.read_text(encoding="utf-8")
+        crons = re.findall(r'^\s+- cron:\s+"([^"]+)"', workflow, re.MULTILINE)
+        self.assertEqual(crons, ["*/15 * * * *"])
+
     def test_schedule_matches_four_production_slots(self):
         self.assertEqual(
             list(SLOTS),
