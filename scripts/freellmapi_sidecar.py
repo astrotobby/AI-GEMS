@@ -335,21 +335,14 @@ def bootstrap() -> bool:
         # Build a dedicated named chain from the default/active profile. The
         # generic catalogue includes guard, classifier, embedding and vision
         # models; those are not valid long-form narration generators.
-        active_profile = request_json("/api/profiles/active", bearer=session)
-        active_profile_id = active_profile.get("activeProfileId")
+        # The named-chain API does not accept exclude_keywords in its profile
+        # update schema. Cloning the Default chain and asking for that field leaves
+        # existing guard/safeguard rows in place. Start empty instead, disable
+        # catalog auto-backfill, then explicitly enable only the live text model
+        # selected from AI Horde below.
         available_profiles = request_json("/api/profiles", bearer=session)
         if not isinstance(available_profiles, list):
             raise RuntimeError("FreeLLMAPI profile catalogue returned an unexpected shape")
-        if active_profile_id is None:
-            default_profile = next(
-                (
-                    row for row in available_profiles
-                    if isinstance(row, dict) and row.get("type") in {"default", "builtin"}
-                ),
-                None,
-            )
-            active_profile_id = default_profile.get("id") if default_profile else None
-
         longform_profile = next(
             (
                 row for row in available_profiles
@@ -358,29 +351,27 @@ def bootstrap() -> bool:
             None,
         )
         if longform_profile is None:
-            create_payload = {"name": "longform"}
-            if active_profile_id is not None:
-                create_payload["sourceProfileId"] = int(active_profile_id)
             longform_profile = request_json(
-                "/api/profiles", method="POST", payload=create_payload, bearer=session
+                "/api/profiles",
+                method="POST",
+                payload={"name": "longform", "empty": True},
+                bearer=session,
             )
         longform_profile_id = int(longform_profile.get("id") or 0)
         if longform_profile_id <= 0:
-            raise RuntimeError("FreeLLMAPI could not create or resolve the longform model chain")
+            raise RuntimeError("FreeLLMAPI could not create or resolve the empty longform model chain")
 
-        excluded_model_kinds = "guard,safeguard,classifier,moderation,embedding,rerank,vision"
         updated_profile = request_json(
             f"/api/profiles/{longform_profile_id}",
             method="PUT",
             payload={
-                "auto_include_new_models": True,
+                "auto_include_new_models": False,
                 "routing_strategy": "reliable",
-                "exclude_keywords": excluded_model_kinds,
             },
             bearer=session,
         )
         if not updated_profile or int(updated_profile.get("id") or longform_profile_id) != longform_profile_id:
-            raise RuntimeError("FreeLLMAPI did not confirm the curated longform chain settings")
+            raise RuntimeError("FreeLLMAPI did not confirm the closed longform chain settings")
 
         activated = request_json(
             "/api/profiles/active",
@@ -406,35 +397,60 @@ def bootstrap() -> bool:
         if not registered_model.get("success"):
             raise RuntimeError("FreeLLMAPI admin API did not register the selected AI Horde model")
 
-        # Verify the active chain itself, not just the global catalogue.
-        chain_models = request_json(
-            f"/api/profiles/{longform_profile_id}/models", bearer=session
+        # GET /api/fallback returns the full catalog as viewed through this
+        # profile: unlisted models are disabled. PUT upserts only the rows sent,
+        # so enable exactly the selected AI Horde text model and nothing else.
+        fallback_rows = request_json(
+            f"/api/fallback?profile={longform_profile_id}",
+            bearer=session,
         )
-        if not isinstance(chain_models, list) or not chain_models:
-            raise RuntimeError("FreeLLMAPI curated longform chain contains no enabled models")
-        excluded_terms = tuple(item.strip() for item in excluded_model_kinds.split(","))
-        unsafe_rows = [
-            str(row.get("model_id") or row.get("display_name") or "")
-            for row in chain_models
-            if any(
-                term in str(row.get("model_id") or row.get("display_name") or "").casefold()
-                for term in excluded_terms
-            )
-        ]
-        if unsafe_rows:
-            raise RuntimeError(
-                "FreeLLMAPI longform chain still contains non-generation models: "
-                + ", ".join(unsafe_rows[:5])
-            )
-        selected_horde_in_chain = any(
-            str(row.get("platform") or "") == "aihorde"
-            and str(row.get("model_id") or "") == horde_model_id
-            for row in chain_models
+        if not isinstance(fallback_rows, list):
+            raise RuntimeError("FreeLLMAPI curated fallback catalogue returned an unexpected shape")
+        selected_row = next(
+            (
+                row for row in fallback_rows
+                if isinstance(row, dict)
+                and str(row.get("platform") or "").casefold() == "aihorde"
+                and str(row.get("modelId") or "") == horde_model_id
+            ),
+            None,
         )
-        if not selected_horde_in_chain:
+        if selected_row is None:
             raise RuntimeError(
-                f"Selected AI Horde text model {horde_model_id!r} is missing from the curated longform chain"
+                f"Selected AI Horde text model {horde_model_id!r} is missing from the FreeLLMAPI catalog"
             )
+        model_db_id = int(selected_row.get("modelDbId") or 0)
+        if model_db_id <= 0:
+            raise RuntimeError("FreeLLMAPI selected AI Horde model has no valid modelDbId")
+        enabled = request_json(
+            f"/api/fallback?profile={longform_profile_id}",
+            method="PUT",
+            payload=[{"modelDbId": model_db_id, "priority": 1, "enabled": True}],
+            bearer=session,
+        )
+        if not enabled.get("success"):
+            raise RuntimeError("FreeLLMAPI did not enable the selected AI Horde model")
+
+        # Verify the selected named chain contains exactly one enabled row and
+        # that it is the explicit AI Horde text model, not a default guard model.
+        verified_rows = request_json(
+            f"/api/fallback?profile={longform_profile_id}",
+            bearer=session,
+        )
+        enabled_rows = [
+            row for row in verified_rows
+            if isinstance(row, dict) and row.get("enabled") is True
+        ] if isinstance(verified_rows, list) else []
+        if len(enabled_rows) != 1:
+            raise RuntimeError(
+                f"FreeLLMAPI longform chain must have exactly one enabled generation model; found {len(enabled_rows)}"
+            )
+        final_row = enabled_rows[0]
+        if (
+            str(final_row.get("platform") or "").casefold() != "aihorde"
+            or str(final_row.get("modelId") or "") != horde_model_id
+        ):
+            raise RuntimeError("FreeLLMAPI longform chain contains an unexpected enabled model")
 
         profile = request_json(
             "/api/client-profiles",
