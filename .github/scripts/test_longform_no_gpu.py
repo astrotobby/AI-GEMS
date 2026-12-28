@@ -82,7 +82,7 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         )
         self.assertGreaterEqual(workflow.count(groq_expression), 3)
         self.assertGreaterEqual(workflow.count(contentstudio_expression), 4)
-        self.assertIn("ALLOW_GROQ_API: " + chr(36) + "{{ vars.ALLOW_GROQ_API || 'false' }}", workflow)
+        self.assertIn("ALLOW_GROQ_API: " + chr(36) + "{{ vars.ALLOW_GROQ_API || 'true' }}", workflow)
         self.assertIn(
             "GROQ_API_KEY: " + chr(36)
             + "{{ steps.groq_preflight.outputs.ready == 'true' && (secrets.GROQ_API_KEY || secrets.GROQ_API || secrets.GROQ_KEY) || '' }}",
