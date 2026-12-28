@@ -34899,10 +34899,10 @@
         },
         "contains_synthetic_media": false
       },
-      "status": "scripted",
+      "status": "rendering",
       "attempt_count": 4,
       "created_at": "2026-12-27T21:30:46.582816+00:00",
-      "updated_at": "2026-12-28T12:31:56.806325+00:00",
+      "updated_at": "2026-12-28T12:31:59.629632+00:00",
       "attempt_history": [
         {
           "stage": "researching",
