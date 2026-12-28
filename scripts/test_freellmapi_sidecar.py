@@ -232,7 +232,7 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             self.assertIn("ready=true", Path(github_output).read_text(encoding="utf-8"))
             self.assertNotIn("ENCRYPTION_KEY", written)
             self.assertNotIn("longform-", written)
-            self.assertEqual(seen["smoke_payload"]["max_tokens"], 32)
+            self.assertEqual(seen["smoke_payload"]["max_tokens"], 64)
             self.assertEqual(seen["smoke_timeout"], 570)
             self.assertTrue(sidecar.IMAGE.endswith(":v0.16.88"))
             self.assertEqual(seen["config_mode"], 0o400)
