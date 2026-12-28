@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recover missed next-day long-form YouTube slots without duplicating uploads.
 
-This runs as a lightweight hourly GitHub Actions heartbeat. It checks the
+This runs as a lightweight 15-minute GitHub Actions heartbeat. It checks the
 committed production ledger and the main publishing workflow's active runs,
 then dispatches at most one missing slot. The publishing workflow remains the
 single writer for uploads and the shared visual-history registry.
@@ -27,7 +27,7 @@ LEDGER_PATH = Path(
 )
 EAT = ZoneInfo("Africa/Nairobi")
 STALE_JOB_AFTER = timedelta(hours=3)
-MIN_SLOT_LEAD_TIME = timedelta(hours=2)
+MIN_SLOT_LEAD_TIME = timedelta(hours=1)
 AUTO_RETRY_DELAY = timedelta(minutes=30)
 MAX_AUTOMATIC_ATTEMPTS = 4
 SLOTS = (

@@ -75,6 +75,32 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
     def key(self, channel, slot):
         return job_id(self.target, channel, slot)
 
+    def test_failed_slot_with_more_than_one_hour_lead_remains_dispatchable(self):
+        target = date(2026, 11, 23)
+        now = datetime(2026, 11, 23, 13, 45, tzinfo=EAT)
+        jobs = {
+            job_id(target, "astrotobby", "10:00"): {"status": "scheduled"},
+            job_id(target, "digital_nomad", "12:00"): {"status": "scheduled"},
+            job_id(target, "digital_nomad", "18:00"): {"status": "scheduled"},
+        }
+        for channel, slot in SLOTS:
+            if slot == "15:00":
+                jobs[job_id(target, channel, slot)] = {
+                    "status": "failed",
+                    "attempt_count": 3,
+                    "failure": {
+                        "message": "pre-upload footage search failed",
+                        "failed_at": (now - timedelta(hours=1)).isoformat(),
+                        "retry_after": (now - timedelta(minutes=30)).isoformat(),
+                    },
+                }
+        tomorrow = target + timedelta(days=1)
+        for channel, slot in SLOTS:
+            jobs[job_id(tomorrow, channel, slot)] = {"status": "scheduled"}
+        result = select_next_slot({"jobs": jobs}, target, now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "15:00"))
+
     def test_empty_ledger_dispatches_first_slot(self):
         result = select_next_slot({"jobs": {}}, self.target, self.now)
         self.assertEqual(result["action"], "dispatch")
