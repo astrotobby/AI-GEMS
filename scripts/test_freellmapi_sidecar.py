@@ -55,6 +55,35 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "no staffed text model"):
             sidecar.select_horde_model({"data": []})
 
+    def test_free_llmapi_smoke_retries_transient_empty_completion_once(self):
+        response = {
+            "choices": [{"message": {"content": "READY"}}],
+        }
+        with patch.object(
+            sidecar,
+            "request_json",
+            side_effect=[
+                RuntimeError("FreeLLMAPI returned HTTP 502: empty_completion upstream provider error"),
+                response,
+            ],
+        ) as request:
+            with patch.object(sidecar.time, "sleep") as sleep:
+                result = sidecar.smoke_test_longform_inference("test-client-key")
+        self.assertEqual(result, response)
+        self.assertEqual(request.call_count, 2)
+        self.assertEqual(request.call_args.kwargs["timeout"], 570)
+        self.assertEqual(request.call_args.kwargs["payload"]["max_tokens"], 64)
+        sleep.assert_called_once_with(5)
+
+    def test_free_llmapi_smoke_stops_after_three_transient_failures(self):
+        failure = RuntimeError("HTTP 502 empty_completion upstream provider errors")
+        with patch.object(sidecar, "request_json", side_effect=[failure, failure, failure]) as request:
+            with patch.object(sidecar.time, "sleep") as sleep:
+                with self.assertRaisesRegex(RuntimeError, "after 3 bounded attempt"):
+                    sidecar.smoke_test_longform_inference("test-client-key", attempts=3)
+        self.assertEqual(request.call_count, 3)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [5, 10])
+
     def test_bootstrap_uses_only_anonymous_ovh_and_horde_and_disables_kilo(self):
         with tempfile.TemporaryDirectory() as temp:
             github_env = str(Path(temp) / "github_env")
