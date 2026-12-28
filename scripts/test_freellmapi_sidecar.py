@@ -83,15 +83,38 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
                     return {"status": "ok"}
                 if path == "/api/auth/login":
                     return {"token": "session-test-only"}
-                if path == "/api/profiles/active":
+                if path == "/api/profiles/active" and method == "GET":
                     self.assertEqual(bearer, "session-test-only")
                     return {"activeProfileId": 7}
-                if path == "/api/profiles/7":
+                if path == "/api/profiles" and method == "GET":
+                    self.assertEqual(bearer, "session-test-only")
+                    return [{"id": 7, "name": "Default", "type": "default"}]
+                if path == "/api/profiles" and method == "POST":
+                    self.assertEqual(bearer, "session-test-only")
+                    self.assertEqual(payload, {"name": "longform", "sourceProfileId": 7})
+                    seen["longform_profile_create"] = payload
+                    return {"id": 8, "name": "longform", "type": "custom"}
+                if path == "/api/profiles/8":
                     self.assertEqual(method, "PUT")
-                    self.assertEqual(payload, {"auto_include_new_models": True})
+                    self.assertEqual(payload, {
+                        "auto_include_new_models": True,
+                        "routing_strategy": "reliable",
+                        "exclude_keywords": "guard,classifier,moderation,embedding,rerank,vision",
+                    })
                     self.assertEqual(bearer, "session-test-only")
                     seen["profile_update"] = payload
-                    return {"id": 7, "auto_include_new_models": True}
+                    return {"id": 8, "auto_include_new_models": True}
+                if path == "/api/profiles/active" and method == "POST":
+                    self.assertEqual(payload, {"profileId": 8})
+                    seen["profile_activated"] = payload
+                    return {"activeProfileId": 8}
+                if path == "/api/profiles/8/models":
+                    self.assertEqual(bearer, "session-test-only")
+                    seen["chain_models_verified"] = True
+                    return [
+                        {"platform": "ovh", "model_id": "nemotron3-omni-30b", "display_name": "Nemotron"},
+                        {"platform": "aihorde", "model_id": horde_model["id"], "display_name": "AI Horde text"},
+                    ]
                 if path == "/api/models" and method == "POST":
                     self.assertEqual(bearer, "session-test-only")
                     self.assertEqual(payload["platform"], "aihorde")
@@ -115,7 +138,7 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
                 if path == "/v1/chat/completions":
                     self.assertEqual(method, "POST")
                     self.assertEqual(bearer, "sk-cp-test-only")
-                    self.assertEqual(payload["model"], "auto:reliable")
+                    self.assertEqual(payload["model"], "auto:longform")
                     seen["smoke_payload"] = payload
                     seen["smoke_timeout"] = timeout
                     return {"choices": [{"message": {"content": "READY"}}]}
@@ -150,11 +173,15 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             self.assertNotIn("provider", seen["config"])
             self.assertNotIn("models", seen["config"])
             self.assertEqual(seen["config"]["routing"]["strategy"], "reliable")
-            self.assertEqual(seen["profile_update"], {"auto_include_new_models": True})
+            self.assertEqual(seen["longform_profile_create"], {"name": "longform", "sourceProfileId": 7})
+            self.assertEqual(seen["profile_update"]["routing_strategy"], "reliable")
+            self.assertIn("guard", seen["profile_update"]["exclude_keywords"])
+            self.assertEqual(seen["profile_activated"], {"profileId": 8})
+            self.assertTrue(seen["chain_models_verified"])
             self.assertEqual(seen["model_registration"]["modelId"], horde_model["id"])
             self.assertEqual(seen["model_registration"]["platform"], "aihorde")
             self.assertTrue(seen["admin_catalog_read"])
-            self.assertEqual(seen["smoke_payload"]["model"], "auto:reliable")
+            self.assertEqual(seen["smoke_payload"]["model"], "auto:longform")
 
             container_env = seen["container_env"]
             self.assertIn("PROVIDER_TIMEOUT_AIHORDE=540000", container_env)
@@ -163,7 +190,8 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             written = Path(github_env).read_text(encoding="utf-8")
             self.assertIn("FREELLMAPI_API_KEY=sk-cp-test-only", written)
             self.assertIn("FREELLMAPI_BASE_URL=http://127.0.0.1:3001/v1", written)
-            self.assertIn("FREELLMAPI_MODEL=auto:reliable", written)
+            self.assertIn("FREELLMAPI_MODEL=auto:longform", written)
+            self.assertIn("FREELLMAPI_REPAIR_MODELS=auto:longform", written)
             self.assertIn("FREELLMAPI_READY=true", written)
             # A fresh sidecar smoke test writes readiness to both GitHub channels.
             self.assertIn("ready=true", Path(github_output).read_text(encoding="utf-8"))
