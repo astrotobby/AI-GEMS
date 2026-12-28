@@ -1160,7 +1160,7 @@ jobs:
           MANUS_API_KEY_4: ${{ steps.manus_preflight.outputs.ready == 'true' && secrets.MANUS_API_KEY_4 || '' }}
           OPENROUTER_API_KEY: ${{ steps.openrouter_preflight.outputs.ready == 'true' && (secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API) || '' }}
           OPENCODE_API_KEY: ${{ steps.opencode_preflight.outputs.ready == 'true' && secrets.OPENCODE_API_KEY || '' }}
-          GROQ_API_KEY: ${{ steps.groq_preflight.outputs.ready == 'true' && secrets.GROQ_API_KEY || '' }}
+          GROQ_API_KEY: ${{ steps.groq_preflight.outputs.ready == 'true' && (secrets.GROQ_API_KEY || secrets.GROQ_API || secrets.GROQ_KEY) || '' }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
           ALLOW_GROQ_API: ${{ steps.groq_preflight.outputs.ready == 'true' && vars.ALLOW_GROQ_API == 'true' && 'true' || 'false' }}
           GROQ_MAX_RUN_USD: ${{ vars.GROQ_MAX_RUN_USD || '0.25' }}
