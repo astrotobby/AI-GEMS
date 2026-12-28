@@ -121,12 +121,12 @@
     "digital_nomad:2026-12-29:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-28T21:04:04.890641+00:00",
+      "last_attempt_at": "2026-12-28T21:39:50.756601+00:00",
       "recovery_attempts": 0,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-28T21:04:15.674515+00:00"
+      "last_failure_at": "2026-12-28T21:40:00.940115+00:00"
     }
   }
 }
