@@ -997,7 +997,7 @@ jobs:
           print(f"Experiential Labs: {'PASS (' + selected + ')' if selected else 'no configured free model passed live inference'}.")
           PY
 
-      - name: Probe and select a responding free OpenCode model
+      - name: Probe and select a responding free OpenCode model without spending inference quota
         id: opencode_preflight
         if: steps.slot.outputs.qa_package_path == ''
         continue-on-error: true
@@ -1007,50 +1007,72 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${OPENCODE_API_KEY:-}" ]; then
-            echo "OpenCode credential missing; no free fallback can be probed."
+            echo "OpenCode credential missing; no free fallback can be selected."
             echo "ready=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          IFS=',' read -r -a configured <<< "$OPENCODE_FALLBACK_MODELS"
-          for model in "${configured[@]}"; do
-            model="$(printf '%s' "$model" | xargs)"
-            case "$model" in
-              opencode/big-pickle|opencode/*-free) ;;
-              *) echo "Skipping non-free or unverified model identifier: $model"; continue ;;
-            esac
-            # OpenCode's free capacity is scarce and shared across models. A second
-            # preflight request consumed quota before narration began, so retain one
-            # live exact-response probe and leave the remaining allowance for production.
-            echo "Probing free model $model with one bounded smoke request."
-            log_file="$(mktemp)"
-            probe_failed=false
-            for probe_number in 1; do
-              set +e
-              output="$(timeout 60s opencode run --standalone --model "$model" "Return exactly the text READY." 2>>"$log_file")"
-              code=$?
-              set -e
-              normalized="$(printf '%s' "$output" | sed -E 's/\x1B\[[0-9;]*[[:alpha:]]//g' | tr -d '[:space:]')"
-              if [ "$code" -ne 0 ] || [ "$normalized" != "READY" ]; then
-                probe_failed=true
-                break
-              fi
-            done
-            if [ "$probe_failed" = "false" ]; then
-              printf 'OPENCODE_PRODUCTION_MODEL=%s\n' "$model" >> "$GITHUB_ENV"
-              echo "ready=true" >> "$GITHUB_OUTPUT"
-              echo "Selected free model after one exact READY response: $model"
-              rm -f "$log_file"
-              exit 0
-            fi
-            detail="$(tail -n 2 "$log_file" 2>/dev/null | tr '\r\n' ' ' | sed -E 's/(Bearer[[:space:]]+)[^[:space:]]+/\1[REDACTED]/Ig; s/(sk-|opk_)[A-Za-z0-9_-]{12,}/[REDACTED]/g' | cut -c1-300)"
-            if [ -z "$detail" ]; then
-              detail="$(printf '%s' "$output" | tr '\r\n' ' ' | cut -c1-300)"
-            fi
-            echo "Free model failed sustained-capacity probe (exit $code). Provider detail: $detail"
-            rm -f "$log_file"
-          done
-          echo "ready=false" >> "$GITHUB_OUTPUT"
-          echo "::warning::No configured free OpenCode model responded."
+          python - <<'PY'
+          import os
+          import requests
+
+          configured = [
+              value.strip()
+              for value in os.environ.get("OPENCODE_FALLBACK_MODELS", "").split(",")
+              if value.strip()
+              and (value.strip() == "opencode/big-pickle" or value.strip().startswith("opencode/") and value.strip().endswith("-free"))
+          ]
+          if not configured:
+              print("OpenCode has no approved free text models in its configured allowlist.")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  output.write("ready=false\n")
+              raise SystemExit(0)
+
+          # Use the documented catalog endpoint rather than a test completion.
+          # A smoke completion consumes the same small free quota needed by the
+          # actual script, so model discovery must never spend inference tokens.
+          response = requests.get(
+              "https://opencode.ai/inference/v1/models",
+              headers={
+                  "Authorization": "Bearer " + os.environ["OPENCODE_API_KEY"].strip(),
+                  "Accept": "application/json",
+              },
+              timeout=(10, 25),
+          )
+          response.raise_for_status()
+          payload = response.json()
+          rows = payload.get("data") if isinstance(payload, dict) else None
+          if not isinstance(rows, list):
+              raise SystemExit("OpenCode model catalogue returned an unexpected response shape.")
+
+          available = {
+              str(row.get("id") or "").strip()
+              for row in rows
+              if isinstance(row, dict) and str(row.get("id") or "").strip()
+          }
+          selected = ""
+          for model in configured:
+              raw_id = model.removeprefix("opencode/")
+              if model in available or raw_id in available:
+                  selected = model
+                  break
+
+          if not selected:
+              print(
+                  "OpenCode credential authenticated, but none of the configured free models "
+                  "appears in this account's model catalogue."
+              )
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  output.write("ready=false\n")
+              raise SystemExit(0)
+
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env_file:
+              env_file.write("OPENCODE_PRODUCTION_MODEL=" + selected + "\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("ready=true\n")
+          print(
+              f"Selected free OpenCode model from live catalogue without an inference request: {selected}."
+          )
+          PY
       - name: Verify Groq script-generation fallback
         id: groq_preflight
         working-directory: astro-blog
