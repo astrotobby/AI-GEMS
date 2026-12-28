@@ -48,3 +48,9 @@ jobs:
           HF_TOKEN: ${{ secrets.HUGGING_FACE_API }}
           PYTHONPATH: chanzera-agent/src
         run: python chanzera-agent/scripts/verify-huggingface-catalogue.py
+
+      - name: Verify Abliteration.ai model catalogue (optional credential)
+        env:
+          ABLITERATION_API: ${{ secrets.ABLITERATION_API }}
+          PYTHONPATH: chanzera-agent/src
+        run: python chanzera-agent/scripts/verify-abliteration-catalogue.py

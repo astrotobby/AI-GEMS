@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+from .abliteration import AbliterationAPIProvider
 from .huggingface import HuggingFaceInferenceProvider
 
 DEFAULT_LOCAL_ID = "local-qwen"
@@ -54,10 +55,12 @@ class ModelRouter:
         *,
         enable_huggingface: bool = True,
         huggingface_provider: HuggingFaceInferenceProvider | None = None,
+        abliteration_provider: AbliterationAPIProvider | None = None,
     ) -> None:
         self.local_upstream = _validate_base_url(local_upstream)
         self.config_path = Path(config_path) if config_path else _default_config_path()
         self.huggingface = huggingface_provider or (HuggingFaceInferenceProvider() if enable_huggingface else None)
+        self.abliteration = abliteration_provider or AbliterationAPIProvider()
         self._lock = threading.RLock()
 
     def _local_route(self) -> dict[str, Any]:
@@ -111,6 +114,8 @@ class ModelRouter:
             routes = [self._local_route(), *self._load_remote_routes()]
             if self.huggingface is not None:
                 routes.extend(self.huggingface.routes())
+            if self.abliteration is not None:
+                routes.extend(self.abliteration.routes())
             return routes
 
     def list_public(self) -> list[dict[str, Any]]:

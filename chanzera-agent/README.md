@@ -84,6 +84,25 @@ those are not equivalent to quantized GGUF behavior. These are research
 measurements, not guarantees. No hosted model in the current 108-model
 Inference Providers catalogue is explicitly tagged abliterated/Heretic.
 
+## Abliteration.ai model routing
+
+Chanzera supports the OpenAI-compatible Abliteration.ai API. It discovers the
+model IDs enabled for the API key through the authenticated /v1/models endpoint
+and routes chat completions through /v1/chat/completions.
+
+Set ABLITERATION_API, ABLITERATION_API_KEY, or ABLIT_KEY in the environment of
+the Chanzera process. The application keeps the key server-side, does not return
+it in /models/routes, and does not write it into browser storage or the public
+repository. The AI-GEMS Actions secret is named ABLITERATION_API; CI maps it to
+the same runtime variable and performs a read-only model-catalogue check. GitHub
+Actions secrets are not automatically available to a local Windows process, so
+local Chanzera must receive the key in its own process environment. The
+catalogue check does not submit chat completions or consume inference tokens.
+
+The provider currently documents models such as arlen-1 and abliterated-model.
+Chanzera uses exact model IDs returned by the account's model catalogue. Review
+the provider pricing page before sending generation requests.
+
 ## Tool connectors and OAuth
 
 OpenCode owns MCP transport and OAuth. Chanzera reads live connection status

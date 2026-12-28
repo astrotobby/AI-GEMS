@@ -227,7 +227,8 @@ class LocalModelProxyHandler(BaseHTTPRequestHandler):
         if parsed.path == "/models/routes":
             refresh = (parse_qs(parsed.query).get("refresh") or ["0"])[0].lower() in ("1", "true", "yes")
             hf_status = MODEL_ROUTER.huggingface.status(refresh=refresh) if MODEL_ROUTER.huggingface else {"connected": False, "models_available": 0, "error": "Hugging Face provider disabled."}
-            self._send_json(200, {"routes": MODEL_ROUTER.list_public(), "huggingface": hf_status})
+            ab_status = MODEL_ROUTER.abliteration.status(refresh=refresh) if MODEL_ROUTER.abliteration else {"connected": False, "models_available": 0, "error": "Abliteration.ai provider disabled."}
+            self._send_json(200, {"routes": MODEL_ROUTER.list_public(), "huggingface": hf_status, "abliteration": ab_status})
             return
         if parsed.path == "/browser/agent/status":
             self._send_json(200, BROWSER_AGENT.status())
@@ -524,7 +525,7 @@ class LocalModelProxyHandler(BaseHTTPRequestHandler):
                     parsed_body = None
 
             selected = MODEL_ROUTER.resolve(route_hint or model_hint)
-            if selected["kind"] in ("remote", "huggingface"):
+            if selected["kind"] in ("remote", "huggingface", "abliteration"):
                 target_url = f"{selected['base_url']}{self.path}"
                 if selected.get("api_key"):
                     headers["Authorization"] = f"Bearer {selected['api_key']}"

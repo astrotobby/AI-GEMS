@@ -1249,6 +1249,7 @@
       const groups = [
         {label:"Local models", kind:"local"},
         {label:"Hugging Face Inference Providers (hosted)", kind:"huggingface"},
+        {label:"Abliteration.ai (hosted abliterated models)", kind:"abliteration"},
         {label:"Custom remote providers", kind:"remote"}
       ];
       for (const group of groups) {
@@ -1269,7 +1270,7 @@
     if (chatSel && [...chatSel.options].some(o => o.value === prevChat)) chatSel.value = prevChat;
     if (agentSel && [...agentSel.options].some(o => o.value === prevAgent)) agentSel.value = prevAgent;
     const removeButton = byId("deleteRouteBtn");
-    if (removeButton) removeButton.disabled = !chatSel || chatSel.value === "local-qwen" || chatSel.value.startsWith("hf-");
+    if (removeButton) removeButton.disabled = !chatSel || chatSel.value === "local-qwen" || chatSel.value.startsWith("hf-") || chatSel.value.startsWith("ablit-");
   }
   async function loadRoutes(refresh = false) {
     try {
@@ -1289,6 +1290,20 @@
         small.textContent = state.connected ? (state.token_source === "huggingface-cli" ? "Authenticated with Hugging Face CLI · cloud inference" : "Hugging Face token available · cloud inference") : (state.error || "Run hf auth login on this PC.");
         copy.append(strong, small);
         badge.append(dot, copy);
+      }
+      const abBadge = byId("abliterationProviderStatus");
+      if (abBadge) {
+        abBadge.textContent = "";
+        const dot = document.createElement("span");
+        dot.className = "model-dot";
+        const copy = document.createElement("div");
+        const strong = document.createElement("strong");
+        const small = document.createElement("small");
+        const state = data.abliteration || {};
+        strong.textContent = state.connected ? state.models_available + " Abliteration.ai models available" : "Abliteration.ai not connected";
+        small.textContent = state.connected ? "Authenticated using " + (state.key_source || "runtime credential") : (state.error || "Set ABLITERATION_API in the Chanzera process environment.");
+        copy.append(strong, small);
+        abBadge.append(dot, copy);
       }
     } catch (error) {
       const badge = byId("hfProviderStatus");

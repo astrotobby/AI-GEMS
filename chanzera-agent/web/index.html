@@ -317,6 +317,12 @@
         <button id="refreshModelCatalog" class="small" type="button">Refresh model catalogue</button>
       </section>
       <section class="settings-card">
+        <h3>Abliteration.ai hosted models</h3>
+        <div id="abliterationProviderStatus" class="setting-value"><span class="model-dot"></span><div><strong>Checking Abliteration.ai…</strong><small>OpenAI-compatible hosted model catalogue</small></div></div>
+        <p class="subtle">Chanzera discovers the model IDs enabled for your API key from api.abliteration.ai/v1/models. The runtime reads ABLITERATION_API, ABLITERATION_API_KEY or ABLIT_KEY from its environment. The AI-GEMS GitHub secret is used by CI only and is not automatically copied to this PC.</p>
+        <p class="subtle"><a href="https://abliteration.ai/pricing/" target="_blank" rel="noopener noreferrer">Current model pricing</a> · <a href="https://abliteration.ai/console/api-keys" target="_blank" rel="noopener noreferrer">Manage API keys</a></p>
+      </section>
+      <section class="settings-card">
         <h3>Privacy and data</h3>
         <p>Conversations, notebooks, and schedules sync to a local SQLite database on this PC so scheduled tasks run even when Chrome is closed. API base: 127.0.0.1:9940.</p>
         <div id="dbStatusBadge" class="db-badge">Storage: connecting…</div>
