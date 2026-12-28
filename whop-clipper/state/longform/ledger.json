@@ -34482,10 +34482,10 @@
           ]
         }
       },
-      "status": "rendering",
+      "status": "failed",
       "attempt_count": 3,
       "created_at": "2026-12-27T14:25:07.822698+00:00",
-      "updated_at": "2026-12-28T09:54:43.560489+00:00",
+      "updated_at": "2026-12-28T10:02:21.513485+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -34504,7 +34504,15 @@
           "attempt_count": 2
         }
       ],
-      "scripted_at": "2026-12-28T09:54:41.330122+00:00"
+      "scripted_at": "2026-12-28T09:54:41.330122+00:00",
+      "failure": {
+        "stage": "rendering",
+        "type": "RuntimeError",
+        "message": "Scene 30 has no sufficiently active unique real-world footage from Coverr, Pexels, Pixabay, or Wikimedia Commons Video. The long-form standard requires genuine moving footage; AI-generated scenes, still images, slideshows, pan/zoom, looped clips, and motion-graphic substitutes are not accepted.",
+        "failed_at": "2026-12-28T10:02:21.513297+00:00",
+        "retry_after": null,
+        "attempt_count": 3
+      }
     },
     "20261228_digital_nomad_1800": {
       "job_id": "20261228_digital_nomad_1800",
