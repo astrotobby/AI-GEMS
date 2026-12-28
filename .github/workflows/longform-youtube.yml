@@ -1000,12 +1000,15 @@ jobs:
               opencode/big-pickle|opencode/*-free) ;;
               *) echo "Skipping non-free or unverified model identifier: $model"; continue ;;
             esac
-            echo "Probing free model $model with two consecutive smoke requests."
+            # OpenCode's free capacity is scarce and shared across models. A second
+            # preflight request consumed quota before narration began, so retain one
+            # live exact-response probe and leave the remaining allowance for production.
+            echo "Probing free model $model with one bounded smoke request."
             log_file="$(mktemp)"
             probe_failed=false
-            for probe_number in 1 2; do
+            for probe_number in 1; do
               set +e
-              output="$(timeout 60s opencode run --standalone --model "$model" "Return exactly the text READY. Unique capacity probe $probe_number." 2>>"$log_file")"
+              output="$(timeout 60s opencode run --standalone --model "$model" "Return exactly the text READY." 2>>"$log_file")"
               code=$?
               set -e
               normalized="$(printf '%s' "$output" | sed -E 's/\x1B\[[0-9;]*[[:alpha:]]//g' | tr -d '[:space:]')"
@@ -1017,7 +1020,7 @@ jobs:
             if [ "$probe_failed" = "false" ]; then
               printf 'OPENCODE_PRODUCTION_MODEL=%s\n' "$model" >> "$GITHUB_ENV"
               echo "ready=true" >> "$GITHUB_OUTPUT"
-              echo "Selected free model after two consecutive exact READY responses: $model"
+              echo "Selected free model after one exact READY response: $model"
               rm -f "$log_file"
               exit 0
             fi
