@@ -22,11 +22,11 @@
       "total_credits": 0
     },
     "account-4": {
-      "checked_at": 1798183965,
+      "checked_at": 1798492985,
       "max_refresh_credits": 0,
       "next_refresh_time": 0,
       "refresh_credits": -3,
-      "total_credits": -3
+      "total_credits": 17
     }
   },
   "schema": 1,
@@ -6594,6 +6594,139 @@
       "submitted_at": 1797972299,
       "task_id": "SXAZM27y2w2Hd3fHdteHBV",
       "title": "Longform story outline | I’d Never Seen an ‘Avengers’ Movie. So I Started With ‘Doomsday’ - Variety"
+    },
+    "astrotobby:63bbb18e09222da982997007:source-audit:v6": {
+      "account": 4,
+      "balance_after": 44,
+      "balance_before": 47,
+      "completed_at": 1798492608,
+      "created_at": 1798492575,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": -3,
+      "refresh_before": -3,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Before MEAWW’s December 25, 2026 publication, release-date claims and new photos for Bridgerton Season 5 had begun circulating online, according to MEAWW [S4].",
+          "MEAWW published its fact-check on 2026-12-25T06:55:29+00:00; it asked whether Season 5 was really releasing in May 2027 [S4].",
+          "Deadline published its Season 5 article on 2026-12-28T20:55:29+00:00. This is an article publication date, not a premiere date [S3].",
+          "Netflix had confirmed Season 5 was coming in 2027, but MEAWW reported it had not announced when it would arrive [S4]."
+        ],
+        "conflicts_or_unknowns": [
+          "Deadline’s headline/feed line says Season 5 sets a Netflix premiere date, but its supplied substantive excerpt does not state the date. MEAWW’s substantive excerpt says Netflix had yet to announce when Season 5 would arrive. The exact date is therefore unresolved in the supplied evidence [S3; S4].",
+          "May 2027 is raised as a question in MEAWW’s headline, not confirmed in its excerpt; MEAWW says only 2027 is confirmed and anything beyond that remains unconfirmed [S4].",
+          "MEAWW’s excerpt truncates at “The confusion started on Ch…,” so the origin of the circulating date claim and photos is unknown [S4].",
+          "The supplied excerpts do not describe what the circulating photos show [S4].",
+          "Deadline’s excerpt cuts off mid-sentence at “It looks as though Season 6 will t…,” so no Season 6 conclusion can be drawn from it [S3].",
+          "The excerpts do not provide an episode count, production status, trailer timing, or further Season 5 details beyond the stated lead characters and 2027 release window [S3; S4].",
+          "The bundle does not support six distinct core-story facts from at least three independent publishers: only Deadline [S3] and MEAWW [S4] provide substantive excerpt text about Bridgerton Season 5. The BBC report [S1] concerns Cuba, and Glamour [S2] concerns The Pitt."
+        ],
+        "core_story_facts": [
+          "Deadline’s excerpt identifies Season 5 as following Francesca (Hannah Dodd) and Michaela (Masali Baduza) and their love story [S3].",
+          "Netflix had confirmed that Bridgerton Season 5 was coming in 2027, according to MEAWW [S4].",
+          "MEAWW reported that Netflix had not announced when Season 5 would arrive; anything beyond the confirmed 2027 window remained unconfirmed [S4].",
+          "Release-date claims and new photos for Season 5 had begun circulating online before MEAWW’s December 25, 2026 fact-check, which raised the claimed May 2027 date for verification [S4]."
+        ],
+        "critical_context": [
+          "Do not present May 2027 as a confirmed release date. MEAWW’s excerpt says Netflix confirmed only a 2027 window [S4].",
+          "Do not report an exact premiere date based only on Deadline’s headline/feed line; the supplied article excerpt does not give one, while MEAWW reports no date had been announced [S3; S4].",
+          "The dates shown for Deadline and MEAWW are article publication dates, not confirmed Season 5 event or premiere dates [S3; S4].",
+          "The BBC report about a US strike on Cuba and Glamour’s report about The Pitt Season 3 are unrelated to the Bridgerton lead story and cannot substantiate it [S1; S2].",
+          "Do not infer a Season 6 development from Deadline’s truncated sentence [S3]."
+        ],
+        "supported_facts": [
+          "Deadline’s excerpt identifies Francesca as played by Hannah Dodd and Michaela as played by Masali Baduza [S3].",
+          "MEAWW reports that Netflix had confirmed Bridgerton Season 5 was coming in 2027, but had not announced when it would arrive [S4].",
+          "MEAWW reports that release-date claims and new photos had begun circulating online before its fact-check; the excerpt does not establish their origin or verify a May 2027 date [S4].",
+          "Deadline’s supplied excerpt includes a headline/feed line saying Season 5 sets a Netflix premiere date, but the substantive excerpt provides no date [S3].",
+          "The BBC excerpt reports that President Donald Trump said the US carried out a strike on Cuba, and that Cuban President Miguel Díaz-Canel said one person had been injured; this report is unrelated to Bridgerton [S1].",
+          "Glamour reports that HBO Max renewed The Pitt for a third season before Season 2 aired; this report is unrelated to Bridgerton [S2]."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798492576,
+      "task_id": "RxMW3mLvzH9fqW3KAg6PDg",
+      "title": "Longform source audit | Everything We Know About ‘Bridgerton’ Season 5 So Far"
+    },
+    "astrotobby:63bbb18e09222da982997007:source-audit:v6:fact-recovery": {
+      "account": 4,
+      "balance_after": 39,
+      "balance_before": 41,
+      "completed_at": 1798492675,
+      "created_at": 1798492642,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": -3,
+      "refresh_before": -3,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "On Christmas Eve, a Town & Country report reportedly listed May 13, 2027 as Bridgerton Season 5’s premiere date; MEAWW says the article was later taken down [S4].",
+          "MEAWW reports that Netflix has confirmed Season 5 is coming in 2027, but has not announced a premiere date [S4]."
+        ],
+        "conflicts_or_unknowns": [
+          "Deadline’s excerpt includes a headline saying Season 5 sets a premiere date on Netflix, while MEAWW reports that Netflix has not announced one. The excerpts do not provide a date from Netflix, so the premiere date remains unconfirmed in the supplied evidence [S3; S4].",
+          "The sources directly developing Season 5 are Deadline and MEAWW. The supplied excerpts do not support the requested threshold of six distinct core facts from at least three publishers."
+        ],
+        "core_story_facts": [
+          "Season 5 is set to follow Francesca, played by Hannah Dodd, and Michaela, played by Masali Baduza, and their love story [S3].",
+          "A Deadline headline fragment says Season 5 will spotlight a female love story [S3].",
+          "A Deadline headline fragment says production on Season 5 is getting underway [S3].",
+          "A Deadline headline says Season 5 sets a premiere date on Netflix, but the excerpt does not state the date [S3].",
+          "MEAWW reports Netflix has confirmed only that Season 5 is coming in 2027 and has not announced a premiere date [S4].",
+          "A Town & Country report reportedly listed May 13, 2027 as the premiere date; MEAWW says Netflix had not confirmed that date [S4].",
+          "The Town & Country article reportedly included what appeared to be first-look photos from the new episodes, and MEAWW says the article was taken down [S4]."
+        ],
+        "critical_context": [
+          "The Deadline excerpt combines article text with headline fragments, so claims found only in those fragments are identified as such [S3].",
+          "The Town & Country date and photos are described by MEAWW as part of a report that was taken down, not as information confirmed by Netflix [S4]."
+        ],
+        "supported_facts": [
+          "Deadline says Season 5 will follow Francesca and Michaela’s love story; Francesca is played by Hannah Dodd and Michaela by Masali Baduza [S3].",
+          "Deadline reports that Season 6 looks set to follow Eloise’s love story, and says showrunner Brownell described Francesca and Eloise as the next sisters whose stories would be followed, order notwithstanding [S3].",
+          "MEAWW reports that Netflix confirmed Season 5 is coming in 2027, while its premiere date remains unannounced [S4]."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798492643,
+      "task_id": "j2XhpG4uVMUHJqJUFXFuJE",
+      "title": "Longform source-audit recovery | Everything We Know About ‘Bridgerton’ Season 5 So Far"
+    },
+    "astrotobby:63bbb18e09222da982997007:story-outline:v7": {
+      "account": 4,
+      "balance_after": 41,
+      "balance_before": 44,
+      "completed_at": 1798492642,
+      "created_at": 1798492609,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": -3,
+      "refresh_before": -3,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the May 13, 2027 rumor in multiple movements; establish it once, then distinguish it from Netflix’s confirmed 2027 window.",
+          "Do not treat article publication dates as premiere dates.",
+          "Do not invent plot details, episode count, additional cast, a trailer, or the reason the Town & Country article was taken down.",
+          "Do not present the circulating images as authentic first-look photos; the supplied excerpts do not establish that.",
+          "Do not use unrelated source material about Cuba or The Pitt."
+        ],
+        "central_question": "What is genuinely confirmed about Bridgerton Season 5—and what remains rumor, especially around its reported May 13, 2027 premiere date?",
+        "hook": "Fans thought a Season 5 premiere date and new photos had arrived as an early Christmas present. But Netflix had confirmed only that the season would come in 2027—not May 13.",
+        "movements": [
+          "1. The date that looked official (0:00–1:30): Introduce the reported Town & Country listing of May 13, 2027, and images presented as first looks. Explain that the article was later taken down and that MEAWW reports Netflix had not confirmed an exact date. The reason for the removal is unknown from the supplied excerpt. [S4]",
+          "2. What Season 5 is actually about (1:30–3:00): Shift from the calendar rumor to the confirmed story focus: Francesca, played by Hannah Dodd, and Michaela, played by Masali Baduza. Deadline describes their season as a female love story. No fuller plot is provided. [S3]",
+          "3. The sisters’ place in the season sequence (3:00–4:30): Report that showrunner Brownell identified Francesca and Eloise as the next two sisters at the Season 4 premiere, order notwithstanding. The excerpt indicates Eloise’s story is expected in Season 6. Avoid adding a partner, plot, or release timing for Eloise. [S3]",
+          "4. Separate the confirmed from the unconfirmed (4:30–6:30): State the firm release information: Netflix has confirmed 2027, but not an exact date, according to MEAWW. May 13 came from the reported Town & Country listing and remains unconfirmed. Deadline’s excerpt includes a headline about a premiere date but supplies no date or details that resolve the discrepancy, so the exact date remains unknown. [S3, S4]",
+          "5. Payoff: the useful answer, not a guessed date (6:30–7:30): Resolve the opening: viewers can count on a 2027 season centred on Francesca and Michaela, with Eloise identified as the next sister in line for Season 6. They cannot yet rely on May 13, 2027, or the circulating images as officially confirmed. Further plot, episode count, and trailer details are not supplied. [S3, S4]"
+        ],
+        "payoff": "The reliable Season 5 picture is more limited—but clearer—than the viral date suggested: Netflix’s confirmed window is 2027, and the season follows Francesca and Michaela’s love story. May 13, 2027 remains unconfirmed; the exact premiere date is unknown in the supplied evidence."
+      },
+      "status": "completed",
+      "submitted_at": 1798492610,
+      "task_id": "XyLDY73wrLQamGqG2JZRHN",
+      "title": "Longform story outline | Everything We Know About ‘Bridgerton’ Season 5 So Far"
     },
     "astrotobby:63cfe6b6163e86eafe337313:source-audit:v6": {
       "account": 1,
@@ -18731,6 +18864,188 @@
       "task_id": "gvX5MbPVoZCm7bdKCNKAE9",
       "title": "Longform story outline | Clint Eastwood Remembered by Leonardo DiCaprio, Morgan Freeman, Hilary Swank and More: “A Legen"
     },
+    "astrotobby:bf0aa36047963d9355f2959d:final-review:v8": {
+      "account": 4,
+      "balance_before": 21,
+      "created_at": 1798492928,
+      "error": "account-4: Manus task prompt is 15860 characters; local safety ceiling is 13500. Non-evidence prompt content is too large to compact safely; task was not submitted.",
+      "profile": "lite",
+      "refresh_before": -3,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform fact and retention review | Sony Music Entertainment Japan Pulls Down AI Fan-Made ‘Demon Slayer’ Pic; Creator C"
+    },
+    "astrotobby:bf0aa36047963d9355f2959d:script-draft:v9": {
+      "account": 4,
+      "balance_after": 21,
+      "balance_before": 30,
+      "completed_at": 1798492925,
+      "created_at": 1798492810,
+      "credit_usage": 9,
+      "profile": "lite",
+      "refresh_after": -3,
+      "refresh_before": -3,
+      "rejection_history": [],
+      "result": {
+        "description": "A 103-minute AI fan film imagining Demon Slayer's unadapted Sunrise Countdown finale reached 16.9 million views on X, then vanished from X and YouTube after copyright action.",
+        "narration": "A feature-length movie imagining an ending audiences had not yet seen on screen was posted to X on December 26, 2026, and by December 28 it was unavailable on both X and YouTube. That two-day arc is the story in miniature. A fan-made film running 103 minutes appeared, reached a mass audience, and then came down after copyright-related reports and requests. The speed matters, but so does what the public record actually showed once it disappeared. Because between posting and removal, several different questions were compressed into one headline: what had been made, how quickly it had been made, who was named in the takedown notices, what the creator acknowledged, and what remained unspecified. Sorting those questions out, rather than collapsing them into a single claim about a courtroom victory or a named trigger, is what makes this episode clear.\n\nStart with the chronology, because it is tight and specific. The creator posted the fan film on X on December 26, 2026. By December 28, 2026, YouTube displayed the video as unavailable, and the film’s video on X had also been disabled. The Economic Times, citing Anime Corner, reported that the creator’s original X post received 16.9 million views. Those three facts give you the sequence without overstating it. A post went up. It was seen widely by the measure reported. Then the versions on X and YouTube were no longer available in the way they had been. Reach and permission turned out to be entirely different things. A view count can describe exposure. It cannot settle ownership, authorization, or whether a platform would keep material up after a copyright report or request.\n\nWhat had been made explains why the reach drew so much attention. This was not a short clip or a brief experiment. It was a 103-minute AI-generated Demon Slayer fan movie, and it imagined the Sunrise Countdown arc, described in the reporting as the manga’s concluding story that had not yet been adapted into a film. That distinction changes the nature of the project. A fan recreation of a familiar scene invites a different kind of interest than a feature-length imagining of a concluding arc before an official film version exists in the form described by the reports. Here, the fan film arrived early, in unofficial form, picturing a finale that official film audiences were still waiting for. Its length reinforced that impression. At feature length, it presented itself as a complete viewing experience built around material that, on screen, still lay ahead rather than behind the audience.\n\nThe reported production effort adds to that contrast. Periskopi reported that the creator said it took about five days and roughly two thousand dollars’ worth of credits. The Economic Times framed the comparison as five days and no team, set against the far longer production history associated with the official Demon Slayer makers. Those details should be kept exactly at that level, without turning them into broader claims the excerpts do not support. What they do support is a striking difference in scale and speed. One creator, working with AI tools and credits over about five days, produced a feature-length fan film. That film then reached a reported 16.9 million views on its original X post. Creation was fast, distribution was faster still in terms of audience, and removal followed within the same short window. None of those facts, on their own, answers the underlying rights questions, and the reporting does not pretend that it does.\n\nThere is a temptation to treat that speed as proof of a new normal, as if five days and a feature length settle the argument about what AI fan films can do. The more careful reading is narrower. The episode shows how quickly an AI-generated fan work can move from creation to mass visibility on a major platform, and how quickly that visibility can collide with copyright-related action once the work is sitting where millions of people can find it. Speed explains the audience that gathered around the original post. Platform processes explain why that audience could no longer watch it in the same places by December 28. Those are separate forces operating in sequence, and keeping them separate prevents a simple story about technology overwhelming everything else.\n\nThe takedown notices are where precision matters most, because X and YouTube did not say exactly the same thing. YouTube removed the film following a copyright removal request by Sony Music Entertainment (Japan) Inc., according to the notice described in the reporting. The notice checked on December 28, 2026, said the video was unavailable and did not specify which material prompted the request. That omission is central. The notice identified the requester and the general copyright basis, but it did not point to a particular character, scene, or other specific material as the trigger. On X, the notice said the video was disabled in response to a copyright-owner report, without naming the reporter. So the two gaps are different. On YouTube, the requester was named and the specific material was not. On X, a copyright-owner report was cited and the reporter was not named. It is supported to say the film was taken down after copyright-related action on both platforms. It is not supported to merge those notices into a claim that Sony filed both reports, targeted a particular character, or secured a formal ruling.\n\nIndieWire reported that a source close to the situation confirmed the removal, and Periskopi reported that Sony had not immediately responded to a request for comment. Sony Music Entertainment Japan is identified in the reporting as the parent company of Aniplex, which places the company named in the YouTube notice clearly within the Demon Slayer ecosystem. Even so, a corporate relationship is not a public explanation, and a confirmation that a removal happened is not an itemized account of why every element was acted on. The documented record therefore has a clear shape and clear edges. A named copyright removal request on YouTube. An unnamed copyright-owner report on X. A source confirming removal. No immediate response to a request for comment at the time Periskopi reported. That is meaningful evidence, and it is also incomplete evidence, with the incompleteness itself forming part of the story.\n\nThe creator’s acknowledgement needs the same careful handling. Deadline’s headline says the creator copped to borrowing characters that aren’t mine. That phrase, characters that aren’t mine, is the acknowledgement as supplied, and it should not be expanded into a fuller confession or a detailed legal admission. It acknowledges, in the framing presented by Deadline, that the characters being borrowed were not the creator’s. It does not, by itself, identify particular characters, explain how they were generated, or establish that any one character or other specific material triggered either removal. The supplied excerpts explicitly leave that question open. Keeping the acknowledgement narrow is not a technicality. It is the difference between reporting what was said and inventing a complete explanation for platform action that the notices themselves did not provide.\n\nThat narrowness matters for the creator as well. Borrowing characters that aren’t mine acknowledges a boundary between the fan creator and the underlying work, but it does not resolve how that boundary was crossed in any particular shot, scene, or generated sequence, and the excerpts do not supply that inventory. Nor does the acknowledgement explain the different wording on the two platforms, where YouTube named Sony Music Entertainment (Japan) Inc. in a copyright removal request without specifying material, and X cited a copyright-owner report without naming the reporter. Each documented statement answers a different question and leaves a different question open. Read together with care, they support a firm conclusion about removal and availability, and a deliberately unfinished conclusion about specifics.\n\nThat restraint also helps separate a takedown from a legal judgment. Nothing in the supplied reporting describes a court hearing, a ruling, or a formal adjudication of rights. A copyright removal request and a copyright-owner report are platform processes with public notices attached. They resulted in unavailability on the platforms described, and that outcome is supported. What they did not do, in the record provided, was specify the material on YouTube, name the reporter on X, or supply an on-the-record statement from Sony explaining its position beyond the notice and the reported lack of an immediate response to comment. Recognizing those limits does not diminish the removal. The film was reported removed from both X and YouTube, and a source close to the situation confirmed the removal. But availability is the supported outcome. The deeper legal and internal story, if there is more to tell, is not established by these excerpts.\n\nThe official context gives the episode its final contrast. The fan film imagined the Sunrise Countdown arc, the manga’s concluding story that had not yet been adapted into a film. The Economic Times also referred to the official Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle Part 2 as expected later, without a usable date in the excerpt provided, so no date should be attached to that expectation here. That means the fan film did not become the official next chapter, and its removal did not fill or close the official space it had briefly occupied in public attention. It arrived ahead of an official film adaptation of the concluding arc as described, gathered a vast audience in days, and then disappeared from the two platforms where it had been posted and watched. What remains ahead, on the supported record, is the official film future referenced in the reporting, separate from this unofficial imagining.\n\nWhat happens next is therefore defined as much by the open questions as by the removals. Will there be an on-the-record explanation from Sony beyond the YouTube notice? Will the specific material at issue on YouTube ever be identified, or the reporter on X ever named? Will the creator add anything beyond the acknowledgement that the characters borrowed were not theirs? The excerpts do not answer those questions, and no responsible account should fill them in with motives, dates, or details that are not there. The supported takeaway is narrower and sharper for it. In about five days, for roughly two thousand dollars’ worth of credits as the creator described the effort, an AI fan film built a 103-minute version of an unadapted Demon Slayer finale. Posted on December 26, 2026, and reported at 16.9 million views on the original X post, it was unavailable on YouTube and disabled on X by December 28 after copyright-related action. The film showed how quickly an unofficial ending could be made and seen. The notices showed how quickly it could be removed, and how much a removal notice can leave unsaid.",
+        "tags": [
+          "Demon Slayer",
+          "Sony Music Entertainment Japan",
+          "Aniplex",
+          "AI fan film",
+          "Sunrise Countdown",
+          "YouTube takedown",
+          "copyright",
+          "X",
+          "Kimetsu no Yaiba",
+          "Infinity Castle",
+          "anime news",
+          "entertainment news"
+        ],
+        "title": "Sony Pulls Down AI Demon Slayer Fan Film After 16.9 Million Views"
+      },
+      "status": "completed",
+      "submitted_at": 1798492810,
+      "task_id": "2boXgMBEnrL9paufZ644Er",
+      "title": "Longform narration draft | Sony Music Entertainment Japan Pulls Down AI Fan-Made ‘Demon Slayer’ Pic; Creator Cops To Bor"
+    },
+    "astrotobby:bf0aa36047963d9355f2959d:source-audit:v6": {
+      "account": 4,
+      "balance_after": 35,
+      "balance_before": 39,
+      "completed_at": 1798492743,
+      "created_at": 1798492705,
+      "credit_usage": 4,
+      "profile": "lite",
+      "refresh_after": -3,
+      "refresh_before": -3,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "All six reports are dated 2026-12-28. Their listed publication times, in order, are Inven Global 17:13 UTC, The Economic Times 17:34 UTC, Variety 19:34 UTC, Periskopi 19:58 UTC, Deadline 20:07 UTC, and IndieWire 21:00 UTC [S3; S6; S5; S2; S1; S4].",
+          "Inven Global says it checked the removed YouTube video on December 28, 2026; the notice then showed the video as unavailable. The excerpts do not establish when the film was uploaded, when the requests were filed, or when either platform disabled it [S3]."
+        ],
+        "conflicts_or_unknowns": [
+          "The excerpts do not establish the creator’s identity, the original upload date, the exact takedown time, the film’s view count, or the specific material identified in any copyright request [S1; S2; S3; S4; S5; S6].",
+          "Inven Global says the YouTube notice did not specify which material prompted the request or mention AI. Variety’s headline characterizes the takedown as being due to copyright infringement, but the supplied excerpt does not provide the request’s specific basis [S3; S5].",
+          "The Economic Times says X disabled the video after a copyright-owner report but that X did not identify who filed it. The excerpts therefore do not establish whether Sony filed the X report [S6].",
+          "The quote about borrowing “Characters That Aren’t Mine” appears in the Deadline headline, but not in the supplied substantive excerpt; it cannot be verified from the body text provided [S1].",
+          "Periskopi attributes its account of the takedown and creator’s production time and cost to Variety, so those two reports should not be treated as independent confirmation of those claims [S2; S5].",
+          "The excerpts do not establish whether Sony made a later public statement. Periskopi says Variety reported that Sony had not immediately responded to a request for comment [S2]."
+        ],
+        "core_story_facts": [
+          "Sony Music Entertainment Japan pulled down a fan-made, 103-minute AI-generated “Demon Slayer” film [S1; S2; S5].",
+          "YouTube removed the 103-minute film following a copyright removal request by Sony Music Entertainment (Japan) Inc., according to the notice on the video page [S3].",
+          "The YouTube video was checked on December 28, 2026, and the notice showed it as unavailable [S3].",
+          "The film’s video on X was also disabled. The Economic Times reports that X did not identify who filed the copyright-owner report [S3; S6].",
+          "The creator said the film took five days and roughly $2,000 worth of credits to make [S5].",
+          "The film was described as imagining the “Sunrise Countdown” arc [S2].",
+          "The YouTube notice did not specify which material prompted the copyright request and did not mention artificial intelligence [S3]."
+        ],
+        "critical_context": [
+          "Treat December 28, 2026 as the reports’ publication date and the date Inven Global checked YouTube availability—not as a confirmed date for the takedown itself [S1; S2; S3; S4; S5; S6].",
+          "The excerpts support a copyright request or report as the removal mechanism, but do not establish a court order or the specific copyrighted material at issue [S3; S6].",
+          "Do not attribute the X report to Sony as an established fact: The Economic Times says the platform did not identify who filed it [S6].",
+          "Do not present the Deadline headline’s creator quote as verified body-text evidence; the supplied excerpt does not include it [S1].",
+          "“Viral” appears in the Periskopi and Variety excerpts, but no view count or other measurement is provided [S2; S5]."
+        ],
+        "supported_facts": [
+          "Sony Music Entertainment Japan is described as the parent company of Aniplex [S1].",
+          "The film is described as “viral,” but the supplied excerpts give no view count or other measure of its reach [S2; S5].",
+          "IndieWire’s supplied excerpt says an AI-generated “Demon Slayer” fan film was pulled from the internet by Sony Music Entertainment Japan, attributing this to a source close to the situation; the excerpt is truncated before giving further details [S4].",
+          "The Economic Times excerpt says the official “Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle Part 2” was expected later that year, but that the makers had not announced a specific date [S6]."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798492705,
+      "task_id": "m2NHfRvafg2wK8VrhFAPQG",
+      "title": "Longform source audit | Sony Music Entertainment Japan Pulls Down AI Fan-Made ‘Demon Slayer’ Pic; Creator Cops To Borrow"
+    },
+    "astrotobby:bf0aa36047963d9355f2959d:source-audit:v6:fact-recovery": {
+      "account": 4,
+      "balance_after": 30,
+      "balance_before": 33,
+      "completed_at": 1798492809,
+      "created_at": 1798492777,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": -3,
+      "refresh_before": -3,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "The creator posted the fan film on X on December 26, 2026 [S3; S4; S5].",
+          "By December 28, 2026, YouTube displayed the video as unavailable, and the film’s X video had also been disabled [S3]."
+        ],
+        "conflicts_or_unknowns": [
+          "The YouTube notice identified a copyright removal request by Sony Music Entertainment (Japan) Inc. but did not say which material prompted it or mention AI; X attributed its action to a copyright-owner report without naming the reporter [S3].",
+          "Periskopi reported that Sony had not immediately responded to a request for comment [S2].",
+          "The supplied excerpts do not establish whether any particular character or other specific material triggered the copyright action [S3]."
+        ],
+        "core_story_facts": [
+          "Sony Music Entertainment Japan pulled down the fan-made Demon Slayer film; IndieWire said a source close to the situation confirmed the removal [S1; S2; S4; S5].",
+          "The film was an AI-generated, 103-minute fan movie [S1; S3; S5].",
+          "The creator posted it on X on December 26, 2026 [S3; S4; S5].",
+          "The film adapted or imagined the Sunrise Countdown arc, the manga’s concluding story that had not yet been adapted into a film [S1; S2; S5].",
+          "YouTube removed the film following a copyright removal request by Sony Music Entertainment (Japan) Inc.; the notice did not specify what material prompted the request or mention AI [S3].",
+          "The film’s X video was also disabled after a copyright-owner report, but X did not identify who filed the report [S3].",
+          "The creator said they made the finale into a 103-minute movie by themselves; IndieWire reported that it took five days and involved no team [S3; S4].",
+          "The creator reportedly said the project took about five days and roughly $2,000 worth of credits to make [S2; S5].",
+          "Deadline’s headline reported that the creator acknowledged borrowing “characters that aren’t mine” [S1]."
+        ],
+        "critical_context": [
+          "Sony Music Entertainment Japan is the parent company of Aniplex [S1].",
+          "The creator’s original X post received 16.9 million views, according to The Economic Times’ account citing Anime Corner [S6]."
+        ],
+        "supported_facts": [
+          "Sony Music Entertainment Japan is the parent company of Aniplex [S1].",
+          "Periskopi reported that Sony had not immediately responded to a request for comment [S2].",
+          "The YouTube notice checked on December 28, 2026, said the video was unavailable and did not specify which material prompted the request or mention AI [S3].",
+          "X displayed a notice saying the video was disabled in response to a copyright-owner report, without naming the reporter [S3].",
+          "The Economic Times reported, citing Anime Corner, that the creator’s original X post received 16.9 million views [S6].",
+          "The Economic Times said the official Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle Part 2 was expected later that year, with no specific date announced by the makers [S6]."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798492777,
+      "task_id": "TqtuC2DYukSfqKZUzQi8zB",
+      "title": "Longform source-audit recovery | Sony Music Entertainment Japan Pulls Down AI Fan-Made ‘Demon Slayer’ Pic; Creator Cops "
+    },
+    "astrotobby:bf0aa36047963d9355f2959d:story-outline:v7": {
+      "account": 4,
+      "balance_after": 33,
+      "balance_before": 35,
+      "completed_at": 1798492776,
+      "created_at": 1798492744,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": -3,
+      "refresh_before": -3,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the film’s length, posting date, or removal from both platforms in every movement; establish the timeline once, then move to production, enforcement, and what remains unknown.",
+          "Do not describe the takedown as a court ruling or claim Sony identified specific infringing material; the supplied reports do not establish either.",
+          "Do not expand the creator’s acknowledgement beyond the headline phrase “Characters That Aren’t Mine”; the excerpt gives no fuller context."
+        ],
+        "central_question": "How did an AI-made, 103-minute version of an unadapted Demon Slayer finale reach a mass audience—and what can the removal from YouTube and X actually tell us about the copyright dispute?",
+        "hook": "A 103-minute AI-made Demon Slayer finale appeared on X on December 26, 2026. By December 28, the film was unavailable on both X and YouTube, even as the creator’s announcement post was reported to have drawn 16.9 million views.",
+        "movements": [
+          "1. The feature-length fan film vanishes (about 1 minute): Establish the December 26 posting and the December 28 removal reports. Set up the contrast between the film’s disappearance and the reported reach of its announcement post. Attribute the 16.9 million figure to The Economic Times’ report of Anime Corner.",
+          "2. What the creator made (about 1–2 minutes): Identify the film as an AI-generated adaptation of the “Sunrise Countdown” arc, the manga’s concluding storyline, which the supplied reports say had not yet been adapted for film. Ezjie said the 103-minute movie was made alone in five days, using roughly $2,000 worth of credits.",
+          "3. How the takedowns were documented (about 1–2 minutes): Explain that YouTube’s notice cited a copyright removal request from Sony Music Entertainment (Japan) Inc. but did not specify the material at issue or mention AI. X’s notice said the video was disabled in response to a copyright-owner report but did not name the reporter. IndieWire reported confirmation from a source close to the situation; Variety said Sony had not immediately responded to a request for comment.",
+          "4. The creator’s acknowledgement—and its limits (about 1 minute): Deadline’s headline says the creator admitted to borrowing “Characters That Aren’t Mine.” The supplied excerpt offers no fuller context, so present the phrase as the report’s framing rather than inferring the creator’s motives, legal position, or whether Sony relied on that acknowledgement.",
+          "5. What the outcome does and does not resolve (about 1–2 minutes): The film was reported removed from both platforms, while the official screen adaptation of the finale remained pending; The Economic Times said Infinity Castle Part 2 was expected later in the year but had no announced date. Close on the supported tension: a fan-made version reached substantial reported attention, then disappeared, but the reports do not establish a legal ruling, a detailed Sony explanation, or an AI-specific finding."
+        ],
+        "payoff": "The supported outcome is clear but limited: the feature-length fan film was removed from YouTube and X after copyright-related reports, while the official screen adaptation remained pending in the supplied coverage. The evidence does not show a court decision, identify all material cited in the complaints, or establish an AI-specific legal ruling."
+      },
+      "status": "completed",
+      "submitted_at": 1798492745,
+      "task_id": "du3W4wcvT6aWabXSJePqHm",
+      "title": "Longform story outline | Sony Music Entertainment Japan Pulls Down AI Fan-Made ‘Demon Slayer’ Pic; Creator Cops To Borro"
+    },
     "astrotobby:bf777ec8c2c9a67cb9cd7175:engagement-revision:v8:1": {
       "account": 4,
       "balance_before": 120,
@@ -29628,6 +29943,25 @@
       "status": "completed",
       "submitted_at": 1798322176,
       "task_id": "CVbX35DytNmz4RsCKERWo5",
+      "title": "Long-form provider fallback | gemini-unconfigured"
+    },
+    "generic-fallback:gemini-unconfigured:c30c059d55fdaa21aadb8d1318f3d6a314f100fd": {
+      "account": 4,
+      "balance_after": 17,
+      "balance_before": 21,
+      "completed_at": 1798492985,
+      "created_at": 1798492929,
+      "credit_usage": 4,
+      "profile": "lite",
+      "refresh_after": -3,
+      "refresh_before": -3,
+      "rejection_history": [],
+      "result": {
+        "text": "# Astro Tobby — Long-Form YouTube Explainer\n\n## Sony Music Entertainment Japan Pulls Down AI Fan-Made *Demon Slayer* Pic; Creator Cops to Borrowing “Characters That Aren’t Mine”\n\n### Opening\n\nA fan-made, AI-generated *Demon Slayer* film reportedly ran for 103 minutes. According to the creator’s claim, it took five days and roughly $2,000 worth of credits to make. By December 28, multiple outlets reported that the film had been taken down.\n\nBut the details of that removal are not identical across reports. And while one headline quotes the creator as acknowledging the use of “Characters That Aren’t Mine,” the supplied reporting does not include the full statement or a direct explanation from Sony.\n\nHere’s what the reports establish—and what they leave unanswered.\n\n### What happened\n\nDeadline reported on December 28, 2026, that Sony Music Entertainment Japan had taken down a fan-made, 103-minute AI-generated *Demon Slayer* movie. Deadline described Sony Music Entertainment Japan as the parent company of Aniplex.\n\nVariety reported the same day that Sony Music Entertainment Japan pulled down a viral, 103-minute AI *Demon Slayer* movie. Its headline characterized the removal as being due to copyright infringement.\n\nThe film was posted on X on December 26, according to Deadline and Variety. Both described it as a fan-made imagining of the “Sunrise Countdown” material from the *Demon Slayer* manga series.\n\nThe Economic Times reported that the film was uploaded by a creator it identified as Ezjie, and that it was removed from YouTube following a copyright complaint by Sony Music Entertainment (Japan) Inc. The paper also reported that the film’s video on X was disabled after a copyright-owner report. It added that the platform did not identify who filed the X complaint, according to its account.\n\nThose details should not be collapsed into a single, more certain account. The supplied reports identify Sony’s complaint in relation to the YouTube removal, while The Economic Times says the X complainant was not identified. Periskopi, summarizing Variety, said Variety reported that Sony had not immediately responded to a request for comment.\n\n### What the film was about\n\nThe reports tie the fan film to the “Sunrise Countdown” arc or storyline. Deadline described it as part of the manga’s concluding storyline. Variety referred to it as the “Sunrise Countdown” arc and described the relevant chapters as the final chapters. The Economic Times said that the arc had not yet been covered by the official anime.\n\nThe excerpts supplied do not contain a detailed plot description, so there is no basis here for a scene-by-scene account or a list of which characters appear in the fan film. The clearest supported description is that it was an AI-generated fan imagining or adaptation of the “Sunrise Countdown” manga material.\n\n### The reported time and cost\n\nVariety reported that the creator said the film took five days and roughly $2,000 worth of credits to make. Periskopi repeated those approximate figures.\n\nThose numbers are attributed to the creator’s claim as reported by those outlets. The supplied excerpts do not identify which AI tools or services were used, what the credits purchased, or how the reported cost was calculated.\n\nThe Economic Times headline framed the project as “5 days, no team” and contrasted it with a claim that the makers took 3.5 years to make the first *Demon Slayer* movie. That comparison appears in the headline supplied here; the accompanying excerpt does not provide supporting production details. So it should be treated as the newspaper’s headline framing, not expanded into a broader comparison about the two productions.\n\n### The headline quote—and its limits\n\nDeadline’s headline says the creator “Cops To Borrowing ‘Characters That Aren’t Mine.’” That is the exact fragment supplied in the source bundle.\n\nHowever, the Deadline excerpt does not provide the full creator statement, its context, or where it was made. It supports reporting that Deadline used this phrase in its headline; it does not support reconstructing a longer confession, apology, or explanation. The careful takeaway is limited: Deadline’s headline framed the creator as acknowledging the use of characters that were not theirs.\n\n### What is—and isn’t—confirmed about the takedown\n\nThe central facts reported across the supplied sources are straightforward: a 103-minute AI-generated *Demon Slayer* fan film was posted on December 26; it was associated with the “Sunrise Countdown” arc; and by December 28, outlets were reporting that it had been removed or disabled on platforms.\n\nThe sources describe the copyright issue in different ways. Variety’s headline says the takedown was due to copyright infringement. The Economic Times reports a Sony copyright complaint leading to the YouTube removal and a separate copyright-owner report leading to the X video being disabled, while noting that the X platform did not identify the complainant.\n\nThe excerpts do not include a direct Sony statement explaining the decision. Periskopi’s summary says Variety reported that Sony had not immediately responded to a request for comment. Nor do the excerpts provide a legal ruling or a detailed account of the rights-holder’s reasoning. So the reporting supports describing this as a takedown connected to copyright complaints and copyright-infringement reporting—not asserting more about the legal process than the sources establish.\n\n### The official-release context\n\nThe Economic Times also reported that *Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle Part 2* was expected later in 2026, but that the makers had not announced a specific date at the time of its report.\n\nThat is a reported expectation, not a confirmed release date. The supplied material does not establish a causal connection between that expected release and the fan film’s takedown, or any relationship between the fan project and the official film beyond the franchise context.\n\n### Closing\n\nSo the grounded version of this story is this: reports say Sony Music Entertainment Japan pulled down a 103-minute AI-generated *Demon Slayer* fan film built around the manga’s “Sunrise Countdown” material. The Economic Times identified the creator as Ezjie and reported a YouTube removal after a Sony copyright complaint; it also said the video on X was disabled after a copyright-owner report, without identifying that complainant. Variety and Periskopi report the creator’s claim that the project took five days and roughly $2,000 in credits. Deadline’s headline quotes the creator as admitting to using “Characters That Aren’t Mine,” but the full statement is not in the supplied excerpt.\n\nThe scale and reported speed of the project help explain why it attracted attention. The takedown reporting raises questions about fan works, AI-generated media, and the use of established characters—but the sources here do not provide enough information to resolve those broader questions or to state Sony’s full rationale.\n\nThat’s what we know from the reports available in this source bundle, and where the record stops.\n\n### Source note\n\nBased only on the supplied excerpts from Deadline, Variety, The Economic Times, and Periskopi, all dated December 28, 2026. The owner-supplied channel references were not used because they are unrelated to this story and are metadata links rather than evidence or transcripts."
+      },
+      "status": "completed",
+      "submitted_at": 1798492932,
+      "task_id": "75gcWEo4iNioFynrotrLpW",
       "title": "Long-form provider fallback | gemini-unconfigured"
     },
     "generic-fallback:gemini-unconfigured:c681f3aa705095c4e91570c716db997f2db5f188": {
