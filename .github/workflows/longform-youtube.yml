@@ -120,7 +120,7 @@ jobs:
       MANUS_STATE_FILE: ${{ github.workspace }}/whop-clipper/state/longform/manus_tasks.json
       MANUS_TASK_TIMEOUT_SECONDS: '420'
       MANUS_POLL_INTERVAL_SECONDS: '6'
-      # Use all currently available free Manus credits for the resumable editorial stages; paid providers remain disabled.
+      # Use available free Manus credits first; paid inference routes are separately budgeted and validated.
       MANUS_MIN_REMAINING_CREDITS: '0'
       LONGFORM_MODEL: ${{ vars.LONGFORM_MODEL || 'claude-sonnet-5' }}
       # Free-tier fallback is enabled by default; only gemini-3.5-flash-lite and gemini-3.1-flash-lite are allowed.
