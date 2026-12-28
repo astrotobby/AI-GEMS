@@ -1,3 +1,4 @@
+import json
 import shutil
 import subprocess
 from pathlib import Path
@@ -38,6 +39,10 @@ required_html = [
     'id="imagesPanel"',
     'id="notebookPanel"',
     'id="openCodeWorkspace"',
+    'data-panel="heretic"',
+    'id="hereticPanel"',
+    'id="hereticLaunch"',
+    "heretic-cloud-runner.ipynb",
     'id="runCodeTask"',
     'id="stopCodeAgent"',
     'id="refreshCodeOutput"',
@@ -58,6 +63,7 @@ required_js = [
     'Hugging Face Inference Providers (hosted)',
     'reasoning_effort',
     'loadRoutes(refresh = false)',
+    'heretic:"Heretic Model Lab"',
 ]
 for value in required_js:
     if value not in js_text:
@@ -75,6 +81,18 @@ for value in required_css:
     if value not in css:
         raise SystemExit("Missing application styling: " + value)
 print("CONNECTOR_AND_MODEL_STYLES_OK")
+
+notebook_path = root / "notebooks" / "heretic-cloud-runner.ipynb"
+notebook = json.loads(notebook_path.read_text(encoding="utf-8"))
+if notebook.get("nbformat") != 4 or len(notebook.get("cells", [])) < 7:
+    raise SystemExit("Heretic cloud runner notebook is missing or invalid.")
+for index, cell in enumerate(notebook["cells"]):
+    if cell.get("cell_type") == "code":
+        compile("".join(cell.get("source", [])), f"heretic-cell-{index}", "exec")
+heretic_docs = (root / "docs" / "heretic-integration.md").read_text(encoding="utf-8")
+if "Multi-Brain Router" not in heretic_docs or "not a standalone model" not in heretic_docs:
+    raise SystemExit("Heretic integration documentation is incomplete.")
+print("HERETIC_NOTEBOOK_AND_INTEGRATION_OK")
 
 for obsolete in ('id="chatTab"', 'id="browserTab"', 'id="codeTab"', 'byId("routeSelect")'):
     if obsolete in html or obsolete in js_text:

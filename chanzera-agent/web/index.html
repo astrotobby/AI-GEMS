@@ -31,6 +31,7 @@
           <button type="button" data-panel="browser">Browser workspace</button>
           <button type="button" data-panel="code">Coding Agent</button>
           <button type="button" data-panel="notebook">Notebooks</button>
+          <button type="button" data-panel="heretic">Heretic Model Lab</button>
         </div>
       </div>
     </nav>
@@ -260,6 +261,45 @@
       <p>GitHub and Google Workspace use OAuth. If a connector shows <strong>Needs sign-in</strong>, open OpenCode and finish authorization from its MCP services menu. Google Workspace may require a Google Cloud OAuth client and the relevant MCP services enabled.</p>
       <p><a href="http://127.0.0.1:28894" target="_blank" rel="noopener noreferrer">Open the local OpenCode service ↗</a> · <a href="https://developers.google.com/workspace/guides/configure-mcp-servers" target="_blank" rel="noopener noreferrer">Google Workspace setup guide ↗</a></p>
       <p class="subtle">Approvals for sending messages, deleting files, publishing or changing repositories remain governed by your OpenCode agent permissions and the connected service's own OAuth scopes.</p>
+    </section>
+  </section>
+
+  <section id="hereticPanel" class="panel utility-panel">
+    <div class="utility-heading">
+      <div><p class="eyebrow">OPEN-WEIGHT MODEL RESEARCH</p><h2>Heretic Model Lab</h2><p>Modify compatible open-weight language models with the community Heretic optimizer, then publish a private adapter for deployment.</p></div>
+      <a id="hereticLaunch" href="https://colab.research.google.com/github/astrotobby/AI-GEMS/blob/feature/chanzera-agent-platform/chanzera-agent/notebooks/heretic-cloud-runner.ipynb" target="_blank" rel="noopener noreferrer">Launch Colab GPU runner ↗</a>
+    </div>
+    <div class="connector-overview">
+      <div><strong>Cloud GPU</strong><span>Compute runs in Colab</span></div>
+      <div><strong>ARA / MPOA</strong><span>Weight modifiers</span></div>
+      <div><strong>Private Hub</strong><span>Adapter export by default</span></div>
+    </div>
+    <div class="settings-grid">
+      <section class="settings-card">
+        <h3>What it does</h3>
+        <p>Heretic optimizes an open model checkpoint using modifier plugins and configurable scorers. The pilot uses ARA by default, with MPOA available as an alternative.</p>
+        <p class="subtle">This changes compatible model weights. It does not rewrite hosted models inside Abliteration.ai or Hugging Face Inference Providers.</p>
+      </section>
+      <section class="settings-card">
+        <h3>Quality objectives</h3>
+        <p>The notebook pairs a semantic refusal classifier with KL-divergence scoring on benign prompts. This aims to reduce refusal-classifier scores while limiting unrelated changes to the base model.</p>
+        <p class="subtle">Optimization scores are not guarantees. Evaluate the exact output on independent reasoning, coding, factuality and safety/quality tests.</p>
+      </section>
+      <section class="settings-card">
+        <h3>Recommended pilot</h3>
+        <div class="setting-value"><span class="model-dot"></span><div><strong>Qwen3-4B-Instruct-2507</strong><small>4-bit · 30 trials · ARA</small></div></div>
+        <p>Start small, check available GPU memory, and increase model size or trial count only after a successful pilot.</p>
+      </section>
+      <section class="settings-card">
+        <h3>Connect the result</h3>
+        <p>The default upload is a private LoRA adapter, not a standalone model. Deploy it with its exact base model on an OpenAI-compatible GPU endpoint.</p>
+        <p>Then add the endpoint under <strong>Customize → Multi-Brain Router</strong>. The new brain will appear alongside your existing local and hosted models.</p>
+      </section>
+    </div>
+    <section class="custom-connector-card">
+      <h3>Runner requirements</h3>
+      <p>Choose a Colab GPU runtime and set a Colab Secret named <code>HF_TOKEN</code> with model-read and Hub-write access. Your local Intel HD 520 / 8 GB machine is used only to control the workflow; model weights and optimization run in the cloud.</p>
+      <p class="subtle"><a href="https://github.com/Vinay-Umrethe/heretic" target="_blank" rel="noopener noreferrer">Community Heretic source ↗</a> · <a href="docs/heretic-integration.md" target="_blank" rel="noopener noreferrer">Integration and deployment guide ↗</a> · AGPL-3.0-or-later</p>
     </section>
   </section>
 

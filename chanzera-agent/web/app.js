@@ -20,7 +20,7 @@
   function setTab(name) {
     document.querySelectorAll(".panel").forEach(panel => panel.classList.toggle("active", panel.id === name + "Panel"));
     document.querySelectorAll("[data-panel]").forEach(button => button.classList.toggle("active", button.dataset.panel === name));
-    const labels = {chat:currentChatTitle || "New chat", browser:"Browser workspace", code:"Coding Agent", connectors:"Connectors", library:"Library", scheduled:"Scheduled", customize:"Customize", images:"Images", notebook:"Notebook"};
+    const labels = {chat:currentChatTitle || "New chat", browser:"Browser workspace", code:"Coding Agent", connectors:"Connectors", library:"Library", scheduled:"Scheduled", customize:"Customize", images:"Images", notebook:"Notebook", heretic:"Heretic Model Lab"};
     byId("conversationTitle").textContent = labels[name] || "Chanzera.ai";
     if (name === "chat") prompt.focus();
     if (name === "code") {
