@@ -4,7 +4,7 @@ on:
   # A heartbeat ensures a missed or delayed cron slot is reconciled later.
   # It never renders directly; it dispatches at most one missing next-day slot.
   schedule:
-    - cron: "47 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
