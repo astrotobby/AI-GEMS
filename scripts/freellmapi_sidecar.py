@@ -499,7 +499,7 @@ def bootstrap() -> bool:
             stream.write(f"FREELLMAPI_API_KEY={api_key}\n")
             stream.write(f"FREELLMAPI_BASE_URL={BASE_URL}/v1\n")
             stream.write(f"FREELLMAPI_MODEL={routing_model}\n")
-            stream.write(f"FREELLMAPI_REPAIR_MODELS={routing_model}\\n")
+            stream.write(f"FREELLMAPI_REPAIR_MODELS={routing_model}\n")
             stream.write("FREELLMAPI_READY=true\n")
         github_output = os.environ.get("GITHUB_OUTPUT")
         if github_output:
