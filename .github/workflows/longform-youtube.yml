@@ -330,6 +330,46 @@ jobs:
           python -m pip install --disable-pip-version-check -r astro-blog/requirements-longform.txt
           python -m pip install --disable-pip-version-check imageio-ffmpeg
 
+      - name: Verify required Edge narrator before research and footage downloads
+        working-directory: astro-blog
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import asyncio
+          import os
+          import subprocess
+          import tempfile
+          from pathlib import Path
+          from edge_tts import Communicate
+
+          voice = "en-US-AndrewNeural"
+          output = Path(os.environ.get("RUNNER_TEMP", tempfile.gettempdir())) / "edge-tts-required-voice-probe.mp3"
+
+          async def main():
+              await Communicate(
+                  "This is a short production voice connectivity check.",
+                  voice,
+              ).save(str(output))
+
+          try:
+              asyncio.run(main())
+              if not output.is_file() or output.stat().st_size < 1024:
+                  raise RuntimeError("Edge TTS returned an empty or implausibly small audio file")
+              probe = subprocess.run(
+                  ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                   "-of", "default=noprint_wrappers=1:nokey=1", str(output)],
+                  check=True, capture_output=True, text=True, timeout=20,
+              )
+              duration = float(probe.stdout.strip())
+              if duration <= 0.5:
+                  raise RuntimeError(f"Edge TTS audio duration is too short: {duration:.3f}s")
+              print(f"Required narrator {voice} is reachable; generated {duration:.2f}s of probe audio.")
+          finally:
+              output.unlink(missing_ok=True)
+          PY
+
       - name: Start optional FreeLLMAPI script-generation fallback
         id: freellmapi_preflight
         if: env.FREELLMAPI_ENABLED == 'true'
