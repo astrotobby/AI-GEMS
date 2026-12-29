@@ -246,6 +246,65 @@ def yt_direct_enabled(target: dict) -> bool:
     return _yt_creds(target) is not None
 
 
+def _yt_working_creds(target: dict) -> tuple[str, str, str] | None:
+    """Return the first credential set Google still accepts for this channel.
+
+    A revoked durable token file must not hide a still-valid environment refresh
+    token for the same channel.
+    """
+    slug = _slug(target)
+    candidates: list[tuple[str, str, str, str]] = []
+    file_creds = None
+    f = TOKEN_DIR / f"{slug}.json"
+    if slug and f.exists():
+        try:
+            data = _json.loads(f.read_text())
+            if data.get("client_id") and data.get("client_secret") and data.get("refresh_token"):
+                file_creds = (data["client_id"], data["client_secret"], data["refresh_token"])
+                candidates.append((*file_creds, "durable token file"))
+        except ValueError:
+            pass
+    env_pairs = _client_from_env()
+    for n, (refresh, stored_client) in enumerate(_env_refresh_all(slug), 1):
+        pairs = list(env_pairs)
+        if stored_client:
+            pairs.insert(0, (*stored_client, "stored beside the refresh token"))
+        for cid, sec, label in pairs:
+            triple = (cid, sec, refresh)
+            if triple not in [item[:3] for item in candidates]:
+                candidates.append((cid, sec, refresh, f"token #{n} with {label}"))
+    if not candidates:
+        return None
+    last_error = None
+    for cid, sec, refresh, label in candidates:
+        try:
+            _yt_access_token((cid, sec, refresh))
+        except PublishError as exc:
+            last_error = exc
+            match = re.search(r'"error":\s*"([^"]+)"', str(exc))
+            log.warning("youtube %s: %s -> %s", slug, label, match.group(1) if match else "rejected")
+            continue
+        if file_creds != (cid, sec, refresh):
+            log.info("youtube %s: using fallback credentials from %s", slug, label)
+            TOKEN_DIR.mkdir(parents=True, exist_ok=True)
+            existing = {}
+            token_path = TOKEN_DIR / f"{slug}.json"
+            if token_path.exists():
+                try:
+                    existing = _json.loads(token_path.read_text())
+                except ValueError:
+                    existing = {}
+            existing.update({
+                "client_id": cid, "client_secret": sec, "refresh_token": refresh,
+            })
+            token_path.write_text(_json.dumps(existing))
+        _WORKING[slug + ":working"] = (cid, sec, refresh)
+        return (cid, sec, refresh)
+    if last_error:
+        raise last_error
+    return candidates[0][:3]
+
+
 def _yt_access_token(creds: tuple[str, str, str]) -> str:
     cid, secret, refresh = creds
     body = urllib.parse.urlencode({
@@ -430,7 +489,7 @@ def youtube(c: Composio, target: dict, video: Path, title: str, caption: str, ta
             privacy: str, category: str) -> str:
     """Upload through the YouTube Data API with your own Google OAuth app. No Composio fallback."""
     t = title if "#shorts" in title.lower() else f"{title[:88]} #Shorts"
-    creds = _yt_creds(target)
+    creds = _yt_working_creds(target)
     if not creds:
         raise yt_not_configured(target)
     yt_verify_channel(target, creds)  # a token pasted into the wrong secret must never post to the other channel
@@ -470,7 +529,7 @@ def yt_verify_channel(target: dict, creds: tuple[str, str, str]) -> str:
 
 def yt_channel_title(target: dict) -> str:
     """The channel the stored credentials belong to (used by `check`)."""
-    creds = _yt_creds(target)
+    creds = _yt_working_creds(target)
     if not creds:
         raise yt_not_configured(target)
     return _yt_channel_title(creds)
@@ -590,7 +649,7 @@ def views(c: Composio, target: dict, url: str) -> int:
     target = resolve(c, dict(target))
     if target["platform"] == "youtube":
         vid = url.rstrip("/").split("/")[-1]
-        creds = _yt_creds(target)
+        creds = _yt_working_creds(target)
         if not creds:
             raise yt_not_configured(target)
         return _yt_direct_views(creds, vid)

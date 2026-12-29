@@ -204,6 +204,15 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Restore YouTube OAuth token/client cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            whop-clipper/work
+          key: clipper-auth-restore
+          restore-keys: |
+            clipper-
+
       - name: Restore permanent encrypted YouTube OAuth secrets when configured
         env:
           YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
@@ -434,6 +443,11 @@ jobs:
           [ -n "$CHANNEL" ] || { echo "YouTube destination is missing" >&2; exit 1; }
           echo "Validating only the selected YouTube destination: $CHANNEL"
           YOUTUBE_CHANNEL="$CHANNEL" python validate_youtube_channels.py
+
+      - name: Backfill permanent long-form source releases when originals remain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/scripts/backfill_longform_source_releases.py
 
       - name: Verify visual no-repeat guard before rendering
         working-directory: astro-blog
