@@ -35100,10 +35100,10 @@
         },
         "contains_synthetic_media": false
       },
-      "status": "rendering",
+      "status": "failed",
       "attempt_count": 6,
       "created_at": "2026-12-27T23:01:25.358018+00:00",
-      "updated_at": "2026-12-29T12:17:15.886231+00:00",
+      "updated_at": "2026-12-29T12:22:44.755833+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -35146,7 +35146,15 @@
           "attempt_count": 5
         }
       ],
-      "scripted_at": "2026-12-28T14:21:50.588509+00:00"
+      "scripted_at": "2026-12-28T14:21:50.588509+00:00",
+      "failure": {
+        "stage": "rendering",
+        "type": "RuntimeError",
+        "message": "Required male Edge TTS narrator (en-US-AndrewNeural) failed after 5 attempts: ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://git; refusing to substitute an unverified voice.",
+        "failed_at": "2026-12-29T12:22:44.755657+00:00",
+        "retry_after": null,
+        "attempt_count": 6
+      }
     },
     "20261230_astrotobby_1000": {
       "job_id": "20261230_astrotobby_1000",
