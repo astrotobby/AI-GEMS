@@ -35277,10 +35277,10 @@
           ]
         }
       },
-      "status": "scripted",
+      "status": "rendering",
       "attempt_count": 5,
       "created_at": "2026-12-28T21:15:47.420816+00:00",
-      "updated_at": "2026-12-29T23:28:31.850634+00:00",
+      "updated_at": "2026-12-29T23:28:34.257805+00:00",
       "attempt_history": [
         {
           "stage": "researching",
