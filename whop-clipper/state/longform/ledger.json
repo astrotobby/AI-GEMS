@@ -35304,6 +35304,26 @@
         "retry_after": "2026-12-29T05:19:32.896155+00:00",
         "attempt_count": 1
       }
+    },
+    "qa_52509788850_20261230_digital_nomad_1200": {
+      "job_id": "qa_52509788850_20261230_digital_nomad_1200",
+      "channel": "digital_nomad",
+      "channel_title": "DIJITOL NOMAD",
+      "owner_account": "chanzera3@gmail.com",
+      "slot": "12:00",
+      "publish_at": "2026-12-30T09:00:00+00:00",
+      "workflow_run_id": "52509788850",
+      "workflow_run_attempt": "1",
+      "artifact_name": "longform-digital_nomad-52509788850",
+      "title": "",
+      "topic_title": "",
+      "lead": null,
+      "sources": [],
+      "package": null,
+      "status": "researching",
+      "attempt_count": 1,
+      "created_at": "2026-12-29T11:23:41.598634+00:00",
+      "updated_at": "2026-12-29T11:23:41.598808+00:00"
     }
   },
   "recent_topics": [
