@@ -262,6 +262,40 @@ class SourceShortsTests(unittest.TestCase):
         self.assertIn("mark_attempt_failed(ledger, key, exc)", executor)
         self.assertIn("save_ledger(ledger)", executor)
 
+    def test_shorts_workflow_verifies_only_the_selected_channel_after_slot_resolution(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        resolve_at = workflow.index("      - name: Resolve channel, slot and Kenya date")
+        verify_at = workflow.index("      - name: Verify the selected channel OAuth identity")
+        run_at = workflow.index("      - name: Run source selection")
+        self.assertLess(resolve_at, verify_at)
+        self.assertLess(verify_at, run_at)
+        self.assertNotIn("Verify both channel OAuth identities", workflow)
+        self.assertIn("backfill_longform_source_releases.py", workflow)
+
+    def test_overdue_recovery_tries_later_slots_when_the_oldest_channel_fails(self):
+        from unittest.mock import patch
+        calls = []
+
+        def fake_execute(args):
+            calls.append((args.channel, args.date, args.slot))
+            if args.channel == "astrotobby":
+                raise RuntimeError("astrotobby oauth expired")
+            return 0
+
+        candidates = [
+            {"channel": "astrotobby", "date": "2026-12-24", "slot": "first"},
+            {"channel": "digital_nomad", "date": "2026-12-24", "slot": "first"},
+        ]
+        with patch.object(module, "load_ledger", return_value={"slots": {}}), \
+             patch.object(module, "due_overdue_slots", return_value=candidates), \
+             patch.object(module, "execute_slot", side_effect=fake_execute), \
+             patch.object(module.sys, "argv", ["publish_source_shorts.py", "--recover-overdue"]):
+            self.assertEqual(module.main(), 0)
+        self.assertEqual(calls, [
+            ("astrotobby", "2026-12-24", "first"),
+            ("digital_nomad", "2026-12-24", "first"),
+        ])
+
     def test_latest_public_source_skips_uploads_without_retained_original_media(self):
         from unittest.mock import patch
         candidates = [

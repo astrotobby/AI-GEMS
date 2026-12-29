@@ -52,25 +52,30 @@ def run(args: list[str], **kwargs):
 
 def load_credentials(channel: str):
     from google.oauth2.credentials import Credentials
-    from google.auth.transport.requests import Request
-    path = TOKEN_DIR / CHANNELS[channel]["oauth"]
-    if not path.is_file():
-        raise RuntimeError(f"Restored OAuth file missing for {CHANNELS[channel]['title']}")
-    raw = json.loads(path.read_text(encoding="utf-8"))
-    if raw.get("channel_id") != CHANNELS[channel]["id"]:
-        raise RuntimeError("OAuth credential file is assigned to the wrong YouTube channel")
+    sys.path.insert(0, str(ROOT / ".github" / "scripts"))
+    from youtube_oauth_credentials import (
+        CredentialError,
+        persist_working_file,
+        select_working_credentials,
+    )
+
+    try:
+        selected = select_working_credentials(channel)
+    except CredentialError as exc:
+        raise RuntimeError(str(exc)) from exc
+    persist_working_file(channel, selected)
     creds = Credentials(
-        token=None, refresh_token=raw["refresh_token"],
+        token=selected["access_token"], refresh_token=selected["refresh_token"],
         token_uri="https://oauth2.googleapis.com/token",
-        client_id=raw["client_id"], client_secret=raw["client_secret"],
+        client_id=selected["client_id"], client_secret=selected["client_secret"],
         scopes=["https://www.googleapis.com/auth/youtube"],
     )
-    creds.refresh(Request())
     from googleapiclient.discovery import build
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
     mine = yt.channels().list(part="id,snippet", mine=True).execute().get("items", [])
     if not any(x.get("id") == CHANNELS[channel]["id"] for x in mine):
         raise RuntimeError("OAuth identity does not own the selected channel")
+    print(f"OAUTH_CHANNEL_VERIFIED {channel} {CHANNELS[channel]['id']} source={selected['source']}")
     return yt
 
 
@@ -1112,23 +1117,41 @@ def main():
         if not candidates:
             print("NO_OVERDUE_SHORTS_SLOTS")
             return 0
-        slot = candidates[0]
-        print(
-            f"RECOVERING_OVERDUE_SHORT channel={slot['channel']} "
-            f"date={slot['date']} slot={slot['slot']}"
+        failures = []
+        for slot in candidates:
+            print(
+                f"RECOVERING_OVERDUE_SHORT channel={slot['channel']} "
+                f"date={slot['date']} slot={slot['slot']}"
+            )
+            recovery_args = argparse.Namespace(
+                channel=slot["channel"],
+                date=slot["date"],
+                slot=slot["slot"],
+                dry_run=False,
+                source_file="__latest_retained__",
+                source_video_id=None,
+                recovery=True,
+            )
+            try:
+                execute_slot(recovery_args)
+                print(
+                    f"RECOVERED_OVERDUE_SHORT channel={slot['channel']} "
+                    f"date={slot['date']} slot={slot['slot']}"
+                )
+                return 0
+            except Exception as exc:
+                failures.append(
+                    f"{slot['channel']}:{slot['date']}:{slot['slot']} "
+                    f"{type(exc).__name__}: {str(exc)[:180]}"
+                )
+                print(
+                    f"OVERDUE_SHORT_SLOT_FAILED channel={slot['channel']} "
+                    f"date={slot['date']} slot={slot['slot']} "
+                    f"error={type(exc).__name__}"
+                )
+        raise RuntimeError(
+            "Every due Shorts slot failed recovery: " + " | ".join(failures[:6])
         )
-        recovery_args = argparse.Namespace(
-            channel=slot["channel"],
-            date=slot["date"],
-            slot=slot["slot"],
-            dry_run=False,
-            source_file="__latest_retained__",
-            source_video_id=None,
-            recovery=True,
-        )
-        # Reserve the retry timestamp before external calls so a failed credential,
-        # download, or rendering attempt does not monopolize every recovery cycle.
-        return execute_slot(recovery_args)
 
     if not args.channel or not args.date or not args.slot:
         ap.error("--channel, --date and --slot are required unless --recover-overdue is used")

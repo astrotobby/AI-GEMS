@@ -675,6 +675,38 @@ def test_youtube_creds_token_file_then_env_with_misnamed_secrets(tmp_path, monke
     assert publish.yt_direct_enabled({"platform": "youtube", "channel": "DIJITOL NOMAD"}) is False
 
 
+def test_working_youtube_creds_fall_back_when_durable_token_is_revoked(monkeypatch, tmp_path):
+    import json
+    from clipper import publish
+    for k in ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN",
+              "YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY", "YOUTUBECLIENT_ID", "YOUTUBECLIENT_SECTRET",
+              "CLIENT_ID", "CLIENT_SECRET"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(publish, "TOKEN_DIR", tmp_path)
+    monkeypatch.setattr(publish, "_WORKING", {})
+    target = {"platform": "youtube", "channel": "Astro Tobby"}
+    (tmp_path / "ASTRO_TOBBY.json").write_text(json.dumps({
+        "client_id": "file-id", "client_secret": "file-secret", "refresh_token": "revoked-file",
+        "channel_id": "UCxndvpcFaVhN1bJxgWIjG_A",
+    }))
+    monkeypatch.setenv("YOUTUBE_CLIENT_ID", "env-id")
+    monkeypatch.setenv("YOUTUBE_CLIENT_SECRET", "env-secret")
+    monkeypatch.setenv("YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY", "working-env")
+
+    def fake_access(creds):
+        if creds[2] == "revoked-file":
+            raise publish.PublishError('YouTube token refresh failed: {"error":"invalid_grant"}')
+        if creds == ("env-id", "env-secret", "working-env"):
+            return "access"
+        raise publish.PublishError("unexpected credentials")
+
+    monkeypatch.setattr(publish, "_yt_access_token", fake_access)
+    assert publish._yt_working_creds(target) == ("env-id", "env-secret", "working-env")
+    saved = json.loads((tmp_path / "ASTRO_TOBBY.json").read_text())
+    assert saved["refresh_token"] == "working-env"
+    assert saved["channel_id"] == "UCxndvpcFaVhN1bJxgWIjG_A"
+
+
 def test_youtube_creds_accept_pasted_client_json_and_pick_the_pair_google_accepts(monkeypatch, tmp_path):
     import json
     from clipper import publish

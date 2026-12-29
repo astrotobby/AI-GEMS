@@ -110,7 +110,7 @@ def main() -> int:
         slug = publish._slug(target)
         owner = OWNER_BY_CHANNEL.get(slug, "owner account supplied by user")
         try:
-            creds = publish._yt_creds(target)
+            creds = publish._yt_working_creds(target)
             if not creds:
                 raise publish.yt_not_configured(target)
             access_token = publish._yt_access_token(creds)

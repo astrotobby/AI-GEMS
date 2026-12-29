@@ -92,21 +92,11 @@ jobs:
       - name: Restore durable OAuth credentials for both channels
         run: python .github/scripts/youtube_oauth_secret_storage.py --restore
 
-      - name: Verify both channel OAuth identities
-        run: |
-          python - <<'PY'
-          import sys
-          sys.path.insert(0, ".github/scripts")
-          from publish_source_shorts import CHANNELS, load_credentials
-          for channel, spec in CHANNELS.items():
-              load_credentials(channel)
-              print("OAUTH_CHANNEL_VERIFIED", channel, spec["id"])
-          PY
-
       - name: Compile and test Shorts orchestration
         run: |
-          python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py .github/scripts/resolve_longform_source_media.py .github/scripts/test_resolve_longform_source_media.py
+          python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py .github/scripts/resolve_longform_source_media.py .github/scripts/test_resolve_longform_source_media.py .github/scripts/youtube_oauth_credentials.py .github/scripts/backfill_longform_source_releases.py
           python .github/scripts/test_publish_source_shorts.py -v
+          python .github/scripts/test_youtube_oauth_credentials.py -v
 
       - name: Resolve channel, slot and Kenya date
         id: slot
@@ -150,6 +140,32 @@ jobs:
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
           echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
 
+      - name: Verify the selected channel OAuth identity
+        env:
+          CHANNEL: ${{ steps.slot.outputs.channel }}
+          YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY }}
+          YOUTUBE_REFRESH_TOKEN_DIJITOL_NOMAD: ${{ secrets.YOUTUBE_REFRESH_TOKEN_DIJITOL_NOMAD }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          YOUTUBECLIENT_ID: ${{ secrets.YOUTUBECLIENT_ID }}
+          YOUTUBECLIENT_SECTRET: ${{ secrets.YOUTUBECLIENT_SECTRET }}
+        run: |
+          python - <<'PY'
+          import os, sys
+          sys.path.insert(0, ".github/scripts")
+          from publish_source_shorts import load_credentials
+          channel = os.environ["CHANNEL"]
+          load_credentials(channel)
+          PY
+
+      - name: Backfill permanent long-form source releases when originals remain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/scripts/backfill_longform_source_releases.py
+
       - name: Require live-publishing master switch for real uploads
         if: steps.slot.outputs.dry_run != 'true'
         env:
@@ -167,6 +183,15 @@ jobs:
           SLOT: ${{ steps.slot.outputs.slot }}
           DRY_RUN: ${{ steps.slot.outputs.dry_run }}
           SOURCE_VIDEO_ID: ${{ github.event.inputs.source_video_id || '' }}
+          YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY }}
+          YOUTUBE_REFRESH_TOKEN_DIJITOL_NOMAD: ${{ secrets.YOUTUBE_REFRESH_TOKEN_DIJITOL_NOMAD }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          YOUTUBECLIENT_ID: ${{ secrets.YOUTUBECLIENT_ID }}
+          YOUTUBECLIENT_SECTRET: ${{ secrets.YOUTUBECLIENT_SECTRET }}
         run: |
           set -euo pipefail
           # Resolve the exact public source and checksum-verified retained MP4
@@ -260,8 +285,14 @@ jobs:
 
       - name: Compile and test Shorts recovery
         run: |
-          python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py
+          python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py .github/scripts/youtube_oauth_credentials.py .github/scripts/backfill_longform_source_releases.py
           python .github/scripts/test_publish_source_shorts.py -v
+          python .github/scripts/test_youtube_oauth_credentials.py -v
+
+      - name: Backfill permanent long-form source releases when originals remain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/scripts/backfill_longform_source_releases.py
 
       - name: Require the live-publishing master switch
         env:
@@ -273,6 +304,16 @@ jobs:
           }
 
       - name: Recover the oldest outstanding Shorts slot
+        env:
+          YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY }}
+          YOUTUBE_REFRESH_TOKEN_DIJITOL_NOMAD: ${{ secrets.YOUTUBE_REFRESH_TOKEN_DIJITOL_NOMAD }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          YOUTUBECLIENT_ID: ${{ secrets.YOUTUBECLIENT_ID }}
+          YOUTUBECLIENT_SECTRET: ${{ secrets.YOUTUBECLIENT_SECTRET }}
         run: python .github/scripts/publish_source_shorts.py --recover-overdue
 
       - name: Persist recovery and publication ledger

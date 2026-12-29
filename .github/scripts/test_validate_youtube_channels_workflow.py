@@ -17,6 +17,8 @@ class ValidateYouTubeChannelsWorkflowTests(unittest.TestCase):
         self.assertIn("YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}", workflow)
         self.assertIn("YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}", workflow)
         self.assertIn("youtube_oauth_secret_storage.py --restore", workflow)
+        source = (ROOT.parent / "whop-clipper" / "validate_youtube_channels.py").read_text(encoding="utf-8")
+        self.assertIn("publish._yt_working_creds(target)", source)
 
 
 if __name__ == "__main__":
