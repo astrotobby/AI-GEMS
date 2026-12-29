@@ -35000,9 +35000,9 @@
       "owner_account": "chanzera3@gmail.com",
       "slot": "18:00",
       "publish_at": "2026-12-29T15:00:00+00:00",
-      "workflow_run_id": "52511344480",
+      "workflow_run_id": "52513884569",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-digital_nomad-52511344480",
+      "artifact_name": "longform-digital_nomad-52513884569",
       "title": "The AI Race: Who's Winning and Why It Matters",
       "topic_title": "The AI race to where?",
       "lead": {
@@ -35099,10 +35099,10 @@
           ]
         }
       },
-      "status": "failed",
-      "attempt_count": 5,
+      "status": "scripted",
+      "attempt_count": 6,
       "created_at": "2026-12-27T23:01:25.358018+00:00",
-      "updated_at": "2026-12-29T11:36:44.953816+00:00",
+      "updated_at": "2026-12-29T11:49:27.043130+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -35135,17 +35135,17 @@
           "failed_at": "2026-12-28T14:39:59.573767+00:00",
           "retry_after": null,
           "attempt_count": 4
+        },
+        {
+          "stage": "rendering",
+          "type": "RuntimeError",
+          "message": "Scene 4 has no sufficiently active unique real-world footage from Coverr, Pexels, Pixabay, or Wikimedia Commons Video. The long-form standard requires genuine moving footage; AI-generated scenes, still images, slideshows, pan/zoom, looped clips, and motion-graphic substitutes are not accepted.",
+          "failed_at": "2026-12-29T11:36:44.953631+00:00",
+          "retry_after": null,
+          "attempt_count": 5
         }
       ],
-      "scripted_at": "2026-12-28T14:21:50.588509+00:00",
-      "failure": {
-        "stage": "rendering",
-        "type": "RuntimeError",
-        "message": "Scene 4 has no sufficiently active unique real-world footage from Coverr, Pexels, Pixabay, or Wikimedia Commons Video. The long-form standard requires genuine moving footage; AI-generated scenes, still images, slideshows, pan/zoom, looped clips, and motion-graphic substitutes are not accepted.",
-        "failed_at": "2026-12-29T11:36:44.953631+00:00",
-        "retry_after": null,
-        "attempt_count": 5
-      }
+      "scripted_at": "2026-12-28T14:21:50.588509+00:00"
     },
     "20261230_astrotobby_1000": {
       "job_id": "20261230_astrotobby_1000",
