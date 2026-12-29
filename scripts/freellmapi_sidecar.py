@@ -24,6 +24,14 @@ IMAGE = "ghcr.io/tashfeenahmed/freellmapi:v0.16.88"
 BASE_URL = "http://127.0.0.1:3001"
 HORDE_MODELS_URL = "https://oai.aihorde.net/v1/models"
 HORDE_SENTINEL_KEY = "0000000000"
+# Keep generation on the named auto:longform chain, but length repair must use
+# explicit curated text models. The generic alias can resolve to a tiny model
+# that undershoots the 1,500-word long-form gate.
+DEFAULT_LONGFORM_REPAIR_MODELS = (
+    "ovh/Mistral-Small-3.2-24B-Instruct-2506",
+    "ovh/Meta-Llama-3_3-70B-Instruct",
+    "ovh/gpt-oss-20b",
+)
 
 
 def docker(args: list[str], timeout: int = 300) -> subprocess.CompletedProcess[str]:
@@ -548,7 +556,11 @@ def bootstrap() -> bool:
             stream.write(f"FREELLMAPI_API_KEY={api_key}\n")
             stream.write(f"FREELLMAPI_BASE_URL={BASE_URL}/v1\n")
             stream.write(f"FREELLMAPI_MODEL={routing_model}\n")
-            stream.write(f"FREELLMAPI_REPAIR_MODELS={routing_model}\n")
+            stream.write(
+                "FREELLMAPI_REPAIR_MODELS="
+                + ",".join(DEFAULT_LONGFORM_REPAIR_MODELS)
+                + "\n"
+            )
             stream.write("FREELLMAPI_READY=true\n")
         github_output = os.environ.get("GITHUB_OUTPUT")
         if github_output:

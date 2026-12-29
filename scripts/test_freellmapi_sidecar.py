@@ -16,6 +16,17 @@ import freellmapi_sidecar as sidecar
 
 
 class FreeLLMApiSidecarTests(unittest.TestCase):
+    def test_repair_models_are_curated_text_ids_not_auto_alias(self):
+        self.assertEqual(
+            sidecar.DEFAULT_LONGFORM_REPAIR_MODELS,
+            (
+                "ovh/Mistral-Small-3.2-24B-Instruct-2506",
+                "ovh/Meta-Llama-3_3-70B-Instruct",
+                "ovh/gpt-oss-20b",
+            ),
+        )
+        self.assertTrue(all(not model.startswith("auto:") for model in sidecar.DEFAULT_LONGFORM_REPAIR_MODELS))
+
     def test_select_horde_model_prefers_staffed_text_route_with_low_queue(self):
         selected = sidecar.select_horde_model({
             "data": [
@@ -226,7 +237,12 @@ class FreeLLMApiSidecarTests(unittest.TestCase):
             self.assertIn("FREELLMAPI_API_KEY=sk-cp-test-only", written)
             self.assertIn("FREELLMAPI_BASE_URL=http://127.0.0.1:3001/v1", written)
             self.assertIn("FREELLMAPI_MODEL=auto:longform", written)
-            self.assertIn("FREELLMAPI_REPAIR_MODELS=auto:longform", written)
+            self.assertIn(
+                "FREELLMAPI_REPAIR_MODELS="
+                + ",".join(sidecar.DEFAULT_LONGFORM_REPAIR_MODELS),
+                written,
+            )
+            self.assertNotIn("FREELLMAPI_REPAIR_MODELS=auto:longform", written)
             self.assertIn("FREELLMAPI_READY=true", written)
             # A fresh sidecar smoke test writes readiness to both GitHub channels.
             self.assertIn("ready=true", Path(github_output).read_text(encoding="utf-8"))
