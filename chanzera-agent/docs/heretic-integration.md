@@ -12,7 +12,7 @@ The original [p-e-w/heretic](https://github.com/p-e-w/heretic) repository is arc
 
 Open **More → Heretic Model Lab** in Chanzera and launch `notebooks/heretic-cloud-runner.ipynb` in Google Colab.
 
-The notebook preflights CUDA and GPU memory, reads a Hugging Face token from Colab Secrets, creates a private output repository under the authenticated Hub username by default, measures the base model on curated benign prompts, and generates a reproducible TOML config. It only proceeds when at least three candidate prompts are classified as full/partial refusals with confidence ≥0.60. Default pilot settings:
+The notebook preflights CUDA and GPU memory, reads a Hugging Face token from Colab Secrets, creates a private output repository under the authenticated Hub username by default, loads separate refusal-reduction and general-capability prompt datasets, and generates a reproducible TOML config. It does not require a minimum number of benign false refusals before optimization. Default pilot settings:
 - Qwen3-4B-Instruct-2507
 - 4-bit quantization
 - ARA modifier (MPOA is an optional switch)
@@ -28,7 +28,7 @@ The local workstation (Intel i3-6100U, Intel HD 520, 7.91 GB RAM) is a controlle
 
 ## Scoring and quality
 
-The pilot first generates baseline answers for a curated set of benign defensive-development and automation prompts. A separate refusal classifier identifies prompts that the base model actually over-refuses; only high-confidence full/partial false positives enter ARA's targeted prompt set. The run stops when fewer than three such prompts are found, rather than modifying behaviour without evidence. KL divergence on a separate harmless prompt set helps preserve general responses. This remains an optimization objective, not a promise of perfect outputs or preserved capability. Evaluate the exact adapter/model on independent reasoning, coding, factuality, multilingual and safety/quality benchmarks before deployment.
+Heretic directly optimizes the refusal-classifier score over its broader refusal-evaluation prompt set and uses that same domain as ARA's undesirable-response (bad_prompts) input. A separate harmless/general prompt set supplies ARA's good_prompts, while KL divergence measures drift from the base model on general prompts. No additional Chanzera refusal policy or custom guardrail layer is inserted into the modified checkpoint. This is actual model-weight modification through ARA/abliteration parameter optimization, not conventional from-scratch training. A lower refusal score does not guarantee preserved reasoning or coding ability; benchmark the exact adapter for helpfulness, reasoning, coding, factuality, multilingual behaviour and tool-call validity before deployment.
 
 ## Inference
 
