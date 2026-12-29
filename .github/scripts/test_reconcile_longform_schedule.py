@@ -281,6 +281,129 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         self.assertEqual(result["action"], "dispatch")
         self.assertEqual(result["blocked_slots"], [])
 
+    def test_exhausted_retry_block_reason_is_not_reported_as_ambiguous_upload(self):
+        key = self.key("astrotobby", "10:00")
+        completed = {
+            self.key(channel, slot): {"status": "scheduled"}
+            for channel, slot in SLOTS
+            if (channel, slot) != ("astrotobby", "10:00")
+        }
+        completed[key] = {
+            "status": "failed",
+            "attempt_count": 4,
+            "failure": {
+                "message": "All bounded retries exhausted",
+                "failed_at": (self.now - timedelta(hours=1)).isoformat(),
+                "retry_after": None,
+            },
+        }
+        result = select_next_slot({"jobs": completed}, self.target, self.now)
+        self.assertEqual(result["action"], "blocked")
+        self.assertIn("exhausted automatic retries", result["reason"])
+        self.assertNotIn("ambiguous uploads", result["reason"])
+
+    def test_pre_fix_footage_exhaustion_gets_one_extra_recovery_attempt(self):
+        now = datetime(2026, 12, 29, 23, 55, tzinfo=EAT)
+        target = date(2026, 12, 30)
+        key = job_id(target, "astrotobby", "10:00")
+        ledger = {
+            "jobs": {
+                key: {
+                    "status": "failed",
+                    "attempt_count": 4,
+                    "failure": {
+                        "stage": "rendering",
+                        "message": (
+                            "Scene 82 has no sufficiently active unique real-world footage "
+                            "from Coverr, Pexels, Pixabay, or Wikimedia Commons Video."
+                        ),
+                        "failed_at": "2026-12-29T19:56:41.194544+00:00",
+                        "retry_after": None,
+                    },
+                }
+            }
+        }
+        result = select_next_slot(ledger, target, now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
+
+    def test_pre_fix_short_script_failure_gets_one_extra_recovery_attempt(self):
+        now = datetime(2026, 12, 29, 23, 55, tzinfo=EAT)
+        target = date(2026, 12, 30)
+        key = job_id(target, "digital_nomad", "12:00")
+        ledger = {
+            "jobs": {
+                job_id(target, "astrotobby", "10:00"): {"status": "scheduled"},
+                key: {
+                    "status": "failed",
+                    "attempt_count": 4,
+                    "failure": {
+                        "stage": "researching",
+                        "message": (
+                            "Engagement revision produced 1400 words; curated source-grounded "
+                            "repair chain produced 1484 words; expected 1,500-2,200"
+                        ),
+                        "failed_at": "2026-12-29T20:21:36.196676+00:00",
+                        "retry_after": "2026-12-29T20:51:36.196676+00:00",
+                    },
+                },
+            }
+        }
+        result = select_next_slot(ledger, target, now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("digital_nomad", "12:00"))
+
+    def test_pre_fix_footage_failure_with_upload_evidence_stays_quarantined(self):
+        now = datetime(2026, 12, 29, 23, 55, tzinfo=EAT)
+        target = date(2026, 12, 30)
+        key = job_id(target, "astrotobby", "10:00")
+        ledger = {
+            "jobs": {
+                key: {
+                    "status": "failed",
+                    "attempt_count": 4,
+                    "video_id": "already-uploaded",
+                    "failure": {
+                        "message": (
+                            "Scene 82 has no sufficiently active unique real-world footage "
+                            "from Coverr, Pexels, Pixabay, or Wikimedia Commons Video."
+                        ),
+                        "failed_at": "2026-12-29T19:56:41.194544+00:00",
+                    },
+                }
+            }
+        }
+        result = select_next_slot(ledger, target, now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("digital_nomad", "12:00"))
+        self.assertEqual(result["blocked_slots"][0]["job_id"], key)
+        self.assertIn("upload evidence", result["blocked_slots"][0]["reason"])
+
+    def test_post_fix_exhausted_footage_failure_still_requires_manual_review(self):
+        now = datetime(2026, 12, 30, 1, 0, tzinfo=EAT)
+        target = date(2026, 12, 30)
+        key = job_id(target, "astrotobby", "10:00")
+        completed = {
+            job_id(target, channel, slot): {"status": "scheduled"}
+            for channel, slot in SLOTS
+            if (channel, slot) != ("astrotobby", "10:00")
+        }
+        completed[key] = {
+            "status": "failed",
+            "attempt_count": 5,
+            "failure": {
+                "message": (
+                    "Scene 82 has no sufficiently active unique real-world footage "
+                    "from Coverr, Pexels, Pixabay, or Wikimedia Commons Video."
+                ),
+                "failed_at": "2026-12-29T21:10:00+00:00",
+                "retry_after": None,
+            },
+        }
+        result = select_next_slot({"jobs": completed}, target, now)
+        self.assertEqual(result["action"], "blocked")
+        self.assertIn("retries exhausted", result["blocked_slots"][0]["reason"])
+
     def test_failed_job_after_four_attempts_requires_manual_review(self):
         key = self.key("astrotobby", "10:00")
         completed = {

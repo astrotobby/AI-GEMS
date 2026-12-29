@@ -30,6 +30,15 @@ STALE_JOB_AFTER = timedelta(hours=3)
 MIN_SLOT_LEAD_TIME = timedelta(hours=1)
 AUTO_RETRY_DELAY = timedelta(minutes=30)
 MAX_AUTOMATIC_ATTEMPTS = 4
+# astro-blog PRs #167/#168 landed at 2026-12-29T20:31:54Z. Pre-upload jobs that
+# exhausted retries against the previous renderer may take one extra recovery
+# attempt after that fix; later failures stay held for manual review.
+POST_FIX_RETRY_CUTOFF = datetime.fromisoformat("2026-12-29T20:31:54+00:00")
+POST_FIX_RETRY_MARKERS = (
+    "no sufficiently active unique real-world footage",
+    "curated source-grounded repair chain",
+    "expected 1,500-2,200",
+)
 SLOTS = (
     ("astrotobby", "10:00"),
     ("digital_nomad", "12:00"),
@@ -68,6 +77,33 @@ def job_has_upload_evidence(job: dict) -> bool:
     """Treat any upload marker as ambiguous, even if a later run marked it failed."""
     status = str(job.get("status") or "").strip().lower()
     return status == "uploading" or any(job.get(field) for field in UPLOAD_EVIDENCE_FIELDS)
+
+
+def failure_matches_post_fix_retry(job: dict) -> bool:
+    """Allow one extra retry only for pre-upload failures fixed on 2026-12-29."""
+    failure = job.get("failure") or {}
+    failed_at = parse_timestamp(failure.get("failed_at"))
+    if failed_at is None or failed_at >= POST_FIX_RETRY_CUTOFF.astimezone(EAT):
+        return False
+    message = str(failure.get("message") or "").casefold()
+    return any(marker in message for marker in POST_FIX_RETRY_MARKERS)
+
+
+def blocked_reason(blocked_slots: list[dict]) -> str:
+    reasons = " ".join(str(row.get("reason") or "") for row in blocked_slots).casefold()
+    has_ambiguous = "ambiguous" in reasons or "upload evidence" in reasons
+    has_exhausted = "retries exhausted" in reasons
+    has_backoff = "retry backoff" in reasons
+    parts = []
+    if has_ambiguous:
+        parts.append("ambiguous uploads (upload evidence present)")
+    if has_exhausted:
+        parts.append("exhausted automatic retries")
+    if has_backoff:
+        parts.append("retry backoff")
+    if not parts:
+        parts.append("manual review")
+    return "all remaining dispatchable slots are held for " + ", ".join(parts)
 
 
 def read_ledger(path: Path = LEDGER_PATH) -> dict:
@@ -120,7 +156,11 @@ def select_next_slot(
             retry_after = parse_timestamp(failure.get("retry_after"))
             if retry_after is None and failed_at is not None:
                 retry_after = failed_at + AUTO_RETRY_DELAY
-            if attempts >= MAX_AUTOMATIC_ATTEMPTS:
+            post_fix_retry = (
+                attempts == MAX_AUTOMATIC_ATTEMPTS
+                and failure_matches_post_fix_retry(job)
+            )
+            if attempts >= MAX_AUTOMATIC_ATTEMPTS and not post_fix_retry:
                 blocked_slots.append({
                     "channel": channel,
                     "slot": slot,
@@ -191,7 +231,7 @@ def select_next_slot(
         return {
             "action": "blocked",
             "blocked_slots": blocked_slots,
-            "reason": "all remaining dispatchable slots are ambiguous uploads (upload evidence present) and were not retried",
+            "reason": blocked_reason(blocked_slots),
         }
     return {
         "action": "complete",
@@ -325,7 +365,7 @@ def main() -> int:
         suffix = f" Quarantined slot(s): {details}." if details else ""
         write_summary(
             f"Blocked automatic recovery for {target_date}: "
-            f"{decision['reason'].rstrip('.')}.{suffix} No upload was retried."
+            f"{decision['reason'].rstrip('.')}.{suffix} No slot was retried."
         )
         return 0
 
