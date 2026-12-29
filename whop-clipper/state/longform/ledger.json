@@ -35000,9 +35000,9 @@
       "owner_account": "chanzera3@gmail.com",
       "slot": "18:00",
       "publish_at": "2026-12-29T15:00:00+00:00",
-      "workflow_run_id": "52513884569",
+      "workflow_run_id": "52523504246",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-digital_nomad-52513884569",
+      "artifact_name": "longform-digital_nomad-52523504246",
       "title": "The AI Race: Who's Winning and Why It Matters",
       "topic_title": "The AI race to where?",
       "lead": {
@@ -35115,19 +35115,11 @@
           ]
         }
       },
-      "status": "failed",
-      "attempt_count": 6,
+      "status": "scripted",
+      "attempt_count": 7,
       "created_at": "2026-12-27T23:01:25.358018+00:00",
-      "updated_at": "2026-12-29T12:39:59.603930+00:00",
+      "updated_at": "2026-12-29T12:49:41.944256+00:00",
       "attempt_history": [
-        {
-          "stage": "researching",
-          "type": "RuntimeError",
-          "message": "Model response JSON repair did not produce an object",
-          "failed_at": "2026-12-27T23:06:05.092254+00:00",
-          "retry_after": "2026-12-27T23:36:05.092254+00:00",
-          "attempt_count": 1
-        },
         {
           "stage": "researching",
           "type": "RuntimeError",
@@ -35159,17 +35151,17 @@
           "failed_at": "2026-12-29T11:36:44.953631+00:00",
           "retry_after": null,
           "attempt_count": 5
+        },
+        {
+          "stage": "rendering",
+          "type": "RuntimeError",
+          "message": "Required male Edge TTS narrator (en-US-AndrewNeural) failed after 5 attempts: ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://git; refusing to substitute an unverified voice.",
+          "failed_at": "2026-12-29T12:22:44.755657+00:00",
+          "retry_after": null,
+          "attempt_count": 6
         }
       ],
-      "scripted_at": "2026-12-28T14:21:50.588509+00:00",
-      "failure": {
-        "stage": "rendering",
-        "type": "RuntimeError",
-        "message": "Required male Edge TTS narrator (en-US-AndrewNeural) failed after 5 attempts: ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://git; refusing to substitute an unverified voice.",
-        "failed_at": "2026-12-29T12:22:44.755657+00:00",
-        "retry_after": null,
-        "attempt_count": 6
-      }
+      "scripted_at": "2026-12-28T14:21:50.588509+00:00"
     },
     "20261230_astrotobby_1000": {
       "job_id": "20261230_astrotobby_1000",
