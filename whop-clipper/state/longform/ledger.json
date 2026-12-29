@@ -35277,10 +35277,10 @@
           ]
         }
       },
-      "status": "rendering",
+      "status": "failed",
       "attempt_count": 4,
       "created_at": "2026-12-28T21:15:47.420816+00:00",
-      "updated_at": "2026-12-29T19:29:32.074607+00:00",
+      "updated_at": "2026-12-29T19:56:41.194728+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -35307,7 +35307,15 @@
           "attempt_count": 3
         }
       ],
-      "scripted_at": "2026-12-29T03:56:09.384448+00:00"
+      "scripted_at": "2026-12-29T03:56:09.384448+00:00",
+      "failure": {
+        "stage": "rendering",
+        "type": "RuntimeError",
+        "message": "Scene 82 has no sufficiently active unique real-world footage from Coverr, Pexels, Pixabay, or Wikimedia Commons Video. The long-form standard requires genuine moving footage; AI-generated scenes, still images, slideshows, pan/zoom, looped clips, and motion-graphic substitutes are not accepted.",
+        "failed_at": "2026-12-29T19:56:41.194544+00:00",
+        "retry_after": null,
+        "attempt_count": 4
+      }
     },
     "20261230_digital_nomad_1200": {
       "job_id": "20261230_digital_nomad_1200",
