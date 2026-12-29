@@ -22,15 +22,142 @@
       "total_credits": 0
     },
     "account-4": {
-      "checked_at": 1798492985,
+      "checked_at": 1798514250,
       "max_refresh_credits": 0,
       "next_refresh_time": 0,
       "refresh_credits": -3,
-      "total_credits": 17
+      "total_credits": 1
     }
   },
   "schema": 1,
   "tasks": {
+    "astrotobby:02b2a4f6e15c1035350e7f1c:source-audit:v6": {
+      "account": 4,
+      "balance_after": 14,
+      "balance_before": 17,
+      "completed_at": 1798513958,
+      "created_at": 1798513919,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": -3,
+      "refresh_before": -3,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "2019: *Once Upon a Time... in Hollywood* came out, according to S1 [S1].",
+          "The sequel is described as picking up eight years after the events of *Once Upon a Time… in Hollywood* [S3].",
+          "The film first arrived in IMAX theaters in late November and became available to stream on Netflix following a December 23 release; S3 does not specify the year for those dates [S3].",
+          "S1 and S3 were published on 2026-12-24; S5 and S4 on 2026-12-28; and S2 on 2026-12-29. These are article publication dates, not established filming or interview dates [S1; S2; S3; S4; S5]."
+        ],
+        "conflicts_or_unknowns": [
+          "The supplied sources do not substantively disagree about the brawl; only S2’s headline asserts that it was an “epic” brawl, took 3 weeks to film, and involved “real reactions.” S2’s excerpt contains no article body substantiating those details [S2].",
+          "The supplied excerpts do not establish when or where the brawl was filmed, what it involved, who else participated, why filming took three weeks, or what Groove meant by “Those Were All Real Reactions” [S2; S5].",
+          "S3’s excerpt raises whether Cliff Booth dies but does not provide the answer [S3].",
+          "S5’s excerpt cuts off after “Fernando and,” so the full names of both brother characters are not available [S5].",
+          "The excerpts do not establish the date or setting of Groove’s interview, or when he made the quoted statement [S2].",
+          "The evidence does not meet the requested threshold of six distinct core-story facts supported by at least three independent publishers. Only limited cast and on-screen-conflict details are substantively described; the central brawl details appear in S2’s headline alone [S2; S5]."
+        ],
+        "core_story_facts": [
+          "Brad Pitt plays Cliff Booth in *The Further Mis-Adventures of Cliff Booth* [S1; S3; S4].",
+          "Filipino-American actors Matt Groove and JB Tadena play villains opposite Pitt; S5 says they “go toe to toe” with him in the film [S5].",
+          "Groove and Tadena portray brothers in the film; S5 names one character Fernando but truncates the other name [S5]."
+        ],
+        "critical_context": [
+          "Treat the brawl’s “epic” description, three-week filming duration, and “real reactions” quotation as headline-only claims in this bundle, not as details verified by substantive article text [S2].",
+          "The headline’s description of Groove as the film’s villain is consistent with S5’s substantive excerpt identifying Groove and Tadena as villains opposite Pitt, but S5 does not describe a specific brawl [S2; S5].",
+          "Do not treat article publication dates as the date of filming or of Groove’s remarks [S1; S2; S3; S4; S5].",
+          "S2’s excerpt includes unrelated Aaron Taylor-Johnson and *Werwulf* feed items; they do not provide evidence about the Cliff Booth film or its brawl [S2]."
+        ],
+        "supported_facts": [
+          "*The Further Mis-Adventures of Cliff Booth* is described by S1 as a new film set in old-time Los Angeles made by Quentin Tarantino and David Fincher; the excerpt truncates while describing Fincher’s role [S1].",
+          "Brad Pitt plays Cliff Booth, described as a stuntman [S1; S3; S4].",
+          "The sequel is described as picking up eight years after the events of *Once Upon a Time… in Hollywood* [S3].",
+          "The film first arrived in IMAX theaters in late November and became available to stream on Netflix following a December 23 release; the excerpt does not specify the year for these dates [S3].",
+          "S4 describes the film as a Netflix-distributed comedy-crime film and reports praise for Pitt’s Filipino accent [S4].",
+          "Filipino-American actors JB Tadena and Matt Groove play villains opposite Pitt, and the film reunites them after they appeared together in “The Cleaning Lady” [S5].",
+          "S2’s headline presents Groove as discussing an “epic” brawl with Pitt, claiming it took three weeks to film and quoting him as saying, “Those Were All Real Reactions.” The supplied S2 excerpt does not include substantive article text supporting those claims [S2].",
+          "S1 is a review published on 2026-12-24; S3 is an ending-explained article published on 2026-12-24; S4 and S5 were published on 2026-12-28; and S2 was published on 2026-12-29 [S1; S2; S3; S4; S5]."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798513920,
+      "task_id": "8EFtgsisLqwEiczAiEjTAR",
+      "title": "Longform source audit | ‘The Further Mis-Adventures of Cliff Booth’ Villain Matt Groove on His ‘Epic’ Brawl With Brad Pi"
+    },
+    "astrotobby:02b2a4f6e15c1035350e7f1c:source-audit:v6:fact-recovery": {
+      "account": 4,
+      "balance_after": 8,
+      "balance_before": 11,
+      "completed_at": 1798514021,
+      "created_at": 1798513993,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": -3,
+      "refresh_before": -3,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "The film became available on Netflix following its December 23 release [S3].",
+          "Interaksyon and ABS-CBN published reports about the film and its cast on December 28; Variety published its Matt Groove article on December 29 [S2; S4; S5]."
+        ],
+        "conflicts_or_unknowns": [
+          "The excerpt from Variety ends before substantive reporting on the brawl; its three-week filming duration and Groove's quoted remark about real reactions are present in the headline, but cannot be independently checked against the article body from the supplied text [S2].",
+          "The excerpts do not establish additional distinct details about how the brawl was staged or what specific reactions Groove described."
+        ],
+        "core_story_facts": [
+          "Variety's headline describes Matt Groove as a villain in the film and says his brawl with Brad Pitt took three weeks to film; it quotes Groove saying, “Those were all real reactions” [S2].",
+          "Matt Groove and JB Tadena play brothers Eddie and Fernando Verdusco, respectively [S5].",
+          "Interaksyon identifies Eddie and Fernando Verdusco as hitmen in a scene with Brad Pitt's Cliff Booth [S4].",
+          "A circulated scene shows Cliff serving drinks at a bar while speaking Filipino phrases; Fernando and Eddie discuss him in Filipino, unaware that he understands them [S4]."
+        ],
+        "critical_context": [
+          "The film is written by Quentin Tarantino and directed by David Fincher, with Brad Pitt returning as Cliff Booth [S1; S5].",
+          "ABS-CBN reports that Groove and Tadena previously appeared together in The Cleaning Lady [S5]."
+        ],
+        "supported_facts": [
+          "The Further Mis-Adventures of Cliff Booth is a sequel that picks up eight years after the events of Once Upon a Time... in Hollywood [S3].",
+          "The film first arrived in IMAX theaters in late November and became available to stream on Netflix following its December 23 release [S3].",
+          "Groove and Tadena are Filipino-American actors [S5]."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798513995,
+      "task_id": "YdZFWxSurh5DnF7oa22joz",
+      "title": "Longform source-audit recovery | ‘The Further Mis-Adventures of Cliff Booth’ Villain Matt Groove on His ‘Epic’ Brawl Wit"
+    },
+    "astrotobby:02b2a4f6e15c1035350e7f1c:story-outline:v7": {
+      "account": 4,
+      "balance_after": 11,
+      "balance_before": 14,
+      "completed_at": 1798513992,
+      "created_at": 1798513959,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": -3,
+      "refresh_before": -3,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not restate the three-week filming claim in every movement; establish it in the hook and return to it only for the payoff.",
+          "Do not conflate publication dates with the film’s story timeline or release dates.",
+          "Do not invent the fight choreography, Groove’s full interview context, the complete murder plot, or Cliff’s fate; the supplied excerpts do not establish those details."
+        ],
+        "central_question": "What makes Matt Groove’s reported three-week brawl with Brad Pitt the centerpiece of Cliff Booth’s latest mis-adventure—and what can the available reporting actually tell us about its stakes?",
+        "hook": "Matt Groove says his ‘epic’ brawl with Brad Pitt took three weeks to film—and, in Variety’s headline quotation, ‘Those Were All Real Reactions.’ The report is marked as containing major spoilers, while another supplied account leaves Cliff last seen injured inside a burning building. Set up the spectacle and the unresolved danger without claiming what the excerpts do not show.",
+        "movements": [
+          "1. The unusually long fight (about 1 minute): Lead with Variety’s Dec. 29, 2026 headline: Groove, identified as a villain, describes an ‘epic’ brawl with Pitt that took three weeks to film. Use the quoted ‘real reactions’ phrase as the central tease. The supplied Variety excerpt is truncated, so the precise meaning of the quote and how the fight was made remain unknown.",
+          "2. Why Cliff is back (about 1–1.5 minutes): Re-establish Cliff Booth as Brad Pitt’s stuntman character from Quentin Tarantino’s 2019 Once Upon a Time... in Hollywood. The Hollywood Reporter India describes the new film as a Tarantino-scripted, David Fincher-directed return set in old-time Los Angeles. It also raises Rick Dalton’s whereabouts, but the excerpt only says Sydney, Australia, and begins to name a project before cutting off.",
+          "3. The new adversaries and the bar setup (about 1.5 minutes): ABS-CBN and Interaksyon identify Filipino-American actors Matt Groove and JB Tadena as brothers Eddie and Fernando Verdusco, hitmen and pivotal characters. Interaksyon describes a circulating clip in which Cliff serves drinks as the brothers speak Filipino, unaware he understands them; the outlet says Pitt drew praise for his Filipino accent. This establishes the encounter’s tension without speculating about the brothers’ full motives.",
+          "4. From plot to peril (about 1.5 minutes): MEAWW reports that Charlie, played by Scott Caan, gets Cliff involved in a murder plot. The same excerpt says Cliff suffers nasty injuries in a brutal confrontation and is last seen inside a burning building. Connect this danger to the brawl teaser, but do not claim the supplied reports establish the fight’s exact place in the plot or whether it causes the fire.",
+          "5. The payoff: spectacle with an open ending (about 1–1.5 minutes): Return to the three-week production claim as a measure of the confrontation’s scale, while making clear that the excerpt does not explain its filming process. MEAWW says the ending does not offer an easy answer about Cliff’s survival. Close on what is supported: Pitt returns as Cliff, Groove and Tadena play the Verdusco brothers, and the reported climax leaves Cliff’s fate unresolved in the supplied account. Note that the film arrived in IMAX in late November and began streaming on Netflix following its Dec. 23 release, according to MEAWW; the exact November date is not provided."
+        ],
+        "payoff": "The brawl’s three-week filming claim gives the story its concrete spectacle; the supporting reports supply its narrative stakes—a murder plot, injured Cliff, and a burning building—without resolving whether he survives. End with that documented uncertainty rather than inventing a definitive outcome."
+      },
+      "status": "completed",
+      "submitted_at": 1798513960,
+      "task_id": "e7ZTVXpzZ6wPgaLtVfne2L",
+      "title": "Longform story outline | ‘The Further Mis-Adventures of Cliff Booth’ Villain Matt Groove on His ‘Epic’ Brawl With Brad P"
+    },
     "astrotobby:066453f8d7b80fd01d22b87c:source-audit:v6": {
       "account": 1,
       "balance_after": 31,
@@ -832,6 +959,112 @@
       "submitted_at": 1798018321,
       "task_id": "EzQMoXSaCB9jcCNrNyvDe8",
       "title": "Longform story outline | Lily Collins hints Emily in Paris could return after final series"
+    },
+    "astrotobby:0cf083ee92580d2f26d3db8d:script-draft:v9": {
+      "account": 4,
+      "balance_before": 1,
+      "created_at": 1798514250,
+      "last_checked_at": 1798514284,
+      "last_error": "account-4: Manus task entered error state",
+      "profile": "lite",
+      "refresh_before": -3,
+      "rejection_history": [],
+      "status": "submitted",
+      "submitted_at": 1798514252,
+      "task_id": "7nNQj5cFnZvE95t7VLyeso",
+      "title": "Longform narration draft | Daniel Lillford, ‘Trailer Park Boys’ Actor, Dies"
+    },
+    "astrotobby:0cf083ee92580d2f26d3db8d:source-audit:v6": {
+      "account": 4,
+      "balance_after": 4,
+      "balance_before": 8,
+      "completed_at": 1798514210,
+      "created_at": 1798514156,
+      "credit_usage": 4,
+      "profile": "lite",
+      "refresh_after": -3,
+      "refresh_before": -3,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "S2 reports that the show’s Instagram account shared in August that Lillford was battling cancer and asked fans to support a GoFundMe for him and his family; the excerpt does not give the year or exact date. [S2]",
+          "Lillford died on December 25, identified by S2 and S3 as Christmas Day; the excerpt text does not state the year. [S2; S3]",
+          "The show announced his death on its official Instagram account on Monday, December 28, according to S1. S3 also says the show announced it on Instagram. [S1; S3]",
+          "The reports were published on December 28–29, 2026: S2 at 21:13:27 UTC, S4 at 21:45:17 UTC, S3 at 22:59:41 UTC, and S1 at 02:37:28 UTC on December 29. These are publication timestamps, not stated event times. [S1; S2; S3; S4]"
+        ],
+        "conflicts_or_unknowns": [
+          "The reports agree on the December 25 death date; no substantive excerpt gives a different date. [S1; S2; S3; S4]",
+          "The character name varies: S1 says Leslie Dancer, S2 says Private Dancer, and S3 says Private/Colonel Leslie Dancer. The supplied excerpts do not explain the variation. [S1; S2; S3]",
+          "S2 attributes the at-home, surrounded-by-family detail to TMZ; S3 quotes that detail in the show’s Instagram announcement. S1’s headline also states it, but its supplied body excerpt truncates before supporting detail appears. [S1; S2; S3]",
+          "S3 says the cause of death was not immediately available and that The Hollywood Reporter had contacted Lillford’s representative; no response or later update appears in the supplied excerpt. [S3]",
+          "The excerpts do not establish that cancer caused Lillford’s death. S2 reports an August cancer disclosure and fundraiser request, while S3 says the cause was not immediately available. [S2; S3]",
+          "The year of the August disclosure and the year of the December 25 death are not explicitly stated in the supplied excerpt text. Publication timestamps are in 2026, but should not be substituted for event-date evidence. [S1; S2; S3; S4]",
+          "The GoFundMe’s total raised, organizer, and outcome; Lillford’s age; funeral arrangements; and any representative response are not provided in the supplied excerpts. [S1; S2; S3; S4]",
+          "S1 and S3 excerpts are truncated, and S4’s excerpt is fragmentary. S4’s preceding headlines concern unrelated subjects and provide no evidence about Lillford. [S1; S3; S4]"
+        ],
+        "core_story_facts": [
+          "Daniel Lillford died on December 25, which S2 and S3 identify as Christmas Day; S1 also reports that he died on December 25. [S1; S2; S3]",
+          "Lillford died at home surrounded by his family, according to S3’s quotation of the show’s Instagram announcement; S2 reports the same detail, attributing it to TMZ. [S2; S3]",
+          "The *Trailer Park Boys* account announced Lillford’s death on its official Instagram on Monday, December 28, according to S1; S3 also reports an official Instagram announcement. [S1; S3]",
+          "Lillford played Private Dancer in seasons 9 and 10 of *Trailer Park Boys*, according to S2; S1 and S3 identify his role as Leslie Dancer or Private/Colonel Leslie Dancer. [S1; S2; S3]",
+          "The show’s tribute included the words “Rest easy, soldier”; S3 also quotes the message sending love from Sunnyvale to Lillford’s family and friends. [S2; S3]",
+          "In August, the show’s Instagram account said Lillford was battling cancer and asked fans to support a GoFundMe for him and his family; the excerpt gives no year, amount, or fundraiser outcome. [S2]",
+          "The cause of death was not immediately available when S3 reported it, and the outlet said it had reached out to Lillford’s representative for details; the supplied excerpt gives no follow-up. [S3]"
+        ],
+        "critical_context": [
+          "Do not present the August cancer disclosure as the cause of death: the bundle does not establish a connection, and S3 says the cause was not immediately available. [S2; S3]",
+          "Attribute the at-home detail accurately: S2 cites TMZ, while S3 quotes the show’s Instagram announcement. S1’s supplied body excerpt is truncated and does not substantiate that detail. [S1; S2; S3]",
+          "Preserve the role-name variation instead of asserting one unified title: the excerpts use Leslie Dancer, Private Dancer, and Private/Colonel Leslie Dancer. [S1; S2; S3]",
+          "Keep article publication timestamps separate from event dates and times. The sources report a December 25 death and a December 28 announcement, but do not give an exact death or announcement time. [S1; S2; S3; S4]",
+          "The supplied excerpts do not support claims about Lillford’s age, funeral plans, fundraiser proceeds, or a response from his representative. [S1; S2; S3; S4]"
+        ],
+        "supported_facts": [
+          "S1 describes Lillford as an actor and playwright and says *Trailer Park Boys* remembered work spanning television, theater, and literature. [S1]",
+          "S3 describes *Trailer Park Boys* as a Canadian mockumentary sitcom; S1 calls it a Canadian comedy series. [S1; S3]",
+          "S2 describes Lillford as a Canadian actor. [S2]",
+          "S4 describes Lillford as a character actor who appeared on *Trailer Park Boys* and *Diggstown*. [S4]",
+          "S3 quotes the show’s Instagram post as saying: “Daniel ‘Private Dancer’ Lillford sadly passed away at his home on Christmas Day, surrounded by his family,” followed by a message of support to his family and friends. [S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798514158,
+      "task_id": "Mn2CFjPyymFrRWkEo5A4RL",
+      "title": "Longform source audit | Daniel Lillford, ‘Trailer Park Boys’ Actor, Dies"
+    },
+    "astrotobby:0cf083ee92580d2f26d3db8d:story-outline:v7": {
+      "account": 4,
+      "balance_after": 1,
+      "balance_before": 4,
+      "completed_at": 1798514250,
+      "created_at": 1798514211,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": -3,
+      "refresh_before": -3,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the death date, announcement date, or family-at-home detail in every movement; establish them in the opening and return to them only for the close.",
+          "Do not present cancer as the confirmed cause of death. The reports disclose a cancer battle but say the cause of death was not immediately available.",
+          "Do not speculate about Lillford’s age, cancer type, fundraising outcome, or the truncated title of the production in which he reprised his role.",
+          "Do not expand his credits beyond the supplied reports."
+        ],
+        "central_question": "Who was Daniel Lillford beyond the “Private Dancer” farewell—and what can the reports establish about his death and the months before it?",
+        "hook": "Daniel Lillford died at home surrounded by family on Christmas Day; three days later, the official Trailer Park Boys account announced his death with a farewell from Sunnyvale: “Rest easy, soldier.”",
+        "movements": [
+          "**1. The Christmas Day death and the announcement (0:00–1:15):** Establish that Lillford died on December 25 at home with family around him, and that Trailer Park Boys announced his death on December 28. Make clear at the outset that the announcement did not give a specific cause of death.",
+          "**2. The character fans knew (1:15–2:45):** Identify his best-known role as Private/Colonel Leslie Dancer, also called Private Dancer. He played the character in Seasons 9 and 10. Deadline reports a reprise in another Trailer Park Boys production, but the supplied excerpt truncates its title.",
+          "**3. Why Sunnyvale was part of the farewell (2:45–4:00):** Set the tribute in context: Trailer Park Boys is a Canadian mockumentary sitcom about three petty felons planning scores from Sunnyvale Trailer Park in Nova Scotia. The official message’s “Sending love from Sunnyvale” connects the farewell to the show’s fictional community.",
+          "**4. The tribute’s words (4:00–5:15):** Use the caption reported by The Hollywood Reporter and Tbreak: “Daniel ‘Private Dancer’ Lillford sadly passed away at his home on Christmas Day, surrounded by his family. Sending love from Sunnyvale to his family and friends. Rest easy, soldier.” Enstarz reports that the post included show footage and condolences to his loved ones.",
+          "**5. The earlier cancer update and fan appeal (5:15–6:45):** In August, the show’s Instagram account said Lillford was battling cancer and asked fans to support a GoFundMe for him and his family. The reports do not establish that cancer was the cause of death, nor do they say how the fundraiser concluded. The Hollywood Reporter said the cause was not immediately available and that it had contacted his representative.",
+          "**6. Work beyond the role, and what remains unknown (6:45–8:00):** Deadline says Lillford also appeared on Diggstown. Enstarz describes him as an actor and playwright and says the series remembered his work across television, theatre, and literature. Close with the confirmed dates and the show’s character-specific farewell, while stating plainly that the supplied reports do not disclose the cause of death."
+        ],
+        "payoff": "The reports establish a clear, bounded account: Lillford died on Christmas Day, the series announced it three days later, and audiences knew him as Private/Colonel Leslie Dancer. The August cancer disclosure and fundraising appeal add context, but do not answer the cause of death; that detail remains unknown in the supplied reports."
+      },
+      "status": "completed",
+      "submitted_at": 1798514211,
+      "task_id": "FR2YeJm8UgF8kmDb6fe9Rf",
+      "title": "Longform story outline | Daniel Lillford, ‘Trailer Park Boys’ Actor, Dies"
     },
     "astrotobby:1006014aa6a477c42e2de735:engagement-revision:v8:1": {
       "account": 1,
