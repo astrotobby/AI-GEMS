@@ -35324,26 +35324,28 @@
       "owner_account": "chanzera3@gmail.com",
       "slot": "12:00",
       "publish_at": "2026-12-30T09:00:00+00:00",
-      "workflow_run_id": "52450774102",
+      "workflow_run_id": "52604526750",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-digital_nomad-52450774102",
+      "artifact_name": "longform-digital_nomad-52604526750",
       "title": "",
       "topic_title": "",
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "failed",
-      "attempt_count": 1,
+      "status": "researching",
+      "attempt_count": 2,
       "created_at": "2026-12-29T04:45:14.959704+00:00",
-      "updated_at": "2026-12-29T04:49:32.896308+00:00",
-      "failure": {
-        "stage": "researching",
-        "type": "RuntimeError",
-        "message": "Could not find a fresh story with a substantive full-text lead, at least three independent, topic-matched full-text reports and 6,000 source-evidence characters. Headline-only leads and tangential corroboration are skipped so the script generator never has to invent detail or purchase web-search access. Last checks: The latest Yoto Mini is my kid’s favorite (and only) gadget: 1 independent reports, 6347 evidence chars, lead_full_text=True; How China’s EVs became an existential threat to the US: ",
-        "failed_at": "2026-12-29T04:49:32.896155+00:00",
-        "retry_after": "2026-12-29T05:19:32.896155+00:00",
-        "attempt_count": 1
-      }
+      "updated_at": "2026-12-29T20:16:38.831496+00:00",
+      "attempt_history": [
+        {
+          "stage": "researching",
+          "type": "RuntimeError",
+          "message": "Could not find a fresh story with a substantive full-text lead, at least three independent, topic-matched full-text reports and 6,000 source-evidence characters. Headline-only leads and tangential corroboration are skipped so the script generator never has to invent detail or purchase web-search access. Last checks: The latest Yoto Mini is my kid’s favorite (and only) gadget: 1 independent reports, 6347 evidence chars, lead_full_text=True; How China’s EVs became an existential threat to the US: ",
+          "failed_at": "2026-12-29T04:49:32.896155+00:00",
+          "retry_after": "2026-12-29T05:19:32.896155+00:00",
+          "attempt_count": 1
+        }
+      ]
     },
     "qa_52509788850_20261230_digital_nomad_1200": {
       "job_id": "qa_52509788850_20261230_digital_nomad_1200",
