@@ -35146,9 +35146,9 @@
       "owner_account": "goodlucktobby@gmail.com",
       "slot": "10:00",
       "publish_at": "2026-12-30T07:00:00+00:00",
-      "workflow_run_id": "52438419104",
+      "workflow_run_id": "52452968211",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-astrotobby-52438419104",
+      "artifact_name": "longform-astrotobby-52452968211",
       "title": "The Wire Cast Calls Police on Photoshoot? The Irony Explained",
       "topic_title": "‘The Wire’ Cast Speaks Out After Woman Calls Police Over Their Season 4 Reunion Photoshoot: ‘The Irony Isn’t Lost On Us’",
       "lead": {
@@ -35245,10 +35245,10 @@
           ]
         }
       },
-      "status": "failed",
-      "attempt_count": 2,
+      "status": "scripted",
+      "attempt_count": 3,
       "created_at": "2026-12-28T21:15:47.420816+00:00",
-      "updated_at": "2026-12-29T04:13:00.858423+00:00",
+      "updated_at": "2026-12-29T05:02:58.734570+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -35257,17 +35257,17 @@
           "failed_at": "2026-12-28T21:38:10.899746+00:00",
           "retry_after": "2026-12-28T22:08:10.899746+00:00",
           "attempt_count": 1
+        },
+        {
+          "stage": "rendering",
+          "type": "RuntimeError",
+          "message": "Scene 54 has no sufficiently active unique real-world footage from Coverr, Pexels, Pixabay, or Wikimedia Commons Video. The long-form standard requires genuine moving footage; AI-generated scenes, still images, slideshows, pan/zoom, looped clips, and motion-graphic substitutes are not accepted.",
+          "failed_at": "2026-12-29T04:13:00.858227+00:00",
+          "retry_after": "2026-12-29T04:43:00.858227+00:00",
+          "attempt_count": 2
         }
       ],
-      "scripted_at": "2026-12-29T03:56:09.384448+00:00",
-      "failure": {
-        "stage": "rendering",
-        "type": "RuntimeError",
-        "message": "Scene 54 has no sufficiently active unique real-world footage from Coverr, Pexels, Pixabay, or Wikimedia Commons Video. The long-form standard requires genuine moving footage; AI-generated scenes, still images, slideshows, pan/zoom, looped clips, and motion-graphic substitutes are not accepted.",
-        "failed_at": "2026-12-29T04:13:00.858227+00:00",
-        "retry_after": "2026-12-29T04:43:00.858227+00:00",
-        "attempt_count": 2
-      }
+      "scripted_at": "2026-12-29T03:56:09.384448+00:00"
     },
     "20261230_digital_nomad_1200": {
       "job_id": "20261230_digital_nomad_1200",
