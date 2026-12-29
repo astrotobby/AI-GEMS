@@ -60,8 +60,8 @@ class HereticNotebookTests(unittest.TestCase):
         self.assertIn("Multi-Brain Router", docs)
         self.assertIn("Shared Primary Brain", docs)
         self.assertIn("chanzera-shared", docs)
-        self.assertIn("high-confidence full/partial false positives", docs)
-        self.assertIn("fewer than three such prompts", docs)
+        self.assertIn("directly optimizes the refusal-classifier score", docs)
+        self.assertIn("No additional Chanzera refusal policy", docs)
 
 
 if __name__ == "__main__":
