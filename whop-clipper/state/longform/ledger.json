@@ -56676,10 +56676,10 @@
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "researching",
+      "status": "failed",
       "attempt_count": 3,
       "created_at": "2026-12-29T04:45:14.959704+00:00",
-      "updated_at": "2026-12-30T04:31:58.768906+00:00",
+      "updated_at": "2026-12-30T04:33:27.788937+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -56697,7 +56697,15 @@
           "retry_after": "2026-12-29T20:51:36.196676+00:00",
           "attempt_count": 2
         }
-      ]
+      ],
+      "failure": {
+        "stage": "researching",
+        "type": "RuntimeError",
+        "message": "All configured long-form script-generation providers were exhausted under the zero-cost policy; every candidate either failed or violated the current stage's output contract. Gemini status: gemini-3.5-flash-lite:HTTP RuntimeError; gemini-3.1-flash-lite:HTTP RuntimeError. Check provider credentials, live quotas, opt-in flags, credit budgets and the latest provider availability. The source package was not weakened and no unsupported script was fabricated.",
+        "failed_at": "2026-12-30T04:33:27.788734+00:00",
+        "retry_after": "2026-12-30T05:03:27.788734+00:00",
+        "attempt_count": 3
+      }
     },
     "qa_52509788850_20261230_digital_nomad_1200": {
       "job_id": "qa_52509788850_20261230_digital_nomad_1200",
