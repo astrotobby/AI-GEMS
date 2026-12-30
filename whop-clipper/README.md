@@ -73,10 +73,11 @@ GitHub Actions handles clip creation, scheduled social publishing and view track
 refresh and bounty submission run through the authenticated Whop MCP in local Codex; the direct
 WHOP_TOKEN secret currently returns 401 and is not used. The Windows task **AstroTobby Whop MCP
 Clipper** is installed for eight daily pre-run times and executes
-`run-whop-mcp.ps1`. It runs only while your Windows user session is logged in and the Codex
-LLM7 proxy at `127.0.0.1:5011` is running. If that proxy is offline, the script logs BLOCKED and
-does not attempt any Whop action. Keep the machine online and start the LLM7 proxy to enable the
-connector worker. Check `whop-clipper/logs/whop-mcp/` for execution results.
+`run-whop-mcp.ps1`. The runner refreshes `state/campaigns.json` in a dedicated clone at
+`%USERPROFILE%\AI-GEMS-whop-publisher` and publishes only that file to `origin/main`. It does not
+commit or push from the owner checkout at `C:\Users\chanz\AI-GEMS`. It runs only while your
+Windows user session is logged in. If Whop MCP OAuth is missing, the task fails with
+`codex mcp login whop`. Check `%USERPROFILE%\AI-GEMS-whop-mcp\logs\` for execution results.
 
 ## Setup
 
