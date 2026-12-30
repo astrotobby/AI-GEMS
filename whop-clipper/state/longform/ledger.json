@@ -80313,9 +80313,9 @@
       "owner_account": "goodlucktobby@gmail.com",
       "slot": "10:00",
       "publish_at": "2026-12-31T07:00:00+00:00",
-      "workflow_run_id": "52693257050",
+      "workflow_run_id": "52711916470",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-astrotobby-52693257050",
+      "artifact_name": "longform-astrotobby-52711916470",
       "title": "Meta’s Chief AI Officer Apologizes for Slur and \"Dumb\" Remarks",
       "topic_title": "Meta Chief AI Officer Apologizes for Using Slur at Private Tech Retreat: “Totally Dumb and Wrong”",
       "lead": {
@@ -80422,19 +80422,21 @@
           ]
         }
       },
-      "status": "failed",
-      "attempt_count": 1,
+      "status": "scripted",
+      "attempt_count": 2,
       "created_at": "2026-12-30T06:42:36.874716+00:00",
-      "updated_at": "2026-12-30T07:16:31.311038+00:00",
+      "updated_at": "2026-12-30T08:32:18.456674+00:00",
       "scripted_at": "2026-12-30T06:50:19.195350+00:00",
-      "failure": {
-        "stage": "rendering",
-        "type": "IndexError",
-        "message": "list index out of range",
-        "failed_at": "2026-12-30T07:16:31.310815+00:00",
-        "retry_after": "2026-12-30T07:46:31.310815+00:00",
-        "attempt_count": 1
-      }
+      "attempt_history": [
+        {
+          "stage": "rendering",
+          "type": "IndexError",
+          "message": "list index out of range",
+          "failed_at": "2026-12-30T07:16:31.310815+00:00",
+          "retry_after": "2026-12-30T07:46:31.310815+00:00",
+          "attempt_count": 1
+        }
+      ]
     }
   },
   "recent_topics": [
