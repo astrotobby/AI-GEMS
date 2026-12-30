@@ -70,7 +70,7 @@ Fresh GitHub runners have no disk state, so resumes depend on committed JSON:
 | File | Size today | Notes |
 |---|---|---|
 | `whop-clipper/state/longform/ledger.json` | ~3 MB | one entry per rendered/published job |
-| `whop-clipper/state/longform/visual_registry.json` | ~5 MB | cross-channel "never reuse this asset" registry |
+| `whop-clipper/state/longform/visual_registry.json.gz` | ~3.5 MB | gzip-compressed cross-channel "never reuse this asset" registry; workflows materialize JSON for the renderer |
 | `whop-clipper/state/longform/manus_tasks.json` | ~3 MB | also restored from the Actions cache |
 | `whop-clipper/state/ledger.json` | ~150 KB | clipper jobs |
 | `whop-clipper/state/campaigns.json` | ~200 KB | Whop campaign snapshot |

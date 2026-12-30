@@ -100,6 +100,14 @@ jobs:
           restore-keys: |
             visual-assets-${{ github.ref_name }}-
 
+      - name: Restore canonical cross-channel visual registry
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p astro-blog/.pipeline/state
+          python3 .github/scripts/merge_visual_registry.py \
+            --materialize-json astro-blog/.pipeline/state/footage_history.json
+
       - name: Seed all previous assets, including the two duplicate videos
         working-directory: astro-blog
         run: python scripts/seed_footage_history.py --ledger ../whop-clipper/state/longform/ledger.json
