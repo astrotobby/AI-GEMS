@@ -28,6 +28,7 @@ is the clipper's runtime; you do not need it to run the other suites.
 | Scheduler / publishing (`.github/scripts`) | unittest | `python -m unittest discover -s .github/scripts -p 'test_*.py'` |
 | Sidecar + social dispatch (`scripts/`) | unittest | `python -m unittest discover -s scripts -p 'test_*.py'` |
 | Clipper (`whop-clipper/`) | pytest | `python -m pytest whop-clipper/tests -q` |
+| Campaign snapshot publisher | pytest | `python -m pytest whop-clipper/tests/test_publish_campaigns.py -q` |
 
 `.github/workflows/ci.yml` runs all four on every pull request, plus a syntax
 gate (`node --check`, `py_compile`), a YAML parse check for every workflow, and

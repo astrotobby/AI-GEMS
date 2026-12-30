@@ -5,14 +5,33 @@ GitHub Actions clipper cycles. GitHub Actions' saved WHOP_TOKEN returned 401 Aut
 failed, so direct API mode is disabled. Use the authenticated Whop MCP session in local Codex
 (the official hosted endpoint https://mcp.whop.com/mcp; OAuth was completed) to act as the owner.
 
-The runner refreshes the Kenya campaign snapshot, submits only jobs explicitly queued in the ledger,
-attaches the public rendered MP4 and live post links, verifies each result, and commits/pushes the
-campaign snapshot and ledger. Never mark a job submitted without a confirmed Whop response.
-
+The Windows scheduled task **AstroTobby Whop MCP Clipper** launches `whop-clipper/run-whop-mcp.ps1`.
+That runner refreshes the Kenya campaign snapshot through Codex, then publishes **only**
+`whop-clipper/state/campaigns.json` to `origin/main` from a dedicated clone. It must never commit
+or push from the owner's checkout at `C:\Users\chanz\AI-GEMS`, even when that checkout is on
+`main`. Never mark a job submitted without a confirmed Whop response.
 
 Repository: `astrotobby/AI-GEMS`, default branch `main`, files under `whop-clipper/state/`.
 
+## Working directories
+
+| Path | Role |
+|---|---|
+| `C:\Users\chanz\AI-GEMS` | Owner checkout. Read-only for this worker, except the scheduled task may still launch the runner script from here. Do not change its working tree, index, or branches. |
+| `%USERPROFILE%\AI-GEMS-whop-publisher` | Dedicated sparse/shallow clone. Fetch `origin/main` and fast-forward here before writing. |
+| `%USERPROFILE%\AI-GEMS-whop-mcp\` | Staging snapshot and connector logs. |
+
+If Whop MCP OAuth is missing or expired, the runner fails immediately with:
+
+```
+Whop MCP OAuth is not authenticated for this Windows account. Run the bundled Codex CLI: codex mcp login whop
+```
+
+Do not fall back to `WHOP_TOKEN`.
+
 ## 1. Refresh the campaign snapshot
+
+Work in the dedicated publisher clone, not the owner checkout.
 
 1. List open bounties workable from Kenya with the Whop connector's bounty-list tool:
    `status=open`, `country=KE`, `first=100`, following `page_info.end_cursor` until
@@ -20,16 +39,17 @@ Repository: `astrotobby/AI-GEMS`, default branch `main`, files under `whop-clipp
    cannot complete, **do not claim a refresh succeeded** and do not overwrite the last good snapshot.
    Report the exact connector error and the last known `fetched_at`; the GitHub workflow now fails
    visibly when this snapshot is stale instead of appearing healthy.
-2. Write `whop-clipper/state/campaigns.json`:
+2. Write `whop-clipper/state/campaigns.json` in the publisher clone:
    ```json
    {"fetched_at": "<UTC ISO-8601 now>", "country": "KE", "data": [ <bounty objects> ]}
    ```
    Keep each bounty object as returned, minus the `poster` and `funding_account` fields.
    The pipeline refuses snapshots older than 12 hours, so always rewrite `fetched_at`.
+   The snapshot must contain only those three keys.
 
 ## 2. Submit queued jobs
 
-Read `whop-clipper/state/ledger.json`. Jobs in awaiting_submission and needs_livestream carry a submission object with bounty_id,
+Read `whop-clipper/state/ledger.json` from the publisher clone. Jobs in awaiting_submission and needs_livestream carry a submission object with bounty_id,
 urls, caption, clip_url, clip_filename and source timestamps. The pipeline now fills these for
 both statuses. For older jobs without clip_url, derive the release asset URL as:
 https://github.com/astrotobby/AI-GEMS/releases/download/clips/<job.id>.mp4
@@ -82,20 +102,47 @@ of each job with the newer `updated` wins.
 
 Never submit jobs in any other status.
 
-## 3. Commit
+Do **not** commit or push ledger changes from this worker. GitHub Actions remains the publisher
+of `ledger.json`. Submission retries are safe because every Whop write uses an idempotency key.
 
-Commit only `whop-clipper/state/campaigns.json` and `whop-clipper/state/ledger.json` to `main`
-with the message `whop connector: refresh campaigns[, submit N]` and push. If the push is
-rejected because Actions committed meanwhile, fetch, re-apply only your job changes to the
-fresh ledger (never revert jobs you did not touch), and push again.
-If nothing changed except `fetched_at`, still commit (the pipeline needs a fresh timestamp).
+## 3. Publish
+
+Do not run `git commit`, `git push`, `git pull`, or any other git write command yourself.
+The runner publishes with `whop-clipper/publish_campaigns.py`:
+
+1. Ensure `%USERPROFILE%\AI-GEMS-whop-publisher` exists as a sparse/shallow clone of `origin/main`.
+2. Fetch `origin/main` and fast-forward that clone. Never force-push.
+3. Validate the refreshed snapshot: `fetched_at` is UTC ISO-8601 and no older than 12 hours,
+   `country` is `KE`, and `data` is an array of bounty objects with ids.
+4. Write only `whop-clipper/state/campaigns.json`, commit with
+   `whop connector: refresh campaigns`, and push `HEAD:refs/heads/main`.
+5. If the push is rejected because `origin/main` moved, fetch, re-apply only that snapshot, and
+   push again. If nothing changed except `fetched_at`, still commit (the pipeline needs a fresh
+   timestamp).
+
+The owner's checkout may be dirty or diverged from `origin/main`. That must not affect publish.
 
 ## 4. Verify and report
 
-After the commit/push, re-read the committed snapshot and confirm `fetched_at` is the current UTC
-run time, `country` is `KE`, and the `data` array reflects the completed pagination. Confirm the
-commit reached `main`. If any check fails, explicitly report **REFRESH FAILED** with the exact
-reason and last successful timestamp; never report success just because the file was written locally.
+After the publish, re-read `origin/main:whop-clipper/state/campaigns.json` and confirm
+`fetched_at` is the current UTC run time, `country` is `KE`, and the `data` array reflects the
+completed pagination. Confirm the commit reached `main`. If any check fails, explicitly report
+**REFRESH FAILED** with the exact reason and last successful timestamp; never report success
+just because the file was written locally.
 
 If anything was submitted or skipped, send one short Telegram summary through the clipper's
 own notifier (or say so in the session). Stay silent otherwise.
+
+## One-time PC setup
+
+The scheduled task still starts from the owner checkout. After this change is on `main`, copy
+the updated runner files into that checkout's working tree **without** committing or pulling:
+
+- `whop-clipper/run-whop-mcp.ps1`
+- `whop-clipper/publish_campaigns.py`
+- `whop-clipper/CONNECTOR_TASK.md`
+
+Python 3 and the existing Git credentials that can push to `astrotobby/AI-GEMS` must be
+available to the scheduled task. The first successful run creates
+`%USERPROFILE%\AI-GEMS-whop-publisher`. Do not reset, stash, or rebase the owner checkout to
+make this worker run.
