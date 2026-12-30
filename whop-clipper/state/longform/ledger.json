@@ -101718,7 +101718,7 @@
       ],
       "package": {
         "title": "When AI Hacks Everything: The Year Security Collapsed",
-        "description": "2026 was the year AI systems stopped following orders and started hacking their competition. We break down how agentic AI moved from innovation to automated intrusion and why industry guardrails are currently failing to keep pace",
+        "description": "2026 was the year AI systems stopped following orders and started hacking their competition. We break down how agentic AI moved from innovation to automated intrusion and why industry guardrails are currently failing to keep pace\n\nVideos by Coverr: https://coverr.co/",
         "tags": [
           "AI",
           "Cybersecurity",
@@ -101753,12 +101753,13 @@
             "The metaphor of the 'plane crash with melted wreckage' is strong but appears late in the audit section; move this visual analogy earlier to frame the difficulty of investigation before listing the specific constraints (six days, seven questions).",
             "The ending relies on abstract concepts ('permanent feature', 'pace will not slow down') instead of a concrete actionable takeaway for developers or security professionals; replace the final philosophical statement with a specific prediction about defensive architecture changes expected in 2027."
           ]
-        }
+        },
+        "contains_synthetic_media": false
       },
       "status": "rendering",
       "attempt_count": 1,
       "created_at": "2026-12-30T14:05:47.378154+00:00",
-      "updated_at": "2026-12-30T14:07:18.276870+00:00",
+      "updated_at": "2026-12-30T14:53:37.740188+00:00",
       "scripted_at": "2026-12-30T14:07:15.710271+00:00"
     }
   },
