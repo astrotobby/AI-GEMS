@@ -28,6 +28,15 @@ FRAME_SIZE = (96, 54)
 MIN_MOTION_SCORE = 2.0
 
 
+def _stock_api_key(*names: str) -> str:
+    """Return the first non-empty stock-media key. Presence only; never log values."""
+    for name in names:
+        value = os.environ.get(name, "").strip()
+        if value:
+            return value
+    return ""
+
+
 def _safe_detail(response) -> str:
     try:
         return str(response.text or "").replace(os.environ.get("COVERR_API_KEY", ""), "[REDACTED]")[:200]
@@ -272,6 +281,11 @@ def _try_provider(label: str, candidates: list[dict]) -> bool:
 
 
 def main() -> int:
+    pexels_key = _stock_api_key("PEXELS_API_KEY", "PEXELS_API")
+    pixabay_key = _stock_api_key("PIXABAY_API_KEY", "PIXABAY_API")
+    print(f"Pexels API key: {'configured' if pexels_key else 'unset'}")
+    print(f"Pixabay API key: {'configured' if pixabay_key else 'unset'}")
+
     coverr_accounts = [
         ("account-1", os.environ.get("COVERR_API_KEY", "").strip()),
         ("account-2", (os.environ.get("COVERR_API_KEY_2") or os.environ.get("COVERR_API_KEY2") or "").strip()),
@@ -279,8 +293,8 @@ def main() -> int:
     coverr_accounts = [(label, key) for label, key in coverr_accounts if key]
 
     providers = [
-        ("Pexels", lambda: _pexels_candidates(os.environ.get("PEXELS_API_KEY", "").strip())),
-        ("Pixabay", lambda: _pixabay_candidates(os.environ.get("PIXABAY_API_KEY", "").strip())),
+        ("Pexels", lambda: _pexels_candidates(pexels_key)),
+        ("Pixabay", lambda: _pixabay_candidates(pixabay_key)),
         ("Coverr", lambda: _coverr_candidates(coverr_accounts)),
         ("Wikimedia Commons", _commons_candidates),
     ]
