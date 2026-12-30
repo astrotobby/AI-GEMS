@@ -56762,9 +56762,9 @@
       "owner_account": "goodlucktobby@gmail.com",
       "slot": "15:00",
       "publish_at": "2026-12-30T12:00:00+00:00",
-      "workflow_run_id": "52607213889",
+      "workflow_run_id": "52680470601",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-astrotobby-52607213889",
+      "artifact_name": "longform-astrotobby-52680470601",
       "title": "Sean “Diddy” Combs Prison Release Date Shifted to Early 2028",
       "topic_title": "Sean “Diddy” Combs Now Set to Leave Prison in Early January 2028",
       "lead": {
@@ -56874,19 +56874,21 @@
           ]
         }
       },
-      "status": "failed",
-      "attempt_count": 1,
+      "status": "scripted",
+      "attempt_count": 2,
       "created_at": "2026-12-29T20:31:29.995802+00:00",
-      "updated_at": "2026-12-29T21:16:14.470972+00:00",
+      "updated_at": "2026-12-30T04:40:43.102075+00:00",
       "scripted_at": "2026-12-29T20:38:35.298306+00:00",
-      "failure": {
-        "stage": "rendering",
-        "type": "RuntimeError",
-        "message": "Scene 83 has no sufficiently active unique real-world footage from Coverr, Pexels, Pixabay, or Wikimedia Commons Video. The long-form standard requires genuine moving footage; AI-generated scenes, still images, slideshows, pan/zoom, looped clips, and motion-graphic substitutes are not accepted.",
-        "failed_at": "2026-12-29T21:16:14.470779+00:00",
-        "retry_after": "2026-12-29T21:46:14.470779+00:00",
-        "attempt_count": 1
-      }
+      "attempt_history": [
+        {
+          "stage": "rendering",
+          "type": "RuntimeError",
+          "message": "Scene 83 has no sufficiently active unique real-world footage from Coverr, Pexels, Pixabay, or Wikimedia Commons Video. The long-form standard requires genuine moving footage; AI-generated scenes, still images, slideshows, pan/zoom, looped clips, and motion-graphic substitutes are not accepted.",
+          "failed_at": "2026-12-29T21:16:14.470779+00:00",
+          "retry_after": "2026-12-29T21:46:14.470779+00:00",
+          "attempt_count": 1
+        }
+      ]
     }
   },
   "recent_topics": [
