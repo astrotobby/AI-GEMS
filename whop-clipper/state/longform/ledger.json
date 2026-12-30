@@ -56674,9 +56674,9 @@
       "owner_account": "chanzera3@gmail.com",
       "slot": "12:00",
       "publish_at": "2026-12-30T09:00:00+00:00",
-      "workflow_run_id": "52691697655",
+      "workflow_run_id": "52810539322",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-digital_nomad-52691697655",
+      "artifact_name": "longform-digital_nomad-52810539322",
       "title": "Why the Wooting 100HE Development Process Matters for Hardware Enthusiasts",
       "topic_title": "Wooting’s 100HE is its next full-size keyboard, coming in 2027",
       "lead": {
@@ -56762,10 +56762,10 @@
           ]
         }
       },
-      "status": "failed",
-      "attempt_count": 4,
+      "status": "scripted",
+      "attempt_count": 5,
       "created_at": "2026-12-29T04:45:14.959704+00:00",
-      "updated_at": "2026-12-30T06:39:42.416452+00:00",
+      "updated_at": "2026-12-30T18:18:01.965403+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -56790,17 +56790,17 @@
           "failed_at": "2026-12-30T04:33:27.788734+00:00",
           "retry_after": "2026-12-30T05:03:27.788734+00:00",
           "attempt_count": 3
+        },
+        {
+          "stage": "rendering",
+          "type": "IndexError",
+          "message": "list index out of range",
+          "failed_at": "2026-12-30T06:39:42.416262+00:00",
+          "retry_after": null,
+          "attempt_count": 4
         }
       ],
-      "scripted_at": "2026-12-30T06:17:56.608846+00:00",
-      "failure": {
-        "stage": "rendering",
-        "type": "IndexError",
-        "message": "list index out of range",
-        "failed_at": "2026-12-30T06:39:42.416262+00:00",
-        "retry_after": null,
-        "attempt_count": 4
-      }
+      "scripted_at": "2026-12-30T06:17:56.608846+00:00"
     },
     "qa_52509788850_20261230_digital_nomad_1200": {
       "job_id": "qa_52509788850_20261230_digital_nomad_1200",
