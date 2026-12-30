@@ -273,11 +273,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p whop-clipper/state/longform astro-blog/.pipeline/state
-          if [ -f whop-clipper/state/longform/visual_registry.json ]; then
-            cp whop-clipper/state/longform/visual_registry.json astro-blog/.pipeline/state/footage_history.json
-          elif [ ! -f astro-blog/.pipeline/state/footage_history.json ]; then
-            printf '{"items":[]}\n' > astro-blog/.pipeline/state/footage_history.json
-          fi
+          python3 .github/scripts/merge_visual_registry.py \
+            --materialize-json astro-blog/.pipeline/state/footage_history.json
 
       - name: Seed duplicate-scene exclusions and verify visual history
         working-directory: astro-blog
@@ -1399,7 +1396,8 @@ jobs:
         run: |
           set -euo pipefail
           SOURCE="astro-blog/.pipeline/state/footage_history.json"
-          REGISTRY="whop-clipper/state/longform/visual_registry.json"
+          REGISTRY="whop-clipper/state/longform/visual_registry.json.gz"
+          LEGACY_REGISTRY="whop-clipper/state/longform/visual_registry.json"
           SNAPSHOT="$RUNNER_TEMP/rendered-visual-registry.json"
           REMOTE_SNAPSHOT="$RUNNER_TEMP/remote-visual-registry.json"
           LEDGER_PATH="whop-clipper/state/longform/ledger.json"
@@ -1440,7 +1438,10 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp "$SNAPSHOT" "$REGISTRY"
+          python .github/scripts/merge_visual_registry.py --output "$REGISTRY" "$SNAPSHOT"
+          if [ -f "$LEGACY_REGISTRY" ]; then
+            git rm -f --ignore-unmatch "$LEGACY_REGISTRY"
+          fi
           git add "$REGISTRY"
           if ! git diff --cached --quiet; then
             git commit -m "Persist global visual no-reuse registry"
