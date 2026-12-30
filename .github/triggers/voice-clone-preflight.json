@@ -1,0 +1,4 @@
+{
+  "purpose": "Verify the owner-provided Chatterbox voice references for both production channels without rendering or publishing.",
+  "mode": "read_only_preflight"
+}
