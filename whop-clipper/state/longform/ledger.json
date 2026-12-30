@@ -80386,7 +80386,7 @@
       ],
       "package": {
         "title": "Meta’s Chief AI Officer Apologizes for Slur and \"Dumb\" Remarks",
-        "description": "Meta’s top AI leader issued an apology after a recording surfaced of him using a slur while calling humans stupid at a private retreat",
+        "description": "Meta’s top AI leader issued an apology after a recording surfaced of him using a slur while calling humans stupid at a private retreat\n\nVideos by Coverr: https://coverr.co/",
         "tags": [
           "Meta",
           "AlexandrWang",
@@ -80420,12 +80420,13 @@
             "The transition from the apology details back to Wang's November essay feels abrupt; add a clearer causal link explaining why that specific past statement validates the current suspicion.",
             "The ending relies on rhetorical questions ('Was he stress-testing ideas?') rather than driving toward a definitive conclusion or call-to-action, slightly weakening the final payoff."
           ]
-        }
+        },
+        "contains_synthetic_media": false
       },
       "status": "rendering",
       "attempt_count": 2,
       "created_at": "2026-12-30T06:42:36.874716+00:00",
-      "updated_at": "2026-12-30T08:32:20.723499+00:00",
+      "updated_at": "2026-12-30T09:14:47.139596+00:00",
       "scripted_at": "2026-12-30T06:50:19.195350+00:00",
       "attempt_history": [
         {
