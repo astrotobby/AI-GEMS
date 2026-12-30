@@ -36,7 +36,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         self.assertIn('".github/triggers/longform-recovery-now.json"', workflow)
         self.assertIn("  push:", workflow)
 
-    def test_schedule_matches_four_production_slots(self):
+    def test_schedule_matches_five_production_slots(self):
         self.assertEqual(
             list(SLOTS),
             [
@@ -44,21 +44,23 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
                 ("digital_nomad", "12:00"),
                 ("astrotobby", "15:00"),
                 ("digital_nomad", "18:00"),
+                ("astrotobby", "20:00"),
             ],
         )
 
-    def test_publishing_workflow_crons_and_channel_slots_match_four_daily_releases(self):
+    def test_publishing_workflow_crons_and_channel_slots_match_five_daily_releases(self):
         workflow = WORKFLOW_FILE.read_text(encoding="utf-8")
         crons = re.findall(r'^\s+- cron:\s+"([^"]+)"', workflow, re.MULTILINE)
-        self.assertEqual(crons, ["15 0 * * *", "55 1 * * *", "35 3 * * *", "15 5 * * *"])
+        self.assertEqual(crons, ["15 0 * * *", "55 1 * * *", "35 3 * * *", "15 5 * * *", "55 6 * * *"])
         for mapping in (
             '"15 0 * * *") CHANNEL="astrotobby"; SLOT="10:00" ;;',
             '"55 1 * * *") CHANNEL="digital_nomad"; SLOT="12:00" ;;',
             '"35 3 * * *") CHANNEL="astrotobby"; SLOT="15:00" ;;',
             '"15 5 * * *") CHANNEL="digital_nomad"; SLOT="18:00" ;;',
+            '"55 6 * * *") CHANNEL="astrotobby"; SLOT="20:00" ;;',
         ):
             self.assertIn(mapping, workflow)
-        self.assertIn('options: ["10:00", "12:00", "15:00", "18:00"]', workflow)
+        self.assertIn('options: ["10:00", "12:00", "15:00", "18:00", "20:00"]', workflow)
 
     def test_live_master_switch_does_not_depend_on_legacy_visual_gate(self):
         self.assertTrue(live_publishing_enabled({"LONGFORM_LIVE_ENABLED": "true"}))
@@ -131,7 +133,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         self.assertEqual(result["action"], "dispatch")
         self.assertEqual((result["channel"], result["slot"]), ("digital_nomad", "12:00"))
 
-    def test_all_four_completed_returns_complete(self):
+    def test_all_five_completed_returns_complete(self):
         ledger = {
             "jobs": {
                 self.key(channel, slot): {"status": "scheduled"}
