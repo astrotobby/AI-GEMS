@@ -383,6 +383,7 @@ class SourceShortsTests(unittest.TestCase):
         self.assertEqual(resolve.call_count, 15)
 
     def test_explicit_source_video_id_cannot_pair_latest_metadata_with_older_file(self):
+        import os
         from unittest.mock import patch
         candidates = [
             {"id": "newest", "title": "Newest public upload", "published_at": "2026-12-27T08:00:00Z"},
