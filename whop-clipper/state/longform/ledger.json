@@ -56828,7 +56828,7 @@
       "channel_title": "DIJITOL NOMAD",
       "owner_account": "chanzera3@gmail.com",
       "slot": "18:00",
-      "publish_at": "2026-12-30T15:00:00+00:00",
+      "publish_at": "2026-12-30T15:00:00Z",
       "workflow_run_id": "52752423706",
       "workflow_run_attempt": "1",
       "artifact_name": "longform-digital_nomad-52752423706",
@@ -56982,10 +56982,10 @@
         },
         "contains_synthetic_media": false
       },
-      "status": "uploading",
+      "status": "scheduled",
       "attempt_count": 4,
       "created_at": "2026-12-29T13:40:08.163262+00:00",
-      "updated_at": "2026-12-30T13:58:03.452346+00:00",
+      "updated_at": "2026-12-30T13:58:12.021649+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -78067,7 +78067,8 @@
       "url": "https://youtu.be/by1WG09coOk",
       "upload_response_received_at": "2026-12-30T13:57:56.885238+00:00",
       "thumbnail_verified": true,
-      "thumbnail_verified_at": "2026-12-30T13:58:03.452192+00:00"
+      "thumbnail_verified_at": "2026-12-30T13:58:03.452192+00:00",
+      "scheduled_at": "2026-12-30T13:58:12.021460+00:00"
     },
     "20261230_astrotobby_1500": {
       "job_id": "20261230_astrotobby_1500",
