@@ -35,7 +35,7 @@ stored in the repository: the Worker reads `env` first (see
 | `OPENCODE_API_KEY` | one of the text providers | Zero-cost fallback CLI. |
 | `GEMINI_API_KEY` | optional | Passed to generation only after `gemini-api-preflight` succeeds. |
 | `EXPLABS_API_KEY` / `EXPERIENTIAL_API(_KEY)`, `XKIRO_API(_KEY)` | optional | Extra free gateways; verified by `provider-gateway-smoke.yml`. |
-| `COVERR_API_KEY` (+ `_2`/`2` alias), `PEXELS_API_KEY`, `PIXABAY_API_KEY` | optional | Stock footage/image sources. |
+| `COVERR_API_KEY` (+ `_2`/`2` alias), `PEXELS_API_KEY` (alias `PEXELS_API`), `PIXABAY_API_KEY` (alias `PIXABAY_API`) | optional | Stock footage/image sources. |
 | `FIRECRAWL_API_KEY` | optional | Research adapter; inert unless `FIRECRAWL_ENABLED=true`. |
 | `HIGGSFILED_API` | optional | `higgsfield-api-preflight.yml` only. |
 | `RUNWARE_API_KEY` / `RUNWARE_API` | optional | `provider-api-eligibility-readonly.yml` only. |
