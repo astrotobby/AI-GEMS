@@ -95,6 +95,13 @@ class SourceShortsTests(unittest.TestCase):
                         "video_id": "vid-1",
                         "workflow_run_id": "123",
                         "artifact_name": "longform-astrotobby-123",
+                        "voice_provider": "chatterbox",
+                        "voice_clone": {
+                            "provider": "chatterbox",
+                            "channel": "astrotobby",
+                            "model": "standard",
+                            "reference_fingerprint": "sha256:0123456789abcdefabcd",
+                        },
                     }
                 }
             }), encoding="utf-8")
@@ -382,7 +389,25 @@ class SourceShortsTests(unittest.TestCase):
             {"id": "archived", "title": "Archived source", "published_at": "2026-12-26T08:00:00Z"},
         ]
         with tempfile.TemporaryDirectory() as directory:
-            with patch.object(module, "public_longform_sources", return_value=candidates):
+            ledger_path = Path(directory) / "longform-ledger.json"
+            ledger_path.write_text(json.dumps({
+                "jobs": {
+                    "archived-source": {
+                        "channel": "astrotobby",
+                        "video_id": "archived",
+                        "voice_provider": "chatterbox",
+                        "voice_clone": {
+                            "provider": "chatterbox",
+                            "channel": "astrotobby",
+                            "model": "standard",
+                            "reference_fingerprint": "sha256:0123456789abcdefabcd",
+                        },
+                    }
+                }
+            }), encoding="utf-8")
+            with patch.object(module, "LONGFORM_LEDGER", ledger_path), \
+                 patch.object(module, "public_longform_sources", return_value=candidates), \
+                 patch.dict(os.environ, {"REQUIRE_CLONED_VOICE": "true"}, clear=False):
                 selected, local_file = module.select_source_for_slot(
                     object(), "astrotobby", Path(directory), "/runner/source.mp4",
                     source_video_id="archived",
