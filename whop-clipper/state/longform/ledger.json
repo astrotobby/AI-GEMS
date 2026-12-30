@@ -56976,10 +56976,10 @@
         },
         "contains_synthetic_media": false
       },
-      "status": "rendering",
+      "status": "failed",
       "attempt_count": 2,
       "created_at": "2026-12-29T13:40:08.163262+00:00",
-      "updated_at": "2026-12-30T08:17:29.811103+00:00",
+      "updated_at": "2026-12-30T08:22:42.125122+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -56990,7 +56990,15 @@
           "attempt_count": 1
         }
       ],
-      "scripted_at": "2026-12-30T07:34:24.233360+00:00"
+      "scripted_at": "2026-12-30T07:34:24.233360+00:00",
+      "failure": {
+        "stage": "rendering",
+        "type": "RuntimeError",
+        "message": "Real-footage gate: scene 73 is not an MP4 video source.",
+        "failed_at": "2026-12-30T08:22:42.124904+00:00",
+        "retry_after": "2026-12-30T08:52:42.124904+00:00",
+        "attempt_count": 2
+      }
     },
     "20261230_astrotobby_1500": {
       "job_id": "20261230_astrotobby_1500",
