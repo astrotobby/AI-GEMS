@@ -43,6 +43,54 @@ class YoutubeQuotaTests(unittest.TestCase):
         self.assertTrue(allowed)
         self.assertIn("shared quota mode", reason)
 
+    def test_unset_mode_auto_detects_two_distinct_google_projects(self):
+        import json
+        env = {
+            "YOUTUBE_OAUTH_ASTRO_TOBBY_JSON": json.dumps({
+                "client_id": "100000000001-astro-client.apps.googleusercontent.com"
+            }),
+            "YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON": json.dumps({
+                "client_id": "200000000002-nomad-client.apps.googleusercontent.com"
+            }),
+        }
+        self.assertEqual(quota_mode(env), "per_channel")
+        allowed, reason = live_upload_budget_allows_dispatch(env)
+        self.assertTrue(allowed)
+        self.assertIn("per-channel", reason)
+
+    def test_unset_mode_keeps_shared_for_distinct_clients_in_same_project(self):
+        import json
+        env = {
+            "YOUTUBE_OAUTH_ASTRO_TOBBY_JSON": json.dumps({
+                "client_id": "100000000001-astro-client.apps.googleusercontent.com"
+            }),
+            "YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON": json.dumps({
+                "client_id": "100000000001-nomad-client.apps.googleusercontent.com"
+            }),
+        }
+        self.assertEqual(quota_mode(env), "shared")
+
+    def test_unset_mode_keeps_shared_when_oauth_project_identity_is_unparseable(self):
+        import json
+        env = {
+            "YOUTUBE_OAUTH_ASTRO_TOBBY_JSON": json.dumps({"client_id": "unparseable-client"}),
+            "YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON": json.dumps({"client_id": "another-client"}),
+        }
+        self.assertEqual(quota_mode(env), "shared")
+
+    def test_explicit_quota_mode_overrides_auto_detection(self):
+        import json
+        env = {
+            "YOUTUBE_QUOTA_MODE": "shared",
+            "YOUTUBE_OAUTH_ASTRO_TOBBY_JSON": json.dumps({
+                "client_id": "100000000001-astro-client.apps.googleusercontent.com"
+            }),
+            "YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON": json.dumps({
+                "client_id": "200000000002-nomad-client.apps.googleusercontent.com"
+            }),
+        }
+        self.assertEqual(quota_mode(env), "shared")
+
     def test_shared_mode_keeps_existing_longform_slots_first(self):
         planned = planned_keys_for_today({}, {"jobs": {}}, {"slots": {}}, NOW)
         self.assertEqual(
