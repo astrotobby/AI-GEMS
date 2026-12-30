@@ -56668,18 +56668,18 @@
       "owner_account": "chanzera3@gmail.com",
       "slot": "12:00",
       "publish_at": "2026-12-30T09:00:00+00:00",
-      "workflow_run_id": "52604526750",
+      "workflow_run_id": "52679158534",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-digital_nomad-52604526750",
+      "artifact_name": "longform-digital_nomad-52679158534",
       "title": "",
       "topic_title": "",
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "failed",
-      "attempt_count": 2,
+      "status": "researching",
+      "attempt_count": 3,
       "created_at": "2026-12-29T04:45:14.959704+00:00",
-      "updated_at": "2026-12-29T20:21:36.196815+00:00",
+      "updated_at": "2026-12-30T04:31:58.768906+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -56688,16 +56688,16 @@
           "failed_at": "2026-12-29T04:49:32.896155+00:00",
           "retry_after": "2026-12-29T05:19:32.896155+00:00",
           "attempt_count": 1
+        },
+        {
+          "stage": "researching",
+          "type": "RuntimeError",
+          "message": "Engagement revision produced 1400 words; curated source-grounded repair chain produced 1484 words; expected 1,500-2,200",
+          "failed_at": "2026-12-29T20:21:36.196676+00:00",
+          "retry_after": "2026-12-29T20:51:36.196676+00:00",
+          "attempt_count": 2
         }
-      ],
-      "failure": {
-        "stage": "researching",
-        "type": "RuntimeError",
-        "message": "Engagement revision produced 1400 words; curated source-grounded repair chain produced 1484 words; expected 1,500-2,200",
-        "failed_at": "2026-12-29T20:21:36.196676+00:00",
-        "retry_after": "2026-12-29T20:51:36.196676+00:00",
-        "attempt_count": 2
-      }
+      ]
     },
     "qa_52509788850_20261230_digital_nomad_1200": {
       "job_id": "qa_52509788850_20261230_digital_nomad_1200",
