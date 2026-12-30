@@ -976,6 +976,11 @@ def publish_slot(args) -> int:
         yt, args.channel, work, args.source_file,
         getattr(args, "source_video_id", None),
     )
+    if owner_clone_required() and not owner_clone_source_is_eligible(args.channel, str(source["id"])):
+        raise RuntimeError(
+            f"Short source {source['id']} on {args.channel} lacks verified owner Chatterbox "
+            "voice provenance; refusing to create or upload a Short from it."
+        )
 
     # Search for a prior upload carrying this attempt's hidden idempotency marker.
     # If a runner died after YouTube accepted the upload but before saving its ID,
@@ -1112,6 +1117,12 @@ def publish_slot(args) -> int:
         print(f"SHORT_QUOTA_DEFERRED channel={args.channel} slot={args.slot}: {quota_reason}")
         return 0
 
+    if owner_clone_required() and not owner_clone_source_is_eligible(args.channel, str(source["id"])):
+        raise RuntimeError(
+            f"Short source {source['id']} on {args.channel} lacks verified owner Chatterbox "
+            "voice provenance; refusing to upload."
+        )
+
     entry["status"] = "uploading"
     save_ledger(ledger)
     try:
@@ -1211,6 +1222,10 @@ def main():
     ap.add_argument("--source-video-id", default="", help="exact authenticated YouTube source ID when the workflow resolves an archived MP4")
     ap.add_argument("--recover-overdue", action="store_true", help="process the oldest due but unverified daily slot")
     args = ap.parse_args()
+
+    # Every production entry point, including hourly overdue recovery, uses only
+    # source video narrated by the owner's cloned voice.
+    os.environ["REQUIRE_CLONED_VOICE"] = "true"
 
     if args.recover_overdue:
         ledger = load_ledger()

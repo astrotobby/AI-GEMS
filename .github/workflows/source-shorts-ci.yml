@@ -44,6 +44,10 @@ jobs:
           python .github/scripts/test_publish_source_shorts.py -v
           python .github/scripts/test_resolve_longform_source_media.py -v
           python .github/scripts/test_verify_youtube_publications.py -v
+      - name: Test Shorts with production clone-only voice policy
+        env:
+          REQUIRE_CLONED_VOICE: 'true'
+        run: python .github/scripts/test_publish_source_shorts.py -v
       - name: Install YAML validator
         run: python -m pip install --disable-pip-version-check pyyaml
       - name: Validate workflow YAML
