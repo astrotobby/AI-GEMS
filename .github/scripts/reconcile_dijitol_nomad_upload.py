@@ -121,6 +121,15 @@ def main() -> int:
         scopes=["https://www.googleapis.com/auth/youtube"],
     )
     credentials.refresh(Request())
+    rotated = str(credentials.refresh_token or "").strip()
+    if rotated and rotated != str(oauth.get("refresh_token") or "").strip():
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from youtube_oauth_secret_storage import persist_rotated_token
+        persist_rotated_token("DIJITOL_NOMAD", {
+            "client_id": oauth["client_id"],
+            "client_secret": oauth["client_secret"],
+            "refresh_token": rotated,
+        })
     yt = build("youtube", "v3", credentials=credentials, cache_discovery=False)
 
     channel_rows = yt.channels().list(part="id,snippet", mine=True).execute().get("items") or []

@@ -137,6 +137,47 @@ def persist_one(slug, credentials, token, key):
         raise StorageError("GitHub did not confirm " + spec["secret"] + ".")
     print("ENCRYPTED_SECRET_STORED " + spec["secret"] + " (" + str(status) + ")")
 
+def persist_rotated_token(slug, credentials):
+    """Re-encrypt a rotated refresh token into YOUTUBE_OAUTH_<CHANNEL>_JSON.
+
+    Missing YOUTUBE_SECRETS_MIGRATION_TOKEN is a non-fatal warning: the working
+    file is still updated so the current process can continue.
+    """
+    if slug not in CHANNELS:
+        raise StorageError("Unknown YouTube channel slug for rotated OAuth storage.")
+    spec = CHANNELS[slug]
+    payload = {
+        "client_id": str((credentials or {}).get("client_id") or "").strip(),
+        "client_secret": str((credentials or {}).get("client_secret") or "").strip(),
+        "refresh_token": str((credentials or {}).get("refresh_token") or "").strip(),
+        "channel": spec["label"],
+        "channel_id": spec["id"],
+        "youtube_title": spec["label"],
+    }
+    cleaned = clean_credentials(payload, slug)
+    TOKEN_DIR.mkdir(parents=True, exist_ok=True)
+    if os.name != "nt":
+        TOKEN_DIR.chmod(0o700)
+    path = TOKEN_DIR / spec["file"]
+    path.write_text(json.dumps(cleaned, separators=(",", ":"), sort_keys=True), encoding="utf-8")
+    if os.name != "nt":
+        path.chmod(0o600)
+    token = os.environ.get("YOUTUBE_SECRETS_MIGRATION_TOKEN", "").strip()
+    if not token:
+        print(
+            "::warning::YOUTUBE_SECRETS_MIGRATION_TOKEN is not set; rotated refresh token for "
+            + spec["label"]
+            + " was kept in the working file only."
+        )
+        return False
+    repo = os.environ.get("GITHUB_REPOSITORY", REPO).strip()
+    if repo.casefold() != REPO.casefold():
+        raise StorageError("Migration is restricted to astrotobby/AI-GEMS.")
+    _, key = request_json(API + "/actions/secrets/public-key", headers=headers(token))
+    persist_one(slug, cleaned, token, key)
+    print("ROTATED_OAUTH_SECRET_STORED " + spec["label"])
+    return True
+
 def persist(slugs):
     repo = os.environ.get("GITHUB_REPOSITORY", REPO).strip()
     if repo.casefold() != REPO.casefold():

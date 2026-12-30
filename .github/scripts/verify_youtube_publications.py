@@ -185,27 +185,20 @@ def save_ledger(ledger: dict[str, Any], path: Path = LEDGER_PATH) -> None:
 
 
 def _youtube_client(channel_key: str):
-    sys.path.insert(0, str(ROOT / "whop-clipper"))
-    from clipper import publish
-    # publish.TOKEN_DIR is relative to the clipper working directory in existing
-    # workflows. This verifier runs from repository root, so point it explicitly
-    # at the same restored, encrypted-secret-derived token cache.
-    publish.TOKEN_DIR = ROOT / "whop-clipper" / "work" / "yt_tokens"
+    sys.path.insert(0, str(ROOT / ".github" / "scripts"))
+    from youtube_oauth_credentials import persist_working_file, select_working_credentials
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
 
     spec = CHANNELS[channel_key]
-    creds = publish._yt_creds({"channel": spec["title"]})
-    if not creds:
-        raise RuntimeError(f"No restored OAuth credentials for {spec['title']}")
-    access = publish._yt_access_token(creds)
-    client_id, client_secret, refresh_token = creds
+    selected = select_working_credentials(channel_key)
+    persist_working_file(channel_key, selected)
     credentials = Credentials(
-        token=access,
-        refresh_token=refresh_token,
+        token=selected["access_token"],
+        refresh_token=selected["refresh_token"],
         token_uri="https://oauth2.googleapis.com/token",
-        client_id=client_id,
-        client_secret=client_secret,
+        client_id=selected["client_id"],
+        client_secret=selected["client_secret"],
         scopes=["https://www.googleapis.com/auth/youtube"],
     )
     youtube = build("youtube", "v3", credentials=credentials, cache_discovery=False)

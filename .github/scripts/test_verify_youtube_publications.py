@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 
 from verify_youtube_publications import (
     CHANNELS,
+    _youtube_client,
     decide_video_action,
     has_due_jobs,
     run_verification,
@@ -332,6 +333,11 @@ class YouTubePublicationExecutionTests(unittest.TestCase):
         self.assertEqual(ledger["jobs"]["job123"]["publication_check"]["state"], "stale_private_review")
         self.assertEqual(result["counts"]["stale"], 1)
         self.assertEqual(result["counts"]["stale_private_review"], 1)
+
+    def test_youtube_client_uses_shared_credential_loader(self):
+        source = __import__("inspect").getsource(_youtube_client)
+        self.assertIn("select_working_credentials", source)
+        self.assertNotIn("publish._yt_creds", source)
 
 
 if __name__ == "__main__":

@@ -19,6 +19,8 @@ class ValidateYouTubeChannelsWorkflowTests(unittest.TestCase):
         self.assertIn("youtube_oauth_secret_storage.py --restore", workflow)
         source = (ROOT.parent / "whop-clipper" / "validate_youtube_channels.py").read_text(encoding="utf-8")
         self.assertIn("publish._yt_working_creds(target)", source)
+        self.assertIn("issues: write", workflow)
+        self.assertIn("report_youtube_oauth_health.py", workflow)
 
 
 if __name__ == "__main__":

@@ -31,10 +31,20 @@ jobs:
           restore-keys: |
             clipper-
 
+      - name: Restore permanent encrypted YouTube OAuth secrets when configured
+        env:
+          YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+          YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
+        run: python .github/scripts/youtube_oauth_secret_storage.py --restore
+
+      - name: Install OAuth secret-storage dependency
+        run: python -m pip install --disable-pip-version-check pynacl
+
       - name: Promote the verified channel video to public
         env:
           CHANNEL: ${{ inputs.channel }}
           VIDEO_ID: ${{ inputs.video_id }}
+          YOUTUBE_SECRETS_MIGRATION_TOKEN: ${{ secrets.YOUTUBE_SECRETS_MIGRATION_TOKEN }}
         run: |
           python - <<'PY'
           import json
@@ -100,6 +110,21 @@ jobs:
           access_token = token.get("access_token")
           if not access_token:
               raise SystemExit("Google did not return an access token")
+          rotated = str(token.get("refresh_token") or "").strip()
+          if rotated and rotated != refresh_token:
+              cached["refresh_token"] = rotated
+              token_path.write_text(json.dumps(cached), encoding="utf-8")
+              import sys
+              sys.path.insert(0, ".github/scripts")
+              from youtube_oauth_secret_storage import persist_rotated_token
+              persist_rotated_token(
+                  "ASTRO_TOBBY" if channel_key == "astrotobby" else "DIJITOL_NOMAD",
+                  {
+                      "client_id": client_id,
+                      "client_secret": client_secret,
+                      "refresh_token": rotated,
+                  },
+              )
 
           headers = {"Authorization": f"Bearer {access_token}", "Content-Type": "application/json"}
           identity = request_json(

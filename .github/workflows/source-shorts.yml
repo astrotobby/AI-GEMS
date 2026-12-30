@@ -87,7 +87,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check \
             google-api-python-client google-auth google-auth-httplib2 \
-            faster-whisper==1.0.3
+            faster-whisper==1.0.3 pynacl
 
       - name: Restore durable OAuth credentials for both channels
         run: python .github/scripts/youtube_oauth_secret_storage.py --restore
@@ -152,6 +152,7 @@ jobs:
           CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
           YOUTUBECLIENT_ID: ${{ secrets.YOUTUBECLIENT_ID }}
           YOUTUBECLIENT_SECTRET: ${{ secrets.YOUTUBECLIENT_SECTRET }}
+          YOUTUBE_SECRETS_MIGRATION_TOKEN: ${{ secrets.YOUTUBE_SECRETS_MIGRATION_TOKEN }}
         run: |
           python - <<'PY'
           import os, sys
@@ -192,6 +193,7 @@ jobs:
           CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
           YOUTUBECLIENT_ID: ${{ secrets.YOUTUBECLIENT_ID }}
           YOUTUBECLIENT_SECTRET: ${{ secrets.YOUTUBECLIENT_SECTRET }}
+          YOUTUBE_SECRETS_MIGRATION_TOKEN: ${{ secrets.YOUTUBE_SECRETS_MIGRATION_TOKEN }}
         run: |
           set -euo pipefail
           # Resolve the exact public source and checksum-verified retained MP4
@@ -278,7 +280,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check \
             google-api-python-client google-auth google-auth-httplib2 \
-            faster-whisper==1.0.3
+            faster-whisper==1.0.3 pynacl
 
       - name: Restore durable OAuth credentials
         run: python .github/scripts/youtube_oauth_secret_storage.py --restore
@@ -314,6 +316,7 @@ jobs:
           CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
           YOUTUBECLIENT_ID: ${{ secrets.YOUTUBECLIENT_ID }}
           YOUTUBECLIENT_SECTRET: ${{ secrets.YOUTUBECLIENT_SECTRET }}
+          YOUTUBE_SECRETS_MIGRATION_TOKEN: ${{ secrets.YOUTUBE_SECRETS_MIGRATION_TOKEN }}
         run: python .github/scripts/publish_source_shorts.py --recover-overdue
 
       - name: Persist recovery and publication ledger

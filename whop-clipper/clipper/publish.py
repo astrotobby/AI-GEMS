@@ -5,6 +5,7 @@ from __future__ import annotations
 import json as _json
 import os
 import re
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -185,6 +186,7 @@ def _client_from_env() -> list[tuple[str, str, str]]:
 
 
 _WORKING: dict[str, tuple[str, str, str]] = {}
+_REFRESH_ALIAS: dict[str, str] = {}
 
 
 def _yt_creds(target: dict) -> tuple[str, str, str] | None:
@@ -246,24 +248,116 @@ def yt_direct_enabled(target: dict) -> bool:
     return _yt_creds(target) is not None
 
 
+def _current_refresh_token(refresh: str) -> str:
+    seen: set[str] = set()
+    current = refresh
+    while current in _REFRESH_ALIAS and current not in seen:
+        seen.add(current)
+        current = _REFRESH_ALIAS[current]
+    return current
+
+
+def _yt_live_creds(creds: tuple[str, str, str]) -> tuple[str, str, str]:
+    cid, secret, refresh = creds
+    return cid, secret, _current_refresh_token(refresh)
+
+
+def _channel_slug_for_refresh(refresh: str, client_id: str = "") -> str:
+    if not TOKEN_DIR.exists():
+        return ""
+    for path in TOKEN_DIR.glob("*.json"):
+        try:
+            data = _json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+        stored = str(data.get("refresh_token") or "")
+        if stored != refresh and stored != _current_refresh_token(refresh):
+            continue
+        if client_id and data.get("client_id") and data.get("client_id") != client_id:
+            continue
+        return path.stem
+    return ""
+
+
+def _write_working_token_file(slug: str, cid: str, secret: str, refresh: str) -> None:
+    if not slug:
+        return
+    TOKEN_DIR.mkdir(parents=True, exist_ok=True)
+    token_path = TOKEN_DIR / f"{slug}.json"
+    existing: dict = {}
+    if token_path.exists():
+        try:
+            existing = _json.loads(token_path.read_text())
+        except ValueError:
+            existing = {}
+    existing.update({
+        "client_id": cid, "client_secret": secret, "refresh_token": refresh,
+    })
+    token_path.write_text(_json.dumps(existing))
+
+
+def _persist_rotated_refresh(slug: str, cid: str, secret: str, refresh: str) -> None:
+    scripts = Path(__file__).resolve().parents[2] / ".github" / "scripts"
+    if str(scripts) not in sys.path:
+        sys.path.insert(0, str(scripts))
+    try:
+        from youtube_oauth_secret_storage import persist_rotated_token
+        persist_rotated_token(slug, {
+            "client_id": cid, "client_secret": secret, "refresh_token": refresh,
+        })
+    except Exception as exc:
+        log.warning("youtube %s: rotated refresh token was kept locally (%s)", slug, type(exc).__name__)
+
+
+def _capture_rotated_refresh(cid: str, secret: str, old_refresh: str, new_refresh: str) -> None:
+    if not new_refresh or new_refresh == old_refresh:
+        return
+    _REFRESH_ALIAS[old_refresh] = new_refresh
+    slug = _channel_slug_for_refresh(old_refresh, cid) or _channel_slug_for_refresh(new_refresh, cid)
+    if slug:
+        _write_working_token_file(slug, cid, secret, new_refresh)
+        _WORKING[slug + ":working"] = (cid, secret, new_refresh)
+        _persist_rotated_refresh(slug, cid, secret, new_refresh)
+
+
+def _durable_file_creds(slug: str) -> tuple[str, str, str] | None:
+    if not slug:
+        return None
+    path = TOKEN_DIR / f"{slug}.json"
+    if not path.exists():
+        return None
+    try:
+        data = _json.loads(path.read_text())
+    except ValueError:
+        return None
+    if data.get("client_id") and data.get("client_secret") and data.get("refresh_token"):
+        return data["client_id"], data["client_secret"], data["refresh_token"]
+    return None
+
+
 def _yt_working_creds(target: dict) -> tuple[str, str, str] | None:
     """Return the first credential set Google still accepts for this channel.
 
-    A revoked durable token file must not hide a still-valid environment refresh
-    token for the same channel.
+    The durable file work/yt_tokens/<CHANNEL>.json (restored from
+    YOUTUBE_OAUTH_*_JSON) is tried first. Legacy environment refresh tokens are
+    scanned only when that file is missing or Google rejects it.
     """
     slug = _slug(target)
-    candidates: list[tuple[str, str, str, str]] = []
-    file_creds = None
-    f = TOKEN_DIR / f"{slug}.json"
-    if slug and f.exists():
+    file_creds = _durable_file_creds(slug)
+    last_error = None
+    if file_creds:
         try:
-            data = _json.loads(f.read_text())
-            if data.get("client_id") and data.get("client_secret") and data.get("refresh_token"):
-                file_creds = (data["client_id"], data["client_secret"], data["refresh_token"])
-                candidates.append((*file_creds, "durable token file"))
-        except ValueError:
-            pass
+            _yt_access_token(file_creds)
+        except PublishError as exc:
+            last_error = exc
+            match = re.search(r'"error":\s*"([^"]+)"', str(exc))
+            log.warning("youtube %s: durable token file -> %s", slug, match.group(1) if match else "rejected")
+        else:
+            live = _yt_live_creds(file_creds)
+            _WORKING[slug + ":working"] = live
+            return live
+
+    candidates: list[tuple[str, str, str, str]] = []
     env_pairs = _client_from_env()
     for n, (refresh, stored_client) in enumerate(_env_refresh_all(slug), 1):
         pairs = list(env_pairs)
@@ -274,8 +368,9 @@ def _yt_working_creds(target: dict) -> tuple[str, str, str] | None:
             if triple not in [item[:3] for item in candidates]:
                 candidates.append((cid, sec, refresh, f"token #{n} with {label}"))
     if not candidates:
+        if last_error:
+            raise last_error
         return None
-    last_error = None
     for cid, sec, refresh, label in candidates:
         try:
             _yt_access_token((cid, sec, refresh))
@@ -284,22 +379,14 @@ def _yt_working_creds(target: dict) -> tuple[str, str, str] | None:
             match = re.search(r'"error":\s*"([^"]+)"', str(exc))
             log.warning("youtube %s: %s -> %s", slug, label, match.group(1) if match else "rejected")
             continue
-        if file_creds != (cid, sec, refresh):
+        live = _yt_live_creds((cid, sec, refresh))
+        if file_creds != live:
             log.info("youtube %s: using fallback credentials from %s", slug, label)
-            TOKEN_DIR.mkdir(parents=True, exist_ok=True)
-            existing = {}
-            token_path = TOKEN_DIR / f"{slug}.json"
-            if token_path.exists():
-                try:
-                    existing = _json.loads(token_path.read_text())
-                except ValueError:
-                    existing = {}
-            existing.update({
-                "client_id": cid, "client_secret": sec, "refresh_token": refresh,
-            })
-            token_path.write_text(_json.dumps(existing))
-        _WORKING[slug + ":working"] = (cid, sec, refresh)
-        return (cid, sec, refresh)
+            _write_working_token_file(slug, live[0], live[1], live[2])
+            if live[2] != refresh:
+                _persist_rotated_refresh(slug, live[0], live[1], live[2])
+        _WORKING[slug + ":working"] = live
+        return live
     if last_error:
         raise last_error
     return candidates[0][:3]
@@ -307,14 +394,21 @@ def _yt_working_creds(target: dict) -> tuple[str, str, str] | None:
 
 def _yt_access_token(creds: tuple[str, str, str]) -> str:
     cid, secret, refresh = creds
+    refresh = _current_refresh_token(refresh)
     body = urllib.parse.urlencode({
         "client_id": cid, "client_secret": secret,
         "refresh_token": refresh, "grant_type": "refresh_token"}).encode()
     try:
         with urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=body), timeout=60) as r:
-            return _json.load(r)["access_token"]
+            payload = _json.load(r)
     except urllib.error.HTTPError as e:
         raise PublishError(f"YouTube token refresh failed: {e.read().decode()[:300]}")
+    access = payload.get("access_token")
+    if not access:
+        raise PublishError("YouTube token refresh returned no access token")
+    rotated = str(payload.get("refresh_token") or "").strip()
+    _capture_rotated_refresh(cid, secret, refresh, rotated)
+    return access
 
 
 def _yt_direct_upload(creds: tuple[str, str, str], video: Path, title: str, description: str, tags: list[str],

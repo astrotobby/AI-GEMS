@@ -105,6 +105,7 @@ def main() -> int:
             raise SystemExit(f"No YouTube target matches requested channel {requested_channel!r}")
 
     failures = 0
+    report = {"ok": True, "channels": []}
     for target in targets:
         expected_title = str(target.get("channel") or "").strip()
         slug = publish._slug(target)
@@ -130,9 +131,17 @@ def main() -> int:
                 f"VERIFIED channel={verified_title!r} channel_id={channel_id!r} "
                 f"owner_account_mapping={owner!r}; YouTube video-management scope verified"
             )
+            report["channels"].append({"title": expected_title, "ok": True, "error": ""})
         except Exception as exc:  # noqa: never expose the credential material
             failures += 1
-            print(f"NOT VERIFIED channel={expected_title!r} owner_account_mapping={owner!r}: {str(exc)[:280]}")
+            summary = str(exc)[:280]
+            print(f"NOT VERIFIED channel={expected_title!r} owner_account_mapping={owner!r}: {summary}")
+            report["channels"].append({"title": expected_title, "ok": False, "error": summary})
+
+    report["ok"] = failures == 0
+    status_path = Path("work") / "youtube_oauth_health.json"
+    status_path.parent.mkdir(parents=True, exist_ok=True)
+    status_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
     if failures:
         print(f"Credential validation failed for {failures} YouTube channel(s). No uploads were attempted.")

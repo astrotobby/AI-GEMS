@@ -44,7 +44,7 @@ jobs:
 
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
 
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt pynacl
       # Claude Code CLI: lets CLAUDE_CODE_OAUTH_TOKEN (a Claude Pro/Max plan) write scripts and pick clips
       - run: npm install -g @anthropic-ai/claude-code
 
@@ -56,6 +56,13 @@ jobs:
             ~/.cache/huggingface
           key: clipper-${{ github.run_id }}
           restore-keys: clipper-
+
+      - name: Restore permanent encrypted YouTube OAuth secrets when configured
+        working-directory: .
+        env:
+          YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+          YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
+        run: python .github/scripts/youtube_oauth_secret_storage.py --restore
 
       - name: YouTube cookies (optional)
         env:
@@ -88,6 +95,7 @@ jobs:
           YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY }}
           YOUTUBE_REFRESH_TOKEN_DIJITOL_NOMAD: ${{ secrets.YOUTUBE_REFRESH_TOKEN_DIJITOL_NOMAD }}
           REFRESHTOKEN_DIJITOLNOMAD: ${{ secrets.REFRESHTOKEN_DIJITOLNOMAD }}
+          YOUTUBE_SECRETS_MIGRATION_TOKEN: ${{ secrets.YOUTUBE_SECRETS_MIGRATION_TOKEN }}
           CLIPPER_MODE: ${{ vars.CLIPPER_MODE }}
           YTDLP_COOKIES: ${{ runner.temp }}/cookies.txt
           CMD: ${{ github.event_name == 'push' && 'check' || github.event.inputs.command || 'run' }}

@@ -59,7 +59,7 @@ jobs:
 
 
       - name: Install YouTube API dependencies
-        run: python -m pip install --disable-pip-version-check google-api-python-client google-auth google-auth-httplib2
+        run: python -m pip install --disable-pip-version-check google-api-python-client google-auth google-auth-httplib2 pynacl
 
       - name: Read existing video status (no changes)
         working-directory: whop-clipper
@@ -67,4 +67,5 @@ jobs:
           CHANNEL: ${{ inputs.channel }}
           JOB_ID: ${{ inputs.job_id }}
           VIDEO_ID: ${{ inputs.video_id }}
+          YOUTUBE_SECRETS_MIGRATION_TOKEN: ${{ secrets.YOUTUBE_SECRETS_MIGRATION_TOKEN }}
         run: python ../.github/scripts/inspect_existing_longform_upload.py --channel "$CHANNEL" --job-id "$JOB_ID" --video-id "$VIDEO_ID"

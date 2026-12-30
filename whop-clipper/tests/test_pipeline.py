@@ -707,6 +707,108 @@ def test_working_youtube_creds_fall_back_when_durable_token_is_revoked(monkeypat
     assert saved["channel_id"] == "UCxndvpcFaVhN1bJxgWIjG_A"
 
 
+def test_working_youtube_creds_prefer_durable_file_without_legacy_warning(monkeypatch, tmp_path, caplog):
+    import json
+    import logging
+    from clipper import publish
+    for k in ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN",
+              "YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY", "YOUTUBECLIENT_ID", "YOUTUBECLIENT_SECTRET",
+              "CLIENT_ID", "CLIENT_SECRET"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(publish, "TOKEN_DIR", tmp_path)
+    monkeypatch.setattr(publish, "_WORKING", {})
+    monkeypatch.setattr(publish, "_REFRESH_ALIAS", {})
+    monkeypatch.setattr(publish, "_WARNED", set())
+    target = {"platform": "youtube", "channel": "Astro Tobby"}
+    (tmp_path / "ASTRO_TOBBY.json").write_text(json.dumps({
+        "client_id": "file-id", "client_secret": "file-secret", "refresh_token": "working-file",
+        "channel_id": "UCxndvpcFaVhN1bJxgWIjG_A",
+    }))
+    monkeypatch.setenv("YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY", "this secret holds a note, not a token")
+    scanned = {"count": 0}
+    original_scan = publish._env_refresh_all
+
+    def wrapped_scan(slug):
+        scanned["count"] += 1
+        return original_scan(slug)
+
+    def fake_access(creds):
+        if creds == ("file-id", "file-secret", "working-file"):
+            return "access"
+        raise publish.PublishError("unexpected credentials")
+
+    monkeypatch.setattr(publish, "_env_refresh_all", wrapped_scan)
+    monkeypatch.setattr(publish, "_yt_access_token", fake_access)
+    with caplog.at_level(logging.WARNING):
+        assert publish._yt_working_creds(target) == ("file-id", "file-secret", "working-file")
+    assert scanned["count"] == 0
+    assert "YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY" not in caplog.text
+    assert "holds no usable refresh token" not in caplog.text
+
+
+def test_youtube_refresh_writes_back_rotated_token_with_and_without_migration_token(monkeypatch, tmp_path):
+    import io
+    import json
+    from clipper import publish
+
+    class FakeResponse:
+        def __init__(self, payload):
+            self.payload = payload
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return json.dumps(self.payload).encode()
+
+    monkeypatch.setattr(publish, "TOKEN_DIR", tmp_path)
+    monkeypatch.setattr(publish, "_WORKING", {})
+    monkeypatch.setattr(publish, "_REFRESH_ALIAS", {})
+    (tmp_path / "ASTRO_TOBBY.json").write_text(json.dumps({
+        "client_id": "file-id", "client_secret": "file-secret", "refresh_token": "working-file",
+        "channel_id": "UCxndvpcFaVhN1bJxgWIjG_A",
+    }))
+    import sys
+    scripts = Path(__file__).resolve().parents[2] / ".github" / "scripts"
+    sys.path.insert(0, str(scripts))
+    import youtube_oauth_secret_storage as storage
+
+    persisted = []
+
+    def fake_persist(slug, credentials):
+        persisted.append((slug, credentials["refresh_token"]))
+        return True
+
+    monkeypatch.setattr(storage, "TOKEN_DIR", tmp_path)
+    monkeypatch.setattr(storage, "persist_rotated_token", fake_persist)
+
+    def fake_urlopen(request, timeout=60):
+        return FakeResponse({"access_token": "access", "refresh_token": "rotated-file"})
+
+    monkeypatch.setattr(publish.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setenv("YOUTUBE_SECRETS_MIGRATION_TOKEN", "migration-token")
+    assert publish._yt_access_token(("file-id", "file-secret", "working-file")) == "access"
+    saved = json.loads((tmp_path / "ASTRO_TOBBY.json").read_text())
+    assert saved["refresh_token"] == "rotated-file"
+    assert publish._yt_live_creds(("file-id", "file-secret", "working-file"))[2] == "rotated-file"
+
+    monkeypatch.setattr(publish, "_REFRESH_ALIAS", {})
+    (tmp_path / "ASTRO_TOBBY.json").write_text(json.dumps({
+        "client_id": "file-id", "client_secret": "file-secret", "refresh_token": "working-file",
+        "channel_id": "UCxndvpcFaVhN1bJxgWIjG_A",
+    }))
+    monkeypatch.delenv("YOUTUBE_SECRETS_MIGRATION_TOKEN", raising=False)
+    captured = io.StringIO()
+    assert publish._yt_access_token(("file-id", "file-secret", "working-file")) == "access"
+    saved = json.loads((tmp_path / "ASTRO_TOBBY.json").read_text())
+    assert saved["refresh_token"] == "rotated-file"
+    assert "working-file" not in captured.getvalue()
+    assert "rotated-file" not in captured.getvalue()
+
+
 def test_youtube_creds_accept_pasted_client_json_and_pick_the_pair_google_accepts(monkeypatch, tmp_path):
     import json
     from clipper import publish
