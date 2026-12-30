@@ -56829,9 +56829,9 @@
       "owner_account": "chanzera3@gmail.com",
       "slot": "18:00",
       "publish_at": "2026-12-30T15:00:00+00:00",
-      "workflow_run_id": "52723677500",
+      "workflow_run_id": "52752423706",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-digital_nomad-52723677500",
+      "artifact_name": "longform-digital_nomad-52752423706",
       "title": "Inside Meta's AI Future: When the Chief AI Officer Says Humans Are Obsolete",
       "topic_title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
       "lead": {
@@ -56982,10 +56982,10 @@
         },
         "contains_synthetic_media": false
       },
-      "status": "failed",
-      "attempt_count": 3,
+      "status": "scripted",
+      "attempt_count": 4,
       "created_at": "2026-12-29T13:40:08.163262+00:00",
-      "updated_at": "2026-12-30T10:32:41.896755+00:00",
+      "updated_at": "2026-12-30T12:46:10.308592+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -57002,17 +57002,17 @@
           "failed_at": "2026-12-30T08:22:42.124904+00:00",
           "retry_after": "2026-12-30T08:52:42.124904+00:00",
           "attempt_count": 2
+        },
+        {
+          "stage": "rendering",
+          "type": "RuntimeError",
+          "message": "Scene 82 has an invalid duration.",
+          "failed_at": "2026-12-30T10:32:41.896553+00:00",
+          "retry_after": "2026-12-30T11:02:41.896553+00:00",
+          "attempt_count": 3
         }
       ],
-      "scripted_at": "2026-12-30T07:34:24.233360+00:00",
-      "failure": {
-        "stage": "rendering",
-        "type": "RuntimeError",
-        "message": "Scene 82 has an invalid duration.",
-        "failed_at": "2026-12-30T10:32:41.896553+00:00",
-        "retry_after": "2026-12-30T11:02:41.896553+00:00",
-        "attempt_count": 3
-      }
+      "scripted_at": "2026-12-30T07:34:24.233360+00:00"
     },
     "20261230_astrotobby_1500": {
       "job_id": "20261230_astrotobby_1500",
