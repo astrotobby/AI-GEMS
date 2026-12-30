@@ -6,6 +6,7 @@ on:
     - cron: "55 1 * * *"  # DIJITOL NOMAD; next-day 12:00 EAT release
     - cron: "35 3 * * *"  # Astro Tobby; next-day 15:00 EAT release
     - cron: "15 5 * * *"  # DIJITOL NOMAD; next-day 18:00 EAT release
+    - cron: "55 6 * * *"  # Astro Tobby; next-day 20:00 EAT release
   push:
     branches: [main]
     paths:
@@ -66,7 +67,7 @@ on:
         type: choice
         required: true
         default: "10:00"
-        options: ["10:00", "12:00", "15:00", "18:00"]
+        options: ["10:00", "12:00", "15:00", "18:00", "20:00"]
       target_date:
         description: "Optional Kenya date (YYYY-MM-DD); blank means next future matching slot"
         type: string
@@ -98,7 +99,7 @@ permissions:
   contents: write
 
 concurrency:
-  # All four daily publication slots share one visual-history cache. Serialize
+  # All five daily publication slots share one visual-history cache. Serialize
   # them so fresh runners cannot overwrite each other's cross-channel asset history.
   group: longform-global-visual-history
   cancel-in-progress: ${{ inputs.cancel_stale_run == true }}
@@ -484,6 +485,7 @@ jobs:
               "55 1 * * *") CHANNEL="digital_nomad" ;;
               "35 3 * * *") CHANNEL="astrotobby" ;;
               "15 5 * * *") CHANNEL="digital_nomad" ;;
+              "55 6 * * *") CHANNEL="astrotobby" ;;
               *) echo "Unknown scheduled trigger: $SCHEDULE_CRON" >&2; exit 1 ;;
             esac
           elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
@@ -522,6 +524,7 @@ jobs:
               "55 1 * * *") CHANNEL="digital_nomad"; SLOT="12:00" ;;
               "35 3 * * *") CHANNEL="astrotobby"; SLOT="15:00" ;;
               "15 5 * * *") CHANNEL="digital_nomad"; SLOT="18:00" ;;
+              "55 6 * * *") CHANNEL="astrotobby"; SLOT="20:00" ;;
               *) echo "Unknown scheduled trigger: $GITHUB_EVENT_SCHEDULE" >&2; exit 1 ;;
             esac
             TARGET_DATE="$(TZ=Africa/Nairobi date -d tomorrow +%F)"
