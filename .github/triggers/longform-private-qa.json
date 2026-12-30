@@ -1,11 +1,11 @@
 {
   "purpose": "One-video private and unscheduled YouTube quality-check upload; never public",
-  "channel": "astrotobby",
-  "slot": "10:00",
-  "target_date": "2026-12-27",
+  "channel": "digital_nomad",
+  "slot": "12:00",
+  "target_date": "2026-12-29",
   "dry_run": false,
   "publish_now": false,
   "quality_check_only": true,
-  "created": "2026-12-26",
-  "retry": 5
+  "created": "2026-12-28",
+  "retry": 6
 }
