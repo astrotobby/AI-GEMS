@@ -56875,10 +56875,10 @@
         },
         "contains_synthetic_media": false
       },
-      "status": "validated",
+      "status": "uploading",
       "attempt_count": 2,
       "created_at": "2026-12-29T20:31:29.995802+00:00",
-      "updated_at": "2026-12-30T05:54:29.738875+00:00",
+      "updated_at": "2026-12-30T05:54:32.050155+00:00",
       "scripted_at": "2026-12-29T20:38:35.298306+00:00",
       "attempt_history": [
         {
@@ -80052,7 +80052,8 @@
       ],
       "rendered_at": "2026-12-30T05:54:26.523874+00:00",
       "channel_id": "UCxndvpcFaVhN1bJxgWIjG_A",
-      "validated_at": "2026-12-30T05:54:29.738721+00:00"
+      "validated_at": "2026-12-30T05:54:29.738721+00:00",
+      "upload_started_at": "2026-12-30T05:54:32.049987+00:00"
     }
   },
   "recent_topics": [
