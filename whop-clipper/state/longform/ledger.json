@@ -35235,7 +35235,7 @@
       ],
       "package": {
         "title": "The Wire Cast Calls Police on Photoshoot? The Irony Explained",
-        "description": "Four former child stars from The Wire faced a hostile neighbor and police during a Harlem reunion shoot. Discover why the cast says the irony is undeniable",
+        "description": "Four former child stars from The Wire faced a hostile neighbor and police during a Harlem reunion shoot. Discover why the cast says the irony is undeniable\n\nVideos by Coverr: https://coverr.co/\n\nVideo attribution (CC BY):\n- 10 Signs Someone is Lying to You.webm — Psych2Go; source: https://commons.wikimedia.org/wiki/File:10_Signs_Someone_is_Lying_to_You.webm; licence: CC BY 3.0 https://creativecommons.org/licenses/by/3.0\nChanges: trimmed and converted for this video.",
         "tags": [
           "TheWire",
           "JulitoMcCullum",
@@ -35275,12 +35275,13 @@
             "The 'no evidence of prior complaints' line argues rather than narrates; either attribute it explicitly to McCullum's account or cut it, since it reads as editorializing.",
             "Give the woman and the residents fuller on-screen treatment using only what the video supports, so the confrontation stays the dramatic center instead of pivoting early to theme."
           ]
-        }
+        },
+        "contains_synthetic_media": false
       },
       "status": "rendering",
       "attempt_count": 5,
       "created_at": "2026-12-28T21:15:47.420816+00:00",
-      "updated_at": "2026-12-29T23:28:34.257805+00:00",
+      "updated_at": "2026-12-30T00:00:35.955341+00:00",
       "attempt_history": [
         {
           "stage": "researching",
