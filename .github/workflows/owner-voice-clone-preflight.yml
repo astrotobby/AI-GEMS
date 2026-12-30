@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - ".github/triggers/voice-clone-preflight.json"
+      - ".github/triggers/youtube-quota-project-preflight.json"
 
 permissions:
   contents: read
@@ -43,6 +44,8 @@ jobs:
       VOICE_CLONE_REF_B64_DIGITAL_NOMAD_6: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_6 }}
       VOICE_CLONE_REF_B64_DIGITAL_NOMAD_7: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_7 }}
       VOICE_CLONE_REF_B64_DIGITAL_NOMAD_8: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_8 }}
+      YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+      YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
     steps:
       - name: Validate owner voice-clone references for both channels
         shell: bash
@@ -90,4 +93,24 @@ jobs:
               fingerprint = hashlib.sha256(audio).hexdigest()[:20]
               print(f"{channel}: owner clone reference OK; decoded_bytes={len(audio)}; fingerprint=sha256:{fingerprint}")
           print("OWNER_VOICE_CLONE_PREFLIGHT=PASS")
+
+          def project_number(raw: str) -> str:
+              try:
+                  payload = json.loads(raw)
+              except (TypeError, json.JSONDecodeError):
+                  return ""
+              client_id = str(payload.get("client_id") or "") if isinstance(payload, dict) else ""
+              match = re.match(r"^(\\d+)-[^\\s]+\\.apps\\.googleusercontent\\.com$", client_id)
+              return match.group(1) if match else ""
+
+          astro_project = project_number(os.environ.get("YOUTUBE_OAUTH_ASTRO_TOBBY_JSON") or "")
+          nomad_project = project_number(os.environ.get("YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON") or "")
+          if astro_project and nomad_project:
+              astro_fp = hashlib.sha256(astro_project.encode()).hexdigest()[:12]
+              nomad_fp = hashlib.sha256(nomad_project.encode()).hexdigest()[:12]
+              separate = astro_project != nomad_project
+              mode = "per_channel" if separate else "shared"
+              print(f"YOUTUBE_QUOTA_PROJECTS astro=sha256:{astro_fp} digital_nomad=sha256:{nomad_fp} separate={str(separate).lower()} selected_mode={mode}")
+          else:
+              print("YOUTUBE_QUOTA_PROJECTS unverified=true selected_mode=shared")
           PY
