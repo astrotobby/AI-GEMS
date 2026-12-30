@@ -43,12 +43,15 @@ jobs:
       VOICE_CLONE_REF_B64: ${{ secrets.VOICE_CLONE_REF_B64 }}
       VOICE_CLONE_REF_B64_1: ${{ secrets.VOICE_CLONE_REF_B64_1 }}
       VOICE_CLONE_REF_B64_2: ${{ secrets.VOICE_CLONE_REF_B64_2 }}
+      VOICE_CLONE_REF_B64_3: ${{ secrets.VOICE_CLONE_REF_B64_3 }}
       VOICE_CLONE_REF_B64_ASTROTOBBY: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY }}
       VOICE_CLONE_REF_B64_ASTROTOBBY_1: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_1 }}
       VOICE_CLONE_REF_B64_ASTROTOBBY_2: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_2 }}
+      VOICE_CLONE_REF_B64_ASTROTOBBY_3: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_3 }}
       VOICE_CLONE_REF_B64_DIGITAL_NOMAD: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD }}
       VOICE_CLONE_REF_B64_DIGITAL_NOMAD_1: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_1 }}
       VOICE_CLONE_REF_B64_DIGITAL_NOMAD_2: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_2 }}
+      VOICE_CLONE_REF_B64_DIGITAL_NOMAD_3: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_3 }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY || secrets.PEXELS_API }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY || secrets.PIXABAY_API }}
       YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY }}
@@ -123,7 +126,7 @@ jobs:
         run: |
           set -euo pipefail
           enabled=false
-          if [ "${NARRATOR}" != "edge" ] && { [ -n "${VOICE_CLONE_REF_B64:-}" ] || [ -n "${VOICE_CLONE_REF_B64_1:-}" ] || [ -n "${VOICE_CLONE_REF_B64_2:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY_1:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY_2:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD_1:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD_2:-}" ]; }; then
+          if [ "${NARRATOR}" != "edge" ] && { [ -n "${VOICE_CLONE_REF_B64:-}" ] || [ -n "${VOICE_CLONE_REF_B64_1:-}" ] || [ -n "${VOICE_CLONE_REF_B64_2:-}" ] || [ -n "${VOICE_CLONE_REF_B64_3:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY_1:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY_2:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY_3:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD_1:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD_2:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD_3:-}" ]; }; then
             enabled=true
           fi
           echo "enabled=${enabled}" >> "$GITHUB_OUTPUT"
