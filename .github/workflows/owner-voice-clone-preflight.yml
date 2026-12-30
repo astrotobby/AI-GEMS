@@ -1,0 +1,93 @@
+name: Owner voice-clone reference preflight
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/triggers/voice-clone-preflight.json"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-owner-clone-references:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      REQUIRE_CLONED_VOICE: "true"
+      VOICE_CLONE_REF_B64: ${{ secrets.VOICE_CLONE_REF_B64 }}
+      VOICE_CLONE_REF_B64_1: ${{ secrets.VOICE_CLONE_REF_B64_1 }}
+      VOICE_CLONE_REF_B64_2: ${{ secrets.VOICE_CLONE_REF_B64_2 }}
+      VOICE_CLONE_REF_B64_3: ${{ secrets.VOICE_CLONE_REF_B64_3 }}
+      VOICE_CLONE_REF_B64_4: ${{ secrets.VOICE_CLONE_REF_B64_4 }}
+      VOICE_CLONE_REF_B64_5: ${{ secrets.VOICE_CLONE_REF_B64_5 }}
+      VOICE_CLONE_REF_B64_6: ${{ secrets.VOICE_CLONE_REF_B64_6 }}
+      VOICE_CLONE_REF_B64_7: ${{ secrets.VOICE_CLONE_REF_B64_7 }}
+      VOICE_CLONE_REF_B64_8: ${{ secrets.VOICE_CLONE_REF_B64_8 }}
+      VOICE_CLONE_REF_B64_ASTROTOBBY: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY }}
+      VOICE_CLONE_REF_B64_ASTROTOBBY_1: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_1 }}
+      VOICE_CLONE_REF_B64_ASTROTOBBY_2: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_2 }}
+      VOICE_CLONE_REF_B64_ASTROTOBBY_3: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_3 }}
+      VOICE_CLONE_REF_B64_ASTROTOBBY_4: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_4 }}
+      VOICE_CLONE_REF_B64_ASTROTOBBY_5: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_5 }}
+      VOICE_CLONE_REF_B64_ASTROTOBBY_6: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_6 }}
+      VOICE_CLONE_REF_B64_ASTROTOBBY_7: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_7 }}
+      VOICE_CLONE_REF_B64_ASTROTOBBY_8: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_8 }}
+      VOICE_CLONE_REF_B64_DIGITAL_NOMAD: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD }}
+      VOICE_CLONE_REF_B64_DIGITAL_NOMAD_1: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_1 }}
+      VOICE_CLONE_REF_B64_DIGITAL_NOMAD_2: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_2 }}
+      VOICE_CLONE_REF_B64_DIGITAL_NOMAD_3: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_3 }}
+      VOICE_CLONE_REF_B64_DIGITAL_NOMAD_4: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_4 }}
+      VOICE_CLONE_REF_B64_DIGITAL_NOMAD_5: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_5 }}
+      VOICE_CLONE_REF_B64_DIGITAL_NOMAD_6: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_6 }}
+      VOICE_CLONE_REF_B64_DIGITAL_NOMAD_7: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_7 }}
+      VOICE_CLONE_REF_B64_DIGITAL_NOMAD_8: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_8 }}
+    steps:
+      - name: Validate owner voice-clone references for both channels
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64
+          import hashlib
+          import os
+          import re
+
+          def joined(prefix: str) -> str:
+              chunks = []
+              for index in range(1, 9):
+                  value = "".join((os.environ.get(f"{prefix}_{index}") or "").split())
+                  if not value:
+                      break
+                  chunks.append(value)
+              return "".join(chunks)
+
+          def reference_for(channel: str) -> bytes:
+              suffix = channel.upper()
+              encoded = (os.environ.get(f"VOICE_CLONE_REF_B64_{suffix}") or "").strip()
+              if not encoded:
+                  encoded = joined(f"VOICE_CLONE_REF_B64_{suffix}")
+              if not encoded:
+                  encoded = (os.environ.get("VOICE_CLONE_REF_B64") or "").strip()
+              if not encoded:
+                  encoded = joined("VOICE_CLONE_REF_B64")
+              if not encoded:
+                  raise RuntimeError(f"{channel}: owner clone reference is missing")
+              try:
+                  audio = base64.b64decode(encoded, validate=True)
+              except Exception as exc:
+                  raise RuntimeError(f"{channel}: clone reference is not valid base64 ({type(exc).__name__})") from exc
+              if len(audio) < 1024:
+                  raise RuntimeError(f"{channel}: decoded clone reference is too small ({len(audio)} bytes)")
+              return audio
+
+          if (os.environ.get("REQUIRE_CLONED_VOICE") or "").lower() != "true":
+              raise RuntimeError("REQUIRE_CLONED_VOICE must be true for production")
+
+          for channel in ("ASTROTOBBY", "DIGITAL_NOMAD"):
+              audio = reference_for(channel)
+              fingerprint = hashlib.sha256(audio).hexdigest()[:20]
+              print(f"{channel}: owner clone reference OK; decoded_bytes={len(audio)}; fingerprint=sha256:{fingerprint}")
+          print("OWNER_VOICE_CLONE_PREFLIGHT=PASS")
+          PY
