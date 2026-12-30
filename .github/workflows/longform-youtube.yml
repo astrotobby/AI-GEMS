@@ -1389,7 +1389,7 @@ jobs:
             allowed, reason = slot_allowed("longform", os.environ["CHANNEL"], os.environ["SLOT"])
             print(reason)
             raise SystemExit(0 if allowed else 3)
-            PY
+          PY
             )"
             QUOTA_STATUS=$?
             set -e
@@ -1493,7 +1493,7 @@ jobs:
           REGISTRY="whop-clipper/state/longform/visual_registry.json.gz"
           LEGACY_REGISTRY="whop-clipper/state/longform/visual_registry.json"
           SNAPSHOT="$RUNNER_TEMP/rendered-visual-registry.json"
-          REMOTE_SNAPSHOT="$RUNNER_TEMP/remote-visual-registry.json"
+          REMOTE_SNAPSHOT="$RUNNER_TEMP/remote-visual-registry.json.gz"
           LEDGER_PATH="whop-clipper/state/longform/ledger.json"
           LEDGER_SNAPSHOT="$RUNNER_TEMP/run-local-longform-ledger.json"
           RESTORE_LOCAL_LEDGER=false
