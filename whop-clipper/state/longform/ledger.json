@@ -56982,7 +56982,7 @@
         },
         "contains_synthetic_media": false
       },
-      "status": "scheduled",
+      "status": "published",
       "attempt_count": 4,
       "created_at": "2026-12-29T13:40:08.163262+00:00",
       "updated_at": "2026-12-30T13:58:12.021649+00:00",
@@ -78068,7 +78068,13 @@
       "upload_response_received_at": "2026-12-30T13:57:56.885238+00:00",
       "thumbnail_verified": true,
       "thumbnail_verified_at": "2026-12-30T13:58:03.452192+00:00",
-      "scheduled_at": "2026-12-30T13:58:12.021460+00:00"
+      "scheduled_at": "2026-12-30T13:58:12.021460+00:00",
+      "published_verified_at": "2026-12-30T18:03:15.599666+00:00",
+      "publication_check": {
+        "state": "public_verified",
+        "checked_at": "2026-12-30T18:03:15.599666+00:00",
+        "reason": "YouTube reports public; channel, title, description, thumbnail and processing verified"
+      }
     },
     "20261230_astrotobby_1500": {
       "job_id": "20261230_astrotobby_1500",
@@ -78190,7 +78196,7 @@
         },
         "contains_synthetic_media": false
       },
-      "status": "scheduled",
+      "status": "published",
       "attempt_count": 2,
       "created_at": "2026-12-29T20:31:29.995802+00:00",
       "updated_at": "2026-12-30T05:54:53.717725+00:00",
@@ -101374,7 +101380,13 @@
       "upload_response_received_at": "2026-12-30T05:54:45.977048+00:00",
       "thumbnail_verified": true,
       "thumbnail_verified_at": "2026-12-30T05:54:50.593491+00:00",
-      "scheduled_at": "2026-12-30T05:54:53.717543+00:00"
+      "scheduled_at": "2026-12-30T05:54:53.717543+00:00",
+      "published_verified_at": "2026-12-30T18:03:15.599666+00:00",
+      "publication_check": {
+        "state": "public_verified",
+        "checked_at": "2026-12-30T18:03:15.599666+00:00",
+        "reason": "YouTube reports public; channel, title, description, thumbnail and processing verified"
+      }
     },
     "20261231_astrotobby_1000": {
       "job_id": "20261231_astrotobby_1000",
