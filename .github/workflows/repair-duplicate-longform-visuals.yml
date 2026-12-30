@@ -33,9 +33,10 @@ jobs:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
       # Free original Chatterbox 0.5B (ResembleAI/chatterbox, MIT) voice clone; auto-enabled when a VOICE_CLONE_REF_B64* secret is set, with Edge TTS as the fallback.
-      NARRATOR: ${{ vars.NARRATOR || 'auto' }}
-      NARRATOR_ASTROTOBBY: ${{ vars.NARRATOR_ASTROTOBBY || '' }}
-      NARRATOR_DIGITAL_NOMAD: ${{ vars.NARRATOR_DIGITAL_NOMAD || '' }}
+      REQUIRE_CLONED_VOICE: 'true'
+      NARRATOR: voice_clone
+      NARRATOR_ASTROTOBBY: voice_clone
+      NARRATOR_DIGITAL_NOMAD: voice_clone
       CHATTERBOX_MODEL: standard
       CHATTERBOX_CFG_WEIGHT: '0.7'
       CHATTERBOX_EXAGGERATION: '0.4'
@@ -128,17 +129,21 @@ jobs:
       - name: Install long-form dependencies
         run: python -m pip install --disable-pip-version-check -r astro-blog/requirements-longform.txt
 
-      - name: Check whether voice-clone reference secret is configured
+      - name: Require owner voice-clone references
         id: voice_clone_check
         shell: bash
         run: |
           set -euo pipefail
-          enabled=false
-          if [ "${NARRATOR}" != "edge" ] && { [ -n "${VOICE_CLONE_REF_B64:-}" ] || [ -n "${VOICE_CLONE_REF_B64_1:-}" ] || [ -n "${VOICE_CLONE_REF_B64_2:-}" ] || [ -n "${VOICE_CLONE_REF_B64_3:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY_1:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY_2:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY_3:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD_1:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD_2:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD_3:-}" ]; }; then
-            enabled=true
+          if [ "${REQUIRE_CLONED_VOICE,,}" != "true" ]; then
+            echo "::error::Production repair must set REQUIRE_CLONED_VOICE=true."
+            exit 1
           fi
-          echo "enabled=${enabled}" >> "$GITHUB_OUTPUT"
-          echo "${enabled}"
+          if ! { [ -n "${VOICE_CLONE_REF_B64:-}" ] || [ -n "${VOICE_CLONE_REF_B64_1:-}" ] || [ -n "${VOICE_CLONE_REF_B64_2:-}" ] || [ -n "${VOICE_CLONE_REF_B64_3:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY_1:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY_2:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY_3:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD_1:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD_2:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD_3:-}" ]; }; then
+            echo "::error::Owner voice-clone reference secrets are missing. Refusing stock or generic narration."
+            exit 1
+          fi
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+          echo "Owner voice-clone reference secrets are present (values redacted)."
 
       - name: Cache Chatterbox runtime and weights
         if: steps.voice_clone_check.outputs.enabled == 'true'
@@ -150,13 +155,49 @@ jobs:
             ~/.cache/huggingface/hub/models--ResembleAI--chatterbox
           key: chatterbox-${{ runner.os }}-py312-v2
 
-      - name: Set up Chatterbox CPU voice-cloning runtime
+      - name: Set up required Chatterbox CPU voice-cloning runtime
         if: steps.voice_clone_check.outputs.enabled == 'true'
-        continue-on-error: true
         working-directory: astro-blog
         timeout-minutes: 15
         shell: bash
         run: bash scripts/setup_chatterbox.sh
+
+      - name: Verify owner voice-clone reference and Chatterbox runtime for both channels
+        if: steps.voice_clone_check.outputs.enabled == 'true'
+        working-directory: astro-blog
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64
+          import os
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, str(Path.cwd() / "scripts"))
+          from voice_clone import _chatterbox_python, _get_b64_secret, _get_reference_path, resolve_narrator_mode
+
+          os.environ["REQUIRE_CLONED_VOICE"] = "true"
+          for channel in ("astrotobby", "digital_nomad"):
+              encoded = _get_b64_secret(channel)
+              reference_path = _get_reference_path({}, channel)
+              if encoded:
+                  try:
+                      decoded = base64.b64decode(encoded, validate=True)
+                  except Exception as exc:
+                      raise RuntimeError(f"{channel}: owner voice reference is not valid base64 ({type(exc).__name__})") from exc
+                  if len(decoded) < 1024:
+                      raise RuntimeError(f"{channel}: owner voice reference is too small to be usable")
+              elif reference_path is None:
+                  raise RuntimeError(f"{channel}: owner voice-clone reference is missing")
+              mode, reason = resolve_narrator_mode(channel, {"voice": {"clone_required": True}})
+              if mode != "voice_clone":
+                  raise RuntimeError(f"{channel}: clone-only narrator resolved to {mode!r}")
+              print(f"{channel}: owner voice reference present; narrator={mode}; {reason}")
+          if _chatterbox_python() is None:
+              raise RuntimeError("Required Chatterbox runtime is unavailable")
+          print("Chatterbox runtime present; clone-only repair preflight passed.")
+          PY
 
       - name: Verify visual duplicate guard
         working-directory: astro-blog
