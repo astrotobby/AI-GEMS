@@ -502,6 +502,16 @@
       "uploaded_at": "2026-12-30T16:29:32.078788+00:00",
       "verified_at": "2026-12-30T16:30:12.434491+00:00",
       "youtube_url": "https://youtu.be/TtHoGYdxf6w"
+    },
+    "digital_nomad:2026-12-31:second": {
+      "attempt": 1,
+      "attempt_history": [],
+      "last_attempt_at": "2026-12-30T22:21:29.383704+00:00",
+      "recovery_attempts": 0,
+      "status": "retry_pending",
+      "verified_public": false,
+      "last_failure_type": "RuntimeError",
+      "last_failure_at": "2026-12-30T22:21:32.728968+00:00"
     }
   }
 }
