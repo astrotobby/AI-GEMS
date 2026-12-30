@@ -30,6 +30,8 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         workflow = RECOVERY_WORKFLOW_FILE.read_text(encoding="utf-8")
         crons = re.findall(r'^\s+- cron:\s+"([^"]+)"', workflow, re.MULTILINE)
         self.assertEqual(crons, ["7,22,37,52 * * * *"])
+        self.assertIn("schedule_recovery_heartbeat.py", workflow)
+        self.assertIn("heartbeat:", workflow)
 
     def test_one_shot_recovery_trigger_is_path_scoped(self):
         workflow = RECOVERY_WORKFLOW_FILE.read_text(encoding="utf-8")
@@ -100,6 +102,49 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         result = select_next_slot({"jobs": jobs}, target, now)
         self.assertEqual(result["action"], "dispatch")
         self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "15:00"))
+
+    def test_shared_quota_still_dispatches_existing_morning_slots(self):
+        result = select_next_slot({"jobs": {}}, self.target, self.now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
+
+    def test_quota_deferred_slot_waits_until_pacific_reset(self):
+        key = self.key("astrotobby", "10:00")
+        ledger = {
+            "jobs": {
+                key: {
+                    "status": "quota_deferred",
+                    "quota_deferred": True,
+                    "quota_defer_until": (self.now + timedelta(hours=2)).isoformat(),
+                    "attempt_count": 1,
+                }
+            }
+        }
+        result = select_next_slot(ledger, self.target, self.now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("digital_nomad", "12:00"))
+        self.assertEqual(result["blocked_slots"][0]["job_id"], key)
+        self.assertIn("skipped for quota", result["blocked_slots"][0]["reason"])
+
+    def test_quota_deferred_slot_retries_after_reset_without_upload_evidence(self):
+        now = datetime(2026, 12, 30, 20, 0, tzinfo=EAT)
+        target = date(2026, 12, 30)
+        key = job_id(target, "astrotobby", "10:00")
+        ledger = {
+            "jobs": {
+                key: {
+                    "status": "quota_deferred",
+                    "quota_deferred": True,
+                    "quota_defer_until": (now - timedelta(minutes=5)).isoformat(),
+                    "attempt_count": 1,
+                }
+            }
+        }
+        result = select_next_slot(ledger, target, now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
+        self.assertTrue(result["publish_now"])
+        self.assertTrue(result["allow_past_slot"])
 
     def test_empty_ledger_dispatches_first_slot(self):
         result = select_next_slot({"jobs": {}}, self.target, self.now)

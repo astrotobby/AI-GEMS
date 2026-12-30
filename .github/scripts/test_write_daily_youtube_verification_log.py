@@ -46,6 +46,20 @@ class DailyYoutubeVerificationLogTests(unittest.TestCase):
         self.assertTrue(row["published"])
         self.assertEqual(row["visibility"], "public")
 
+    def test_quota_deferred_slot_is_reported_as_skipped_quota(self):
+        jobs = {
+            "20261230_astrotobby_2000": {
+                "status": "quota_deferred",
+                "quota_deferred": True,
+                "quota_reason": "skipped for quota",
+            }
+        }
+        with patch.object(daily, "load_json", side_effect=lambda path: {"jobs": jobs} if "longform" in str(path) else {"slots": {}}):
+            payload = daily.build_log("2026-12-30", api_rows={})
+        row = next(item for item in payload["slots"] if item["job_id"] == "20261230_astrotobby_2000")
+        self.assertEqual(row["publication_state"], "skipped_quota")
+        self.assertFalse(row["published"])
+
     def test_write_outputs_creates_json_and_markdown(self):
         payload = {
             "date": "2026-12-30",

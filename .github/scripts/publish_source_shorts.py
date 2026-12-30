@@ -1037,9 +1037,45 @@ def publish_slot(args) -> int:
         )
         return 0
 
+    from youtube_quota import defer_until_iso, is_quota_exceeded_error, slot_allowed
+
+    longform_ledger = {}
+    if LONGFORM_LEDGER.is_file():
+        longform_ledger = json.loads(LONGFORM_LEDGER.read_text(encoding="utf-8"))
+    allowed, quota_reason = slot_allowed(
+        "shorts", args.channel, args.slot, longform=longform_ledger, shorts=ledger
+    )
+    if not allowed:
+        entry.update({
+            "status": "quota_deferred",
+            "quota_deferred": True,
+            "quota_defer_until": defer_until_iso(),
+            "quota_reason": quota_reason,
+            "verified_public": False,
+        })
+        save_ledger(ledger)
+        print(f"SHORT_QUOTA_DEFERRED channel={args.channel} slot={args.slot}: {quota_reason}")
+        return 0
+
     entry["status"] = "uploading"
     save_ledger(ledger)
-    video_id = upload(yt, args.channel, output, source, slot_key, marker_value, clip_number)
+    try:
+        video_id = upload(yt, args.channel, output, source, slot_key, marker_value, clip_number)
+    except Exception as exc:
+        if is_quota_exceeded_error(exc):
+            entry.update({
+                "status": "quota_deferred",
+                "quota_deferred": True,
+                "quota_defer_until": defer_until_iso(),
+                "quota_reason": f"YouTube quotaExceeded: {exc}",
+                "verified_public": False,
+            })
+            # Quota deferral must not consume a Shorts retry attempt.
+            entry["recovery_attempts"] = max(0, int(entry.get("recovery_attempts") or 1) - 1)
+            save_ledger(ledger)
+            print(f"SHORT_QUOTA_DEFERRED channel={args.channel} slot={args.slot}: quotaExceeded")
+            return 0
+        raise
     entry.update({
         "short_video_id": video_id,
         "verified_public": False,
@@ -1078,6 +1114,16 @@ def due_overdue_slots(now=None, ledger=None):
             entry = ledger["slots"].get(key, {})
             if entry.get("verified_public") is True:
                 continue
+            if entry.get("status") == "quota_deferred":
+                defer_until = entry.get("quota_defer_until")
+                try:
+                    until = datetime.fromisoformat(str(defer_until).replace("Z", "+00:00"))
+                    if until.tzinfo is None:
+                        until = until.replace(tzinfo=timezone.utc)
+                    if datetime.now(timezone.utc) < until.astimezone(timezone.utc):
+                        continue
+                except (TypeError, ValueError):
+                    continue
             last_attempt = entry.get("last_attempt_at")
             if last_attempt:
                 try:

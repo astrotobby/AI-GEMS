@@ -132,6 +132,8 @@ def build_log(day: str, api_rows: dict[str, dict] | None = None) -> dict:
             if short.get("verified_public") and short.get("short_video_id"):
                 short_ids.append(short["short_video_id"])
         publication_state = classify_longform(job, api_row)
+        if str(job.get("status") or "") == "quota_deferred" or job.get("quota_deferred"):
+            publication_state = "skipped_quota"
         slots.append({
             "job_id": key,
             "channel": channel,
@@ -143,6 +145,7 @@ def build_log(day: str, api_rows: dict[str, dict] | None = None) -> dict:
             "publication_state": publication_state,
             "published": publication_state == "published",
             "shorts_ids": short_ids,
+            "quota_reason": job.get("quota_reason"),
             "scheduler_recovery_is_not_publication": True,
         })
     return {

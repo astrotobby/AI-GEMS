@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Recover missed next-day long-form YouTube slots without duplicating uploads.
 
-This runs as a lightweight 15-minute GitHub Actions heartbeat. It checks the
-committed production ledger and the main publishing workflow's active runs,
+This runs as a GitHub-native heartbeat: each recovery run schedules the next
+tick with workflow_dispatch, and staggered cron remains the backstop. It checks
+the committed production ledger and the main publishing workflow's active runs,
 then dispatches at most one missing slot. The publishing workflow remains the
 single writer for uploads and the shared visual-history registry.
 """
@@ -158,6 +159,19 @@ def select_next_slot(
         if status in DONE_STATUSES:
             continue
 
+        if status == "quota_deferred":
+            defer_until = parse_timestamp(job.get("quota_defer_until"))
+            if defer_until is not None and current < defer_until:
+                blocked_slots.append({
+                    "channel": channel,
+                    "slot": slot,
+                    "job_id": key,
+                    "reason": f"skipped for quota until {defer_until.isoformat()}",
+                })
+                continue
+            # After the Pacific quota reset the slot is eligible again. Treat it
+            # like a missing/failed pre-upload job rather than a completed one.
+
         # Any upload marker is authoritative, even if a later error handler
         # changed the job status to "failed". Never auto-retry an ambiguous upload.
         if job_has_upload_evidence(job):
@@ -240,11 +254,26 @@ def select_next_slot(
         publish_at = slot_publish_at(target_date, slot)
         overdue = publish_at <= current
         if overdue:
-            # Only retry a same-day failed pre-upload job after its slot time.
-            # Never start a brand-new render for a slot whose publish time has passed.
-            if target_date != current.date() or status != "failed":
+            # Retry a same-day pre-upload failure, or a quota-deferred slot whose
+            # Pacific reset has passed. Never start a brand-new render for a slot
+            # whose publish time has passed.
+            if target_date != current.date() or status not in {"failed", "quota_deferred"}:
                 continue
         elif publish_at <= current + MIN_SLOT_LEAD_TIME:
+            continue
+
+        from youtube_quota import slot_allowed
+
+        allowed, quota_reason = slot_allowed(
+            "longform", channel, slot, longform=ledger, now=current
+        )
+        if not allowed:
+            blocked_slots.append({
+                "channel": channel,
+                "slot": slot,
+                "job_id": key,
+                "reason": quota_reason,
+            })
             continue
 
         return {
@@ -368,6 +397,7 @@ def main() -> int:
     from youtube_quota import live_upload_budget_allows_dispatch
 
     allowed, quota_reason = live_upload_budget_allows_dispatch()
+    write_summary(quota_reason)
     if not allowed:
         write_summary(f"No action: {quota_reason}")
         return 0

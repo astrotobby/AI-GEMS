@@ -1309,6 +1309,8 @@ jobs:
           PUBLISH_NOW: ${{ steps.slot.outputs.publish_now }}
           QUALITY_CHECK_ONLY: ${{ steps.slot.outputs.quality_check_only }}
           QUALITY_CHECK_PACKAGE_PATH: ${{ steps.slot.outputs.qa_package_path }}
+          YOUTUBE_QUOTA_MODE: ${{ vars.YOUTUBE_QUOTA_MODE }}
+          YOUTUBE_QUOTA_PRIORITY: ${{ vars.YOUTUBE_QUOTA_PRIORITY }}
           LONGFORM_ALLOW_PAST_SLOT: ${{ steps.slot.outputs.allow_past_slot }}
           # The preflight exports only the first Gemini key alias that passed live inference.
           # Do not override that validated GITHUB_ENV value with an unverified secret.
@@ -1375,6 +1377,35 @@ jobs:
               echo "QA package file does not exist: $QUALITY_CHECK_PACKAGE_PATH" >&2
               exit 1
             }
+          fi
+          if [ "$DRY_RUN" != "true" ] && [ "$QUALITY_CHECK_ONLY" != "true" ]; then
+            set +e
+            QUOTA_REASON="$(python - <<'PY'
+            import os, sys
+            sys.path.insert(0, os.environ["GITHUB_WORKSPACE"] + "/.github/scripts")
+            from youtube_quota import slot_allowed
+            allowed, reason = slot_allowed("longform", os.environ["CHANNEL"], os.environ["SLOT"])
+            print(reason)
+            raise SystemExit(0 if allowed else 3)
+            PY
+            )"
+            QUOTA_STATUS=$?
+            set -e
+            echo "$QUOTA_REASON"
+            if [ "$QUOTA_STATUS" = "3" ]; then
+              python "$GITHUB_WORKSPACE/.github/scripts/record_quota_deferral.py" \
+                --channel "$CHANNEL" --slot "$SLOT" --target-date "${TARGET_DATE:-$(TZ=Africa/Nairobi date +%F)}" \
+                --reason "$QUOTA_REASON"
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add "$GITHUB_WORKSPACE/whop-clipper/state/longform/ledger.json"
+              if ! git diff --cached --quiet; then
+                git commit -m "longform: defer slot for daily YouTube quota [skip ci]"
+                git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+              fi
+              echo "Long-form slot deferred for quota; no upload was attempted."
+              exit 0
+            fi
           fi
           python ../astro-blog/scripts/longform_pipeline.py "${ARGS[@]}" 2>&1 | tee "$RUNNER_TEMP/longform-result.txt"
 
