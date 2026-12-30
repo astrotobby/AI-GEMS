@@ -101677,9 +101677,9 @@
       "owner_account": "chanzera3@gmail.com",
       "slot": "18:00",
       "publish_at": "2026-12-31T15:00:00+00:00",
-      "workflow_run_id": "52753238158",
+      "workflow_run_id": "52787110029",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-digital_nomad-52753238158",
+      "artifact_name": "longform-digital_nomad-52787110029",
       "title": "When AI Hacks Everything: The Year Security Collapsed",
       "topic_title": "The year AI hacked it all",
       "lead": {
@@ -101756,19 +101756,21 @@
         },
         "contains_synthetic_media": false
       },
-      "status": "failed",
-      "attempt_count": 1,
+      "status": "scripted",
+      "attempt_count": 2,
       "created_at": "2026-12-30T14:05:47.378154+00:00",
-      "updated_at": "2026-12-30T14:58:52.076438+00:00",
+      "updated_at": "2026-12-30T16:05:21.712521+00:00",
       "scripted_at": "2026-12-30T14:07:15.710271+00:00",
-      "failure": {
-        "stage": "rendering",
-        "type": "RuntimeError",
-        "message": "Real-footage gate: shot 43 would exceed its source clip; refusing to loop or replay footage.",
-        "failed_at": "2026-12-30T14:58:52.076280+00:00",
-        "retry_after": "2026-12-30T15:28:52.076280+00:00",
-        "attempt_count": 1
-      }
+      "attempt_history": [
+        {
+          "stage": "rendering",
+          "type": "RuntimeError",
+          "message": "Real-footage gate: shot 43 would exceed its source clip; refusing to loop or replay footage.",
+          "failed_at": "2026-12-30T14:58:52.076280+00:00",
+          "retry_after": "2026-12-30T15:28:52.076280+00:00",
+          "attempt_count": 1
+        }
+      ]
     }
   },
   "recent_topics": [
