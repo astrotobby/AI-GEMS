@@ -56756,10 +56756,10 @@
           ]
         }
       },
-      "status": "rendering",
+      "status": "failed",
       "attempt_count": 4,
       "created_at": "2026-12-29T04:45:14.959704+00:00",
-      "updated_at": "2026-12-30T06:17:59.190048+00:00",
+      "updated_at": "2026-12-30T06:39:42.416452+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -56786,7 +56786,15 @@
           "attempt_count": 3
         }
       ],
-      "scripted_at": "2026-12-30T06:17:56.608846+00:00"
+      "scripted_at": "2026-12-30T06:17:56.608846+00:00",
+      "failure": {
+        "stage": "rendering",
+        "type": "IndexError",
+        "message": "list index out of range",
+        "failed_at": "2026-12-30T06:39:42.416262+00:00",
+        "retry_after": null,
+        "attempt_count": 4
+      }
     },
     "qa_52509788850_20261230_digital_nomad_1200": {
       "job_id": "qa_52509788850_20261230_digital_nomad_1200",
