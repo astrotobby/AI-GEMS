@@ -1,11 +1,17 @@
 name: Long-form scheduler recovery
 
 on:
-  # GitHub drops many */15 scheduled runs. Staggered heartbeats plus a
-  # completion trigger keep the dispatcher alive without an external cron.
+  # GitHub drops many */15 scheduled runs. Cron stays as the backstop that
+  # restarts a dead self-chain. The Windows owner task is optional.
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
+    inputs:
+      heartbeat:
+        description: "Internal: true when this run was started by the GitHub-native self-chain"
+        type: boolean
+        required: false
+        default: false
   workflow_run:
     workflows: ["Daily long-form YouTube"]
     types: [completed]
@@ -17,14 +23,13 @@ permissions:
   actions: write
   contents: read
 
-concurrency:
-  group: longform-scheduler-reconciliation
-  cancel-in-progress: false
-
 jobs:
   reconcile:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    concurrency:
+      group: longform-scheduler-reconciliation
+      cancel-in-progress: false
     steps:
       - name: Checkout scheduler ledger
         uses: actions/checkout@v4
@@ -37,4 +42,27 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           LONGFORM_LIVE_ENABLED: ${{ vars.LONGFORM_LIVE_ENABLED }}
           YOUTUBE_QUOTA_MODE: ${{ vars.YOUTUBE_QUOTA_MODE }}
+          YOUTUBE_QUOTA_PRIORITY: ${{ vars.YOUTUBE_QUOTA_PRIORITY }}
         run: python3 .github/scripts/reconcile_longform_schedule.py
+
+  heartbeat:
+    needs: reconcile
+    if: ${{ always() && needs.reconcile.result != 'cancelled' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    concurrency:
+      group: longform-scheduler-heartbeat
+      cancel-in-progress: true
+    steps:
+      - name: Checkout heartbeat script
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Schedule the next GitHub-native recovery tick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          RECOVERY_HEARTBEAT_SLEEP_SECONDS: "900"
+        run: python3 .github/scripts/schedule_recovery_heartbeat.py
