@@ -32,6 +32,15 @@ jobs:
       NVIDIA_TTS_VOICE: ${{ vars.NVIDIA_TTS_VOICE || 'Magpie-Multilingual.EN-US.Jason' }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+      # Free Chatterbox-Turbo (MIT) voice clone; auto-enabled when VOICE_CLONE_REF_B64 is set, with Edge TTS as the fallback.
+      NARRATOR: ${{ vars.NARRATOR || 'auto' }}
+      NARRATOR_ASTROTOBBY: ${{ vars.NARRATOR_ASTROTOBBY || '' }}
+      NARRATOR_DIGITAL_NOMAD: ${{ vars.NARRATOR_DIGITAL_NOMAD || '' }}
+      VOICE_CLONE_REF_B64: ${{ secrets.VOICE_CLONE_REF_B64 }}
+      VOICE_CLONE_REF_B64_1: ${{ secrets.VOICE_CLONE_REF_B64_1 }}
+      VOICE_CLONE_REF_B64_2: ${{ secrets.VOICE_CLONE_REF_B64_2 }}
+      VOICE_CLONE_REF_B64_ASTROTOBBY: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY }}
+      VOICE_CLONE_REF_B64_DIGITAL_NOMAD: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY || secrets.PEXELS_API }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY || secrets.PIXABAY_API }}
       YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY }}
@@ -100,6 +109,35 @@ jobs:
       - name: Install long-form dependencies
         run: python -m pip install --disable-pip-version-check -r astro-blog/requirements-longform.txt
 
+      - name: Check whether voice-clone reference secret is configured
+        id: voice_clone_check
+        shell: bash
+        run: |
+          set -euo pipefail
+          enabled=false
+          if [ "${NARRATOR}" != "edge" ] && { [ -n "${VOICE_CLONE_REF_B64:-}" ] || [ -n "${VOICE_CLONE_REF_B64_1:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD:-}" ]; }; then
+            enabled=true
+          fi
+          echo "enabled=${enabled}" >> "$GITHUB_OUTPUT"
+          echo "${enabled}"
+
+      - name: Cache Chatterbox-Turbo runtime and weights
+        if: steps.voice_clone_check.outputs.enabled == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            astro-blog/.venv-chatterbox
+            ~/.cache/huggingface/hub/models--ResembleAI--chatterbox-turbo
+          key: chatterbox-turbo-${{ runner.os }}-py312-v1
+
+      - name: Set up Chatterbox-Turbo CPU voice-cloning runtime
+        if: steps.voice_clone_check.outputs.enabled == 'true'
+        continue-on-error: true
+        working-directory: astro-blog
+        timeout-minutes: 15
+        shell: bash
+        run: bash scripts/setup_chatterbox.sh
+
       - name: Verify visual duplicate guard
         working-directory: astro-blog
         run: |
@@ -128,6 +166,11 @@ jobs:
             astro-blog/.pipeline/state/footage_history.json
             astro-blog/.pipeline/state/footage_search_cache.json
           key: visual-assets-${{ github.ref_name }}-${{ github.run_id }}
+
+      - name: Scrub temporary voice-clone reference files
+        if: always()
+        shell: bash
+        run: rm -rf "${RUNNER_TEMP}/private_voice" astro-blog/.pipeline/private_voice /tmp/private_voice_clone_* 2>/dev/null || true
 
       - name: Save repair artifacts
         if: always()

@@ -37,7 +37,11 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
     @unittest.skipUnless(RENDERER_AVAILABLE, RENDERER_HINT)
     def test_pipeline_forces_voiceover_montage_without_external_presenter(self):
         pipeline = PIPELINE.read_text(encoding="utf-8")
-        self.assertIn("def configure_reliable_longform_render(cfg):", pipeline)
+        self.assertTrue(
+            "def configure_reliable_longform_render(cfg):" in pipeline
+            or "def configure_reliable_longform_render(cfg, channel=None):" in pipeline,
+            "configure_reliable_longform_render must keep the long-form render contract",
+        )
         self.assertIn('influencer["enabled"] = False', pipeline)
         self.assertIn('influencer["require_lipsync"] = False', pipeline)
         self.assertIn('influencer["lipsync_backend"] = "disabled"', pipeline)
