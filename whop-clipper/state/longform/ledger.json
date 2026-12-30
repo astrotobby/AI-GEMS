@@ -80149,6 +80149,26 @@
       "thumbnail_verified": true,
       "thumbnail_verified_at": "2026-12-30T05:54:50.593491+00:00",
       "scheduled_at": "2026-12-30T05:54:53.717543+00:00"
+    },
+    "20261231_astrotobby_1000": {
+      "job_id": "20261231_astrotobby_1000",
+      "channel": "astrotobby",
+      "channel_title": "Astro Tobby",
+      "owner_account": "goodlucktobby@gmail.com",
+      "slot": "10:00",
+      "publish_at": "2026-12-31T07:00:00+00:00",
+      "workflow_run_id": "52693257050",
+      "workflow_run_attempt": "1",
+      "artifact_name": "longform-astrotobby-52693257050",
+      "title": "",
+      "topic_title": "",
+      "lead": null,
+      "sources": [],
+      "package": null,
+      "status": "researching",
+      "attempt_count": 1,
+      "created_at": "2026-12-30T06:42:36.874716+00:00",
+      "updated_at": "2026-12-30T06:42:36.874907+00:00"
     }
   },
   "recent_topics": [
