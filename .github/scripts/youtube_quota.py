@@ -70,7 +70,7 @@ def _google_project_number_from_oauth_json(raw: str | None) -> str:
     if not isinstance(payload, dict):
         return ""
     client_id = str(payload.get("client_id") or "").strip()
-    match = re.match(r"^(\\d+)-[^\\s]+\\.apps\\.googleusercontent\\.com$", client_id)
+    match = re.match(r"^(\d+)-[^\s]+\.apps\.googleusercontent\.com$", client_id)
     return match.group(1) if match else ""
 
 
