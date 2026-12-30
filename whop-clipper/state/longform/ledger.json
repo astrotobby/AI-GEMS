@@ -80557,7 +80557,7 @@
       ],
       "package": {
         "title": "Philomena Lee Dies at 93: The Mother Who Changed Adoption Laws",
-        "description": "Philomena Lee, whose search for her son inspired the Oscar-nominated film Philomena, has died aged 93. Her story led to significant legal changes in the UK and Ireland",
+        "description": "Philomena Lee, whose search for her son inspired the Oscar-nominated film Philomena, has died aged 93. Her story led to significant legal changes in the UK and Ireland\n\nVideos by Coverr: https://coverr.co/",
         "tags": [
           "PhilomenaLee",
           "JudiDench",
@@ -80597,12 +80597,13 @@
             "Final two paragraphs drift into abstraction (\"broader pattern,\" \"collective healing\"); replace with a specific ongoing campaign or named survivor carrying the work forward.",
             "Pope Francis meeting feels tacked on; either weave it into her emotional arc earlier or cut it to maintain momentum toward the legislative payoff."
           ]
-        }
+        },
+        "contains_synthetic_media": false
       },
       "status": "rendering",
       "attempt_count": 1,
       "created_at": "2026-12-30T11:40:09.470181+00:00",
-      "updated_at": "2026-12-30T11:44:55.514384+00:00",
+      "updated_at": "2026-12-30T12:27:19.097320+00:00",
       "scripted_at": "2026-12-30T11:44:53.112028+00:00"
     }
   },
