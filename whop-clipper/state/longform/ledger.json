@@ -101756,10 +101756,10 @@
         },
         "contains_synthetic_media": false
       },
-      "status": "scripted",
+      "status": "rendering",
       "attempt_count": 2,
       "created_at": "2026-12-30T14:05:47.378154+00:00",
-      "updated_at": "2026-12-30T16:05:21.712521+00:00",
+      "updated_at": "2026-12-30T16:05:24.796498+00:00",
       "scripted_at": "2026-12-30T14:07:15.710271+00:00",
       "attempt_history": [
         {
