@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Recover missed next-day long-form YouTube slots without duplicating uploads.
 
-This runs as a lightweight 15-minute GitHub Actions heartbeat. It checks the
-committed production ledger and the main publishing workflow's active runs,
+This runs as a GitHub-native heartbeat: each recovery run schedules the next
+tick with workflow_dispatch, and staggered cron remains the backstop. It checks
+the committed production ledger and the main publishing workflow's active runs,
 then dispatches at most one missing slot. The publishing workflow remains the
 single writer for uploads and the shared visual-history registry.
 """
@@ -27,7 +28,7 @@ LEDGER_PATH = Path(
 )
 EAT = ZoneInfo("Africa/Nairobi")
 STALE_JOB_AFTER = timedelta(hours=3)
-MIN_SLOT_LEAD_TIME = timedelta(hours=1)
+MIN_SLOT_LEAD_TIME = timedelta(hours=3)
 AUTO_RETRY_DELAY = timedelta(minutes=30)
 MAX_AUTOMATIC_ATTEMPTS = 4
 # astro-blog PRs #167/#168 landed at 2026-12-29T20:31:54Z. Pre-upload jobs that
@@ -39,11 +40,16 @@ POST_FIX_RETRY_MARKERS = (
     "curated source-grounded repair chain",
     "expected 1,500-2,200",
 )
+# After this epoch, a held pre-upload slot may take one extra recovery attempt.
+# Bump the timestamp in this file whenever a renderer/scheduler fix lands.
+RENDERER_FIX_EPOCH = datetime.fromisoformat("2026-12-30T16:00:00+00:00")
+RENDERER_FIX_EPOCH_NOT_BEFORE = datetime.fromisoformat("2026-12-29T00:00:00+00:00")
 SLOTS = (
     ("astrotobby", "10:00"),
     ("digital_nomad", "12:00"),
     ("astrotobby", "15:00"),
     ("digital_nomad", "18:00"),
+    ("astrotobby", "20:00"),
 )
 DONE_STATUSES = {"scheduled", "published", "quality_check_private"}
 IN_PROGRESS_STATUSES = {"researching", "generating_script", "scripted", "rendering", "rendered", "validated"}
@@ -87,6 +93,23 @@ def failure_matches_post_fix_retry(job: dict) -> bool:
         return False
     message = str(failure.get("message") or "").casefold()
     return any(marker in message for marker in POST_FIX_RETRY_MARKERS)
+
+
+def failure_matches_renderer_fix_epoch(job: dict) -> bool:
+    """Held pre-upload failures from before the current fix epoch get one retry."""
+    failure = job.get("failure") or {}
+    failed_at = parse_timestamp(failure.get("failed_at") or job.get("updated_at"))
+    if failed_at is None:
+        return False
+    return (
+        RENDERER_FIX_EPOCH_NOT_BEFORE.astimezone(EAT)
+        <= failed_at
+        < RENDERER_FIX_EPOCH.astimezone(EAT)
+    )
+
+
+def slot_publish_at(target_date: date, slot: str) -> datetime:
+    return datetime.fromisoformat(f"{target_date.isoformat()}T{slot}").replace(tzinfo=EAT)
 
 
 def blocked_reason(blocked_slots: list[dict]) -> str:
@@ -136,6 +159,19 @@ def select_next_slot(
         if status in DONE_STATUSES:
             continue
 
+        if status == "quota_deferred":
+            defer_until = parse_timestamp(job.get("quota_defer_until"))
+            if defer_until is not None and current < defer_until:
+                blocked_slots.append({
+                    "channel": channel,
+                    "slot": slot,
+                    "job_id": key,
+                    "reason": f"skipped for quota until {defer_until.isoformat()}",
+                })
+                continue
+            # After the Pacific quota reset the slot is eligible again. Treat it
+            # like a missing/failed pre-upload job rather than a completed one.
+
         # Any upload marker is authoritative, even if a later error handler
         # changed the job status to "failed". Never auto-retry an ambiguous upload.
         if job_has_upload_evidence(job):
@@ -158,7 +194,10 @@ def select_next_slot(
                 retry_after = failed_at + AUTO_RETRY_DELAY
             post_fix_retry = (
                 attempts == MAX_AUTOMATIC_ATTEMPTS
-                and failure_matches_post_fix_retry(job)
+                and (
+                    failure_matches_post_fix_retry(job)
+                    or failure_matches_renderer_fix_epoch(job)
+                )
             )
             if attempts >= MAX_AUTOMATIC_ATTEMPTS and not post_fix_retry:
                 blocked_slots.append({
@@ -209,13 +248,32 @@ def select_next_slot(
                 })
                 continue
 
-        # Recover today's missed slots only while there is still a safe window
-        # for research, rendering, upload processing, and scheduled publication.
-        # Slots within two hours of publish time are skipped, not published late.
-        publish_at = datetime.fromisoformat(
-            f"{target_date.isoformat()}T{slot}"
-        ).replace(tzinfo=EAT)
-        if publish_at <= current + MIN_SLOT_LEAD_TIME:
+        # Recover slots while there is still a safe render window. A missed
+        # current-day slot may still be recovered later the same Kenya day when
+        # no upload evidence exists; that recovery publishes immediately after QA.
+        publish_at = slot_publish_at(target_date, slot)
+        overdue = publish_at <= current
+        if overdue:
+            # Retry a same-day pre-upload failure, or a quota-deferred slot whose
+            # Pacific reset has passed. Never start a brand-new render for a slot
+            # whose publish time has passed.
+            if target_date != current.date() or status not in {"failed", "quota_deferred"}:
+                continue
+        elif publish_at <= current + MIN_SLOT_LEAD_TIME:
+            continue
+
+        from youtube_quota import slot_allowed
+
+        allowed, quota_reason = slot_allowed(
+            "longform", channel, slot, longform=ledger, now=current
+        )
+        if not allowed:
+            blocked_slots.append({
+                "channel": channel,
+                "slot": slot,
+                "job_id": key,
+                "reason": quota_reason,
+            })
             continue
 
         return {
@@ -224,6 +282,8 @@ def select_next_slot(
             "slot": slot,
             "job_id": key,
             "target_date": target_date.isoformat(),
+            "publish_now": overdue,
+            "allow_past_slot": overdue,
             "blocked_slots": blocked_slots,
         }
 
@@ -334,6 +394,14 @@ def main() -> int:
     if not token:
         raise RuntimeError("GH_TOKEN is required for the recovery workflow")
 
+    from youtube_quota import live_upload_budget_allows_dispatch
+
+    allowed, quota_reason = live_upload_budget_allows_dispatch()
+    write_summary(quota_reason)
+    if not allowed:
+        write_summary(f"No action: {quota_reason}")
+        return 0
+
     active = active_main_runs(token)
     if active:
         ids = ", ".join(str(run.get("id")) for run in active[:5])
@@ -382,6 +450,8 @@ def main() -> int:
                 "slot": decision["slot"],
                 "target_date": target_date.isoformat(),
                 "dry_run": "false",
+                "publish_now": "true" if decision.get("publish_now") else "false",
+                "allow_past_slot": "true" if decision.get("allow_past_slot") else "false",
             },
         },
     )
@@ -391,8 +461,10 @@ def main() -> int:
         details = "; ".join(f"{row['channel']} {row['slot']}" for row in blocked)
         blocked_note = f" Earlier ambiguous slot(s) left untouched: {details}."
     write_summary(
-        f"Dispatched missing slot: {decision['channel']} at {decision['slot']} EAT "
-        f"for {target_date} (job {decision['job_id']}).{blocked_note}"
+        f"Scheduler recovery dispatched {decision['channel']} at {decision['slot']} EAT "
+        f"for {target_date} (job {decision['job_id']}). "
+        "This is not a rendered or published video; publication counts only after "
+        f"YouTube Data API verification.{blocked_note}"
     )
     return 0
 

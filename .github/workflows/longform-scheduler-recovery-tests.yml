@@ -5,6 +5,8 @@ on:
     paths:
       - ".github/scripts/reconcile_longform_schedule.py"
       - ".github/scripts/test_reconcile_longform_schedule.py"
+      - ".github/scripts/schedule_recovery_heartbeat.py"
+      - ".github/scripts/test_schedule_recovery_heartbeat.py"
       - ".github/workflows/longform-scheduler-recovery.yml"
       - ".github/workflows/longform-youtube.yml"
       - ".github/workflows/longform-scheduler-recovery-tests.yml"
@@ -13,6 +15,8 @@ on:
     paths:
       - ".github/scripts/reconcile_longform_schedule.py"
       - ".github/scripts/test_reconcile_longform_schedule.py"
+      - ".github/scripts/schedule_recovery_heartbeat.py"
+      - ".github/scripts/test_schedule_recovery_heartbeat.py"
       - ".github/workflows/longform-scheduler-recovery.yml"
       - ".github/workflows/longform-youtube.yml"
       - ".github/workflows/longform-scheduler-recovery-tests.yml"
@@ -36,4 +40,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run long-form scheduler recovery regression tests
-        run: python .github/scripts/test_reconcile_longform_schedule.py
+        run: |
+          python .github/scripts/test_reconcile_longform_schedule.py
+          python .github/scripts/test_schedule_recovery_heartbeat.py

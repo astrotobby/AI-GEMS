@@ -29,14 +29,16 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
     def test_recovery_heartbeat_runs_every_fifteen_minutes(self):
         workflow = RECOVERY_WORKFLOW_FILE.read_text(encoding="utf-8")
         crons = re.findall(r'^\s+- cron:\s+"([^"]+)"', workflow, re.MULTILINE)
-        self.assertEqual(crons, ["*/15 * * * *"])
+        self.assertEqual(crons, ["7,22,37,52 * * * *"])
+        self.assertIn("schedule_recovery_heartbeat.py", workflow)
+        self.assertIn("heartbeat:", workflow)
 
     def test_one_shot_recovery_trigger_is_path_scoped(self):
         workflow = RECOVERY_WORKFLOW_FILE.read_text(encoding="utf-8")
         self.assertIn('".github/triggers/longform-recovery-now.json"', workflow)
         self.assertIn("  push:", workflow)
 
-    def test_schedule_matches_four_production_slots(self):
+    def test_schedule_matches_five_production_slots(self):
         self.assertEqual(
             list(SLOTS),
             [
@@ -44,21 +46,20 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
                 ("digital_nomad", "12:00"),
                 ("astrotobby", "15:00"),
                 ("digital_nomad", "18:00"),
+                ("astrotobby", "20:00"),
             ],
         )
 
-    def test_publishing_workflow_crons_and_channel_slots_match_four_daily_releases(self):
+    def test_publishing_workflow_is_dispatch_only_so_queued_slots_are_not_cancelled(self):
         workflow = WORKFLOW_FILE.read_text(encoding="utf-8")
         crons = re.findall(r'^\s+- cron:\s+"([^"]+)"', workflow, re.MULTILINE)
-        self.assertEqual(crons, ["15 0 * * *", "55 1 * * *", "35 3 * * *", "15 5 * * *"])
-        for mapping in (
-            '"15 0 * * *") CHANNEL="astrotobby"; SLOT="10:00" ;;',
-            '"55 1 * * *") CHANNEL="digital_nomad"; SLOT="12:00" ;;',
-            '"35 3 * * *") CHANNEL="astrotobby"; SLOT="15:00" ;;',
-            '"15 5 * * *") CHANNEL="digital_nomad"; SLOT="18:00" ;;',
-        ):
-            self.assertIn(mapping, workflow)
-        self.assertIn('options: ["10:00", "12:00", "15:00", "18:00"]', workflow)
+        self.assertEqual(crons, [])
+        self.assertNotIn("\n  schedule:", workflow)
+        self.assertIn('options: ["10:00", "12:00", "15:00", "18:00", "20:00"]', workflow)
+        self.assertIn("cancel-in-progress: ${{ inputs.cancel_stale_run == true }}", workflow)
+        recovery = RECOVERY_WORKFLOW_FILE.read_text(encoding="utf-8")
+        self.assertIn("workflow_run:", recovery)
+        self.assertIn("Daily long-form YouTube", recovery)
 
     def test_live_master_switch_does_not_depend_on_legacy_visual_gate(self):
         self.assertTrue(live_publishing_enabled({"LONGFORM_LIVE_ENABLED": "true"}))
@@ -77,11 +78,12 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
 
     def test_failed_slot_with_more_than_one_hour_lead_remains_dispatchable(self):
         target = date(2026, 11, 23)
-        now = datetime(2026, 11, 23, 13, 45, tzinfo=EAT)
+        now = datetime(2026, 11, 23, 11, 0, tzinfo=EAT)
         jobs = {
             job_id(target, "astrotobby", "10:00"): {"status": "scheduled"},
             job_id(target, "digital_nomad", "12:00"): {"status": "scheduled"},
             job_id(target, "digital_nomad", "18:00"): {"status": "scheduled"},
+            job_id(target, "astrotobby", "20:00"): {"status": "scheduled"},
         }
         for channel, slot in SLOTS:
             if slot == "15:00":
@@ -100,6 +102,49 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         result = select_next_slot({"jobs": jobs}, target, now)
         self.assertEqual(result["action"], "dispatch")
         self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "15:00"))
+
+    def test_shared_quota_still_dispatches_existing_morning_slots(self):
+        result = select_next_slot({"jobs": {}}, self.target, self.now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
+
+    def test_quota_deferred_slot_waits_until_pacific_reset(self):
+        key = self.key("astrotobby", "10:00")
+        ledger = {
+            "jobs": {
+                key: {
+                    "status": "quota_deferred",
+                    "quota_deferred": True,
+                    "quota_defer_until": (self.now + timedelta(hours=2)).isoformat(),
+                    "attempt_count": 1,
+                }
+            }
+        }
+        result = select_next_slot(ledger, self.target, self.now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("digital_nomad", "12:00"))
+        self.assertEqual(result["blocked_slots"][0]["job_id"], key)
+        self.assertIn("skipped for quota", result["blocked_slots"][0]["reason"])
+
+    def test_quota_deferred_slot_retries_after_reset_without_upload_evidence(self):
+        now = datetime(2026, 12, 30, 20, 0, tzinfo=EAT)
+        target = date(2026, 12, 30)
+        key = job_id(target, "astrotobby", "10:00")
+        ledger = {
+            "jobs": {
+                key: {
+                    "status": "quota_deferred",
+                    "quota_deferred": True,
+                    "quota_defer_until": (now - timedelta(minutes=5)).isoformat(),
+                    "attempt_count": 1,
+                }
+            }
+        }
+        result = select_next_slot(ledger, target, now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "10:00"))
+        self.assertTrue(result["publish_now"])
+        self.assertTrue(result["allow_past_slot"])
 
     def test_empty_ledger_dispatches_first_slot(self):
         result = select_next_slot({"jobs": {}}, self.target, self.now)
@@ -131,7 +176,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         self.assertEqual(result["action"], "dispatch")
         self.assertEqual((result["channel"], result["slot"]), ("digital_nomad", "12:00"))
 
-    def test_all_four_completed_returns_complete(self):
+    def test_all_five_completed_returns_complete(self):
         ledger = {
             "jobs": {
                 self.key(channel, slot): {"status": "scheduled"}
@@ -403,6 +448,55 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         result = select_next_slot({"jobs": completed}, target, now)
         self.assertEqual(result["action"], "blocked")
         self.assertIn("retries exhausted", result["blocked_slots"][0]["reason"])
+
+    def test_held_dijitol_noon_slot_gets_one_retry_after_renderer_fix_epoch(self):
+        now = datetime(2026, 12, 30, 20, 0, tzinfo=EAT)
+        target = date(2026, 12, 30)
+        key = job_id(target, "digital_nomad", "12:00")
+        ledger = {
+            "jobs": {
+                job_id(target, "astrotobby", "10:00"): {"status": "published", "video_id": "already-public"},
+                key: {
+                    "status": "failed",
+                    "attempt_count": 4,
+                    "failure": {
+                        "stage": "rendering",
+                        "message": "list index out of range",
+                        "failed_at": "2026-12-30T06:39:42.416262+00:00",
+                    },
+                },
+                job_id(target, "astrotobby", "15:00"): {"status": "scheduled"},
+                job_id(target, "digital_nomad", "18:00"): {"status": "scheduled"},
+                job_id(target, "astrotobby", "20:00"): {"status": "scheduled"},
+            }
+        }
+        result = select_next_slot(ledger, target, now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("digital_nomad", "12:00"))
+        self.assertTrue(result["publish_now"])
+        self.assertTrue(result["allow_past_slot"])
+
+    def test_held_slot_with_upload_evidence_is_not_retried_after_fix_epoch(self):
+        now = datetime(2026, 12, 30, 20, 0, tzinfo=EAT)
+        target = date(2026, 12, 30)
+        key = job_id(target, "digital_nomad", "12:00")
+        ledger = {
+            "jobs": {
+                job_id(target, "astrotobby", "10:00"): {"status": "published"},
+                key: {
+                    "status": "failed",
+                    "attempt_count": 4,
+                    "video_id": "already-uploaded",
+                    "failure": {
+                        "message": "list index out of range",
+                        "failed_at": "2026-12-30T06:39:42.416262+00:00",
+                    },
+                },
+            }
+        }
+        result = select_next_slot(ledger, target, now)
+        self.assertNotEqual((result.get("channel"), result.get("slot")), ("digital_nomad", "12:00"))
+        self.assertEqual(result["blocked_slots"][0]["job_id"], key)
 
     def test_failed_job_after_four_attempts_requires_manual_review(self):
         key = self.key("astrotobby", "10:00")
