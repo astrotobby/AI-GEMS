@@ -101514,10 +101514,10 @@
         },
         "contains_synthetic_media": false
       },
-      "status": "rendering",
+      "status": "failed",
       "attempt_count": 4,
       "created_at": "2026-12-30T06:42:36.874716+00:00",
-      "updated_at": "2026-12-30T20:17:23.527767+00:00",
+      "updated_at": "2026-12-30T20:23:30.206547+00:00",
       "scripted_at": "2026-12-30T06:50:19.195350+00:00",
       "attempt_history": [
         {
@@ -101544,7 +101544,15 @@
           "retry_after": "2026-12-30T12:07:35.683745+00:00",
           "attempt_count": 3
         }
-      ]
+      ],
+      "failure": {
+        "stage": "rendering",
+        "type": "RuntimeError",
+        "message": "Scene 3 has no unique visual after 5 attempts (last duplicate: coverr:DTUBk1eqoM); refusing to publish repeated footage.",
+        "failed_at": "2026-12-30T20:23:30.206361+00:00",
+        "retry_after": null,
+        "attempt_count": 4
+      }
     },
     "20261231_astrotobby_1500": {
       "job_id": "20261231_astrotobby_1500",
