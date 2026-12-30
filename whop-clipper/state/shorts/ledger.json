@@ -222,12 +222,67 @@
     "digital_nomad:2026-12-24:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:12:15.165077+00:00",
-      "recovery_attempts": 1,
-      "status": "retry_pending",
-      "verified_public": false,
+      "last_attempt_at": "2026-12-30T15:52:59.985324+00:00",
+      "recovery_attempts": 2,
+      "status": "verified_public",
+      "verified_public": true,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:12:28.637686+00:00"
+      "last_failure_at": "2026-12-30T00:12:28.637686+00:00",
+      "marker": "AI-GEMS-SHORT:324711e6c46a300a",
+      "source_video_id": "by1WG09coOk",
+      "source_title": "Inside Meta's AI Future: When the Chief AI Officer Says Humans Are Obsolete",
+      "short_video_id": "_aeUR6vSYjQ",
+      "clip_start": 228.0,
+      "clip_end": 283.0,
+      "clip_text": "could completely self -destruct along. The way, biological risks, sudden societal collapse, and macro wars with global superpowers like China could kill massive numbers of people before any postwork paradise is ever reached. Furthermore, he acknowledged the political inevitability of redistribution. If wealth is concentrated entirely in the hands of a few giant AI labs while human labor is phased governments would eventually be forced to step in and radically redistribute wealth just to keep society functional. The math doesn't add up unless someone pays the bill, and currently that someone is expected to be the state. The fallout from the leak was swift and messy. Following the publication of the report, Wong issued a public apology on X, acknowledging that the language he used was totally dumb and wrong, taking full responsibility. He clarified that his provocative statements were part of a deliberate exercise and exploring",
+      "clip_analysis": {
+        "score": 10.0,
+        "standalone": true,
+        "hook": "could completely self -destruct along.",
+        "development": "The way, biological risks, sudden societal collapse, and macro wars with global superpowers like China could kill massive numbers of people before any postwork paradise is ever reached. Furthermore, he acknowledged the political inevitability of redistribution. If wealth is concentrated entirely in the hands of a few giant AI labs while human labor is phased governments would eventually be forced to step in and radically redistribute wealth just to keep society functional. The math doesn't add up unless someone pay",
+        "payoff": "He clarified that his provocative statements were part of a deliberate exercise and exploring",
+        "hook_signals": [],
+        "development_signals": [
+          "but",
+          "before"
+        ],
+        "payoff_signals": [],
+        "word_count": 147,
+        "words_per_second": 2.673,
+        "sentence_count": 7,
+        "context_unit_ids": [
+          "context-0018",
+          "context-0019",
+          "context-0020",
+          "context-0021",
+          "context-0022",
+          "context-0023"
+        ],
+        "topic_terms": [
+          "catastrophic",
+          "risk",
+          "factors",
+          "during",
+          "minute",
+          "talk",
+          "could",
+          "completely",
+          "self",
+          "destruct",
+          "along",
+          "way"
+        ],
+        "penalties": {
+          "context_dependent_opening": 0,
+          "trailing_fragment": 0
+        },
+        "semantic_similarity_to_previous": 0.0
+      },
+      "edit_plan_file": "digital_nomad-2026-12-24-first-edit-plan.json",
+      "rendered_duration": 55.0,
+      "uploaded_at": "2026-12-30T15:53:02.223265+00:00",
+      "verified_at": "2026-12-30T15:53:22.352788+00:00",
+      "youtube_url": "https://youtu.be/_aeUR6vSYjQ"
     },
     "astrotobby:2026-12-24:second": {
       "attempt": 1,
