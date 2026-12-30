@@ -44,6 +44,7 @@ SLOTS = (
     ("digital_nomad", "12:00"),
     ("astrotobby", "15:00"),
     ("digital_nomad", "18:00"),
+    ("astrotobby", "20:00"),
 )
 DONE_STATUSES = {"scheduled", "published", "quality_check_private"}
 IN_PROGRESS_STATUSES = {"researching", "generating_script", "scripted", "rendering", "rendered", "validated"}
