@@ -59,6 +59,10 @@ jobs:
             whop-clipper/*.py
       - name: Scheduler and publishing tests
         run: python -m unittest discover -s .github/scripts -p 'test_*.py' -v
+      - name: Shorts tests with production clone-only voice policy
+        env:
+          REQUIRE_CLONED_VOICE: 'true'
+        run: python .github/scripts/test_publish_source_shorts.py -v
       - name: Sidecar and social dispatch tests
         run: python -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Clipper tests

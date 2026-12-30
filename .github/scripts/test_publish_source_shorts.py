@@ -769,6 +769,197 @@ class SourceShortsTests(unittest.TestCase):
             finally:
                 module.LEDGER, module.STATE = original
 
+    def test_all_shorts_workflow_jobs_require_owner_clone(self):
+        import re
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        jobs = workflow.split("\njobs:\n", 1)[1]
+        parts = re.split(r"(?m)^  ([a-zA-Z0-9_-]+):\n", jobs)
+        found = dict(zip(parts[1::2], parts[2::2]))
+        self.assertEqual(set(found), {"source-short", "recover-overdue"})
+        for name, body in found.items():
+            with self.subTest(job=name):
+                job_settings = body.split("\n    steps:\n", 1)[0]
+                self.assertIn("      REQUIRE_CLONED_VOICE: 'true'", job_settings)
+                self.assertEqual(body.count("REQUIRE_CLONED_VOICE:"), 1)
+
+    def test_shorts_cli_forces_clone_only_for_normal_and_recovery_runs(self):
+        import os
+        from unittest.mock import patch
+
+        for flag in (None, "false"):
+            for recovery in (False, True):
+                with self.subTest(flag=flag, recovery=recovery), tempfile.TemporaryDirectory() as directory:
+                    ledger_path = Path(directory) / "longform.json"
+                    ledger_path.write_text(json.dumps({"jobs": {
+                        "legacy": {"channel": "digital_nomad", "video_id": "legacy-edge", "voice_provider": "edge-tts"},
+                        "clone": {
+                            "channel": "digital_nomad", "video_id": "clone-source", "voice_provider": "chatterbox",
+                            "voice_clone": {
+                                "provider": "chatterbox", "channel": "digital_nomad", "model": "standard",
+                                "reference_fingerprint": "sha256:0123456789abcdefabcd",
+                            },
+                        },
+                    }}), encoding="utf-8")
+                    seen = []
+
+                    def fake_execute(args):
+                        seen.append((
+                            module.owner_clone_required(),
+                            module.owner_clone_source_is_eligible("digital_nomad", "legacy-edge"),
+                            module.owner_clone_source_is_eligible("digital_nomad", "clone-source"),
+                        ))
+                        return 0
+
+                    argv = ["publish_source_shorts.py", "--recover-overdue"] if recovery else [
+                        "publish_source_shorts.py", "--channel", "digital_nomad",
+                        "--date", "2026-12-30", "--slot", "second",
+                    ]
+                    env = dict(os.environ)
+                    env.pop("REQUIRE_CLONED_VOICE", None)
+                    if flag is not None:
+                        env["REQUIRE_CLONED_VOICE"] = flag
+                    candidates = [{"channel": "digital_nomad", "date": "2026-12-30", "slot": "second"}]
+                    with patch.dict(os.environ, env, clear=True), \
+                         patch.object(module, "LONGFORM_LEDGER", ledger_path), \
+                         patch.object(module, "load_ledger", return_value={"slots": {}}), \
+                         patch.object(module, "due_overdue_slots", return_value=candidates), \
+                         patch.object(module, "execute_slot", side_effect=fake_execute), \
+                         patch.object(module.sys, "argv", argv):
+                        self.assertEqual(module.main(), 0)
+                    self.assertEqual(seen, [(True, False, True)])
+
+    def test_clone_only_explicit_short_rejects_legacy_edge_source(self):
+        import os
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as directory:
+            ledger_path = Path(directory) / "longform.json"
+            ledger_path.write_text(json.dumps({"jobs": {
+                "legacy": {"channel": "astrotobby", "video_id": "legacy-edge", "voice_provider": "edge-tts"},
+            }}), encoding="utf-8")
+            with patch.object(module, "LONGFORM_LEDGER", ledger_path), \
+                 patch.object(module, "public_longform_sources", return_value=[
+                     {"id": "legacy-edge", "title": "Legacy", "published_at": "2026-12-27T08:00:00Z"}
+                 ]), \
+                 patch.dict(os.environ, {"REQUIRE_CLONED_VOICE": "true"}):
+                with self.assertRaisesRegex(RuntimeError, "lacks verified owner Chatterbox"):
+                    module.select_source_for_slot(
+                        object(), "astrotobby", Path(directory), "/runner/source.mp4",
+                        source_video_id="legacy-edge",
+                    )
+
+    def test_clone_only_latest_retained_recovery_skips_edge_tts_source(self):
+        import hashlib
+        import os
+        from unittest.mock import patch
+
+        candidates = [
+            {"id": "3gbqJawsB1o", "title": "Edge narrated source", "published_at": "2026-12-30T05:54:00Z"},
+            {"id": "clone-source", "title": "Owner clone source", "published_at": "2026-12-29T08:00:00Z"},
+        ]
+        payload = b"x" * 2_000_000
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            ledger_path = work / "longform.json"
+            ledger_path.write_text(json.dumps({"jobs": {
+                "edge": {
+                    "job_id": "edge",
+                    "channel": "astrotobby",
+                    "video_id": "3gbqJawsB1o",
+                    "voice_provider": "edge-tts",
+                },
+                "clone": {
+                    "job_id": "clone",
+                    "channel": "astrotobby",
+                    "video_id": "clone-source",
+                    "voice_provider": "chatterbox",
+                    "voice_clone": {
+                        "provider": "chatterbox",
+                        "channel": "astrotobby",
+                        "model": "standard",
+                        "reference_fingerprint": "sha256:0123456789abcdefabcd",
+                    },
+                },
+            }}), encoding="utf-8")
+
+            def fake_gh(args, **kwargs):
+                if args[:3] == ["gh", "release", "view"]:
+                    tag = args[3]
+                    if tag == "longform-source-clone":
+                        return subprocess.CompletedProcess(args, 0, "", "")
+                    return subprocess.CompletedProcess(args, 1, "", "missing")
+                if args[:3] == ["gh", "release", "download"]:
+                    destination = Path(args[args.index("--dir") + 1])
+                    destination.mkdir(parents=True, exist_ok=True)
+                    (destination / "video_16x9.mp4").write_bytes(payload)
+                    manifest = {
+                        "schema_version": 1,
+                        "job_id": "clone",
+                        "channel": "astrotobby",
+                        "video_id": "clone-source",
+                        "source_size_bytes": len(payload),
+                        "source_sha256": hashlib.sha256(payload).hexdigest(),
+                        "asset_files": ["video_16x9.mp4"],
+                        "asset_sizes_bytes": [len(payload)],
+                    }
+                    (destination / "source_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+                    return subprocess.CompletedProcess(args, 0, "", "")
+                self.fail(f"Unexpected GitHub CLI invocation: {args}")
+
+            with patch.object(module, "LONGFORM_LEDGER", ledger_path), \
+                 patch.object(module, "public_longform_sources", return_value=candidates), \
+                 patch.object(module.subprocess, "run", side_effect=fake_gh), \
+                 patch("resolve_longform_source_media.resolve_source_media",
+                       return_value={"size_bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest()}), \
+                 patch.dict(os.environ, {"REQUIRE_CLONED_VOICE": "true"}):
+                selected, local_file = module.latest_source_with_media(object(), "astrotobby", work)
+                with patch.object(module, "public_longform_sources", return_value=candidates[:1]):
+                    with self.assertRaisesRegex(RuntimeError, "No retained original MP4"):
+                        module.latest_source_with_media(object(), "astrotobby", work / "edge-only")
+                self.assertEqual(selected["id"], "clone-source")
+                self.assertGreater(local_file.stat().st_size, 1_000_000)
+
+    def test_short_upload_rechecks_clone_provenance(self):
+        import argparse
+        import copy
+        import os
+        import sys
+        import types
+        from unittest.mock import patch
+
+        state = {"slots": {}}
+        source = {"id": "source", "title": "Source", "duration": 300}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            longform = root / "longform.json"
+            longform.write_text(json.dumps({"jobs": {}}), encoding="utf-8")
+            quota = types.ModuleType("youtube_quota")
+            quota.defer_until_iso = lambda: ""
+            quota.is_quota_exceeded_error = lambda exc: False
+            quota.slot_allowed = lambda *args, **kwargs: (True, "")
+            args = argparse.Namespace(
+                channel="astrotobby", date="2026-12-30", slot="second", dry_run=False,
+                source_file="__latest_retained__", source_video_id=None, recovery=True,
+            )
+            with patch.dict(os.environ, {"REQUIRE_CLONED_VOICE": "true"}), \
+                 patch.dict(sys.modules, {"youtube_quota": quota}), \
+                 patch.object(module, "ROOT", root), \
+                 patch.object(module, "LONGFORM_LEDGER", longform), \
+                 patch.object(module, "load_ledger", side_effect=lambda: copy.deepcopy(state)), \
+                 patch.object(module, "save_ledger"), \
+                 patch.object(module, "load_credentials", return_value=object()), \
+                 patch.object(module, "select_source_for_slot", return_value=(source, root / "source.mp4")), \
+                 patch.object(module, "find_existing_marker", return_value=None), \
+                 patch.object(module, "transcribe", return_value=[]), \
+                 patch.object(module, "select_clip_with_analysis", return_value=("text", 0, 40, [], {})), \
+                 patch.object(module, "build_short_edit_plan", return_value={}), \
+                 patch.object(module, "render_clip"), \
+                 patch.object(module.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "40.0", "")), \
+                 patch.object(module, "upload") as upload:
+                with self.assertRaisesRegex(RuntimeError, "lacks verified owner Chatterbox"):
+                    module.publish_slot(args)
+                upload.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()
