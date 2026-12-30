@@ -56936,7 +56936,7 @@
       ],
       "package": {
         "title": "Inside Meta's AI Future: When the Chief AI Officer Says Humans Are Obsolete",
-        "description": "Explore the leaked recording of Meta's AI chief predicting an economy run by machines, and what it reveals about the future of tech",
+        "description": "Explore the leaked recording of Meta's AI chief predicting an economy run by machines, and what it reveals about the future of tech\n\nVideos by Coverr: https://coverr.co/",
         "tags": [
           "artificialintelligence",
           "Meta",
@@ -56973,12 +56973,13 @@
             "Trim rhetorical escalation such as 'drive a truck through,' 'bone marrow,' and 'total dominance' so the documentary tone stays credible rather than sensational.",
             "Strengthen the ending with one explicit takeaway that links the leak, public AI positioning, and the viewer's next decision instead of relying on another dramatic prediction."
           ]
-        }
+        },
+        "contains_synthetic_media": false
       },
       "status": "rendering",
       "attempt_count": 2,
       "created_at": "2026-12-29T13:40:08.163262+00:00",
-      "updated_at": "2026-12-30T07:34:26.780330+00:00",
+      "updated_at": "2026-12-30T08:17:29.811103+00:00",
       "attempt_history": [
         {
           "stage": "researching",
