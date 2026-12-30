@@ -1,0 +1,4 @@
+{
+  "purpose": "Safely determine whether each YouTube channel uses a distinct Google Cloud quota project.",
+  "mode": "read_only_quota_project_preflight"
+}
