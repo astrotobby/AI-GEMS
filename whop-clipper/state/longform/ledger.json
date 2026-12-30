@@ -80266,11 +80266,19 @@
           ]
         }
       },
-      "status": "rendering",
+      "status": "failed",
       "attempt_count": 1,
       "created_at": "2026-12-30T06:42:36.874716+00:00",
-      "updated_at": "2026-12-30T06:50:22.087637+00:00",
-      "scripted_at": "2026-12-30T06:50:19.195350+00:00"
+      "updated_at": "2026-12-30T07:16:31.311038+00:00",
+      "scripted_at": "2026-12-30T06:50:19.195350+00:00",
+      "failure": {
+        "stage": "rendering",
+        "type": "IndexError",
+        "message": "list index out of range",
+        "failed_at": "2026-12-30T07:16:31.310815+00:00",
+        "retry_after": "2026-12-30T07:46:31.310815+00:00",
+        "attempt_count": 1
+      }
     }
   },
   "recent_topics": [
