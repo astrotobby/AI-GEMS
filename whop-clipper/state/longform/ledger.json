@@ -35281,7 +35281,7 @@
       "status": "uploading",
       "attempt_count": 5,
       "created_at": "2026-12-28T21:15:47.420816+00:00",
-      "updated_at": "2026-12-30T00:39:46.243079+00:00",
+      "updated_at": "2026-12-30T00:40:07.912870+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -56653,7 +56653,10 @@
       "rendered_at": "2026-12-30T00:39:40.702831+00:00",
       "channel_id": "UCxndvpcFaVhN1bJxgWIjG_A",
       "validated_at": "2026-12-30T00:39:43.933274+00:00",
-      "upload_started_at": "2026-12-30T00:39:46.242920+00:00"
+      "upload_started_at": "2026-12-30T00:39:46.242920+00:00",
+      "video_id": "INdJ54jfius",
+      "url": "https://youtu.be/INdJ54jfius",
+      "upload_response_received_at": "2026-12-30T00:40:07.912692+00:00"
     },
     "20261230_digital_nomad_1200": {
       "job_id": "20261230_digital_nomad_1200",
