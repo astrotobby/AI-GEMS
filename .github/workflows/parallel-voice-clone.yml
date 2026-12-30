@@ -1,0 +1,97 @@
+name: Parallel cloned-voice narration
+run-name: parallel-voice-${{ inputs.request_id }}
+'on':
+  workflow_dispatch:
+    inputs:
+      release_id:
+        description: release id
+        required: true
+        type: string
+      request_id:
+        description: request id
+        required: true
+        type: string
+      channel:
+        description: channel
+        required: true
+        type: string
+      workers:
+        description: workers
+        required: true
+        type: string
+      shards:
+        description: shards
+        required: true
+        type: string
+      blog_sha:
+        description: blog sha
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+jobs:
+  synthesize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.shards) }}
+    env:
+      REQUIRE_CLONED_VOICE: 'true'
+      CHATTERBOX_MODEL: standard
+      CHATTERBOX_CFG_WEIGHT: '0.7'
+      CHATTERBOX_EXAGGERATION: '0.4'
+      CHATTERBOX_TEMPERATURE: '0.6'
+      CHATTERBOX_CHUNK_CACHE: ${{ github.workspace }}/.voice-chunk-cache
+      VOICE_CLONE_REF_B64: ${{ secrets.VOICE_CLONE_REF_B64 }}
+      VOICE_CLONE_REF_B64_1: ${{ secrets.VOICE_CLONE_REF_B64_1 }}
+      VOICE_CLONE_REF_B64_2: ${{ secrets.VOICE_CLONE_REF_B64_2 }}
+      VOICE_CLONE_REF_B64_3: ${{ secrets.VOICE_CLONE_REF_B64_3 }}
+      VOICE_CLONE_REF_B64_ASTROTOBBY: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY }}
+      VOICE_CLONE_REF_B64_ASTROTOBBY_1: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_1 }}
+      VOICE_CLONE_REF_B64_ASTROTOBBY_2: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_2 }}
+      VOICE_CLONE_REF_B64_ASTROTOBBY_3: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_3 }}
+      VOICE_CLONE_REF_B64_DIGITAL_NOMAD: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD }}
+      VOICE_CLONE_REF_B64_DIGITAL_NOMAD_1: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_1 }}
+      VOICE_CLONE_REF_B64_DIGITAL_NOMAD_2: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_2 }}
+      VOICE_CLONE_REF_B64_DIGITAL_NOMAD_3: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_3 }}
+      CHATTERBOX_GITHUB_TOKEN: ${{ github.token }}
+      CHATTERBOX_PARALLEL_ENABLED: 'false'
+      VOICE_RELEASE_ID: ${{ inputs.release_id }}
+      VOICE_REQUEST_ID: ${{ inputs.request_id }}
+      VOICE_SHARD: ${{ matrix.shard }}
+      VOICE_WORKERS: ${{ inputs.workers }}
+    steps:
+    - name: Checkout exact astro-blog synthesis code
+      uses: actions/checkout@v4
+      with:
+        repository: astrotobby/astro-blog
+        ref: ${{ inputs.blog_sha }}
+        path: astro-blog
+        persist-credentials: false
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Install coordinator dependencies
+      run: python -m pip install --disable-pip-version-check requests PyYAML
+    - name: Restore Chatterbox runtime and weights
+      uses: actions/cache/restore@v4
+      with:
+        path: |
+          astro-blog/.venv-chatterbox
+          ~/.cache/huggingface/hub/models--ResembleAI--chatterbox-turbo
+          ~/.cache/huggingface/hub/models--ResembleAI--chatterbox
+        key: chatterbox-${{ runner.os }}-py312-v2
+    - name: Set up Chatterbox CPU runtime
+      working-directory: astro-blog
+      timeout-minutes: 15
+      run: bash scripts/setup_chatterbox.sh
+    - name: Synthesize and checkpoint assigned narration chunks
+      working-directory: astro-blog
+      run: python scripts/voice_parallel.py
+    - name: Scrub temporary voice reference files
+      if: always()
+      run: rm -rf /tmp/private_voice_clone_*

@@ -104,6 +104,7 @@ on:
         default: false
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   # All four daily publication slots share one visual-history cache. Serialize
@@ -115,7 +116,7 @@ jobs:
   render-and-publish:
     # Owner requested activation: scheduled production and publication are enabled.
     runs-on: ubuntu-24.04
-    timeout-minutes: 210
+    timeout-minutes: 350
     env:
       LONGFORM_STATE_DIR: ${{ github.workspace }}/whop-clipper/state/longform
       AI_GEMS_LONGFORM_REQUIRE_REAL_VISUALS: 'true'
@@ -199,6 +200,9 @@ jobs:
       CHATTERBOX_CFG_WEIGHT: '0.7'
       CHATTERBOX_EXAGGERATION: '0.4'
       CHATTERBOX_TEMPERATURE: '0.6'
+      CHATTERBOX_CHUNK_CACHE: ${{ github.workspace }}/.voice-chunk-cache
+      CHATTERBOX_PARALLEL_ENABLED: 'true'
+      CHATTERBOX_PARALLEL_WORKERS: '4'
       VOICE_CLONE_REF_B64: ${{ secrets.VOICE_CLONE_REF_B64 }}
       VOICE_CLONE_REF_B64_1: ${{ secrets.VOICE_CLONE_REF_B64_1 }}
       VOICE_CLONE_REF_B64_2: ${{ secrets.VOICE_CLONE_REF_B64_2 }}
@@ -1300,10 +1304,18 @@ jobs:
           echo "::error::No configured text-generation provider is available after credential, quota and opt-in checks. Research and rendering are stopped before work is wasted. Check provider keys, shared quotas and the configured per-render spend caps."
           exit 1
 
+      - name: Restore completed Chatterbox narration chunks
+        uses: actions/cache/restore@v4
+        with:
+          path: .voice-chunk-cache
+          key: voice-chunks-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            voice-chunks-${{ github.ref_name }}-
       - name: Run end-to-end long-form pipeline
         if: steps.slot.outputs.repair_job_ids == '' && (steps.slot.outputs.qa_package_path != '' || steps.provider_gate.outputs.provider_ready == 'true')
         working-directory: whop-clipper
         env:
+          CHATTERBOX_GITHUB_TOKEN: ${{ github.token }}
           CHANNEL: ${{ steps.slot.outputs.channel }}
           SLOT: ${{ steps.slot.outputs.slot }}
           TARGET_DATE: ${{ steps.slot.outputs.target_date }}
@@ -1383,17 +1395,21 @@ jobs:
           if [ "$DRY_RUN" != "true" ] && [ "$QUALITY_CHECK_ONLY" != "true" ]; then
             set +e
             QUOTA_REASON="$(python - <<'PY'
-            import os, sys
-            sys.path.insert(0, os.environ["GITHUB_WORKSPACE"] + "/.github/scripts")
-            from youtube_quota import slot_allowed
-            allowed, reason = slot_allowed("longform", os.environ["CHANNEL"], os.environ["SLOT"])
-            print(reason)
-            raise SystemExit(0 if allowed else 3)
+          import os, sys
+          sys.path.insert(0, os.environ["GITHUB_WORKSPACE"] + "/.github/scripts")
+          from youtube_quota import slot_allowed
+          allowed, reason = slot_allowed("longform", os.environ["CHANNEL"], os.environ["SLOT"])
+          print(reason)
+          raise SystemExit(0 if allowed else 3)
           PY
             )"
             QUOTA_STATUS=$?
             set -e
             echo "$QUOTA_REASON"
+            if [ "$QUOTA_STATUS" != "0" ] && [ "$QUOTA_STATUS" != "3" ]; then
+              echo "::error::YouTube quota check failed with exit code $QUOTA_STATUS; refusing to start rendering."
+              exit "$QUOTA_STATUS"
+            fi
             if [ "$QUOTA_STATUS" = "3" ]; then
               python "$GITHUB_WORKSPACE/.github/scripts/record_quota_deferral.py" \
                 --channel "$CHANNEL" --slot "$SLOT" --target-date "${TARGET_DATE:-$(TZ=Africa/Nairobi date +%F)}" \
@@ -1602,6 +1618,13 @@ jobs:
           path: whop-clipper/state/longform/manus_tasks.json
           key: manus-tasks-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
+      - name: Save completed Chatterbox narration chunks
+        if: always() && hashFiles('.voice-chunk-cache/*.wav') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .voice-chunk-cache
+          key: voice-chunks-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Scrub temporary voice-clone reference files
         if: always()
         shell: bash
