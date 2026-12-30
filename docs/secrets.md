@@ -20,11 +20,11 @@ stored in the repository: the Worker reads `env` first (see
 | Secret | Required | Notes |
 |---|---|---|
 | `YOUTUBE_OAUTH_ASTRO_TOBBY_JSON` / `YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON` | **yes** | Durable, encrypted per-channel OAuth blobs; restored by `.github/scripts/youtube_oauth_secret_storage.py --restore`. |
-| `YOUTUBE_CLIENT_ID` / `YOUTUBE_CLIENT_SECRET` | **yes** | OAuth app used for refresh. |
+| `YOUTUBE_CLIENT_ID` / `YOUTUBE_CLIENT_SECRET` | **yes** | Default OAuth app used for refresh. Each durable `YOUTUBE_OAUTH_<CHANNEL>_JSON` blob also stores the issuing `client_id` / `client_secret`, so Astro Tobby and DIJITOL NOMAD can use different OAuth clients. |
 | `YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY` / `_DIJITOL_NOMAD` | recommended | Direct refresh tokens; the pipeline also accepts the alias names below. |
 | `REFRESHTOKEN_DIJITOLNOMAD`, `YOUTUBE_REFRESH_TOKEN`, `CLIENT_ID`, `CLIENT_SECRET`, `YOUTUBECLIENT_ID`, `YOUTUBECLIENT_SECRET`, `YOUTUBECLIENT_SECTRET` | optional | **Legacy aliases** still read by `whop-clipper/clipper/publish.py`. Keep them only while a workflow references them; the misspelt `YOUTUBECLIENT_SECTRET` is historical, not a typo you should introduce. |
 | `YOUTUBE_COOKIES_B64` / `YOUTUBE_COOKIES` | optional | Only for the yt-dlp fallback in `source-shorts.yml` when no permanent source release exists. |
-| `YOUTUBE_SECRETS_MIGRATION_TOKEN` | one-off | Used by `migrate-youtube-oauth-secrets.yml` / `reauth` flows to write secrets back. |
+| `YOUTUBE_SECRETS_MIGRATION_TOKEN` | recommended | Fine-grained token with Secrets: write. Used by `migrate-youtube-oauth-secrets.yml`, re-auth flows, and automated refresh paths to write `YOUTUBE_OAUTH_<CHANNEL>_JSON` back when Google rotates a refresh token. |
 
 ## Long-form text / research / visuals
 
@@ -83,5 +83,18 @@ stored in the repository: the Worker reads `env` first (see
   step. A job-level secret is visible to every `pip install`, `npm install` and
   container in that job.
 - Rotating a token: run `reauthorize-youtube-channel.yml`, then
-  `youtube_oauth_secret_storage.py --store`, then confirm with
-  `validate-youtube-channels.yml`.
+  `youtube_oauth_secret_storage.py --persist-all` or
+  `--persist-channel "Astro Tobby"` / `--persist-channel "DIJITOL NOMAD"`,
+  then confirm with `validate-youtube-channels.yml`.
+- One-time durability: in Google Auth Platform set publishing status to
+  **Production** at https://console.cloud.google.com/auth/audience, then
+  re-authorize each channel once with `generate-youtube-auth-links.yml` and
+  `reauthorize-youtube-channel.yml`. Testing-mode refresh tokens expire after
+  7 days. After that, workflows restore `YOUTUBE_OAUTH_*_JSON`, refresh without
+  forcing consent, and write back any rotated refresh token when
+  `YOUTUBE_SECRETS_MIGRATION_TOKEN` is configured. Daily
+  `validate-youtube-channels.yml` opens or updates one `youtube-oauth` issue if
+  a token is revoked, a scope is missing, or channel identity does not match.
+- Per-channel clients: the durable JSON for each channel stores the OAuth
+  client that issued that channel's refresh token. Refresh uses that stored
+  client first.

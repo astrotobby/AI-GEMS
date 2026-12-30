@@ -198,6 +198,7 @@ jobs:
       CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
       YOUTUBECLIENT_ID: ${{ secrets.YOUTUBECLIENT_ID }}
       YOUTUBECLIENT_SECTRET: ${{ secrets.YOUTUBECLIENT_SECTRET }}
+      YOUTUBE_SECRETS_MIGRATION_TOKEN: ${{ secrets.YOUTUBE_SECRETS_MIGRATION_TOKEN }}
     steps:
       - name: Checkout AI-GEMS (credential and scheduler repository)
         uses: actions/checkout@v4
@@ -337,7 +338,7 @@ jobs:
       - name: Install long-form Python dependencies
         run: |
           python -m pip install --disable-pip-version-check -r astro-blog/requirements-longform.txt
-          python -m pip install --disable-pip-version-check imageio-ffmpeg
+          python -m pip install --disable-pip-version-check imageio-ffmpeg pynacl
 
       - name: Verify required Edge narrator before research and footage downloads
         working-directory: astro-blog

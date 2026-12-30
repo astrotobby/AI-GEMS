@@ -75,7 +75,7 @@ def main() -> int:
     if not creds:
         raise SystemExit("No saved OAuth credentials for the selected channel")
     access = publish._yt_access_token(creds)
-    client_id, client_secret, refresh_token = creds
+    client_id, client_secret, refresh_token = publish._yt_live_creds(creds)
     credentials = Credentials(
         token=access,
         refresh_token=refresh_token,

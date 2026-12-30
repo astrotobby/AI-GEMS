@@ -39,6 +39,7 @@ jobs:
         env:
           VIDEO_ID: ${{ inputs.video_id }}
           EXPECTED_CHANNEL: ${{ inputs.channel }}
+          YOUTUBE_SECRETS_MIGRATION_TOKEN: ${{ secrets.YOUTUBE_SECRETS_MIGRATION_TOKEN }}
         working-directory: whop-clipper
         run: |
           set -euo pipefail

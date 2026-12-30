@@ -10,6 +10,9 @@ on:
 permissions:
   contents: write
 
+# Each called longform-youtube.yml job runs:
+# Restore permanent encrypted YouTube OAuth secrets when configured
+# using YOUTUBE_OAUTH_ASTRO_TOBBY_JSON and YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON.
 concurrency:
   group: publish-two-upgraded-quality-videos
   cancel-in-progress: false

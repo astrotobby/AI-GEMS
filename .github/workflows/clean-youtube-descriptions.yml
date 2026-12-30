@@ -33,19 +33,26 @@ jobs:
           restore-keys: |
             clipper-auth-
 
+      - name: Restore permanent encrypted YouTube OAuth secrets when configured
+        env:
+          YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+          YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
+        run: python .github/scripts/youtube_oauth_secret_storage.py --restore
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Install YouTube API client
-        run: python -m pip install --disable-pip-version-check google-api-python-client google-auth
+        run: python -m pip install --disable-pip-version-check google-api-python-client google-auth pynacl
 
       - name: Remove source lists and shorten descriptions (preserve visibility and schedule)
         working-directory: whop-clipper
         env:
           CHANNEL: ${{ inputs.channel }}
           VIDEO_IDS: ${{ inputs.video_ids }}
+          YOUTUBE_SECRETS_MIGRATION_TOKEN: ${{ secrets.YOUTUBE_SECRETS_MIGRATION_TOKEN }}
         run: |
           python - <<'PY'
           import os, re, tomllib
@@ -79,7 +86,7 @@ jobs:
           if not creds:
               raise SystemExit(f"No usable YouTube OAuth credentials for {name}")
           access = publish._yt_access_token(creds)
-          cid, secret, refresh = creds
+          cid, secret, refresh = publish._yt_live_creds(creds)
           credentials = Credentials(
               token=access, refresh_token=refresh,
               token_uri="https://oauth2.googleapis.com/token",

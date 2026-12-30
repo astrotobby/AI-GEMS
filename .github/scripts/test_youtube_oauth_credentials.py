@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import youtube_oauth_credentials as creds
+import youtube_oauth_secret_storage as storage
 
 
 class YoutubeOAuthCredentialTests(unittest.TestCase):
@@ -78,6 +79,86 @@ class YoutubeOAuthCredentialTests(unittest.TestCase):
                 selected = creds.select_working_credentials("astrotobby", refresher=refresher)
             self.assertEqual(selected["refresh_token"], "working-file-token")
             self.assertEqual(selected["source"], "file:ASTRO_TOBBY.json")
+
+    def test_refresh_captures_rotated_token_with_migration_token(self):
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return json.dumps({
+                    "access_token": "access-token",
+                    "refresh_token": "rotated-file-token",
+                }).encode("utf-8")
+
+        persisted = {}
+
+        def fake_persist(slug, credentials):
+            persisted["slug"] = slug
+            persisted["refresh_token"] = credentials["refresh_token"]
+            return True
+
+        with tempfile.TemporaryDirectory() as directory:
+            token_dir = Path(directory)
+            (token_dir / "ASTRO_TOBBY.json").write_text(json.dumps({
+                "client_id": "file-id",
+                "client_secret": "file-secret",
+                "refresh_token": "working-file-token",
+                "channel_id": creds.CHANNELS["astrotobby"]["id"],
+            }), encoding="utf-8")
+            credentials = {
+                "client_id": "file-id",
+                "client_secret": "file-secret",
+                "refresh_token": "working-file-token",
+                "source": "file:ASTRO_TOBBY.json",
+                "channel_key": "astrotobby",
+            }
+            with patch.object(creds, "TOKEN_DIR", token_dir), patch.object(storage, "TOKEN_DIR", token_dir), patch.dict(os.environ, {"YOUTUBE_SECRETS_MIGRATION_TOKEN": "migration"}, clear=False), patch("urllib.request.urlopen", return_value=FakeResponse()), patch.object(storage, "persist_rotated_token", fake_persist):
+                access = creds.refresh_access_token(credentials)
+            self.assertEqual(access, "access-token")
+            self.assertEqual(credentials["refresh_token"], "rotated-file-token")
+            saved = json.loads((token_dir / "ASTRO_TOBBY.json").read_text(encoding="utf-8"))
+            self.assertEqual(saved["refresh_token"], "rotated-file-token")
+            self.assertEqual(persisted["slug"], "ASTRO_TOBBY")
+            self.assertEqual(persisted["refresh_token"], "rotated-file-token")
+
+    def test_refresh_captures_rotated_token_without_migration_token(self):
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return json.dumps({
+                    "access_token": "access-token",
+                    "refresh_token": "rotated-file-token",
+                }).encode("utf-8")
+
+        with tempfile.TemporaryDirectory() as directory:
+            token_dir = Path(directory)
+            (token_dir / "ASTRO_TOBBY.json").write_text(json.dumps({
+                "client_id": "file-id",
+                "client_secret": "file-secret",
+                "refresh_token": "working-file-token",
+                "channel_id": creds.CHANNELS["astrotobby"]["id"],
+            }), encoding="utf-8")
+            credentials = {
+                "client_id": "file-id",
+                "client_secret": "file-secret",
+                "refresh_token": "working-file-token",
+                "source": "file:ASTRO_TOBBY.json",
+                "channel_key": "astrotobby",
+            }
+            with patch.object(creds, "TOKEN_DIR", token_dir), patch.object(storage, "TOKEN_DIR", token_dir), patch.dict(os.environ, {}, clear=True), patch("urllib.request.urlopen", return_value=FakeResponse()):
+                access = creds.refresh_access_token(credentials)
+            self.assertEqual(access, "access-token")
+            saved = json.loads((token_dir / "ASTRO_TOBBY.json").read_text(encoding="utf-8"))
+            self.assertEqual(saved["refresh_token"], "rotated-file-token")
 
 
 if __name__ == "__main__":

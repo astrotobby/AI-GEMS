@@ -167,14 +167,65 @@ def candidate_credentials(channel: str) -> list[dict]:
     seen: set[tuple[str, str, str]] = set()
     file_creds = _file_credentials(channel)
     if file_creds:
+        file_creds["channel_key"] = channel
         ordered.append(file_creds)
         seen.add((file_creds["client_id"], file_creds["client_secret"], file_creds["refresh_token"]))
     for item in _env_credentials(channel):
         key = (item["client_id"], item["client_secret"], item["refresh_token"])
         if key not in seen:
             seen.add(key)
+            item["channel_key"] = channel
             ordered.append(item)
     return ordered
+
+
+def _channel_key_for_credentials(credentials: dict) -> str | None:
+    channel_key = _strip(credentials.get("channel_key"))
+    if channel_key in CHANNELS:
+        return channel_key
+    source = _strip(credentials.get("source"))
+    if source.startswith("file:"):
+        filename = source.split(":", 1)[1]
+        for key, spec in CHANNELS.items():
+            if spec["file"] == filename:
+                return key
+    refresh = _strip(credentials.get("refresh_token"))
+    client_id = _strip(credentials.get("client_id"))
+    for key, spec in CHANNELS.items():
+        path = TOKEN_DIR / spec["file"]
+        if not path.is_file():
+            continue
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if _strip(raw.get("refresh_token")) == refresh and (
+            not client_id or _strip(raw.get("client_id")) == client_id
+        ):
+            return key
+    channel_id = _strip(credentials.get("channel_id"))
+    for key, spec in CHANNELS.items():
+        if channel_id and channel_id == spec["id"]:
+            return key
+    return None
+
+
+def _persist_rotated_credentials(credentials: dict) -> None:
+    channel = _channel_key_for_credentials(credentials)
+    if not channel:
+        return
+    persist_working_file(channel, credentials)
+    try:
+        from youtube_oauth_secret_storage import persist_rotated_token
+        persist_rotated_token(CHANNELS[channel]["slug"], credentials)
+    except Exception as exc:
+        print(
+            "::warning::Rotated YouTube refresh token for "
+            + CHANNELS[channel]["title"]
+            + " was kept locally ("
+            + type(exc).__name__
+            + ")."
+        )
 
 
 def refresh_access_token(credentials: dict) -> str:
@@ -196,6 +247,10 @@ def refresh_access_token(credentials: dict) -> str:
     access = _strip(payload.get("access_token"))
     if not access:
         raise CredentialError("Google token refresh returned no access token")
+    rotated = _strip(payload.get("refresh_token"))
+    if rotated and rotated != _strip(credentials.get("refresh_token")):
+        credentials["refresh_token"] = rotated
+        _persist_rotated_credentials(credentials)
     return access
 
 

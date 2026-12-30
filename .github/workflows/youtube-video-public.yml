@@ -40,6 +40,7 @@ jobs:
       CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
       YOUTUBECLIENT_ID: ${{ secrets.YOUTUBECLIENT_ID }}
       YOUTUBECLIENT_SECTRET: ${{ secrets.YOUTUBECLIENT_SECTRET }}
+      YOUTUBE_SECRETS_MIGRATION_TOKEN: ${{ secrets.YOUTUBE_SECRETS_MIGRATION_TOKEN }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

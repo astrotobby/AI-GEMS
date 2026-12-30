@@ -61,7 +61,7 @@ def connect_read_only(channel_key: str):
     if not creds:
         raise RuntimeError(f"No saved OAuth credentials for {CHANNELS[channel_key]['title']}")
     access_token = publish._yt_access_token(creds)
-    client_id, client_secret, refresh_token = creds
+    client_id, client_secret, refresh_token = publish._yt_live_creds(creds)
     credentials = Credentials(
         token=access_token,
         refresh_token=refresh_token,

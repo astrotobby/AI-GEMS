@@ -54,12 +54,13 @@ jobs:
         if: steps.due.outputs.has_due == 'true'
         run: |
           python -m pip install --disable-pip-version-check \
-            google-api-python-client google-auth google-auth-httplib2
+            google-api-python-client google-auth google-auth-httplib2 pynacl
 
       - name: Verify YouTube visibility and repair only safely overdue private releases
         if: steps.due.outputs.has_due == 'true'
         env:
           LONGFORM_LIVE_ENABLED: ${{ vars.LONGFORM_LIVE_ENABLED }}
+          YOUTUBE_SECRETS_MIGRATION_TOKEN: ${{ secrets.YOUTUBE_SECRETS_MIGRATION_TOKEN }}
         run: python .github/scripts/verify_youtube_publications.py
 
       - name: Persist verified YouTube publication state
