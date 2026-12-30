@@ -166,6 +166,44 @@ def latest_source(yt, channel: str) -> dict:
 
 
 
+def owner_clone_required() -> bool:
+    value = str(os.environ.get("REQUIRE_CLONED_VOICE", "")).strip().lower()
+    return value in {"1", "true", "yes", "on"}
+
+
+def job_has_owner_clone_voice(job: dict, channel: str) -> bool:
+    """Return True only when the long-form ledger records this channel's Chatterbox clone."""
+    clone = job.get("voice_clone") if isinstance(job, dict) else None
+    if not isinstance(clone, dict):
+        return False
+    fingerprint = str(clone.get("reference_fingerprint") or "")
+    return (
+        str(job.get("voice_provider") or "").strip().lower() == "chatterbox"
+        and str(clone.get("provider") or "").strip().lower() == "chatterbox"
+        and str(clone.get("channel") or "").strip().lower() == channel
+        and fingerprint.startswith("sha256:")
+        and len(fingerprint) == len("sha256:") + 20
+    )
+
+
+def owner_clone_source_is_eligible(channel: str, source_video_id: str) -> bool:
+    if not owner_clone_required():
+        return True
+    if not LONGFORM_LEDGER.is_file():
+        return False
+    data = json.loads(LONGFORM_LEDGER.read_text(encoding="utf-8"))
+    jobs = data.get("jobs") if isinstance(data, dict) else None
+    if not isinstance(jobs, dict):
+        raise RuntimeError("Long-form source ledger is missing its jobs map")
+    return any(
+        isinstance(job, dict)
+        and job.get("channel") == channel
+        and job.get("video_id") == source_video_id
+        and job_has_owner_clone_voice(job, channel)
+        for job in jobs.values()
+    )
+
+
 def resolve_saved_longform_source(channel: str, source: dict, work: Path) -> Path | None:
     """Restore the original MP4 from durable release, then legacy artifact/social release."""
     if not LONGFORM_LEDGER.is_file():
@@ -180,6 +218,14 @@ def resolve_saved_longform_source(channel: str, source: dict, work: Path) -> Pat
         and job.get("channel") == channel
         and job.get("video_id") == source["id"]
     ]
+    if owner_clone_required():
+        matches = [(key, job) for key, job in matches if job_has_owner_clone_voice(job, channel)]
+        if not matches:
+            print(
+                f"SHORTS_SOURCE_REJECTED_NON_CLONED_NARRATION channel={channel} "
+                f"video={source.get('id')}; owner Chatterbox voice provenance is required"
+            )
+            return None
     if not matches:
         return None
     matches.sort(
@@ -326,6 +372,11 @@ def select_source_for_slot(
                 f"Requested source video {source_video_id} is not an eligible public "
                 f"long-form upload on {channel}"
             )
+        if owner_clone_required() and not owner_clone_source_is_eligible(channel, source_video_id):
+            raise RuntimeError(
+                f"Requested source {source_video_id} on {channel} lacks verified owner Chatterbox "
+                "voice provenance; refusing to create a Short from it."
+            )
         if source_file == "__latest_retained__":
             restored = resolve_saved_longform_source(channel, source, work)
             if not restored or not restored.is_file() or restored.stat().st_size <= 1_000_000:
@@ -336,6 +387,10 @@ def select_source_for_slot(
             return source, restored
         return source, None
 
+    if owner_clone_required() and not owner_clone_source_is_eligible(channel, str(candidates[0].get("id") or "")):
+        raise RuntimeError(
+            "No eligible source video has verified owner Chatterbox narration; refusing to create a Short."
+        )
     return candidates[0], None
 
 

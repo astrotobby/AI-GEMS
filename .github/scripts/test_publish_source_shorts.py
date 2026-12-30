@@ -24,6 +24,48 @@ class SourceShortsTests(unittest.TestCase):
     def test_repository_root_resolves_from_nested_script(self):
         self.assertEqual(module.ROOT, SCRIPT.parents[2])
 
+    def test_clone_only_source_requires_matching_channel_and_fingerprint(self):
+        import os
+        from unittest.mock import patch
+
+        job = {
+            "channel": "digital_nomad",
+            "video_id": "owner-voice-source",
+            "voice_provider": "chatterbox",
+            "voice_clone": {
+                "provider": "chatterbox",
+                "channel": "digital_nomad",
+                "model": "standard",
+                "reference_fingerprint": "sha256:0123456789abcdefabcd",
+            },
+        }
+        self.assertTrue(module.job_has_owner_clone_voice(job, "digital_nomad"))
+        self.assertFalse(module.job_has_owner_clone_voice(job, "astrotobby"))
+        job["voice_provider"] = "edge-tts"
+        self.assertFalse(module.job_has_owner_clone_voice(job, "digital_nomad"))
+
+    def test_clone_only_source_resolver_rejects_old_edge_narrated_archive(self):
+        import os
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as directory:
+            ledger_path = Path(directory) / "longform-ledger.json"
+            ledger_path.write_text(json.dumps({
+                "jobs": {
+                    "old-edge": {
+                        "channel": "astrotobby",
+                        "video_id": "old-public-video",
+                        "voice_provider": "edge-tts",
+                    }
+                }
+            }), encoding="utf-8")
+            with patch.object(module, "LONGFORM_LEDGER", ledger_path), \
+                 patch.dict(os.environ, {"REQUIRE_CLONED_VOICE": "true"}, clear=False):
+                selected = module.resolve_saved_longform_source(
+                    "astrotobby", {"id": "old-public-video"}, Path(directory) / "work"
+                )
+        self.assertIsNone(selected)
+
     def test_parse_youtube_iso8601_duration(self):
         self.assertEqual(module.parse_duration("PT1H2M3S"), 3723)
         self.assertEqual(module.parse_duration("PT12M"), 720)
