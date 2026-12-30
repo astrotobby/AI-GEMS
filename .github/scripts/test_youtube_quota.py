@@ -91,6 +91,19 @@ class YoutubeQuotaTests(unittest.TestCase):
         }
         self.assertEqual(quota_mode(env), "shared")
 
+    def test_explicit_per_channel_mode_is_rejected_for_same_google_project(self):
+        import json
+        env = {
+            "YOUTUBE_QUOTA_MODE": "per_channel",
+            "YOUTUBE_OAUTH_ASTRO_TOBBY_JSON": json.dumps({
+                "client_id": "100000000001-astro-client.apps.googleusercontent.com"
+            }),
+            "YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON": json.dumps({
+                "client_id": "100000000001-nomad-client.apps.googleusercontent.com"
+            }),
+        }
+        self.assertEqual(quota_mode(env), "shared")
+
     def test_shared_mode_keeps_existing_longform_slots_first(self):
         planned = planned_keys_for_today({}, {"jobs": {}}, {"slots": {}}, NOW)
         self.assertEqual(
