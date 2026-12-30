@@ -21,6 +21,9 @@ LEDGER = ROOT / "whop-clipper" / "state" / "longform" / "ledger.json"
 REPO = os.environ.get("GITHUB_REPOSITORY", "astrotobby/AI-GEMS")
 SOURCE_PREFIX = "longform-source-"
 SOCIAL_PREFIX = "social-handoff-"
+# GitHub release assets must stay under 2 GiB. Split earlier so the upload is safe.
+GITHUB_RELEASE_ASSET_LIMIT_BYTES = 2 * 1024 * 1024 * 1024
+SOURCE_CHUNK_BYTES = 1_500_000_000
 
 
 def run(command: list[str]) -> subprocess.CompletedProcess:
@@ -89,26 +92,68 @@ def download_artifact_video(job: dict, destination: Path) -> Path | None:
     return matches[0]
 
 
+def prepare_source_assets(video_path: Path, work_dir: Path, chunk_bytes: int = SOURCE_CHUNK_BYTES) -> list[Path]:
+    size = video_path.stat().st_size
+    if size <= 0:
+        raise RuntimeError("Source MP4 is empty")
+    if size > GITHUB_RELEASE_ASSET_LIMIT_BYTES and chunk_bytes >= GITHUB_RELEASE_ASSET_LIMIT_BYTES:
+        raise RuntimeError("Chunk size must stay below GitHub's 2 GiB release-asset limit")
+    if size <= chunk_bytes:
+        if size > GITHUB_RELEASE_ASSET_LIMIT_BYTES:
+            raise RuntimeError("Source MP4 exceeds GitHub's 2 GiB release-asset limit")
+        return [video_path]
+    work_dir.mkdir(parents=True, exist_ok=True)
+    assets: list[Path] = []
+    with video_path.open("rb") as source:
+        part_number = 1
+        while True:
+            remaining = chunk_bytes
+            part = work_dir / f"video_16x9.mp4.part{part_number:04d}"
+            written = 0
+            with part.open("wb") as target:
+                while remaining:
+                    block = source.read(min(1024 * 1024, remaining))
+                    if not block:
+                        break
+                    target.write(block)
+                    written += len(block)
+                    remaining -= len(block)
+            if written == 0:
+                part.unlink(missing_ok=True)
+                break
+            if written > GITHUB_RELEASE_ASSET_LIMIT_BYTES:
+                raise RuntimeError(f"{part.name} exceeds GitHub's 2 GiB release-asset limit")
+            assets.append(part)
+            part_number += 1
+            if remaining:
+                break
+    if sum(item.stat().st_size for item in assets) != size:
+        raise RuntimeError("Source media chunking did not preserve every input byte")
+    return assets
+
+
 def create_source_release(job_id: str, job: dict, video_path: Path) -> None:
     channel = str(job.get("channel") or "")
     video_id = str(job.get("video_id") or "")
     if not channel or not video_id:
         raise RuntimeError(f"Job {job_id} is missing channel or video_id")
     tag = f"{SOURCE_PREFIX}{job_id}"
-    manifest = {
-        "schema_version": 1,
-        "job_id": job_id,
-        "channel": channel,
-        "video_id": video_id,
-        "youtube_url": str(job.get("url") or f"https://youtu.be/{video_id}"),
-        "source_file": "video_16x9.mp4",
-        "source_size_bytes": video_path.stat().st_size,
-        "source_sha256": sha256_file(video_path),
-        "asset_files": ["video_16x9.mp4"],
-        "asset_sizes_bytes": [video_path.stat().st_size],
-    }
     with tempfile.TemporaryDirectory(prefix="source-release-") as work:
-        manifest_path = Path(work) / "source_manifest.json"
+        work_dir = Path(work)
+        assets = prepare_source_assets(video_path, work_dir / "chunks")
+        manifest = {
+            "schema_version": 1,
+            "job_id": job_id,
+            "channel": channel,
+            "video_id": video_id,
+            "youtube_url": str(job.get("url") or f"https://youtu.be/{video_id}"),
+            "source_file": "video_16x9.mp4",
+            "source_size_bytes": video_path.stat().st_size,
+            "source_sha256": sha256_file(video_path),
+            "asset_files": [asset.name for asset in assets],
+            "asset_sizes_bytes": [asset.stat().st_size for asset in assets],
+        }
+        manifest_path = work_dir / "source_manifest.json"
         manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
         if not release_exists(tag):
             created = run([
@@ -121,7 +166,7 @@ def create_source_release(job_id: str, job: dict, video_path: Path) -> None:
                     f"Could not create {tag}: {(created.stderr or created.stdout)[-400:]}"
                 )
         uploaded = run([
-            "gh", "release", "upload", tag, str(video_path), str(manifest_path),
+            "gh", "release", "upload", tag, *[str(path) for path in assets], str(manifest_path),
             "--repo", REPO, "--clobber",
         ])
         if uploaded.returncode != 0:

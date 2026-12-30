@@ -1,11 +1,9 @@
 name: Daily long-form YouTube
 
 on:
-  schedule:
-    - cron: "15 0 * * *"  # Astro Tobby; next-day 10:00 EAT release
-    - cron: "55 1 * * *"  # DIJITOL NOMAD; next-day 12:00 EAT release
-    - cron: "35 3 * * *"  # Astro Tobby; next-day 15:00 EAT release
-    - cron: "15 5 * * *"  # DIJITOL NOMAD; next-day 18:00 EAT release
+  # Production slots are started only by the recovery dispatcher. Direct
+  # schedule triggers previously shared one concurrency group, and GitHub
+  # cancelled the older pending run whenever a newer slot queued.
   push:
     branches: [main]
     paths:
@@ -53,6 +51,11 @@ on:
         description: "Re-render saved narration/topic and safely replace existing video IDs from the long-form ledger."
         type: string
         required: false
+      allow_past_slot:
+        description: "Recovery only: allow a missed same-day slot whose Kenya publish time has passed."
+        type: boolean
+        required: false
+        default: false
   workflow_dispatch:
     inputs:
       channel:
@@ -66,7 +69,7 @@ on:
         type: choice
         required: true
         default: "10:00"
-        options: ["10:00", "12:00", "15:00", "18:00"]
+        options: ["10:00", "12:00", "15:00", "18:00", "20:00"]
       target_date:
         description: "Optional Kenya date (YYYY-MM-DD); blank means next future matching slot"
         type: string
@@ -94,6 +97,11 @@ on:
         description: "Re-render saved narration/topic and safely replace existing video IDs from the long-form ledger."
         type: string
         required: false
+      allow_past_slot:
+        description: "Recovery only: allow a missed same-day slot whose Kenya publish time has passed."
+        type: boolean
+        required: false
+        default: false
 permissions:
   contents: write
 
@@ -597,7 +605,9 @@ jobs:
           echo "quality_check_only=$QUALITY_CHECK_ONLY" >> "$GITHUB_OUTPUT"
           echo "qa_package_path=$QA_PACKAGE_PATH" >> "$GITHUB_OUTPUT"
           echo "repair_job_ids=$REPAIR_JOB_IDS" >> "$GITHUB_OUTPUT"
-          echo "Selected $CHANNEL / $SLOT EAT / target date ${TARGET_DATE:-next future slot} / dry-run=$DRY_RUN / publish-now=$PUBLISH_NOW / quality-check-only=$QUALITY_CHECK_ONLY / qa-package=${QA_PACKAGE_PATH:-none} / repair-job-ids=${REPAIR_JOB_IDS:-none}"
+          ALLOW_PAST_SLOT="${{ inputs.allow_past_slot || github.event.inputs.allow_past_slot || 'false' }}"
+          echo "allow_past_slot=$ALLOW_PAST_SLOT" >> "$GITHUB_OUTPUT"
+          echo "Selected $CHANNEL / $SLOT EAT / target date ${TARGET_DATE:-next future slot} / dry-run=$DRY_RUN / publish-now=$PUBLISH_NOW / quality-check-only=$QUALITY_CHECK_ONLY / qa-package=${QA_PACKAGE_PATH:-none} / repair-job-ids=${REPAIR_JOB_IDS:-none} / allow-past-slot=$ALLOW_PAST_SLOT"
 
       - name: Require explicit approval for any live publication
         shell: bash
@@ -1299,6 +1309,7 @@ jobs:
           PUBLISH_NOW: ${{ steps.slot.outputs.publish_now }}
           QUALITY_CHECK_ONLY: ${{ steps.slot.outputs.quality_check_only }}
           QUALITY_CHECK_PACKAGE_PATH: ${{ steps.slot.outputs.qa_package_path }}
+          LONGFORM_ALLOW_PAST_SLOT: ${{ steps.slot.outputs.allow_past_slot }}
           # The preflight exports only the first Gemini key alias that passed live inference.
           # Do not override that validated GITHUB_ENV value with an unverified secret.
           ALLOW_GEMINI_API: ${{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}
@@ -1387,6 +1398,56 @@ jobs:
           TARGET_DATE: ${{ steps.slot.outputs.target_date }}
           GH_TOKEN: ${{ github.token }}
         run: python ../astro-blog/scripts/create_longform_social_release.py
+
+      - name: Require a permanent source archive before Shorts may use this render
+        if: success() && steps.slot.outputs.repair_job_ids == '' && steps.slot.outputs.dry_run != 'true' && steps.slot.outputs.quality_check_only != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANNEL: ${{ steps.slot.outputs.channel }}
+          SLOT: ${{ steps.slot.outputs.slot }}
+          TARGET_DATE: ${{ steps.slot.outputs.target_date }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          JOB_ID="$(python - <<'PY'
+          import json, os
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          ledger = json.load(open("whop-clipper/state/longform/ledger.json", encoding="utf-8"))
+          channel = os.environ["CHANNEL"]
+          slot = os.environ["SLOT"].replace(":", "")
+          target = os.environ.get("TARGET_DATE") or ""
+          jobs = ledger.get("jobs") or {}
+          matches = [
+              job_id for job_id, job in jobs.items()
+              if isinstance(job, dict)
+              and job.get("channel") == channel
+              and str(job.get("slot") or "").replace(":", "") == slot
+              and (not target or job_id.startswith(target.replace("-", "")))
+              and job.get("video_id")
+          ]
+          if not matches:
+              raise SystemExit("No uploaded long-form job is available to archive")
+          print(sorted(matches)[-1])
+          PY
+          )"
+          TAG="longform-source-${JOB_ID}"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets,tagName >/tmp/source-release.json
+          python - <<'PY'
+          import json
+          release = json.load(open("/tmp/source-release.json", encoding="utf-8"))
+          assets = release.get("assets") or []
+          if not assets:
+              raise SystemExit("Permanent source release has no assets")
+          limit = 2 * 1024 * 1024 * 1024
+          oversized = [item["name"] for item in assets if int(item.get("size") or 0) > limit]
+          if oversized:
+              raise SystemExit("Release asset exceeds GitHub's 2 GiB file limit: " + ", ".join(oversized))
+          names = {item.get("name") for item in assets}
+          if "source_manifest.json" not in names:
+              raise SystemExit("Permanent source release is missing source_manifest.json")
+          print(f"Permanent source archive verified: {release.get('tagName')} ({len(assets)} assets)")
+          PY
 
       # Persist canonical visual history to Git as well as the best-effort Actions cache.
       # Contains public asset IDs and perceptual hashes only; never credentials.

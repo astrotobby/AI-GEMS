@@ -10,6 +10,17 @@ import backfill_longform_source_releases as backfill
 
 
 class BackfillLongformSourceReleaseTests(unittest.TestCase):
+    def test_large_source_is_split_below_the_github_release_limit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            video = root / "video_16x9.mp4"
+            original = bytes(range(256)) * 8
+            video.write_bytes(original)
+            assets = backfill.prepare_source_assets(video, root / "chunks", chunk_bytes=400)
+            self.assertGreater(len(assets), 1)
+            self.assertEqual(b"".join(item.read_bytes() for item in assets), original)
+            self.assertTrue(all(item.stat().st_size <= 400 for item in assets))
+
     def test_existing_source_release_is_left_unchanged(self):
         jobs = {
             "20261222_astrotobby_1600": {

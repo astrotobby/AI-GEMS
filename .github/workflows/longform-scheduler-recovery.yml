@@ -1,11 +1,14 @@
 name: Long-form scheduler recovery
 
 on:
-  # A heartbeat ensures a missed or delayed cron slot is reconciled later.
-  # It never renders directly; it dispatches at most one missing next-day slot.
+  # GitHub drops many */15 scheduled runs. Staggered heartbeats plus a
+  # completion trigger keep the dispatcher alive without an external cron.
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Daily long-form YouTube"]
+    types: [completed]
   push:
     paths:
       - ".github/triggers/longform-recovery-now.json"
@@ -29,8 +32,9 @@ jobs:
           ref: main
           fetch-depth: 1
 
-      - name: Recover one missing next-day publication slot
+      - name: Recover one missing publication slot
         env:
           GH_TOKEN: ${{ github.token }}
           LONGFORM_LIVE_ENABLED: ${{ vars.LONGFORM_LIVE_ENABLED }}
+          YOUTUBE_QUOTA_MODE: ${{ vars.YOUTUBE_QUOTA_MODE }}
         run: python3 .github/scripts/reconcile_longform_schedule.py
