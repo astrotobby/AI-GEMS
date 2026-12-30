@@ -84,17 +84,24 @@ def quota_mode(environ: dict[str, str] | None = None) -> str:
     """
     source = os.environ if environ is None else environ
     mode = str(source.get("YOUTUBE_QUOTA_MODE") or "").strip().casefold()
-    if mode:
-        return mode
     astro_project = _google_project_number_from_oauth_json(
         source.get("YOUTUBE_OAUTH_ASTRO_TOBBY_JSON")
     )
     nomad_project = _google_project_number_from_oauth_json(
         source.get("YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON")
     )
-    if astro_project and nomad_project and astro_project != nomad_project:
-        return "per_channel"
-    return "shared"
+    projects_are_separate = bool(
+        astro_project and nomad_project and astro_project != nomad_project
+    )
+    if mode == "shared":
+        return "shared"
+    if mode == "per_channel":
+        # Never honour a per-channel override unless the OAuth clients prove
+        # they belong to distinct Google Cloud projects.
+        return "per_channel" if projects_are_separate else "shared"
+    if mode:
+        return "shared"
+    return "per_channel" if projects_are_separate else "shared"
 
 
 def priority_list(environ: dict[str, str] | None = None) -> tuple[str, ...]:
