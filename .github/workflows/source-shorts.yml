@@ -62,6 +62,7 @@ jobs:
       TZ: Africa/Nairobi
       GH_TOKEN: ${{ github.token }}
       SHORTS_WHISPER_MODEL: tiny
+      REQUIRE_CLONED_VOICE: 'true'
       YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
       YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
       YOUTUBE_QUOTA_MODE: ${{ vars.YOUTUBE_QUOTA_MODE }}
