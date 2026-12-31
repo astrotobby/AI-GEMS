@@ -449,6 +449,41 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         self.assertEqual(result["action"], "blocked")
         self.assertIn("retries exhausted", result["blocked_slots"][0]["reason"])
 
+    def test_dec31_description_credit_failure_can_retry_after_credit_repair(self):
+        now = datetime(2026, 12, 31, 18, 40, tzinfo=EAT)
+        target = date(2026, 12, 31)
+        key = job_id(target, "astrotobby", "15:00")
+        ledger = {
+            "jobs": {
+                job_id(target, "astrotobby", "10:00"): {
+                    "status": "failed",
+                    "attempt_count": 4,
+                    "failure": {
+                        "stage": "rendering",
+                        "message": "Required footage credits make the YouTube description 6057 characters; the 5,000-character YouTube limit would be exceeded.",
+                        "failed_at": "2026-12-31T14:35:05+00:00",
+                    },
+                },
+                job_id(target, "digital_nomad", "12:00"): {"status": "published", "video_id": "already-public"},
+                key: {
+                    "status": "failed",
+                    "attempt_count": 3,
+                    "failure": {
+                        "stage": "rendering",
+                        "message": "Required footage credits make the YouTube description 6057 characters; the 5,000-character YouTube limit would be exceeded.",
+                        "failed_at": "2026-12-31T14:35:05+00:00",
+                    },
+                },
+                job_id(target, "digital_nomad", "18:00"): {"status": "scheduled", "video_id": "scheduled-video"},
+                job_id(target, "astrotobby", "20:00"): {"status": "scheduled", "video_id": "next-slot"},
+            }
+        }
+        result = select_next_slot(ledger, target, now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("astrotobby", "15:00"))
+        self.assertTrue(result["allow_past_slot"])
+        self.assertTrue(result["publish_now"])
+
     def test_held_dijitol_noon_slot_gets_one_retry_after_renderer_fix_epoch(self):
         now = datetime(2026, 12, 30, 20, 0, tzinfo=EAT)
         target = date(2026, 12, 30)
