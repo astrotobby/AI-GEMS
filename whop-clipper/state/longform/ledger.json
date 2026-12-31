@@ -162072,7 +162072,7 @@
       ],
       "package": {
         "title": "Seyi Vibez Surrenders After Fatal Lagos Concert Riot",
-        "description": "Nigerian singer Seyi Vibez has surrendered to police after a deadly riot erupted at his Lagos concert, leaving three fans dead and several injured",
+        "description": "Nigerian singer Seyi Vibez has surrendered to police after a deadly riot erupted at his Lagos concert, leaving three fans dead and several injured\n\nVideos by Coverr: https://coverr.co/\n\nVideo attribution (CC BY):\n- Free Open Air Concert Pan Pot.webm — Lear 21; source: https://commons.wikimedia.org/wiki/File:Free_Open_Air_Concert_Pan_Pot.webm; licence: CC BY 4.0 https://creativecommons.org/licenses/by/4.0\n- National Concert Hall panorama.webm — Peterwchen; source: https://commons.wikimedia.org/wiki/File:National_Concert_Hall_panorama.webm; licence: CC BY 4.0 https://creativecommons.org/licenses/by/4.0\n- Extrait 2 du concert des 40 ans du groupe KASSAV 480p.webm — RCI Martinique; source: https://commons.wikimedia.org/wiki/File:Extrait_2_du_concert_des_40_ans_du_groupe_KASSAV_480p.webm; licence: CC BY 3.0 https://creativecommons.org/licenses/by/3.0\n- Opening of Zaryadye Concert Hall.ogv — видео пресс-службы Президента России; source: https://commons.wikimedia.org/wiki/File:Opening_of_Zaryadye_Concert_Hall.ogv; licence: CC BY 4.0 https://creativecommons.org/licenses/by/4.0\nChanges: trimmed and converted for this video.",
         "tags": [
           "SeyiVibez",
           "Lagosconcert",
@@ -162107,12 +162107,13 @@
             "Pacing drags slightly in the 'legal machinery' paragraph with repetitive sentence structures ('We know... We know...'); vary syntax to heighten tension rather than just stating facts.",
             "The transition from the artist's defense to the broader national crisis feels abrupt; use a stronger connective phrase to link the local failure to the systemic pattern without losing the personal stakes."
           ]
-        }
+        },
+        "contains_synthetic_media": false
       },
       "status": "rendering",
       "attempt_count": 1,
       "created_at": "2026-12-31T10:56:47.902714+00:00",
-      "updated_at": "2026-12-31T11:00:07.127165+00:00",
+      "updated_at": "2026-12-31T11:50:09.303145+00:00",
       "scripted_at": "2026-12-31T11:00:04.299607+00:00"
     }
   },
