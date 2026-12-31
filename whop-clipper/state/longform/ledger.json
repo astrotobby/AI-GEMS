@@ -162023,6 +162023,26 @@
         "retry_after": "2026-12-31T11:19:02.239318+00:00",
         "attempt_count": 1
       }
+    },
+    "20270101_astrotobby_1500": {
+      "job_id": "20270101_astrotobby_1500",
+      "channel": "astrotobby",
+      "channel_title": "Astro Tobby",
+      "owner_account": "goodlucktobby@gmail.com",
+      "slot": "15:00",
+      "publish_at": "2027-01-01T12:00:00+00:00",
+      "workflow_run_id": "52951537685",
+      "workflow_run_attempt": "1",
+      "artifact_name": "longform-astrotobby-52951537685",
+      "title": "",
+      "topic_title": "",
+      "lead": null,
+      "sources": [],
+      "package": null,
+      "status": "researching",
+      "attempt_count": 1,
+      "created_at": "2026-12-31T10:56:47.902714+00:00",
+      "updated_at": "2026-12-31T10:56:47.902889+00:00"
     }
   },
   "recent_topics": [
