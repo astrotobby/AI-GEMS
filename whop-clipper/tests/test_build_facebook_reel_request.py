@@ -4,7 +4,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from build_facebook_reel_request import validate_reel, _strip_json_fence, _word_count
+from unittest import mock
+import json
+
+from build_facebook_reel_request import validate_reel, _strip_json_fence, _word_count, generate_request
 
 
 def valid_payload():
@@ -63,6 +66,45 @@ class FacebookReelRequestTests(unittest.TestCase):
     def test_strips_json_fence(self):
         fence = chr(96) * 3
         self.assertEqual(_strip_json_fence(fence + 'json\n{"ok":true}\n' + fence), '{"ok":true}')
+
+
+    def test_generate_request_retries_short_narration_with_validation_feedback(self):
+        valid = valid_payload()
+        words = valid["narration"].split()
+        short_words = words[:114]
+        short = dict(valid)
+        short["scenes"] = [dict(scene) for scene in valid["scenes"]]
+        offset = 0
+        for index, scene in enumerate(short["scenes"]):
+            remaining_scenes = len(short["scenes"]) - index
+            take = (len(short_words) - offset + remaining_scenes - 1) // remaining_scenes
+            scene["narration"] = " ".join(short_words[offset:offset + take])
+            offset += take
+        short["narration"] = " ".join(short_words)
+
+        class FakeResponse:
+            status_code = 200
+            text = ""
+
+            def __init__(self, payload):
+                self.payload = payload
+
+            def raise_for_status(self):
+                return None
+
+            def json(self):
+                return {"candidates": [{"content": {"parts": [{"text": json.dumps(self.payload)}]}}]}
+
+        with mock.patch("build_facebook_reel_request.requests.post",
+                        side_effect=[FakeResponse(short), FakeResponse(valid)]) as post, \
+             mock.patch("build_facebook_reel_request.time.sleep"):
+            result = generate_request("AI agent security", "retry-test", "astrotobby", "test-api-key")
+
+        self.assertEqual(result["id"], "retry-test")
+        self.assertEqual(post.call_count, 2)
+        retry_prompt = post.call_args_list[1].kwargs["json"]["contents"][0]["parts"][0]["text"]
+        self.assertIn("MANDATORY CORRECTION", retry_prompt)
+        self.assertIn("150–160", retry_prompt)
 
     def test_word_count_handles_apostrophes_and_hyphens(self):
         self.assertEqual(_word_count("don't re-use an agent"), 4)
