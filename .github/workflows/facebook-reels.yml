@@ -36,6 +36,8 @@ concurrency:
 
 jobs:
   render:
+    # New production runs stay paused until the exposed Gemini key is rotated.
+    if: ${{ vars.GEMINI_KEY_ROTATION_CONFIRMED == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:

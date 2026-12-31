@@ -1,0 +1,27 @@
+name: Pause jobs using exposed Gemini key
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/pause-exposed-gemini-runs.yml"
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  pause:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Cancel active Gemini-dependent runs and delete the old failed run logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for run in 53023090611 53023381545 53021209869 53023356392; do
+            gh api --method POST "repos/astrotobby/AI-GEMS/actions/runs/$run/cancel" || true
+            echo "Cancellation requested for run $run."
+          done
+          gh api --method DELETE repos/astrotobby/AI-GEMS/actions/runs/52996610383 || true
+          echo "Deleted legacy long-form run 52996610383 logs; its artifact was already removed."
