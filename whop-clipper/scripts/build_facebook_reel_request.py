@@ -102,11 +102,10 @@ def validate_reel(data: Any, topic: str, reel_id: str, voice_channel: str) -> di
         scene_words += _word_count(values["narration"])
         validated_scenes.append(values)
 
-    if abs(scene_words - words) > max(18, int(words * 0.18)):
-        raise ValueError(
-            "scene narration must cover the full narration; "
-            f"whole={words} words, scene allocation={scene_words} words."
-        )
+    combined_scene_narration = " ".join(scene["narration"] for scene in validated_scenes)
+    normalize_text = lambda value: re.sub(r"\\s+", " ", value).strip()
+    if normalize_text(combined_scene_narration) != normalize_text(narration):
+        raise ValueError("scene narration must be an exact ordered partition of the full narration.")
     for field, value in (("title", title), ("hook", hook), ("caption", caption), ("narration", narration)):
         if _contains_brand(value):
             raise ValueError(f"{field} contains a prohibited channel/brand name.")
