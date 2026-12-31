@@ -5,7 +5,7 @@ from build_facebook_reel_request import validate_reel, _strip_json_fence, _word_
 
 def valid_payload():
     segments = [
-        "First, define exactly what the agent is allowed to do, which systems it may touch, and which decisions must always remain with a human operator.",
+        "First, define exactly what the agent is allowed to do, which systems it may touch, and which decisions must always remain with a human operator in production.",
         "Next, give the agent only the minimum permissions it needs, because broad access turns a small mistake into a serious account or data incident.",
         "Then, validate every external input because a web page, email, or uploaded document can contain hidden instructions designed to manipulate the agent.",
         "After that, make important actions idempotent and require confirmation before payments, publishing, account changes, or destructive operations can take place.",
