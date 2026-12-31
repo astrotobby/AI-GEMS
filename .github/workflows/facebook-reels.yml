@@ -1,0 +1,275 @@
+name: Facebook Reel production
+
+on:
+  schedule:
+    - cron: "30 3 * * *"
+    - cron: "30 12 * * *"
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional topic; blank selects an evergreen AI/security topic"
+        type: string
+        required: false
+        default: ""
+      voice_channel:
+        description: "Shared owner voice reference selector"
+        type: choice
+        required: true
+        default: astrotobby
+        options: [astrotobby, digital_nomad]
+      release_to_page:
+        description: "Create a ready-for-publishing release after QC"
+        type: boolean
+        required: true
+        default: false
+  push:
+    branches: [main]
+    paths: [".github/triggers/facebook-reel-qc.json"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: facebook-reel-production
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      TZ: Africa/Nairobi
+      GH_TOKEN: ${{ github.token }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API || secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY || secrets.GOOGLE_GENERATIVE_AI_API_KEY || secrets.GOOGLE_AI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+      GEMINI_VISUAL_MODEL: ${{ vars.GEMINI_VISUAL_MODEL || vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+      GEMINI_VISUAL_MATCH_MIN_SCORE: '0.78'
+      AI_GEMS_REQUIRE_SCENE_VISUAL_MATCH: 'true'
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY || secrets.PEXELS_API }}
+      REQUIRE_CLONED_VOICE: 'true'
+      NARRATOR: voice_clone
+      NARRATOR_ASTROTOBBY: voice_clone
+      NARRATOR_DIGITAL_NOMAD: voice_clone
+      CHATTERBOX_MODEL: standard
+      CHATTERBOX_CFG_WEIGHT: '0.7'
+      CHATTERBOX_EXAGGERATION: '0.4'
+      CHATTERBOX_TEMPERATURE: '0.6'
+      CHATTERBOX_TIMEOUT: '2400'
+      CHATTERBOX_PARALLEL_ENABLED: 'false'
+      VOICE_CLONE_REF_B64: ${{ secrets.VOICE_CLONE_REF_B64 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY }}
+      VOICE_CLONE_REF_B64_1: ${{ secrets.VOICE_CLONE_REF_B64_1 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_1 }}
+      VOICE_CLONE_REF_B64_2: ${{ secrets.VOICE_CLONE_REF_B64_2 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_2 }}
+      VOICE_CLONE_REF_B64_3: ${{ secrets.VOICE_CLONE_REF_B64_3 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_3 }}
+      VOICE_CLONE_REF_B64_4: ${{ secrets.VOICE_CLONE_REF_B64_4 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_4 }}
+      VOICE_CLONE_REF_B64_5: ${{ secrets.VOICE_CLONE_REF_B64_5 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_5 }}
+      VOICE_CLONE_REF_B64_6: ${{ secrets.VOICE_CLONE_REF_B64_6 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_6 }}
+      VOICE_CLONE_REF_B64_7: ${{ secrets.VOICE_CLONE_REF_B64_7 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_7 }}
+      VOICE_CLONE_REF_B64_8: ${{ secrets.VOICE_CLONE_REF_B64_8 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_8 }}
+    steps:
+      - name: Checkout AI-GEMS orchestration
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Checkout Reel renderer and Chatterbox implementation
+        uses: actions/checkout@v4
+        with:
+          repository: astrotobby/astro-blog
+          ref: main
+          path: astro-blog
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: astro-blog/requirements-longform.txt
+
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Install production video and Chatterbox dependencies
+        run: python -m pip install --disable-pip-version-check -r astro-blog/requirements-longform.txt && python -m pip install --disable-pip-version-check imageio-ffmpeg pynacl requests
+
+      - name: Test Reel request planner
+        env:
+          PYTHONPATH: whop-clipper/scripts
+        run: python -m py_compile whop-clipper/scripts/build_facebook_reel_request.py astro-blog/scripts/render_facebook_reels.py && python -m unittest discover -s whop-clipper/tests -p 'test_build_facebook_reel_request.py' -v
+
+      - name: Require Pexels, Gemini and shared owner clone references
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$PEXELS_API_KEY" || { echo "::error::PEXELS_API_KEY is missing"; exit 1; }
+          test -n "$GEMINI_API_KEY" || { echo "::error::GEMINI_API_KEY is missing"; exit 1; }
+          test "$REQUIRE_CLONED_VOICE" = "true" || { echo "::error::Clone-only voice must be enabled"; exit 1; }
+          if ! { [ -n "$VOICE_CLONE_REF_B64" ] || [ -n "$VOICE_CLONE_REF_B64_1" ] || [ -n "$VOICE_CLONE_REF_B64_2" ] || [ -n "$VOICE_CLONE_REF_B64_3" ] || [ -n "$VOICE_CLONE_REF_B64_4" ] || [ -n "$VOICE_CLONE_REF_B64_5" ] || [ -n "$VOICE_CLONE_REF_B64_6" ] || [ -n "$VOICE_CLONE_REF_B64_7" ] || [ -n "$VOICE_CLONE_REF_B64_8" ]; }; then
+            echo "::error::The canonical owner Chatterbox reference is missing"; exit 1
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo "Required provider and clone references are configured (values redacted)."
+
+      - name: Cache Chatterbox runtime and weights
+        if: steps.preflight.outputs.ready == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            astro-blog/.venv-chatterbox
+            ~/.cache/huggingface/hub/models--ResembleAI--chatterbox-turbo
+            ~/.cache/huggingface/hub/models--ResembleAI--chatterbox
+          key: chatterbox-${{ runner.os }}-py312-v2
+
+      - name: Set up Chatterbox CPU runtime
+        working-directory: astro-blog
+        timeout-minutes: 20
+        run: bash scripts/setup_chatterbox.sh
+
+      - name: Verify identical owner voice fingerprint for both channels
+        working-directory: astro-blog
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, sys
+          from pathlib import Path
+          sys.path.insert(0, str(Path.cwd() / "scripts"))
+          from voice_clone import _chatterbox_python, resolve_narrator_mode, voice_reference_fingerprint
+          os.environ["REQUIRE_CLONED_VOICE"] = "true"
+          fingerprints = {}
+          for channel in ("astrotobby", "digital_nomad"):
+              mode, reason = resolve_narrator_mode(channel, {"voice": {"clone_required": True}})
+              fingerprint = voice_reference_fingerprint({"voice": {"clone_required": True}}, channel)
+              if mode != "voice_clone" or not fingerprint: raise SystemExit(f"{channel}: clone-only voice preflight failed")
+              fingerprints[channel] = fingerprint
+              print(f"{channel}: narrator=chatterbox; reference fingerprint={fingerprint}; {reason}")
+          if len(set(fingerprints.values())) != 1: raise SystemExit("Channels resolved to different owner voice references")
+          if _chatterbox_python() is None: raise SystemExit("Chatterbox runtime is unavailable")
+          print("Shared owner voice and Chatterbox runtime verified.")
+          PY
+
+      - name: Resolve Reel topic and destination controls
+        id: job
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TOPIC: ${{ inputs.topic }}
+          INPUT_VOICE_CHANNEL: ${{ inputs.voice_channel }}
+          INPUT_RELEASE: ${{ inputs.release_to_page }}
+        run: |
+          set -euo pipefail
+          TOPIC="$INPUT_TOPIC"
+          VOICE_CHANNEL="$INPUT_VOICE_CHANNEL"
+          RELEASE="$INPUT_RELEASE"
+          PUBLISH_AT=""
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            TOPIC=""
+            VOICE_CHANNEL="astrotobby"
+            RELEASE="false"
+            PUBLISH_AT="$(python -c 'from datetime import datetime,timedelta,timezone; print((datetime.now(timezone.utc)+timedelta(minutes=30)).replace(microsecond=0).isoformat().replace("+00:00","Z"))')"
+          elif [ "$EVENT_NAME" = "push" ]; then
+            mapfile -t VALUES < <(python -c 'import json; d=json.load(open(".github/triggers/facebook-reel-qc.json")); print(d.get("topic","")); print(d.get("voice_channel","astrotobby")); print(str(bool(d.get("release_to_page",False))).lower()); print(d.get("publish_at_utc",""))')
+            TOPIC="${VALUES[0]}"
+            VOICE_CHANNEL="${VALUES[1]}"
+            RELEASE="${VALUES[2]}"
+            PUBLISH_AT="${VALUES[3]}"
+          fi
+          case "$VOICE_CHANNEL" in astrotobby|digital_nomad) ;; *) echo "Invalid voice channel"; exit 1 ;; esac
+          case "$RELEASE" in true|false) ;; *) echo "Invalid release flag"; exit 1 ;; esac
+          if [ "$RELEASE" = "true" ] && [ -z "$PUBLISH_AT" ]; then
+            PUBLISH_AT="$(python -c 'from datetime import datetime,timedelta,timezone; print((datetime.now(timezone.utc)+timedelta(minutes=30)).replace(microsecond=0).isoformat().replace("+00:00","Z"))')"
+          fi
+          REEL_ID="fb-reel-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          echo "topic=$TOPIC" >> "$GITHUB_OUTPUT"
+          echo "voice_channel=$VOICE_CHANNEL" >> "$GITHUB_OUTPUT"
+          echo "release_to_page=$RELEASE" >> "$GITHUB_OUTPUT"
+          echo "publish_at_utc=$PUBLISH_AT" >> "$GITHUB_OUTPUT"
+          echo "reel_id=$REEL_ID" >> "$GITHUB_OUTPUT"
+
+      - name: Generate narration and matching visual plan
+        env:
+          TOPIC: ${{ steps.job.outputs.topic }}
+          VOICE_CHANNEL: ${{ steps.job.outputs.voice_channel }}
+          REEL_ID: ${{ steps.job.outputs.reel_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p .facebook-reels-work/out
+          ARGS=(--output .facebook-reels-work/request.json --voice-channel "$VOICE_CHANNEL" --reel-id "$REEL_ID")
+          if [ -n "$TOPIC" ]; then ARGS+=(--topic "$TOPIC"); fi
+          python whop-clipper/scripts/build_facebook_reel_request.py "${ARGS[@]}"
+
+      - name: Render real moving-footage Reel with the owner clone
+        working-directory: astro-blog
+        env:
+          REQUEST_PATH: ${{ github.workspace }}/.facebook-reels-work/request.json
+          OUTPUT_PATH: ${{ github.workspace }}/.facebook-reels-work/out
+        run: python scripts/render_facebook_reels.py --request "$REQUEST_PATH" --output "$OUTPUT_PATH"
+
+      - name: Verify media, checksum, orientation, duration and voice provenance
+        id: verify
+        env:
+          OUTPUT_DIR: .facebook-reels-work/out
+          PUBLISH_AT_UTC: ${{ steps.job.outputs.publish_at_utc }}
+          RELEASE_TO_PAGE: ${{ steps.job.outputs.release_to_page }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          out=Path(os.environ["OUTPUT_DIR"])
+          batch=json.loads((out/"batch-manifest.json").read_text(encoding="utf-8"))
+          reels=batch.get("reels") or []
+          if len(reels) != 1: raise SystemExit(f"Expected one Reel, got {len(reels)}")
+          item=reels[0]
+          video=Path(item["media_path"])
+          if not video.is_file() or video.stat().st_size < 300_000: raise SystemExit("Rendered MP4 is missing or too small")
+          digest=hashlib.sha256(video.read_bytes()).hexdigest()
+          if digest != item.get("video_sha256"): raise SystemExit("MP4 checksum does not match renderer manifest")
+          probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration:stream=codec_type,width,height","-of","json",str(video)], text=True))
+          v=next(x for x in probe.get("streams",[]) if x.get("codec_type")=="video")
+          duration=float(probe["format"]["duration"])
+          if (int(v.get("width",0)),int(v.get("height",0))) != (1080,1920): raise SystemExit("Reel output is not 1080x1920")
+          if not 55.0 <= duration <= 75.0: raise SystemExit(f"Reel duration {duration:.2f}s is outside 55–75s")
+          if item.get("voice_provider") != "chatterbox" or not item.get("voice_reference_fingerprint"): raise SystemExit("Owner Chatterbox provenance is missing")
+          if batch.get("shared_voice_fingerprint") != item["voice_reference_fingerprint"]: raise SystemExit("Batch voice fingerprint mismatch")
+          manifest_path=out/(video.stem+".json")
+          manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
+          manifest.update({"publish_to_page":os.environ.get("RELEASE_TO_PAGE","false").lower()=="true","publish_at_utc":os.environ.get("PUBLISH_AT_UTC") or "","sha256":digest,"verified":True,"verification":{"duration_seconds":round(duration,2),"width":1080,"height":1920,"voice_provider":"chatterbox","scene_visual_match_required":True}})
+          manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
+          batch["publish_to_page"]=manifest["publish_to_page"]
+          batch["publish_at_utc"]=manifest["publish_at_utc"]
+          (out/"batch-manifest.json").write_text(json.dumps(batch,ensure_ascii=False,indent=2),encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as f:
+              f.write(f"video={video.as_posix()}\n")
+              f.write(f"manifest={manifest_path.as_posix()}\n")
+          PY
+
+      - name: Create ready-for-Page release
+        if: steps.job.outputs.release_to_page == 'true' && vars.LONGFORM_LIVE_ENABLED == 'true'
+        env:
+          VIDEO_PATH: ${{ steps.verify.outputs.video }}
+          MANIFEST_PATH: ${{ steps.verify.outputs.manifest }}
+          REEL_ID: ${{ steps.job.outputs.reel_id }}
+        run: |
+          set -euo pipefail
+          TAG="facebook-reel-ready-$REEL_ID"
+          gh release create "$TAG" "$VIDEO_PATH" "$MANIFEST_PATH" \
+            --repo astrotobby/AI-GEMS \
+            --title "Facebook Reel ready $REEL_ID" \
+            --notes "Verified 9:16 owner-Chatterbox Reel. Page publisher checks checksum before upload."
+
+      - name: Upload QC artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: facebook-reel-qc-${{ steps.job.outputs.reel_id || github.run_id }}
+          path: |
+            .facebook-reels-work/request.json
+            .facebook-reels-work/out/*.mp4
+            .facebook-reels-work/out/*.json
+          if-no-files-found: ignore
+          retention-days: 14
+          include-hidden-files: true
