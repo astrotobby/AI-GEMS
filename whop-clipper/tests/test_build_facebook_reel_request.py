@@ -51,6 +51,18 @@ class FacebookReelRequestTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "7 words or fewer"):
             validate_reel(payload, "AI agent security", "test", "astrotobby")
 
+    def test_rejects_unfilmable_specific_software_interface_beats(self):
+        payload = valid_payload()
+        payload["scenes"][0]["beat"] = "A researcher clicks a virtual machine simulation window."
+        with self.assertRaisesRegex(ValueError, "specific digital interface"):
+            validate_reel(payload, "AI agent security", "test", "astrotobby")
+
+    def test_rejects_overly_long_stock_search_queries(self):
+        payload = valid_payload()
+        payload["scenes"][0]["query"] = "person researcher clicking through a virtual machine simulation window in a modern laboratory"
+        with self.assertRaisesRegex(ValueError, "12 words or fewer"):
+            validate_reel(payload, "AI agent security", "test", "astrotobby")
+
     def test_rejects_duplicate_visual_queries(self):
         payload = valid_payload()
         payload["scenes"][1]["query"] = payload["scenes"][0]["query"]
