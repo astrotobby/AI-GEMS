@@ -115,6 +115,8 @@ concurrency:
 
 jobs:
   render-and-publish:
+    # Keep provider use paused until the exposed Gemini key has been rotated.
+    if: ${{ vars.GEMINI_KEY_ROTATION_CONFIRMED == 'true' }}
     # Owner requested activation: scheduled production and publication are enabled.
     runs-on: ubuntu-24.04
     timeout-minutes: 350
