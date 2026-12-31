@@ -48,6 +48,24 @@ class DetectYoutubeQuotaModeTests(unittest.TestCase):
                 ("per_channel", "two distinct Google Cloud project numbers verified"),
             )
 
+    def test_workflows_do_not_override_detected_quota_mode(self):
+        root = Path(__file__).resolve().parents[2]
+        source_shorts = (root / ".github" / "workflows" / "source-shorts.yml").read_text(encoding="utf-8")
+        recovery = (root / ".github" / "workflows" / "longform-scheduler-recovery.yml").read_text(encoding="utf-8")
+        explicit_override = "YOUTUBE_QUOTA_MODE: ${{ vars.YOUTUBE_QUOTA_MODE }}"
+        self.assertNotIn(explicit_override, source_shorts)
+        self.assertNotIn(explicit_override, recovery)
+        self.assertLess(source_shorts.index("Select quota mode from verified Google Cloud OAuth projects"),
+                        source_shorts.index("Run source selection, transcript-based clip extraction, rendering and upload"))
+        self.assertLess(recovery.index("Select upload quota mode from verified Google Cloud OAuth projects"),
+                        recovery.index("Recover one missing publication slot"))
+
+    def test_longform_workflow_does_not_override_detected_quota_mode(self):
+        root = Path(__file__).resolve().parents[2]
+        longform = (root / ".github" / "workflows" / "longform-youtube.yml").read_text(encoding="utf-8")
+        explicit_override = "YOUTUBE_QUOTA_MODE: ${{ vars.YOUTUBE_QUOTA_MODE }}"
+        self.assertNotIn(explicit_override, longform)
+
     def test_github_env_output_contains_only_selected_mode(self):
         with tempfile.TemporaryDirectory() as directory:
             token_dir = Path(directory)
