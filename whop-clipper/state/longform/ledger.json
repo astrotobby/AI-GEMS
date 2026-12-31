@@ -122928,10 +122928,10 @@
         },
         "contains_synthetic_media": false
       },
-      "status": "rendered",
+      "status": "validated",
       "attempt_count": 2,
       "created_at": "2026-12-30T23:47:10.943131+00:00",
-      "updated_at": "2026-12-31T03:17:36.296034+00:00",
+      "updated_at": "2026-12-31T03:17:39.404455+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -144871,7 +144871,9 @@
           ]
         }
       ],
-      "rendered_at": "2026-12-31T03:17:36.295869+00:00"
+      "rendered_at": "2026-12-31T03:17:36.295869+00:00",
+      "channel_id": "UCxndvpcFaVhN1bJxgWIjG_A",
+      "validated_at": "2026-12-31T03:17:39.404313+00:00"
     }
   },
   "recent_topics": [
