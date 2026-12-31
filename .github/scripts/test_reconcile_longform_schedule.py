@@ -652,12 +652,16 @@ class CloneVoiceRepairTriggerTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         trigger_path = root / ".github" / "triggers" / "repair-dec31-dijitol-cloned-voice.json"
         trigger = json.loads(trigger_path.read_text(encoding="utf-8"))
-        self.assertEqual(trigger, {
-            "channel": "digital_nomad",
-            "slot": "18:00",
-            "target_date": "2026-12-31",
-            "repair_job_ids": "20261231_digital_nomad_1800",
-        })
+        self.assertEqual(
+            {key: trigger.get(key) for key in ("channel", "slot", "target_date", "repair_job_ids")},
+            {
+                "channel": "digital_nomad",
+                "slot": "18:00",
+                "target_date": "2026-12-31",
+                "repair_job_ids": "20261231_digital_nomad_1800",
+            },
+        )
+        self.assertEqual(trigger.get("attempt"), 2)
         workflow = (root / ".github" / "workflows" / "longform-youtube.yml").read_text(encoding="utf-8")
         self.assertIn(".github/triggers/repair-dec31-dijitol-cloned-voice.json", workflow)
         self.assertIn('REPAIR_JOB_IDS="${repair_values[3]}"', workflow)
