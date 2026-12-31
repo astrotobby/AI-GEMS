@@ -34,8 +34,8 @@ SCHEMA = {
             "items": {
                 "type": "OBJECT",
                 "properties": {
-                    "query": {"type": "STRING"},
-                    "beat": {"type": "STRING"},
+                    "query": {"type": "STRING", "maxLength": 100},
+                    "beat": {"type": "STRING", "maxLength": 160},
                     "narration": {"type": "STRING"},
                     "caption": {"type": "STRING"},
                 },
@@ -98,6 +98,18 @@ def validate_reel(data: Any, topic: str, reel_id: str, voice_channel: str) -> di
                   for k in ("query", "beat", "narration", "caption")}
         if any(not values[k] for k in ("query", "beat", "narration", "caption")):
             raise ValueError(f"scene {index} is missing query, beat, narration, or caption.")
+        if _word_count(values["query"]) > 12 or len(values["query"]) > 100:
+            raise ValueError(f"scene {index} query must be a concise stock search of 12 words or fewer.")
+        if _word_count(values["beat"]) > 18 or len(values["beat"]) > 160:
+            raise ValueError(f"scene {index} beat must describe one short, visible action of 18 words or fewer.")
+        invisible_ui = re.compile(
+            r"(?i)\b(?:virtual machine|simulation window|software interface|exact dashboard|"
+            r"specific app|specific software|screen text|clicking a (?:simulation|virtual|specific))\b"
+        )
+        if invisible_ui.search(values["query"] + " " + values["beat"]):
+            raise ValueError(
+                f"scene {index} describes a specific digital interface instead of stock-filmable action."
+            )
         query_key = re.sub(r"[^a-z0-9]+", " ", values["query"].casefold()).strip()
         if query_key in normalized_queries:
             raise ValueError(f"scene query is duplicated: {values['query']!r}")
@@ -140,13 +152,19 @@ Write 145–165 spoken narration words in natural conversational English, aiming
 Write a short hook of 3–7 words and no more than 48 characters. It will appear as a large two-line title overlay at the top of a vertical phone video, so do not write a sentence-length hook.
 Create 5 or 6 sequential scenes. Each scene's narration must partition the full
 narration in order, with no missing or duplicated sentences. For each scene:
-- query: a concise Pexels stock-video search phrase for a REAL moving shot;
-- beat: the exact visual action that should be visible during this narration segment;
+- query: a broad, concise Pexels search phrase (2–8 words) for a REAL moving stock shot; never write a sentence or describe exact on-screen text;
+- beat: one physically visible action a camera can capture in ordinary stock footage, at most 18 words;
 - narration: this segment's exact words from the full narration;
 - caption: 3–8 words, suitable for large burned-in mobile captions.
-Use different concrete people, places, actions or objects across scenes. Do not
-request screenshots, logos, UI mockups, charts, still images, slideshows, or abstract
-stock visuals. Match visuals to the narrated action literally, not merely by mood.
+Use different concrete people, places, actions or objects across scenes. Visuals must
+be filmable in a real-world stock clip: a person typing on a laptop, a team discussing
+a plan, a hand writing a checklist, a server room, a person using a phone, or another
+observable human/physical action. Do not demand exact software screens, virtual
+machines, simulation windows, specific applications, legible screen text, logos,
+charts, still images, slideshows, or abstract stock visuals. Technical concepts in the
+narration may use a clearly relevant generic real-world visual analogy; do not force
+the stock clip to display an invisible technical concept. Match the subject and
+action honestly, not tiny interface details that stock footage cannot prove.
 
 The title, hook, narration and caption must not include any channel or brand names.
 Do not mention any channel identity or say "welcome back". No false claims or
