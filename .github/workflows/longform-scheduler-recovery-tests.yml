@@ -14,6 +14,7 @@ on:
       - ".github/triggers/verify-youtube-publications-now.json"
       - ".github/workflows/longform-scheduler-recovery.yml"
       - ".github/workflows/longform-youtube.yml"
+      - ".github/triggers/repair-dec31-dijitol-cloned-voice.json"
       - ".github/workflows/longform-scheduler-recovery-tests.yml"
   push:
     branches: [main]
