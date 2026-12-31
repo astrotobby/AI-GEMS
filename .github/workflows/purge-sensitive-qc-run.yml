@@ -1,0 +1,23 @@
+name: Purge failed QC run with credential-bearing logs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/purge-sensitive-qc-run.yml"
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  purge:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Delete failed QC run and all attached artifacts/logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --method DELETE repos/astrotobby/AI-GEMS/actions/runs/53020258732
+          echo "Deleted failed QC run 53020258732 and attached artifacts/logs."
