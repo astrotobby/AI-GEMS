@@ -191,7 +191,7 @@ jobs:
       CLAUDE_CODE_FALLBACK_MODEL: ${{ vars.CLAUDE_CODE_FALLBACK_MODEL || 'claude-sonnet-5-6' }}
       ELEVENLABS_API_KEY: ''
       ELEVENLABS_VOICE_ID: ''
-      # Free original Chatterbox 0.5B (ResembleAI/chatterbox, MIT) voice clone; auto-enabled when a VOICE_CLONE_REF_B64* secret is set, with Edge TTS as the fallback.
+      # All channels receive the exact same canonical owner reference, regardless of target channel.
       REQUIRE_CLONED_VOICE: 'true'
       NARRATOR: voice_clone
       NARRATOR_ASTROTOBBY: voice_clone
@@ -205,18 +205,15 @@ jobs:
       CHATTERBOX_PARALLEL_WORKERS: '4'
       CHATTERBOX_JOB_TIMEOUT_MINUTES: '350'
       CHATTERBOX_RENDER_RESERVE_MINUTES: '45'
-      VOICE_CLONE_REF_B64: ${{ secrets.VOICE_CLONE_REF_B64 }}
-      VOICE_CLONE_REF_B64_1: ${{ secrets.VOICE_CLONE_REF_B64_1 }}
-      VOICE_CLONE_REF_B64_2: ${{ secrets.VOICE_CLONE_REF_B64_2 }}
-      VOICE_CLONE_REF_B64_3: ${{ secrets.VOICE_CLONE_REF_B64_3 }}
-      VOICE_CLONE_REF_B64_ASTROTOBBY: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY }}
-      VOICE_CLONE_REF_B64_ASTROTOBBY_1: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_1 }}
-      VOICE_CLONE_REF_B64_ASTROTOBBY_2: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_2 }}
-      VOICE_CLONE_REF_B64_ASTROTOBBY_3: ${{ secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_3 }}
-      VOICE_CLONE_REF_B64_DIGITAL_NOMAD: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD }}
-      VOICE_CLONE_REF_B64_DIGITAL_NOMAD_1: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_1 }}
-      VOICE_CLONE_REF_B64_DIGITAL_NOMAD_2: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_2 }}
-      VOICE_CLONE_REF_B64_DIGITAL_NOMAD_3: ${{ secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_3 }}
+      VOICE_CLONE_REF_B64: ${{ secrets.VOICE_CLONE_REF_B64 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY || secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD }}
+      VOICE_CLONE_REF_B64_1: ${{ secrets.VOICE_CLONE_REF_B64_1 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_1 || secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_1 }}
+      VOICE_CLONE_REF_B64_2: ${{ secrets.VOICE_CLONE_REF_B64_2 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_2 || secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_2 }}
+      VOICE_CLONE_REF_B64_3: ${{ secrets.VOICE_CLONE_REF_B64_3 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_3 || secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_3 }}
+      VOICE_CLONE_REF_B64_4: ${{ secrets.VOICE_CLONE_REF_B64_4 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_4 || secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_4 }}
+      VOICE_CLONE_REF_B64_5: ${{ secrets.VOICE_CLONE_REF_B64_5 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_5 || secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_5 }}
+      VOICE_CLONE_REF_B64_6: ${{ secrets.VOICE_CLONE_REF_B64_6 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_6 || secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_6 }}
+      VOICE_CLONE_REF_B64_7: ${{ secrets.VOICE_CLONE_REF_B64_7 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_7 || secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_7 }}
+      VOICE_CLONE_REF_B64_8: ${{ secrets.VOICE_CLONE_REF_B64_8 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_8 || secrets.VOICE_CLONE_REF_B64_DIGITAL_NOMAD_8 }}
       COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
       COVERR_API_KEY_2: ${{ secrets.COVERR_API_KEY_2 || secrets.COVERR_API_KEY2 }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY || secrets.PEXELS_API }}
@@ -381,7 +378,7 @@ jobs:
             echo "::error::Production must set REQUIRE_CLONED_VOICE=true."
             exit 1
           fi
-          if ! { [ -n "${VOICE_CLONE_REF_B64:-}" ] || [ -n "${VOICE_CLONE_REF_B64_1:-}" ] || [ -n "${VOICE_CLONE_REF_B64_2:-}" ] || [ -n "${VOICE_CLONE_REF_B64_3:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY_1:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY_2:-}" ] || [ -n "${VOICE_CLONE_REF_B64_ASTROTOBBY_3:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD_1:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD_2:-}" ] || [ -n "${VOICE_CLONE_REF_B64_DIGITAL_NOMAD_3:-}" ]; }; then
+          if ! { [ -n "${VOICE_CLONE_REF_B64:-}" ] || [ -n "${VOICE_CLONE_REF_B64_1:-}" ] || [ -n "${VOICE_CLONE_REF_B64_2:-}" ] || [ -n "${VOICE_CLONE_REF_B64_3:-}" ] || [ -n "${VOICE_CLONE_REF_B64_4:-}" ] || [ -n "${VOICE_CLONE_REF_B64_5:-}" ] || [ -n "${VOICE_CLONE_REF_B64_6:-}" ] || [ -n "${VOICE_CLONE_REF_B64_7:-}" ] || [ -n "${VOICE_CLONE_REF_B64_8:-}" ]; }; then
             echo "::error::Owner voice-clone reference secrets are missing. Refusing stock or generic narration."
             exit 1
           fi
