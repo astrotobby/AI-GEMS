@@ -122814,10 +122814,10 @@
         },
         "contains_synthetic_media": false
       },
-      "status": "scripted",
+      "status": "rendering",
       "attempt_count": 2,
       "created_at": "2026-12-30T20:33:18.327522+00:00",
-      "updated_at": "2026-12-31T00:17:55.465343+00:00",
+      "updated_at": "2026-12-31T00:17:58.133532+00:00",
       "scripted_at": "2026-12-30T20:56:15.412685+00:00",
       "attempt_history": [
         {
