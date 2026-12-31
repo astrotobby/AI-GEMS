@@ -25,6 +25,7 @@ permissions:
 
 jobs:
   reconcile:
+    if: ${{ vars.GEMINI_KEY_ROTATION_CONFIRMED == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     concurrency:
@@ -70,7 +71,7 @@ jobs:
 
   heartbeat:
     needs: reconcile
-    if: ${{ always() && needs.reconcile.result != 'cancelled' }}
+    if: ${{ vars.GEMINI_KEY_ROTATION_CONFIRMED == 'true' && always() && needs.reconcile.result != 'cancelled' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     concurrency:
