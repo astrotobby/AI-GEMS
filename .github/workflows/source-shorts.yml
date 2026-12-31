@@ -65,7 +65,6 @@ jobs:
       REQUIRE_CLONED_VOICE: 'true'
       YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
       YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
-      YOUTUBE_QUOTA_MODE: ${{ vars.YOUTUBE_QUOTA_MODE }}
       YOUTUBE_QUOTA_PRIORITY: ${{ vars.YOUTUBE_QUOTA_PRIORITY }}
     steps:
       - name: Checkout scheduler and persistent publication ledger
@@ -267,7 +266,6 @@ jobs:
       YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
       GH_TOKEN: ${{ github.token }}
       YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
-      YOUTUBE_QUOTA_MODE: ${{ vars.YOUTUBE_QUOTA_MODE }}
       YOUTUBE_QUOTA_PRIORITY: ${{ vars.YOUTUBE_QUOTA_PRIORITY }}
     steps:
       - name: Checkout scheduler and persistent Shorts ledger
