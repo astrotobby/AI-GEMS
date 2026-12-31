@@ -1,0 +1,4 @@
+{
+  "reason": "Run scheduled-publication verification after pipeline repairs",
+  "scope": "already-due-scheduled-uploads"
+}
