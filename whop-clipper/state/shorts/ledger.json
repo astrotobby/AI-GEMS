@@ -561,12 +561,68 @@
     "digital_nomad:2026-12-31:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T22:53:13.352725+00:00",
-      "recovery_attempts": 0,
-      "status": "retry_pending",
+      "last_attempt_at": "2026-12-31T18:30:40.807067+00:00",
+      "recovery_attempts": 1,
+      "status": "quota_deferred",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T22:53:16.394574+00:00"
+      "last_failure_at": "2026-12-30T22:53:16.394574+00:00",
+      "marker": "AI-GEMS-SHORT:9337abc5fd44794c",
+      "source_video_id": "vRIUTTxl1IQ",
+      "source_title": "What Happens When Attackers Steal the Code Behind Cutting-Edge AI Models",
+      "short_video_id": null,
+      "clip_start": 256.0,
+      "clip_end": 311.0,
+      "clip_text": "quoted in the reporting, described it as the first publicly disclosed event of its kind. While also noting it was almost certainly not the only time such a theft had happened. That second part is expert judgment, not a confirmed count. Google's disclosure establishes this incident. It does not prove that no other AI code theft has ever occurred. The broader concern is the value of what was copied. Major technology companies are racing to release more capable models and the cost of developing them can include years of research, engineering, data work and computing resources. Source code does not automatically give an attacker everything needed to reproduce a model. Training a frontier system may also require more -level weights, massive computing capacity, high -quality data, specialized talent and repeated experimentation. But code can reduce uncertainty. It can show how parts of the system",
+      "clip_analysis": {
+        "score": 10.0,
+        "standalone": true,
+        "hook": "quoted in the reporting, described it as the first publicly disclosed event of its kind.",
+        "development": "While also noting it was almost certainly not the only time such a theft had happened. That second part is expert judgment, not a confirmed count. Google's disclosure establishes this incident. It does not prove that no other AI code theft has ever occurred. The broader concern is the value of what was copied. Major technology companies are racing to release more capable models and the cost of developing them can include years of research, engineering, data work and computing resources. Source code does not automat",
+        "payoff": "It can show how parts of the system",
+        "hook_signals": [
+          "the first"
+        ],
+        "development_signals": [
+          "but",
+          "first"
+        ],
+        "payoff_signals": [],
+        "word_count": 144,
+        "words_per_second": 2.618,
+        "sentence_count": 10,
+        "context_unit_ids": [
+          "context-0021",
+          "context-0022",
+          "context-0023",
+          "context-0024",
+          "context-0025"
+        ],
+        "topic_terms": [
+          "merely",
+          "another",
+          "account",
+          "compromise",
+          "paul",
+          "spain",
+          "not",
+          "theft",
+          "certainly",
+          "only",
+          "time",
+          "such"
+        ],
+        "penalties": {
+          "context_dependent_opening": 0,
+          "trailing_fragment": 0
+        },
+        "semantic_similarity_to_previous": 0.1812
+      },
+      "edit_plan_file": "digital_nomad-2026-12-31-second-edit-plan.json",
+      "rendered_duration": 55.0,
+      "quota_deferred": true,
+      "quota_defer_until": "2027-01-01T08:00:00+00:00",
+      "quota_reason": "shorts:digital_nomad:second skipped for quota: higher-priority slots fill today's remaining budget (longform:astrotobby:10:00, longform:digital_nomad:12:00, longform:digital_nomad:18:00, shorts:astrotobby:first)"
     },
     "digital_nomad:2026-12-30:first": {
       "attempt": 1,
@@ -581,12 +637,12 @@
     "astrotobby:2026-12-31:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-31T17:27:53.271869+00:00",
-      "recovery_attempts": 0,
+      "last_attempt_at": "2026-12-31T18:29:46.177774+00:00",
+      "recovery_attempts": 1,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-31T17:27:55.400037+00:00"
+      "last_failure_at": "2026-12-31T18:29:48.343300+00:00"
     },
     "digital_nomad:2026-12-31:first": {
       "attempt": 1,
@@ -650,6 +706,16 @@
       "uploaded_at": "2026-12-31T18:05:10.910458+00:00",
       "verified_at": "2026-12-31T18:05:31.126255+00:00",
       "youtube_url": "https://youtu.be/cIYmhmnoHOc"
+    },
+    "astrotobby:2026-12-31:second": {
+      "attempt": 1,
+      "attempt_history": [],
+      "last_attempt_at": "2026-12-31T18:29:48.344291+00:00",
+      "recovery_attempts": 1,
+      "status": "retry_pending",
+      "verified_public": false,
+      "last_failure_type": "RuntimeError",
+      "last_failure_at": "2026-12-31T18:29:50.309671+00:00"
     }
   }
 }
