@@ -135,6 +135,10 @@ jobs:
       # Free-tier fallback is enabled by default; only gemini-3.5-flash-lite and gemini-3.1-flash-lite are allowed.
       ALLOW_GEMINI_API: 'true'
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API || secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY || secrets.GOOGLE_GENERATIVE_AI_API_KEY || secrets.GOOGLE_AI_API_KEY }}
+      GEMINI_VISUAL_MODEL: ${{ vars.GEMINI_VISUAL_MODEL || vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+      GEMINI_VISUAL_MATCH_MIN_SCORE: '0.78'
+      AI_GEMS_REQUIRE_SCENE_VISUAL_MATCH: 'true'
       GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS || 'gemini-3.1-flash-lite' }}
       NVIDIA_API_KEY: ''
       ALLOW_PAID_NVIDIA_TTS: 'false'
