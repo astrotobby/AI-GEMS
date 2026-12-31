@@ -61,6 +61,31 @@ stored in the repository: the Worker reads `env` first (see
 | `TIKTOK_CLIENT_KEY` / `TIKTOK_CLIENT_SECRET`, `UGC_AFRICA_API_KEY`, `YTDLP_COOKIES_TXT` | optional | Additional platforms/sources. |
 | `ASTRO_BLOG_DISPATCH_TOKEN` | optional | Social relay in `dispatch-published-longform-social.yml`. |
 
+## Chanzera.ai Agent (local user credentials)
+
+Chanzera is packaged in `chanzera-agent/`, but its runtime authentication is
+intentionally separate from this public repository:
+
+| Credential | Where it lives | Required |
+|---|---|---|
+| `HUGGING_FACE_API` | GitHub Actions secret; mapped to `HF_TOKEN` in Chanzera CI. Local Chanzera uses HF CLI cache or `HF_TOKEN` / `HUGGINGFACE_HUB_TOKEN` / `HUGGING_FACE_API` environment variable | Required for hosted Hugging Face model discovery/inference; local Qwen works without it |
+| OpenCode MCP OAuth grants | OpenCode user-level configuration and state on the workstation | Required separately for each connected provider |
+| OpenCode local API password | `%LOCALAPPDATA%\Chanzera.ai\opencode-server.json` | Generated and stored locally by the Chanzera launcher |
+| Custom model API keys | Local Chanzera user config under `%LOCALAPPDATA%\Chanzera.ai\providers.json` | Optional for custom OpenAI-compatible providers |
+
+The AI-GEMS repository already has a GitHub Actions secret named
+`HUGGING_FACE_API` (verified by secret name on 2026-12-28; its value was not read).
+The Chanzera provider accepts this exact environment-variable name. The dedicated
+CI workflow maps `secrets.HUGGING_FACE_API` to `HF_TOKEN` for a read-only model
+catalogue check and reports only whether the connection worked and how many
+models are available. The local Chanzera process still uses the workstation's
+Hugging Face CLI token unless the same environment variable is explicitly set.
+GitHub Actions secrets are not automatically exposed to a separate local process;
+do not copy the secret value into the repository or a local source file.
+
+Never copy the local Hugging Face token, OpenCode config, OAuth blobs, model
+provider keys, local databases or model weights into `chanzera-agent/`.
+
 ## Repository variables (`vars.*`)
 
 | Variable | Default | Effect |

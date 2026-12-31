@@ -92,6 +92,42 @@ Live publishing is gated twice, deliberately:
 If you change trigger handling, add a test that asserts every file in
 `.github/triggers/` maps to exactly one (channel, slot, dry_run) outcome.
 
+## 3. Chanzera.ai Agent (`chanzera-agent/`)
+
+Chanzera.ai is a local-first workspace packaged separately from the Worker and
+YouTube pipeline. Its versioned source lives in `chanzera-agent/`; the browser
+UI, Python API, coding agent, MCP connector manager and model router are all
+tested by the dedicated `.github/workflows/chanzera-agent-ci.yml` workflow.
+
+```
+Existing Chrome
+    │
+    ▼
+Chanzera UI + API (127.0.0.1:9940)
+    ├─ Local Qwen API (127.0.0.1:9932)
+    ├─ OpenCode Build Agent + MCP (127.0.0.1:28894)
+    │    ├─ GitHub MCP (OAuth)
+    │    └─ Google Workspace MCP (Gmail, Drive, Docs, Sheets, Calendar, Tasks)
+    ├─ Browser bridge (existing Chrome profile)
+    └─ Hugging Face Inference Providers router (hosted model catalogue)
+```
+
+- `chanzera-agent/src/guardrail_lab/model_router.py` chooses the local Qwen
+  default, configured OpenAI-compatible providers, or live Hugging Face-hosted
+  models. `huggingface.py` discovers the current Inference Providers catalogue
+  and reads the token from the local user's HF CLI login.
+- `connectors.py` manages user-level OpenCode MCP services and reads live
+  connection health from the OpenCode server API. OAuth credentials stay in
+  OpenCode's user state and are not committed.
+- `coding_agent.py` provides project-scoped OpenCode Build sessions; the
+  browser automation remains a separate capability.
+- The application and model services bind to loopback by default. GitHub stores
+  the versioned source and runs CI; it does not host the local inference model.
+
+See [chanzera-agent/README.md](../chanzera-agent/README.md),
+[chanzera-agent/docs/architecture.md](../chanzera-agent/docs/architecture.md),
+and [chanzera-agent/docs/model-catalogue.md](../chanzera-agent/docs/model-catalogue.md).
+
 ## In-flight work
 
 `arena/9be28758-ai-gems` holds unmerged work that makes long-form **dry runs**

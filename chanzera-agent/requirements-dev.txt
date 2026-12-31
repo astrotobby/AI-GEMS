@@ -1,0 +1,2 @@
+# Core runtime uses Python standard library only.
+# Optional development/test tools may be installed separately.

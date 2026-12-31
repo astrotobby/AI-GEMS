@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="/chanzera-logo.png">
+<link rel="apple-touch-icon" href="/chanzera-logo.png">
+<title>Chanzera.ai</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell" id="appShell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <img src="/chanzera-logo.png" alt="Chanzera.ai">
+      <div class="brand-copy"><strong>Chanzera.ai</strong><small>Your AI workspace</small></div>
+      <button id="sidebarToggle" class="icon-button" type="button" title="Collapse sidebar" aria-label="Collapse sidebar">☰</button>
+    </div>
+    <nav class="side-nav" aria-label="Workspace navigation">
+      <button id="clear" class="side-nav-item active" data-panel="chat" type="button"><span class="nav-icon">✎</span><span class="nav-text">New chat</span><span class="nav-tag">+</span></button>
+      <button class="side-nav-item" data-panel="browser" type="button"><span class="nav-icon">⌕</span><span class="nav-text">Browser</span></button>
+      <button class="side-nav-item" data-panel="code" type="button"><span class="nav-icon">⌘</span><span class="nav-text">Coding Agent</span></button>
+      <button class="side-nav-item" data-panel="connectors" type="button"><span class="nav-icon">⛓</span><span class="nav-text">Connectors</span></button>
+      <button class="side-nav-item" data-panel="customize" type="button"><span class="nav-icon">⚙</span><span class="nav-text">Customize</span></button>
+      <button class="side-nav-item" data-panel="scheduled" type="button"><span class="nav-icon">◷</span><span class="nav-text">Scheduled</span></button>
+      <button class="side-nav-item" data-panel="images" type="button"><span class="nav-icon">▧</span><span class="nav-text">Images</span><span class="nav-tag">Paused</span></button>
+      <button class="side-nav-item" data-panel="library" type="button"><span class="nav-icon">▤</span><span class="nav-text">Library</span></button>
+      <div class="more-wrap">
+        <button id="moreButton" class="side-nav-item" type="button"><span class="nav-icon">···</span><span class="nav-text">More</span></button>
+        <div id="moreMenu" class="more-menu hidden">
+          <button type="button" data-panel="browser">Browser workspace</button>
+          <button type="button" data-panel="code">Coding Agent</button>
+          <button type="button" data-panel="notebook">Notebooks</button>
+          <button type="button" data-panel="heretic">Heretic Model Lab</button>
+        </div>
+      </div>
+    </nav>
+    <div class="sidebar-divider"></div>
+    <section class="sidebar-section">
+      <div class="sidebar-section-head"><span id="notebooksHeading" role="button" tabindex="0">Notebooks</span><button id="newNotebook" type="button" title="New notebook">+</button></div>
+      <div id="notebookList" class="sidebar-scroll"><button class="sidebar-entry" data-panel="notebook" type="button">+ Create a notebook</button></div>
+    </section>
+    <section class="sidebar-section all-section">
+      <div class="sidebar-section-head"><span>All</span><button id="filterHistoryButton" type="button" title="Filter history">⌕</button></div>
+      <input id="historyFilter" class="history-filter hidden" type="search" placeholder="Filter conversations…">
+      <div id="historyList" class="sidebar-scroll history-list"></div>
+    </section>
+    <div class="sidebar-bottom">
+      <div class="account-avatar">C</div>
+      <div class="account-copy"><strong>Chanzera</strong><small>Local workspace</small></div>
+      <button class="icon-button" data-panel="customize" type="button" aria-label="Settings">⚙</button>
+    </div>
+  </aside>
+
+  <section class="workspace">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="mobileSidebarToggle" class="icon-button mobile-only" type="button" aria-label="Open sidebar">☰</button>
+        <span id="conversationTitle" class="topbar-title">New chat</span>
+        <span id="activeModelLabel" class="topbar-model">Qwen Local</span>
+      </div>
+      <div class="topbar-actions">
+        <div id="status" class="status"><span class="dot"></span><span id="statusText">Connecting…</span></div>
+        <button id="shareChat" class="topbar-button" type="button">Share</button>
+        <button id="topMore" class="icon-button" type="button" title="More options" aria-label="More options">⋮</button>
+      </div>
+    </header>
+    <main>
+  <section id="chatPanel" class="panel active chat-panel">
+    <section id="chat" class="chat" aria-live="polite">
+      <div class="empty welcome" id="empty">
+        <div class="welcome-mark"><img src="/chanzera-logo.png" alt=""></div>
+        <h2>What can we work on?</h2>
+        <p>Ask a question, research the web, or hand a project to your coding agent.</p>
+        <div class="quick-actions">
+          <button type="button" data-quick="browser">Search the web</button>
+          <button type="button" data-quick="code">Work on a codebase</button>
+          <button type="button" data-quick="scheduled">Schedule a prompt</button>
+        </div>
+      </div>
+    </section>
+    <div class="composer-dock">
+      <section class="composer">
+        <textarea id="prompt" placeholder="Ask Chanzera.ai" rows="2"></textarea>
+        <div class="composer-bar">
+          <div class="composer-left">
+            <button id="addActions" class="icon-button composer-plus" type="button" title="More tools" aria-label="More tools">+</button>
+            <label class="web-switch"><input id="useWeb" type="checkbox"><span>Search web</span></label>
+            <span class="composer-divider"></span>
+            <select id="chatModel" class="model-picker" aria-label="Chat model">
+              <option value="chanzera-primary" selected>Shared Primary Brain</option>
+              <option value="local-qwen">Qwen Local</option>
+            </select>
+            <select id="reasoningEffort" class="reasoning-picker" aria-label="Reasoning effort" title="Reasoning effort for supported hosted models">
+              <option value="high" selected>Reasoning: High</option>
+              <option value="max">Reasoning: Max</option>
+              <option value="low">Reasoning: Low</option>
+              <option value="none">Reasoning: Off</option>
+            </select>
+          </div>
+          <div class="composer-right">
+            <button id="voiceToggle" class="icon-button" type="button" title="Dictate" aria-label="Dictate">♩</button>
+            <button id="stopStream" class="stop-button hidden" type="button" title="Stop generating" aria-label="Stop generating">■</button>
+            <button id="send" class="send-button" type="button" title="Send message" aria-label="Send message">↑</button>
+          </div>
+        </div>
+        <div id="addActionsMenu" class="tool-popover hidden">
+          <button type="button" data-tool="browser">Open browser workspace</button>
+          <button type="button" data-tool="code">Open coding agent</button>
+          <button type="button" data-tool="scheduled">Schedule a prompt</button>
+        </div>
+      </section>
+      <p class="disclaimer">Chanzera.ai can make mistakes. Verify important information and review code changes before deployment.</p>
+    </div>
+    <span id="modelChip" class="visually-hidden">Model: checking…</span>
+    <span id="webContextChip" class="visually-hidden">No page context loaded</span>
+    <input id="temperature" type="range" min="0" max="1.5" step="0.1" value="0.7" class="visually-hidden">
+    <span id="tempValue" class="visually-hidden">0.7</span>
+    <select id="maxTokens" class="visually-hidden"><option>128</option><option selected>512</option><option>1024</option><option>2048</option></select>
+  </section>
+
+<section id="browserPanel" class="panel">
+    <section class="intro">
+      <h2>Browser workspace</h2>
+      <p>Search the web, read pages, send page context to chat, or open sites in your existing Google Chrome session.</p>
+      <div class="meta">
+        <span class="chip">Search: Bing / Brave</span>
+        <span class="chip">Page reader: enabled</span>
+        <span class="chip">Chrome profile: existing default profile</span>
+      </div>
+    </section>
+    <div class="browser-top">
+      <input id="browserSearch" type="text" placeholder="Search the web…">
+      <div class="browser-tools">
+        <select id="searchEngine" aria-label="Search engine"><option value="bing">Bing</option><option value="brave">Brave</option></select>
+      </div>
+      <button id="searchButton" class="primary" type="button">Search</button>
+    </div>
+    <div class="urlbar">
+      <input id="directUrl" type="text" placeholder="https://example.com — open in your current Chrome session">
+      <button id="openUrlButton" type="button">Open in Chrome ↗</button>
+    </div>
+    <div id="browserError"></div>
+    <section class="agent-card">
+      <div class="section-head">
+        <span>Autonomous browser agent (real mouse pointer)</span>
+        <span id="agentStatusBadge" class="chrome-chip">Idle</span>
+      </div>
+      <div class="agent-row">
+        <input id="agentGoal" type="text" placeholder="Goal: e.g. Search for Python tutorials and open the first result">
+        <select id="agentRouteSelect" aria-label="Browser agent brain"><option value="chanzera-primary" selected>Shared Primary Brain</option><option value="local-qwen">Local Qwen3-0.6B</option></select>
+        <select id="agentMaxSteps" aria-label="Max steps"><option value="4">4 steps</option><option value="8" selected>8 steps</option><option value="12">12 steps</option><option value="20">20 steps</option></select>
+        <button id="startAgentBtn" class="primary" type="button">Run agent</button>
+        <button id="stopAgentBtn" type="button" disabled>Stop</button>
+      </div>
+      <div class="agent-opts">
+        <label class="checkbox"><input id="agentRealMouse" type="checkbox" checked> Move real mouse pointer visibly</label>
+        <span>Emergency stop: jerk mouse to top-left corner (0, 0) or click Stop.</span>
+      </div>
+      <pre id="agentLog" class="agent-log">Agent idle. Uses a trimmed DOM (interactive elements only) so it fits small context windows.</pre>
+    </section>
+    <section class="chrome-automation">
+      <div class="section-head">
+        <span>Live Chrome control</span>
+        <span id="chromeBridgeStatus" class="chrome-chip">Checking Ui.Vision connection…</span>
+      </div>
+      <div class="chrome-toolbar">
+        <button id="reconnectChromeButton" class="small quiet" type="button">Reconnect Chrome</button>
+        <button id="inspectChromeButton" type="button">Inspect current tab</button>
+        <input id="chromeNavigateUrl" type="text" placeholder="https://example.com — navigate current Chrome tab">
+        <button id="navigateChromeButton" class="primary" type="button">Navigate</button>
+      </div>
+      <pre id="chromeSnapshot" class="chrome-snapshot">Use “Inspect current tab” to read the active page in your existing Chrome session.</pre>
+      <div class="chrome-field-actions">
+        <input id="chromeElementRef" class="chrome-ref" type="text" inputmode="numeric" placeholder="Ref #">
+        <input id="chromeFieldText" type="text" placeholder="Text to fill into the selected field">
+        <button id="clickChromeRefButton" type="button">Click ref</button>
+        <button id="fillChromeRefButton" type="button">Fill field</button>
+        <button id="pressEnterChromeRefButton" type="button">Press Enter</button>
+      </div>
+      <div class="chrome-actions">
+        <button id="useChromeSnapshotButton" class="small quiet" type="button" disabled>Use current page in chat</button>
+        <span class="chrome-chip">Refs refresh after navigation or clicks. Inspect again before the next action.</span>
+      </div>
+    </section>
+    <div class="browser-layout">
+      <section class="results">
+        <div class="section-head"><span>Search results</span><span id="resultCount" class="sub">No search yet</span></div>
+        <div id="resultsBody" class="results-body"><div class="empty">Search for a topic to see results here.</div></div>
+      </section>
+      <section class="reader">
+        <div class="section-head"><span>Page reader</span><button id="usePageButton" class="small" type="button" disabled>Use in chat</button></div>
+        <div id="readerBody" class="reader-body"><span style="color:#64748b">Choose “Read” on a search result to extract the page text. Use “Open in Chrome” for interactive websites and signed-in sessions.</span></div>
+        <div class="browser-note">Page reading fetches public pages directly. Sites behind a login can be opened in Chrome, where your existing session remains available.</div>
+      </section>
+    </div>
+  </section>
+  <section id="codePanel" class="panel">
+    <section class="intro">
+      <h2>Coding Agent</h2>
+      <p>Delegate real coding tasks to OpenCode. The Build Agent can inspect files, edit code, run terminal commands, execute tests, and use the external tools connected in the Connectors workspace.</p>
+      <div class="meta">
+        <span class="chip">Engine: OpenCode 2.4.2</span>
+        <span class="chip">Agent: Build</span>
+        <span class="chip">Workspace-scoped session</span>
+        <span class="chip">Image generation: paused</span>
+      </div>
+    </section>
+    <div class="coding-workspace">
+      <input id="codeWorkspace" type="text" value="C:\Users\chanz\Documents\GitHub\AI-GEMS" aria-label="Project workspace folder" placeholder="Absolute project folder path, e.g. C:\Projects\my-app">
+      <button id="openCodeWorkspace" class="primary" type="button">Open Workspace</button>
+    </div>
+    <div id="codeAgentStatus" class="banner">Connecting to your local coding-agent engine…</div>
+    <div class="coding-meta">
+      <span id="codeSessionLabel">No coding session yet</span>
+      <span id="codeRunState">Idle</span>
+    </div>
+    <section id="codeMessages" class="coding-messages" aria-live="polite">
+      <div class="empty"><strong>Ready to work on a project.</strong><span>Choose a folder, describe the change, and run the coding agent.</span></div>
+    </section>
+    <section class="composer">
+      <textarea id="codeTask" placeholder="Describe a coding task. Example: Inspect this repository, identify failing tests, fix the root cause, and run the relevant test suite." rows="4"></textarea>
+      <div class="controls">
+        <div class="settings">
+          <label class="checkbox"><input id="useSharedBrainInCoding" type="checkbox"> Use Chanzera Primary Brain for this coding session</label><span>Unchecked keeps the configured OpenCode default model (currently Bedrock Opus 4.6).</span>
+        </div>
+        <div class="coding-actions">
+          <button id="refreshCodeOutput" type="button">Refresh output</button>
+          <button id="newCodeSession" type="button">New session</button>
+          <button id="stopCodeAgent" type="button">Stop agent</button>
+          <button id="runCodeTask" class="primary" type="button">Run task ↗</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section id="connectorsPanel" class="panel utility-panel">
+    <div class="utility-heading">
+      <div><p class="eyebrow">AGENT TOOLING</p><h2>Connectors</h2><p>Connect external services to the OpenCode agent. Connected tools become available inside Coding Agent sessions.</p></div>
+      <button id="refreshConnectors" class="small" type="button">Refresh status</button>
+    </div>
+    <div class="connector-overview">
+      <div><strong id="connectorConnectedCount">—</strong><span>Connected</span></div>
+      <div><strong id="connectorAuthCount">—</strong><span>Need sign-in</span></div>
+      <div><strong id="connectorRuntime">Checking…</strong><span>OpenCode runtime</span></div>
+    </div>
+    <div id="connectorGrid" class="connector-grid">
+      <div class="empty">Loading connected services…</div>
+    </div>
+    <section class="custom-connector-card">
+      <h3>Add a custom MCP server</h3>
+      <p class="subtle">Use an HTTPS Streamable HTTP endpoint. Local HTTP is allowed only for 127.0.0.1 or localhost.</p>
+      <div class="custom-connector-fields">
+        <input id="customConnectorName" type="text" placeholder="Connector name, e.g. linear">
+        <input id="customConnectorUrl" type="url" placeholder="https://mcp.example.com/mcp">
+        <button id="addCustomConnector" class="primary" type="button">Add server</button>
+      </div>
+      <p id="connectorFeedback" class="subtle" aria-live="polite">OAuth credentials are managed by OpenCode and are never stored in this repository.</p>
+    </section>
+    <section class="connector-help">
+      <h3>Authentication and safety</h3>
+      <p>GitHub and Google Workspace use OAuth. If a connector shows <strong>Needs sign-in</strong>, open OpenCode and finish authorization from its MCP services menu. Google Workspace may require a Google Cloud OAuth client and the relevant MCP services enabled.</p>
+      <p><a href="http://127.0.0.1:28894" target="_blank" rel="noopener noreferrer">Open the local OpenCode service ↗</a> · <a href="https://developers.google.com/workspace/guides/configure-mcp-servers" target="_blank" rel="noopener noreferrer">Google Workspace setup guide ↗</a></p>
+      <p class="subtle">Approvals for sending messages, deleting files, publishing or changing repositories remain governed by your OpenCode agent permissions and the connected service's own OAuth scopes.</p>
+    </section>
+  </section>
+
+  <section id="hereticPanel" class="panel utility-panel">
+    <div class="utility-heading">
+      <div><p class="eyebrow">OPEN-WEIGHT MODEL RESEARCH</p><h2>Heretic Model Lab</h2><p>Modify compatible open-weight language models with the community Heretic optimizer, then publish a private adapter for deployment.</p></div>
+      <a id="hereticLaunch" href="https://colab.research.google.com/github/astrotobby/AI-GEMS/blob/feature/chanzera-agent-platform/chanzera-agent/notebooks/heretic-cloud-runner.ipynb" target="_blank" rel="noopener noreferrer">Launch Colab GPU runner ↗</a>
+    </div>
+    <div class="connector-overview">
+      <div><strong>Cloud GPU</strong><span>Compute runs in Colab</span></div>
+      <div><strong>ARA / MPOA</strong><span>Weight modifiers</span></div>
+      <div><strong>Private Hub</strong><span>Adapter export by default</span></div>
+    </div>
+    <div class="settings-grid">
+      <section class="settings-card">
+        <h3>What it does</h3>
+        <p>Heretic optimizes an open model checkpoint using modifier plugins and configurable scorers. The pilot uses ARA by default, with MPOA available as an alternative.</p>
+        <p class="subtle">This changes compatible model weights. It does not rewrite hosted models inside Abliteration.ai or Hugging Face Inference Providers.</p>
+      </section>
+      <section class="settings-card">
+        <h3>Quality objectives</h3>
+        <p>The notebook pairs a semantic refusal classifier with KL-divergence scoring on benign prompts. This aims to reduce refusal-classifier scores while limiting unrelated changes to the base model.</p>
+        <p class="subtle">Optimization scores are not guarantees. Evaluate the exact output on independent reasoning, coding, factuality and safety/quality tests.</p>
+      </section>
+      <section class="settings-card">
+        <h3>Recommended pilot</h3>
+        <div class="setting-value"><span class="model-dot"></span><div><strong>Qwen3-4B-Instruct-2507</strong><small>4-bit · 30 trials · ARA</small></div></div>
+        <p>Start small, check available GPU memory, and increase model size or trial count only after a successful pilot.</p>
+      </section>
+      <section class="settings-card">
+        <h3>Connect the result</h3>
+        <p>The default upload is a private LoRA adapter, not a standalone model. Deploy it with its exact base model on an OpenAI-compatible GPU endpoint.</p>
+        <p>Then add the endpoint under <strong>Customize → Multi-Brain Router</strong>. The new brain will appear alongside your existing local and hosted models.</p>
+      </section>
+    </div>
+    <section class="custom-connector-card">
+      <h3>Runner requirements</h3>
+      <p>Choose a Colab GPU runtime and set a Colab Secret named <code>HF_TOKEN</code> with model-read and Hub-write access. Your local Intel HD 520 / 8 GB machine is used only to control the workflow; model weights and optimization run in the cloud.</p>
+      <p class="subtle"><a href="https://github.com/Vinay-Umrethe/heretic" target="_blank" rel="noopener noreferrer">Community Heretic source ↗</a> · <a href="https://github.com/astrotobby/AI-GEMS/blob/feature/chanzera-agent-platform/chanzera-agent/docs/heretic-integration.md" target="_blank" rel="noopener noreferrer">Integration and deployment guide ↗</a> · AGPL-3.0-or-later</p>
+    </section>
+  </section>
+
+  <section id="libraryPanel" class="panel utility-panel">
+    <div class="utility-heading">
+      <div><p class="eyebrow">YOUR WORKSPACE</p><h2>Library</h2><p>Saved conversations from this browser.</p></div>
+      <input id="librarySearch" class="utility-search" type="search" placeholder="Search your conversations…">
+    </div>
+    <div id="libraryHistory" class="library-grid"></div>
+  </section>
+
+  <section id="scheduledPanel" class="panel utility-panel">
+    <div class="utility-heading">
+      <div><p class="eyebrow">AUTOMATION</p><h2>Scheduled</h2><p>Queue a prompt for a later time.</p></div>
+      <span class="status-note">Runs while Chanzera.ai is open and the PC is on</span>
+    </div>
+    <div class="schedule-card">
+      <label>Task name<input id="scheduleTitle" type="text" placeholder="e.g. Review my daily development tasks"></label>
+      <label>Prompt<textarea id="schedulePrompt" rows="3" placeholder="What should Chanzera do when this is due?"></textarea></label>
+      <div class="schedule-row">
+        <label>Run at<input id="scheduleAt" type="datetime-local"></label>
+        <label>Task type<select id="scheduleMode"><option value="chat">Ask local AI</option><option value="code">Coding-agent task</option></select></label>
+      </div>
+      <label id="scheduleWorkspaceWrap" class="hidden">Project folder for coding task<input id="scheduleWorkspace" type="text" placeholder="C:\Projects\my-app"></label>
+      <div class="schedule-actions"><span id="scheduleFeedback" class="subtle">Scheduled items are stored on this browser.</span><button id="scheduleAdd" class="primary" type="button">Schedule task</button></div>
+    </div>
+    <h3 class="utility-subheading">Upcoming and recent</h3>
+    <div id="scheduleList" class="schedule-list"></div>
+  </section>
+
+  <section id="customizePanel" class="panel utility-panel">
+    <div class="utility-heading"><div><p class="eyebrow">PREFERENCES</p><h2>Customize</h2><p>Adjust the Chanzera.ai workspace.</p></div></div>
+    <div class="settings-grid">
+      <section class="settings-card">
+        <h3>Appearance</h3>
+        <label>Theme<select id="themeSelect"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></label>
+        <p class="subtle">Choose the workspace appearance.</p>
+      </section>
+      <section class="settings-card">
+        <h3>Response settings</h3>
+        <label class="range-setting">Temperature <span id="tempValueLabel">0.7</span><input id="temperatureSetting" type="range" min="0" max="1.5" step="0.1" value="0.7"></label>
+        <label>Maximum response length<select id="maxTokensSetting"><option>128</option><option selected>512</option><option>1024</option><option>2048</option></select></label>
+        <p class="subtle">These settings apply to local Qwen chat responses.</p>
+      </section>
+      <section class="settings-card">
+        <h3>Default model</h3>
+        <div class="setting-value"><span class="model-dot"></span><div><strong>Qwen3-0.6B Heretic</strong><small>Local · llama.cpp</small></div></div>
+        <p class="subtle">Coding tasks use your configured OpenCode Build Agent and provider independently.</p>
+      </section>
+      <section class="settings-card">
+        <h3>Hugging Face model catalogue</h3>
+        <div id="hfProviderStatus" class="setting-value"><span class="model-dot"></span><div><strong>Checking Hugging Face…</strong><small>Cloud model catalogue</small></div></div>
+        <p class="subtle">Choose from models currently served by Hugging Face Inference Providers. Hosted inference uses your Hugging Face account credits or provider billing. The account's first hosted inference returned HTTP 402: verify a payment card with 3-D Secure or add prepaid credits at Hugging Face Billing before using hosted responses. The live catalogue currently has no models explicitly tagged abliterated, Heretic or uncensored.</p>
+        <p class="subtle">For a strongly abliterated model, the leading research candidate is <a href="https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF" target="_blank" rel="noopener noreferrer">Qwen3.8-27B RVN Heretic</a>. It needs a dedicated GPU endpoint or a large local machine. The smaller <a href="https://huggingface.co/richardyoung/Qwen3.5-4B-MPOA-heretic-GGUF" target="_blank" rel="noopener noreferrer">Qwen3.5-4B MPOA Heretic</a> is the local experiment candidate, but this PC currently has only about 1 GB free RAM, so it is not being loaded alongside your active services. <a href="https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF" target="_blank" rel="noopener noreferrer">Qwen4-35B-A3B Abliterated</a> is another high-capability option, with a 35 GB recommended Q4 download.</p>
+        <button id="refreshModelCatalog" class="small" type="button">Refresh model catalogue</button>
+      </section>
+      <section class="settings-card">
+        <h3>Abliteration.ai hosted models</h3>
+        <div id="abliterationProviderStatus" class="setting-value"><span class="model-dot"></span><div><strong>Checking Abliteration.ai…</strong><small>OpenAI-compatible hosted model catalogue</small></div></div>
+        <p class="subtle">Chanzera discovers the model IDs enabled for your API key from api.abliteration.ai/v1/models. The runtime reads ABLITERATION_API, ABLITERATION_API_KEY or ABLIT_KEY from its environment. The AI-GEMS GitHub secret is used by CI only and is not automatically copied to this PC.</p>
+        <p class="subtle"><a href="https://abliteration.ai/pricing/" target="_blank" rel="noopener noreferrer">Current model pricing</a> · <a href="https://abliteration.ai/console/api-keys" target="_blank" rel="noopener noreferrer">Manage API keys</a></p>
+      </section>
+      <section class="settings-card">
+        <h3>Privacy and data</h3>
+        <p>Conversations, notebooks, and schedules sync to a local SQLite database on this PC so scheduled tasks run even when Chrome is closed. API base: 127.0.0.1:9940.</p>
+        <div id="dbStatusBadge" class="db-badge">Storage: connecting…</div>
+        <button id="clearLocalHistory" class="danger-button" type="button">Clear local conversations</button>
+      </section>
+      <section class="settings-card brain-card">
+        <h3>Multi-Brain Router</h3>
+        <p class="subtle">Select one shared primary brain for chat and browser automation. Coding sessions can opt into it while preserving the configured OpenCode default.</p>
+        <div class="brain-actions"><label>Shared primary brain<select id="primaryBrainSelect"><option value="local-qwen">Local Qwen</option></select></label><button id="setPrimaryBrainBtn" class="primary" type="button">Set shared primary</button><span id="primaryBrainFeedback" class="subtle">Current shared brain: Local Qwen</span></div>
+        <p class="subtle">Add OpenAI-compatible remote brains (DeepSeek, GLM, Kimi, OpenRouter, or a private cloud GPU). API keys are saved locally on this PC and never exposed back to the browser.</p>
+        <div class="brain-grid">
+          <input id="routeLabel" type="text" placeholder="Label (e.g. DeepSeek V3)">
+          <input id="routeBaseUrl" type="text" placeholder="Base URL (e.g. https://api.deepseek.com)">
+          <input id="routeModel" type="text" placeholder="Model ID (e.g. deepseek-chat)">
+          <input id="routeApiKey" type="password" placeholder="API key (stored locally)">
+        </div>
+        <div class="brain-actions">
+          <button id="saveRouteBtn" class="primary" type="button">Save brain</button>
+          <button id="deleteRouteBtn" type="button">Remove selected remote brain</button>
+          <span id="routeSaveMsg" class="subtle"></span>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section id="imagesPanel" class="panel utility-panel">
+    <div class="paused-card">
+      <div class="paused-icon">▧</div>
+      <p class="eyebrow">IMAGE STUDIO</p>
+      <h2>Image generation is paused</h2>
+      <p>This workspace keeps image generation disabled, as requested. Your browsing, local chat, and coding-agent tools remain available.</p>
+    </div>
+  </section>
+
+  <section id="notebookPanel" class="panel utility-panel">
+    <div class="utility-heading"><div><p class="eyebrow">PROJECTS</p><h2 id="notebookHeading">Notebook</h2><p>Keep project folders and working context close at hand.</p></div></div>
+    <div class="notebook-editor">
+      <label>Notebook name<input id="notebookName" type="text" placeholder="e.g. My SaaS project"></label>
+      <label>Project folder<input id="notebookPath" type="text" placeholder="C:\Projects\my-app"></label>
+      <div class="schedule-actions"><span class="subtle">Notebooks are saved in this browser.</span><button id="saveNotebook" class="primary" type="button">Save notebook</button></div>
+    </div>
+    <div id="notebookDetails" class="notebook-details"></div>
+  </section>
+
+    </main>
+    <footer class="app-footer">Chanzera.ai · Local chat, browsing and coding tools · Image generation paused</footer>
+  </section>
+</div>
+<script src="/app.js"></script>
+</body>
