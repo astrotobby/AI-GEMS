@@ -52,9 +52,10 @@ def select_quota_mode(
     return "shared", "both OAuth clients belong to the same Google Cloud project"
 
 
-def detect_from_token_files(token_dir: Path = TOKEN_DIR, requested_mode: str | None = None) -> tuple[str, str]:
-    astro = read_client_id(token_dir / "ASTRO_TOBBY.json")
-    nomad = read_client_id(token_dir / "DIJITOL_NOMAD.json")
+def detect_from_token_files(token_dir: Path | None = None, requested_mode: str | None = None) -> tuple[str, str]:
+    directory = token_dir or TOKEN_DIR
+    astro = read_client_id(directory / "ASTRO_TOBBY.json")
+    nomad = read_client_id(directory / "DIJITOL_NOMAD.json")
     return select_quota_mode(astro, nomad, requested_mode)
 
 
