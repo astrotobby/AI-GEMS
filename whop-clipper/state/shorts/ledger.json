@@ -587,6 +587,69 @@
       "verified_public": false,
       "last_failure_type": "RuntimeError",
       "last_failure_at": "2026-12-31T17:27:55.400037+00:00"
+    },
+    "digital_nomad:2026-12-31:first": {
+      "attempt": 1,
+      "attempt_history": [],
+      "last_attempt_at": "2026-12-31T18:05:08.534023+00:00",
+      "recovery_attempts": 0,
+      "marker": "AI-GEMS-SHORT:947d5f513c425a29",
+      "source_video_id": "vRIUTTxl1IQ",
+      "source_title": "What Happens When Attackers Steal the Code Behind Cutting-Edge AI Models",
+      "status": "verified_public",
+      "short_video_id": "cIYmhmnoHOc",
+      "verified_public": true,
+      "clip_start": 152.0,
+      "clip_end": 207.0,
+      "clip_text": "is where a model may still be surrounded by internal tools, evaluation systems, prompts, configurations, and code that are not meant for public release. It is also where security can be awkward, researchers and engineers need access to do their jobs. But broad access creates more opportunities for a stolen credential to become a path into valuable systems. The reported attack path is short and familiar. First, there was a vulnerability involving an employee credential. The sources do not explain whether that meant a stolen password, a compromised token, a phished login, or another credential related weakness, so it would be wrong to invent exact method. Second, the attacker used that vulnerability to access a digital testing environment. Third, the attacker copied code from Gemini 4 Hydrogen and Gemini 4 Carbon, while the models were being tested. Fourth, Google detected",
+      "clip_analysis": {
+        "score": 10.0,
+        "standalone": true,
+        "hook": "is where a model may still be surrounded by internal tools, evaluation systems, prompts, configurations, and code that are not meant for public release.",
+        "development": "It is also where security can be awkward, researchers and engineers need access to do their jobs. But broad access creates more opportunities for a stolen credential to become a path into valuable systems. The reported attack path is short and familiar. First, there was a vulnerability involving an employee credential. The sources do not explain whether that meant a stolen password, a compromised token, a phished login, or another credential related weakness, so it would be wrong to invent exact method. Second, the",
+        "payoff": "Fourth, Google detected",
+        "hook_signals": [],
+        "development_signals": [
+          "but",
+          "first"
+        ],
+        "payoff_signals": [],
+        "word_count": 140,
+        "words_per_second": 2.545,
+        "sentence_count": 8,
+        "context_unit_ids": [
+          "context-0012",
+          "context-0013",
+          "context-0014",
+          "context-0015",
+          "context-0016",
+          "context-0017"
+        ],
+        "topic_terms": [
+          "testing",
+          "users",
+          "carbon",
+          "described",
+          "most",
+          "advanced",
+          "evaluation",
+          "systems",
+          "prompts",
+          "configurations",
+          "code",
+          "not"
+        ],
+        "penalties": {
+          "context_dependent_opening": 0,
+          "trailing_fragment": 0
+        },
+        "semantic_similarity_to_previous": 0.233
+      },
+      "edit_plan_file": "digital_nomad-2026-12-31-first-edit-plan.json",
+      "rendered_duration": 55.0,
+      "uploaded_at": "2026-12-31T18:05:10.910458+00:00",
+      "verified_at": "2026-12-31T18:05:31.126255+00:00",
+      "youtube_url": "https://youtu.be/cIYmhmnoHOc"
     }
   }
 }
