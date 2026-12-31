@@ -10,6 +10,7 @@ on:
       - ".github/triggers/public-astro-tobby-2026-12-24.json"
       - ".github/triggers/longform-gemini-dry-run.json"
       - ".github/triggers/longform-private-qa.json"
+      - ".github/triggers/repair-dec31-dijitol-cloned-voice.json"
   workflow_call:
     inputs:
       channel:
@@ -589,6 +590,23 @@ jobs:
               SLOT="10:00"
               TARGET_DATE="$(TZ=Africa/Nairobi date -d tomorrow +%F)"
               DRY_RUN="true"
+              PUBLISH_NOW="false"
+              QUALITY_CHECK_ONLY="false"
+            elif printf '%s\n' "${changed_trigger_paths[@]}" | grep -Fxq ".github/triggers/repair-dec31-dijitol-cloned-voice.json"; then
+              mapfile -t repair_values < <(python -c 'import json; d=json.load(open(".github/triggers/repair-dec31-dijitol-cloned-voice.json")); keys=("channel","slot","target_date","repair_job_ids"); print("\n".join(str(d.get(k,"")) for k in keys))')
+              if [ "${#repair_values[@]}" -ne 4 ]; then
+                echo "Clone-voice repair trigger must provide exactly four fields." >&2
+                exit 1
+              fi
+              CHANNEL="${repair_values[0]}"
+              SLOT="${repair_values[1]}"
+              TARGET_DATE="${repair_values[2]}"
+              REPAIR_JOB_IDS="${repair_values[3]}"
+              if [ "$CHANNEL" != "digital_nomad" ] || [ "$SLOT" != "18:00" ] || [ "$TARGET_DATE" != "2026-12-31" ] || [ "$REPAIR_JOB_IDS" != "20261231_digital_nomad_1800" ]; then
+                echo "Clone-voice repair trigger did not match the approved DIJITOL NOMAD job." >&2
+                exit 1
+              fi
+              DRY_RUN="false"
               PUBLISH_NOW="false"
               QUALITY_CHECK_ONLY="false"
             elif printf '%s\n' "${changed_trigger_paths[@]}" | grep -Fxq ".github/triggers/public-astro-tobby-2026-12-24.json"; then
