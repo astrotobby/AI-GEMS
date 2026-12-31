@@ -122685,9 +122685,9 @@
       "owner_account": "chanzera3@gmail.com",
       "slot": "12:00",
       "publish_at": "2026-12-31T09:00:00+00:00",
-      "workflow_run_id": "52833825370",
+      "workflow_run_id": "52868558007",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-digital_nomad-52833825370",
+      "artifact_name": "longform-digital_nomad-52868558007",
       "title": "What Happens When Attackers Steal the Code Behind Cutting-Edge AI Models",
       "topic_title": "Google says cutting-edge AI code stolen in Christmas hack",
       "lead": {
@@ -122814,19 +122814,21 @@
         },
         "contains_synthetic_media": false
       },
-      "status": "failed",
-      "attempt_count": 1,
+      "status": "scripted",
+      "attempt_count": 2,
       "created_at": "2026-12-30T20:33:18.327522+00:00",
-      "updated_at": "2026-12-30T23:34:40.274285+00:00",
+      "updated_at": "2026-12-31T00:17:55.465343+00:00",
       "scripted_at": "2026-12-30T20:56:15.412685+00:00",
-      "failure": {
-        "stage": "rendering",
-        "type": "RuntimeError",
-        "message": "Real-footage gate: scene 6 has an invalid primary clip duration.",
-        "failed_at": "2026-12-30T23:34:40.274078+00:00",
-        "retry_after": "2026-12-31T00:04:40.274078+00:00",
-        "attempt_count": 1
-      }
+      "attempt_history": [
+        {
+          "stage": "rendering",
+          "type": "RuntimeError",
+          "message": "Real-footage gate: scene 6 has an invalid primary clip duration.",
+          "failed_at": "2026-12-30T23:34:40.274078+00:00",
+          "retry_after": "2026-12-31T00:04:40.274078+00:00",
+          "attempt_count": 1
+        }
+      ]
     },
     "20270101_astrotobby_1000": {
       "job_id": "20270101_astrotobby_1000",
