@@ -660,7 +660,7 @@ class CloneVoiceRepairTriggerTests(unittest.TestCase):
         })
         workflow = (root / ".github" / "workflows" / "longform-youtube.yml").read_text(encoding="utf-8")
         self.assertIn(".github/triggers/repair-dec31-dijitol-cloned-voice.json", workflow)
-        self.assertIn("Clone-only repair is required", (root / "astro-blog" / "scripts" / "repair_longform_visuals.py").read_text(encoding="utf-8"))
+        self.assertIn('REPAIR_JOB_IDS="${repair_values[3]}"', workflow)
 
 
 if __name__ == "__main__":
