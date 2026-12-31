@@ -57,7 +57,8 @@ class FacebookReelRequestTests(unittest.TestCase):
             validate_reel(payload, "AI agent security", "test", "astrotobby")
 
     def test_strips_json_fence(self):
-        self.assertEqual(_strip_json_fence("+++json\n{\\\"ok\\\":true}\n+++"), "{\\\"ok\\\":true}")
+        fence = chr(96) * 3
+        self.assertEqual(_strip_json_fence(fence + 'json\n{"ok":true}\n' + fence), '{"ok":true}')
 
     def test_word_count_handles_apostrophes_and_hyphens(self):
         self.assertEqual(_word_count("don't re-use an agent"), 4)
