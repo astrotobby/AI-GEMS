@@ -528,6 +528,8 @@ jobs:
           python scripts/test_video_pipeline.py VisualDuplicateGuardTests
           python scripts/test_video_pipeline.py NoLoopRealFootageTests
           python scripts/test_video_pipeline.py LongformDurationGateTests
+          python scripts/test_video_pipeline.py StrictVoiceRepairTests
+          python scripts/test_video_pipeline.py RepairSourceArchiveTests
 
       - name: Resolve the channel and publication slot
         id: slot
