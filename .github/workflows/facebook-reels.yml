@@ -169,7 +169,7 @@ jobs:
             TOPIC=""
             VOICE_CHANNEL="astrotobby"
             RELEASE="true"
-            PUBLISH_AT="$(python -c 'from datetime import datetime,timedelta,timezone; print((datetime.now(timezone.utc)+timedelta(minutes=30)).replace(microsecond=0).isoformat().replace("+00:00","Z"))') "
+            PUBLISH_AT="$(python -c 'from datetime import datetime,timedelta,timezone; print((datetime.now(timezone.utc)+timedelta(minutes=30)).replace(microsecond=0).isoformat().replace("+00:00","Z"))')"
           elif [ "$EVENT_NAME" = "push" ]; then
             mapfile -t VALUES < <(python -c 'import json; d=json.load(open(".github/triggers/facebook-reel-qc.json")); print(d.get("topic","")); print(d.get("voice_channel","astrotobby")); print(str(bool(d.get("release_to_page",False))).lower()); print(d.get("publish_at_utc",""))')
             TOPIC="${VALUES[0]}"
@@ -180,7 +180,7 @@ jobs:
           case "$VOICE_CHANNEL" in astrotobby|digital_nomad) ;; *) echo "Invalid voice channel"; exit 1 ;; esac
           case "$RELEASE" in true|false) ;; *) echo "Invalid release flag"; exit 1 ;; esac
           if [ "$RELEASE" = "true" ] && [ -z "$PUBLISH_AT" ]; then
-            PUBLISH_AT="$(python -c 'from datetime import datetime,timedelta,timezone; print((datetime.now(timezone.utc)+timedelta(minutes=30)).replace(microsecond=0).isoformat().replace("+00:00","Z"))') "
+            PUBLISH_AT="$(python -c 'from datetime import datetime,timedelta,timezone; print((datetime.now(timezone.utc)+timedelta(minutes=30)).replace(microsecond=0).isoformat().replace("+00:00","Z"))')"
           fi
           REEL_ID="fb-reel-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           echo "topic=$TOPIC" >> "$GITHUB_OUTPUT"
@@ -248,7 +248,7 @@ jobs:
           PY
 
       - name: Create ready-for-Page release
-        if: steps.job.outputs.release_to_page == 'true'
+        if: steps.job.outputs.release_to_page == 'true' && vars.LONGFORM_LIVE_ENABLED == 'true'
         env:
           VIDEO_PATH: ${{ steps.verify.outputs.video }}
           MANIFEST_PATH: ${{ steps.verify.outputs.manifest }}
