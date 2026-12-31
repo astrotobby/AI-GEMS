@@ -20,7 +20,7 @@ def valid_payload():
     ]
     return {
         "title": "Five safeguards for reliable AI agents",
-        "hook": "An AI agent needs boundaries before it gets tools.",
+        "hook": "Give every AI agent clear boundaries",
         "caption": "Give agents clear boundaries",
         "narration": " ".join(segments),
         "scenes": [
@@ -43,6 +43,12 @@ class FacebookReelRequestTests(unittest.TestCase):
         payload = valid_payload()
         payload["narration"] = "Too short."
         with self.assertRaisesRegex(ValueError, "120–180"):
+            validate_reel(payload, "AI agent security", "test", "astrotobby")
+
+    def test_rejects_hook_that_will_overflow_mobile_overlay(self):
+        payload = valid_payload()
+        payload["hook"] = "Deploying AI agents without guardrails is a massive security risk for small teams"
+        with self.assertRaisesRegex(ValueError, "7 words or fewer"):
             validate_reel(payload, "AI agent security", "test", "astrotobby")
 
     def test_rejects_duplicate_visual_queries(self):

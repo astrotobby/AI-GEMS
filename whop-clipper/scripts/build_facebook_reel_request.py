@@ -24,7 +24,7 @@ SCHEMA = {
     "type": "OBJECT",
     "properties": {
         "title": {"type": "STRING"},
-        "hook": {"type": "STRING"},
+        "hook": {"type": "STRING", "maxLength": 48},
         "caption": {"type": "STRING"},
         "narration": {"type": "STRING"},
         "scenes": {
@@ -79,6 +79,8 @@ def validate_reel(data: Any, topic: str, reel_id: str, voice_channel: str) -> di
     narration = " ".join(str(data["narration"]).split())
     if not title or not hook or not caption:
         raise ValueError("title, hook, and caption must be non-empty.")
+    if len(hook) > 48 or _word_count(hook) > 7:
+        raise ValueError("hook must be 7 words or fewer and 48 characters or fewer for the mobile overlay.")
     words = _word_count(narration)
     if not 120 <= words <= 180:
         raise ValueError(f"narration must contain 120–180 words; found {words}.")
@@ -135,6 +137,7 @@ Create ONE high-retention Facebook Reel about this topic: {topic}
 
 The audience is a practical technology audience. Explain one useful, verifiable idea.
 Write 145–165 spoken narration words in natural conversational English, aiming for 155. Count the narration words before returning; never return fewer than 135 words. Do not count the title, hook, captions or scene labels.
+Write a short hook of 3–7 words and no more than 48 characters. It will appear as a large two-line title overlay at the top of a vertical phone video, so do not write a sentence-length hook.
 Create 5 or 6 sequential scenes. Each scene's narration must partition the full
 narration in order, with no missing or duplicated sentences. For each scene:
 - query: a concise Pexels stock-video search phrase for a REAL moving shot;
