@@ -3,8 +3,8 @@
     "astrotobby:2026-12-25:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:12:56.723149+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:15:43.989463+00:00",
+      "recovery_attempts": 2,
       "marker": "AI-GEMS-SHORT:5c6dcfdaf99f8121",
       "source_video_id": "y0iDxn04VVE",
       "source_title": "Andrew Scott's Big Award Win & Major Hollywood Industry Shifts",
@@ -12,7 +12,7 @@
       "short_video_id": null,
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:13:13.048574+00:00",
+      "last_failure_at": "2026-12-31T02:15:46.804226+00:00",
       "last_failure_code": "source_download_blocked",
       "last_failure_note": "YouTube required authenticated download; no retained original render asset or configured cookie export was available."
     },
@@ -84,8 +84,8 @@
     "astrotobby:2026-12-25:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:13:25.851974+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:15:49.872170+00:00",
+      "recovery_attempts": 2,
       "marker": "AI-GEMS-SHORT:5ced3535c1f25c7d",
       "source_video_id": "y0iDxn04VVE",
       "source_title": "Andrew Scott's Big Award Win & Major Hollywood Industry Shifts",
@@ -93,33 +93,33 @@
       "short_video_id": null,
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:13:41.493006+00:00"
+      "last_failure_at": "2026-12-31T02:15:52.384513+00:00"
     },
     "astrotobby:2026-12-26:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:13:54.387173+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:15:54.809493+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:14:09.704288+00:00"
+      "last_failure_at": "2026-12-31T02:15:56.772500+00:00"
     },
     "astrotobby:2026-12-26:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:14:21.898612+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:15:59.178152+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:14:36.979709+00:00"
+      "last_failure_at": "2026-12-31T02:16:01.340835+00:00"
     },
     "astrotobby:2026-12-27:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:14:49.477156+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:16:04.368668+00:00",
+      "recovery_attempts": 2,
       "marker": "AI-GEMS-SHORT:3fecfff73c3bb09d",
       "source_video_id": "y0iDxn04VVE",
       "source_title": "Andrew Scott's Big Award Win & Major Hollywood Industry Shifts",
@@ -127,97 +127,97 @@
       "short_video_id": null,
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:15:05.152057+00:00"
+      "last_failure_at": "2026-12-31T02:16:06.912045+00:00"
     },
     "astrotobby:2026-12-27:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:15:17.863637+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:16:09.159823+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:15:38.051371+00:00"
+      "last_failure_at": "2026-12-31T02:16:11.121423+00:00"
     },
     "digital_nomad:2026-12-27:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:15:38.052381+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:16:11.123646+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:15:50.525601+00:00"
+      "last_failure_at": "2026-12-31T02:16:13.728377+00:00"
     },
     "digital_nomad:2026-12-28:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:16:38.442855+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:16:21.395816+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:16:51.364314+00:00"
+      "last_failure_at": "2026-12-31T02:16:23.725910+00:00"
     },
     "astrotobby:2026-12-28:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:15:50.526586+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:16:13.730887+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:16:06.344845+00:00"
+      "last_failure_at": "2026-12-31T02:16:16.188100+00:00"
     },
     "digital_nomad:2026-12-29:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:17:06.501860+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:16:25.656366+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:17:19.390648+00:00"
+      "last_failure_at": "2026-12-31T02:16:27.898688+00:00"
     },
     "astrotobby:2026-12-29:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:17:19.391616+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:16:27.900955+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:17:35.018556+00:00"
+      "last_failure_at": "2026-12-31T02:16:29.966394+00:00"
     },
     "digital_nomad:2026-12-29:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:17:35.019608+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:16:29.973007+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:17:47.341637+00:00"
+      "last_failure_at": "2026-12-31T02:16:32.888636+00:00"
     },
     "astrotobby:2026-12-30:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T20:52:37.607424+00:00",
-      "recovery_attempts": 0,
+      "last_attempt_at": "2026-12-31T02:16:35.158547+00:00",
+      "recovery_attempts": 1,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T20:52:40.181934+00:00"
+      "last_failure_at": "2026-12-31T02:16:37.149434+00:00"
     },
     "digital_nomad:2026-12-30:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-29T22:47:39.172986+00:00",
-      "recovery_attempts": 0,
+      "last_attempt_at": "2026-12-31T02:16:37.151759+00:00",
+      "recovery_attempts": 1,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-29T22:47:49.107240+00:00"
+      "last_failure_at": "2026-12-31T02:16:39.549100+00:00"
     },
     "digital_nomad:2026-12-24:first": {
       "attempt": 1,
@@ -352,92 +352,92 @@
     "digital_nomad:2026-12-24:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:12:43.948468+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:15:40.527890+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:12:56.722254+00:00"
+      "last_failure_at": "2026-12-31T02:15:43.981821+00:00"
     },
     "digital_nomad:2026-12-25:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:13:13.049462+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:15:46.807362+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:13:25.851050+00:00"
+      "last_failure_at": "2026-12-31T02:15:49.868940+00:00"
     },
     "digital_nomad:2026-12-25:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:13:41.493974+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:15:52.386749+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:13:54.386327+00:00"
+      "last_failure_at": "2026-12-31T02:15:54.807558+00:00"
     },
     "digital_nomad:2026-12-26:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:14:09.705355+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:15:56.774888+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:14:21.897632+00:00"
+      "last_failure_at": "2026-12-31T02:15:59.174892+00:00"
     },
     "digital_nomad:2026-12-26:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:14:36.980655+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:16:01.342922+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:14:49.476167+00:00"
+      "last_failure_at": "2026-12-31T02:16:04.366585+00:00"
     },
     "digital_nomad:2026-12-27:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:15:05.153056+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:16:06.914266+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:15:17.862681+00:00"
+      "last_failure_at": "2026-12-31T02:16:09.157479+00:00"
     },
     "digital_nomad:2026-12-28:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:16:06.345822+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:16:16.190317+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:16:22.888870+00:00"
+      "last_failure_at": "2026-12-31T02:16:19.199993+00:00"
     },
     "astrotobby:2026-12-28:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:16:22.889850+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:16:19.202166+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:16:38.441883+00:00"
+      "last_failure_at": "2026-12-31T02:16:21.393494+00:00"
     },
     "astrotobby:2026-12-29:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T00:16:51.365354+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2026-12-31T02:16:23.728122+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:17:06.500749+00:00"
+      "last_failure_at": "2026-12-31T02:16:25.653728+00:00"
     },
     "astrotobby:2026-12-30:first": {
       "attempt": 1,
@@ -512,6 +512,16 @@
       "verified_public": false,
       "last_failure_type": "RuntimeError",
       "last_failure_at": "2026-12-30T22:53:16.394574+00:00"
+    },
+    "digital_nomad:2026-12-30:first": {
+      "attempt": 1,
+      "attempt_history": [],
+      "last_attempt_at": "2026-12-31T02:16:32.890778+00:00",
+      "recovery_attempts": 1,
+      "status": "retry_pending",
+      "verified_public": false,
+      "last_failure_type": "RuntimeError",
+      "last_failure_at": "2026-12-31T02:16:35.156284+00:00"
     }
   }
 }
