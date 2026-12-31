@@ -103,8 +103,8 @@ def validate_reel(data: Any, topic: str, reel_id: str, voice_channel: str) -> di
         if _word_count(values["beat"]) > 18 or len(values["beat"]) > 160:
             raise ValueError(f"scene {index} beat must describe one short, visible action of 18 words or fewer.")
         invisible_ui = re.compile(
-            r"(?i)\\b(?:virtual machine|simulation window|software interface|exact dashboard|"
-            r"specific app|specific software|screen text|clicking a (?:simulation|virtual|specific))\\b"
+            r"(?i)\b(?:virtual machine|simulation window|software interface|exact dashboard|"
+            r"specific app|specific software|screen text|clicking a (?:simulation|virtual|specific))\b"
         )
         if invisible_ui.search(values["query"] + " " + values["beat"]):
             raise ValueError(
