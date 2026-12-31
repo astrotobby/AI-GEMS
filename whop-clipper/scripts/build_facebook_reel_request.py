@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""Create one strict JSON request for the Facebook Reel renderer using Gemini."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+import requests
+
+BANNED_BRAND_TERMS = (
+    "astro toby",
+    "astrosignal",
+    "dijitol nomad",
+)
+
+SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "title": {"type": "STRING"},
+        "hook": {"type": "STRING"},
+        "caption": {"type": "STRING"},
+        "narration": {"type": "STRING"},
+        "scenes": {
+            "type": "ARRAY",
+            "minItems": 5,
+            "maxItems": 6,
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "query": {"type": "STRING"},
+                    "beat": {"type": "STRING"},
+                    "narration": {"type": "STRING"},
+                    "caption": {"type": "STRING"},
+                },
+                "required": ["query", "beat", "narration", "caption"],
+            },
+        },
+    },
+    "required": ["title", "hook", "caption", "narration", "scenes"],
+}
+
+
+def _word_count(value: str) -> int:
+    return len(re.findall(r"\b[\w'-]+\b", value or ""))
+
+
+def _contains_brand(value: str) -> bool:
+    normalized = " ".join((value or "").casefold().split())
+    return any(term in normalized for term in BANNED_BRAND_TERMS)
+
+
+def _strip_json_fence(value: str) -> str:
+    text = (value or "").strip()
+    if text.startswith("```"):
+        text = re.sub(r"^\`\`\`(?:json)?\s*", "", text, flags=re.I)
+        text = re.sub(r"\s*\`\`\`$", "", text)
+    return text.strip()
+
+
+def validate_reel(data: Any, topic: str, reel_id: str, voice_channel: str) -> dict:
+    """Validate generated content before handing it to a renderer or publisher."""
+    if not isinstance(data, dict):
+        raise ValueError("Gemini response must be a JSON object.")
+    required = ("title", "hook", "caption", "narration", "scenes")
+    missing = [key for key in required if key not in data]
+    if missing:
+        raise ValueError("Gemini response is missing: " + ", ".join(missing))
+
+    title = str(data["title"]).strip()
+    hook = str(data["hook"]).strip()
+    caption = str(data["caption"]).strip()
+    narration = " ".join(str(data["narration"]).split())
+    if not title or not hook or not caption:
+        raise ValueError("title, hook, and caption must be non-empty.")
+    words = _word_count(narration)
+    if not 120 <= words <= 180:
+        raise ValueError(f"narration must contain 120–180 words; found {words}.")
+    scenes = data["scenes"]
+    if not isinstance(scenes, list) or not 5 <= len(scenes) <= 6:
+        raise ValueError("exactly 5 or 6 narration-matched scenes are required.")
+
+    normalized_queries: set[str] = set()
+    scene_words = 0
+    validated_scenes = []
+    for index, scene in enumerate(scenes, 1):
+        if not isinstance(scene, dict):
+            raise ValueError(f"scene {index} must be an object.")
+        values = {k: " ".join(str(scene.get(k) or "").split())
+                  for k in ("query", "beat", "narration", "caption")}
+        if any(not values[k] for k in ("query", "beat", "narration", "caption")):
+            raise ValueError(f"scene {index} is missing query, beat, narration, or caption.")
+        query_key = re.sub(r"[^a-z0-9]+", " ", values["query"].casefold()).strip()
+        if query_key in normalized_queries:
+            raise ValueError(f"scene query is duplicated: {values['query']!r}")
+        normalized_queries.add(query_key)
+        scene_words += _word_count(values["narration"])
+        validated_scenes.append(values)
+
+    if abs(scene_words - words) > max(18, int(words * 0.18)):
+        raise ValueError(
+            "scene narration must cover the full narration; "
+            f"whole={words} words, scene allocation={scene_words} words."
+        )
+    for field, value in (("title", title), ("hook", hook), ("caption", caption), ("narration", narration)):
+        if _contains_brand(value):
+            raise ValueError(f"{field} contains a prohibited channel/brand name.")
+    for index, scene in enumerate(validated_scenes, 1):
+        for key, value in scene.items():
+            if _contains_brand(value):
+                raise ValueError(f"scene {index} {key} contains a prohibited channel/brand name.")
+
+    return {
+        "id": reel_id,
+        "target": "facebook_page",
+        "title": title,
+        "hook": hook,
+        "caption": caption,
+        "narration": narration,
+        "voice_channel": voice_channel,
+        "scenes": validated_scenes,
+    }
+
+
+def generate_request(topic: str, reel_id: str, voice_channel: str, api_key: str,
+                     model: str = "gemini-3.5-flash-lite") -> dict:
+    """Generate grounded narration and moving-footage search briefs via Gemini."""
+    prompt = f"""
+Create ONE high-retention Facebook Reel about this topic: {topic}
+
+The audience is a practical technology audience. Explain one useful, verifiable idea.
+Output 120–180 spoken narration words in natural conversational English.
+Create 5 or 6 sequential scenes. Each scene's narration must partition the full
+narration in order, with no missing or duplicated sentences. For each scene:
+- query: a concise Pexels stock-video search phrase for a REAL moving shot;
+- beat: the exact visual action that should be visible during this narration segment;
+- narration: this segment's exact words from the full narration;
+- caption: 3–8 words, suitable for large burned-in mobile captions.
+Use different concrete people, places, actions or objects across scenes. Do not
+request screenshots, logos, UI mockups, charts, still images, slideshows, or abstract
+stock visuals. Match visuals to the narrated action literally, not merely by mood.
+
+The title, hook, narration and caption must not include any channel or brand names.
+Do not mention any channel identity or say "welcome back". No false claims or
+unsupported statistics. Return only the JSON object requested by the response schema.
+""".strip()
+
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    payload = {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": 0.55,
+            "responseMimeType": "application/json",
+            "responseSchema": SCHEMA,
+        },
+    }
+    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
+    last_error = None
+    for attempt in range(3):
+        try:
+            response = requests.post(url, headers=headers, json=payload, timeout=(20, 120))
+            if response.status_code in (429, 500, 502, 503, 504):
+                last_error = f"Gemini HTTP {response.status_code}: {response.text[:500]}"
+                time.sleep(2 ** attempt)
+                continue
+            response.raise_for_status()
+            result = response.json()
+            candidates = result.get("candidates") or []
+            parts = ((candidates[0].get("content") or {}).get("parts") or []) if candidates else []
+            raw = next((part.get("text") for part in parts if part.get("text")), "")
+            if not raw:
+                raise RuntimeError("Gemini returned no JSON text candidate.")
+            generated = json.loads(_strip_json_fence(raw))
+            return validate_reel(generated, topic, reel_id, voice_channel)
+        except (requests.RequestException, ValueError, KeyError, IndexError, TypeError) as exc:
+            last_error = f"{type(exc).__name__}: {str(exc)[:500]}"
+            if attempt < 2:
+                time.sleep(2 ** attempt)
+    raise RuntimeError(f"Could not produce a valid Reel request after three attempts: {last_error}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--topic", required=True)
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--voice-channel", choices=("astrotobby", "digital_nomad"), default="astrotobby")
+    parser.add_argument("--reel-id", default="")
+    parser.add_argument("--model", default=os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"))
+    args = parser.parse_args(argv)
+    topic = " ".join(args.topic.split()).strip()
+    if len(topic) < 12:
+        raise SystemExit("--topic must be a meaningful phrase of at least 12 characters.")
+    key = (os.environ.get("GEMINI_API_KEY") or "").strip()
+    if not key:
+        raise SystemExit("GEMINI_API_KEY is not configured.")
+    reel_id = args.reel_id or re.sub(r"[^a-z0-9]+", "-", topic.casefold()).strip("-")[:48]
+    job = generate_request(topic, reel_id, args.voice_channel, key, args.model)
+    output = Path(args.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps({"reels": [job]}, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({"request_file": str(output), "reel_id": reel_id,
+                      "narration_words": _word_count(job["narration"]),
+                      "scenes": len(job["scenes"]), "voice_channel": args.voice_channel}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
