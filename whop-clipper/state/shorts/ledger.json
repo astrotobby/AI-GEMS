@@ -647,7 +647,7 @@
     "digital_nomad:2026-12-31:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-31T18:05:08.534023+00:00",
+      "last_attempt_at": "2026-12-31T18:57:17.959914+00:00",
       "recovery_attempts": 0,
       "marker": "AI-GEMS-SHORT:947d5f513c425a29",
       "source_video_id": "vRIUTTxl1IQ",
@@ -704,7 +704,7 @@
       "edit_plan_file": "digital_nomad-2026-12-31-first-edit-plan.json",
       "rendered_duration": 55.0,
       "uploaded_at": "2026-12-31T18:05:10.910458+00:00",
-      "verified_at": "2026-12-31T18:05:31.126255+00:00",
+      "verified_at": "2026-12-31T18:57:18.381414+00:00",
       "youtube_url": "https://youtu.be/cIYmhmnoHOc"
     },
     "astrotobby:2026-12-31:second": {
