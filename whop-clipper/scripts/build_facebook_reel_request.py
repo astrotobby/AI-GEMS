@@ -15,6 +15,7 @@ import requests
 
 BANNED_BRAND_TERMS = (
     "astro toby",
+    "astro tobby",
     "astrosignal",
     "dijitol nomad",
 )
