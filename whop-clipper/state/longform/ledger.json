@@ -122814,10 +122814,10 @@
         },
         "contains_synthetic_media": false
       },
-      "status": "rendered",
+      "status": "validated",
       "attempt_count": 3,
       "created_at": "2026-12-30T20:33:18.327522+00:00",
-      "updated_at": "2026-12-31T05:44:47.879844+00:00",
+      "updated_at": "2026-12-31T05:44:51.829710+00:00",
       "scripted_at": "2026-12-30T20:56:15.412685+00:00",
       "attempt_history": [
         {
@@ -139852,7 +139852,9 @@
           ]
         }
       ],
-      "rendered_at": "2026-12-31T05:44:47.879645+00:00"
+      "rendered_at": "2026-12-31T05:44:47.879645+00:00",
+      "channel_id": "UCE_cklDludc6nkU1_4K6JzA",
+      "validated_at": "2026-12-31T05:44:51.829477+00:00"
     },
     "20270101_astrotobby_1000": {
       "job_id": "20270101_astrotobby_1000",
