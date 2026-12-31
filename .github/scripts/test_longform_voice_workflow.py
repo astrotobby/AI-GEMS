@@ -81,6 +81,9 @@ class LongformVoiceWorkflowTests(unittest.TestCase):
         child = worker["jobs"]["synthesize"]
         self.assertEqual(main["permissions"]["actions"], "write")
         self.assertEqual(parent["env"]["CHATTERBOX_PARALLEL_ENABLED"], "true")
+        self.assertEqual(parent["env"]["CHATTERBOX_JOB_TIMEOUT_MINUTES"], str(parent["timeout-minutes"]))
+        self.assertEqual(parent["env"]["CHATTERBOX_RENDER_RESERVE_MINUTES"], "45")
+        self.assertEqual(parent["env"]["REQUIRE_CLONED_VOICE"], "true")
         self.assertLessEqual(parent["timeout-minutes"], 360)
         for key in (
             "REQUIRE_CLONED_VOICE", "CHATTERBOX_MODEL", "CHATTERBOX_CFG_WEIGHT",
