@@ -51,7 +51,7 @@ class FacebookReelRequestTests(unittest.TestCase):
     def test_rejects_scene_allocation_not_covering_narration(self):
         payload = valid_payload()
         payload["scenes"][0]["narration"] = "A short replacement sentence."
-        with self.assertRaisesRegex(ValueError, "cover the full narration"):
+        with self.assertRaisesRegex(ValueError, "exact ordered partition"):
             validate_reel(payload, "AI agent security", "test", "astrotobby")
 
     def test_rejects_brand_names(self):
