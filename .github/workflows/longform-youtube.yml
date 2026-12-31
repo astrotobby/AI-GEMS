@@ -256,6 +256,12 @@ jobs:
           YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
         run: python .github/scripts/youtube_oauth_secret_storage.py --restore
 
+      - name: Select upload quota mode from verified Google Cloud OAuth projects
+        run: python .github/scripts/detect_youtube_quota_mode.py --write-github-env
+
+      - name: Test upload quota project detection
+        run: python .github/scripts/test_detect_youtube_quota_mode.py -v
+
       - name: Checkout astro-blog production pipeline
         uses: actions/checkout@v4
         with:
