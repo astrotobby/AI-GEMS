@@ -122927,10 +122927,10 @@
           ]
         }
       },
-      "status": "scripted",
+      "status": "rendering",
       "attempt_count": 2,
       "created_at": "2026-12-30T23:47:10.943131+00:00",
-      "updated_at": "2026-12-31T01:51:01.659585+00:00",
+      "updated_at": "2026-12-31T01:51:04.264239+00:00",
       "attempt_history": [
         {
           "stage": "researching",
