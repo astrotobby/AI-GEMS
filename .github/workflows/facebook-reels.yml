@@ -253,7 +253,13 @@ jobs:
           VIDEO_PATH: ${{ steps.verify.outputs.video }}
           MANIFEST_PATH: ${{ steps.verify.outputs.manifest }}
           REEL_ID: ${{ steps.job.outputs.reel_id }}
-        run: gh release create "facebook-reel-ready-$REEL_ID" "$VIDEO_PATH" "$MANIFEST_PATH" --repo astrotobby/AI-GEMS --title "Facebook Reel ready: $REEL_ID" --notes "Verified 9:16 owner-Chatterbox Reel. Page publisher checks checksum before upload."
+        run: |
+          set -euo pipefail
+          TAG="facebook-reel-ready-$REEL_ID"
+          gh release create "$TAG" "$VIDEO_PATH" "$MANIFEST_PATH" \
+            --repo astrotobby/AI-GEMS \
+            --title "Facebook Reel ready $REEL_ID" \
+            --notes "Verified 9:16 owner-Chatterbox Reel. Page publisher checks checksum before upload."
 
       - name: Upload QC artifacts
         if: always()
