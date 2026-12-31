@@ -122817,7 +122817,7 @@
       "status": "uploading",
       "attempt_count": 3,
       "created_at": "2026-12-30T20:33:18.327522+00:00",
-      "updated_at": "2026-12-31T05:45:28.411640+00:00",
+      "updated_at": "2026-12-31T05:45:34.480249+00:00",
       "scripted_at": "2026-12-30T20:56:15.412685+00:00",
       "attempt_history": [
         {
@@ -139858,7 +139858,9 @@
       "upload_started_at": "2026-12-31T05:44:55.378344+00:00",
       "video_id": "vRIUTTxl1IQ",
       "url": "https://youtu.be/vRIUTTxl1IQ",
-      "upload_response_received_at": "2026-12-31T05:45:28.411339+00:00"
+      "upload_response_received_at": "2026-12-31T05:45:28.411339+00:00",
+      "thumbnail_verified": true,
+      "thumbnail_verified_at": "2026-12-31T05:45:34.480097+00:00"
     },
     "20270101_astrotobby_1000": {
       "job_id": "20270101_astrotobby_1000",
