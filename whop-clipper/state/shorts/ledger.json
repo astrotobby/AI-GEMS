@@ -287,12 +287,12 @@
     "astrotobby:2026-12-24:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-30T21:58:26.222085+00:00",
-      "recovery_attempts": 2,
-      "status": "quota_deferred",
+      "last_attempt_at": "2026-12-31T10:19:59.770883+00:00",
+      "recovery_attempts": 3,
+      "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-30T00:12:43.947528+00:00",
+      "last_failure_at": "2026-12-31T10:20:03.151019+00:00",
       "marker": "AI-GEMS-SHORT:101a2263b69955aa",
       "source_video_id": "3gbqJawsB1o",
       "source_title": "Sean “Diddy” Combs Prison Release Date Shifted to Early 2028",
@@ -352,12 +352,67 @@
     "digital_nomad:2026-12-24:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-31T02:15:40.527890+00:00",
-      "recovery_attempts": 2,
-      "status": "retry_pending",
+      "last_attempt_at": "2026-12-31T10:21:05.405285+00:00",
+      "recovery_attempts": 3,
+      "status": "quota_deferred",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-31T02:15:43.981821+00:00"
+      "last_failure_at": "2026-12-31T02:15:43.981821+00:00",
+      "marker": "AI-GEMS-SHORT:145e08fec1ccf47d",
+      "source_video_id": "vRIUTTxl1IQ",
+      "source_title": "What Happens When Attackers Steal the Code Behind Cutting-Edge AI Models",
+      "short_video_id": null,
+      "clip_start": 8.0,
+      "clip_end": 62.68,
+      "clip_text": "4 Hydrogen and Gemini 4 Carbon. Google displace the breach on Tuesday, saying the attacker used a vulnerability involving an employee credential to reach the code while the models were being tested. The company said its security teams identified the intrusion and terminated the hackers' access, but by then copies had already been made. That sequence is the whole story in miniature, a credential problem at the entrance, a highly sensitive testing system behind it, and a delay between copying the code and cutting off access. Google said there was no evidence that the models themselves were altered, and it stated there was no evidence that customer data was accessed. The confirmed damage is narrower than a total compromise of Google's AI systems, but it is still serious. The stolen material is the underlying code for two named Gemini models, including Carbon, which Google described as its most advanced model.",
+      "clip_analysis": {
+        "score": 10.0,
+        "standalone": true,
+        "hook": "4 Hydrogen and Gemini 4 Carbon.",
+        "development": "Google displace the breach on Tuesday, saying the attacker used a vulnerability involving an employee credential to reach the code while the models were being tested. The company said its security teams identified the intrusion and terminated the hackers' access, but by then copies had already been made. That sequence is the whole story in miniature, a credential problem at the entrance, a highly sensitive testing system behind it, and a delay between copying the code and cutting off access. Google said there was n",
+        "payoff": "The stolen material is the underlying code for two named Gemini models, including Carbon, which Google described as its most advanced model.",
+        "hook_signals": [],
+        "development_signals": [
+          "but",
+          "then"
+        ],
+        "payoff_signals": [],
+        "word_count": 150,
+        "words_per_second": 2.743,
+        "sentence_count": 7,
+        "context_unit_ids": [
+          "context-0000",
+          "context-0001",
+          "context-0002",
+          "context-0003",
+          "context-0004",
+          "context-0005"
+        ],
+        "topic_terms": [
+          "google",
+          "gemini",
+          "over",
+          "christmas",
+          "intruder",
+          "got",
+          "tuesday",
+          "saying",
+          "attacker",
+          "used",
+          "vulnerability",
+          "involving"
+        ],
+        "penalties": {
+          "context_dependent_opening": 0,
+          "trailing_fragment": 0
+        },
+        "semantic_similarity_to_previous": 0.0
+      },
+      "edit_plan_file": "digital_nomad-2026-12-24-second-edit-plan.json",
+      "rendered_duration": 54.68,
+      "quota_deferred": true,
+      "quota_defer_until": "2027-01-01T08:00:00+00:00",
+      "quota_reason": "shorts:digital_nomad:second skipped for quota: higher-priority slots fill today's remaining budget (longform:astrotobby:10:00, longform:digital_nomad:12:00, longform:astrotobby:15:00, longform:digital_nomad:18:00, shorts:astrotobby:first, shorts:digital_nomad:first)"
     },
     "digital_nomad:2026-12-25:first": {
       "attempt": 1,
