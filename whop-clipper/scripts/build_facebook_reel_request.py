@@ -186,15 +186,21 @@ unsupported statistics. Return only the JSON object requested by the response sc
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--topic", required=True)
+    parser.add_argument("--topic", default="")
     parser.add_argument("--output", required=True)
     parser.add_argument("--voice-channel", choices=("astrotobby", "digital_nomad"), default="astrotobby")
     parser.add_argument("--reel-id", default="")
     parser.add_argument("--model", default=os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"))
     args = parser.parse_args(argv)
     topic = " ".join(args.topic.split()).strip()
-    if len(topic) < 12:
+    if topic and len(topic) < 12:
         raise SystemExit("--topic must be a meaningful phrase of at least 12 characters.")
+    if not topic:
+        topic = (
+            "Choose one original, practical, evergreen topic in AI agents, workflow "
+            "automation, or cybersecurity. Focus on one concrete problem and one "
+            "useful action a small business or developer can apply today."
+        )
     key = (os.environ.get("GEMINI_API_KEY") or "").strip()
     if not key:
         raise SystemExit("GEMINI_API_KEY is not configured.")
