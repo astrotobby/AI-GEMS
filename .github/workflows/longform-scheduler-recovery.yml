@@ -37,6 +37,30 @@ jobs:
           ref: main
           fetch-depth: 1
 
+      - name: Restore cached YouTube OAuth credential metadata
+        uses: actions/cache/restore@v4
+        with:
+          path: whop-clipper/work
+          key: clipper-auth-restore
+          restore-keys: |
+            clipper-
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install encrypted OAuth restore dependency
+        run: python -m pip install --disable-pip-version-check pynacl
+
+      - name: Restore permanent encrypted YouTube OAuth credentials
+        env:
+          YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+          YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
+        run: python .github/scripts/youtube_oauth_secret_storage.py --restore
+
+      - name: Select upload quota mode from verified Google Cloud OAuth projects
+        run: python .github/scripts/detect_youtube_quota_mode.py --write-github-env
+
       - name: Recover one missing publication slot
         env:
           GH_TOKEN: ${{ github.token }}
