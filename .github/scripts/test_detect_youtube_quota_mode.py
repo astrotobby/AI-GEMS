@@ -60,6 +60,12 @@ class DetectYoutubeQuotaModeTests(unittest.TestCase):
         self.assertLess(recovery.index("Select upload quota mode from verified Google Cloud OAuth projects"),
                         recovery.index("Recover one missing publication slot"))
 
+    def test_longform_workflow_does_not_override_detected_quota_mode(self):
+        root = Path(__file__).resolve().parents[2]
+        longform = (root / ".github" / "workflows" / "longform-youtube.yml").read_text(encoding="utf-8")
+        explicit_override = "YOUTUBE_QUOTA_MODE: ${{ vars.YOUTUBE_QUOTA_MODE }}"
+        self.assertNotIn(explicit_override, longform)
+
     def test_github_env_output_contains_only_selected_mode(self):
         with tempfile.TemporaryDirectory() as directory:
             token_dir = Path(directory)
