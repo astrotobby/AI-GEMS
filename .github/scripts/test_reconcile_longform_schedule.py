@@ -644,5 +644,24 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
                 read_ledger(path)
 
 
+class CloneVoiceRepairTriggerTests(unittest.TestCase):
+    def test_one_use_clone_repair_trigger_targets_only_the_known_edge_voice_job(self):
+        from pathlib import Path
+        import json
+
+        root = Path(__file__).resolve().parents[2]
+        trigger_path = root / ".github" / "triggers" / "repair-dec31-dijitol-cloned-voice.json"
+        trigger = json.loads(trigger_path.read_text(encoding="utf-8"))
+        self.assertEqual(trigger, {
+            "channel": "digital_nomad",
+            "slot": "18:00",
+            "target_date": "2026-12-31",
+            "repair_job_ids": "20261231_digital_nomad_1800",
+        })
+        workflow = (root / ".github" / "workflows" / "longform-youtube.yml").read_text(encoding="utf-8")
+        self.assertIn(".github/triggers/repair-dec31-dijitol-cloned-voice.json", workflow)
+        self.assertIn("Clone-only repair is required", (root / "astro-blog" / "scripts" / "repair_longform_visuals.py").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()
