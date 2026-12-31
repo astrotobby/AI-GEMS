@@ -162030,7 +162030,7 @@
       "channel_title": "Astro Tobby",
       "owner_account": "goodlucktobby@gmail.com",
       "slot": "15:00",
-      "publish_at": "2027-01-01T12:00:00+00:00",
+      "publish_at": "2027-01-01T12:00:00Z",
       "workflow_run_id": "52951537685",
       "workflow_run_attempt": "1",
       "artifact_name": "longform-astrotobby-52951537685",
@@ -162110,10 +162110,10 @@
         },
         "contains_synthetic_media": false
       },
-      "status": "uploading",
+      "status": "scheduled",
       "attempt_count": 1,
       "created_at": "2026-12-31T10:56:47.902714+00:00",
-      "updated_at": "2026-12-31T12:08:07.531415+00:00",
+      "updated_at": "2026-12-31T12:08:15.946896+00:00",
       "scripted_at": "2026-12-31T11:00:04.299607+00:00",
       "voice_provider": "chatterbox",
       "voice_clone": {
@@ -181238,7 +181238,8 @@
       "url": "https://youtu.be/5kEcDrm6POU",
       "upload_response_received_at": "2026-12-31T12:08:01.851034+00:00",
       "thumbnail_verified": true,
-      "thumbnail_verified_at": "2026-12-31T12:08:07.531255+00:00"
+      "thumbnail_verified_at": "2026-12-31T12:08:07.531255+00:00",
+      "scheduled_at": "2026-12-31T12:08:15.946732+00:00"
     }
   },
   "recent_topics": [
