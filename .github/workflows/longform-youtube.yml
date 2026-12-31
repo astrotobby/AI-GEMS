@@ -1352,7 +1352,6 @@ jobs:
           PUBLISH_NOW: ${{ steps.slot.outputs.publish_now }}
           QUALITY_CHECK_ONLY: ${{ steps.slot.outputs.quality_check_only }}
           QUALITY_CHECK_PACKAGE_PATH: ${{ steps.slot.outputs.qa_package_path }}
-          YOUTUBE_QUOTA_MODE: ${{ vars.YOUTUBE_QUOTA_MODE }}
           YOUTUBE_QUOTA_PRIORITY: ${{ vars.YOUTUBE_QUOTA_PRIORITY }}
           LONGFORM_ALLOW_PAST_SLOT: ${{ steps.slot.outputs.allow_past_slot }}
           # The preflight exports only the first Gemini key alias that passed live inference.
