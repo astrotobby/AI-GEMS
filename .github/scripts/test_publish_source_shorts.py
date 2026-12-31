@@ -600,21 +600,33 @@ class SourceShortsTests(unittest.TestCase):
         self.assertEqual(entry["last_attempt_at"], "2026-12-25T05:32:00+00:00")
 
     def test_overdue_recovery_skips_verified_and_recently_attempted_slots(self):
-        from datetime import datetime, timezone
+        from datetime import datetime, timedelta, timezone
         from zoneinfo import ZoneInfo
         tz = ZoneInfo("Africa/Nairobi")
-        now = datetime(2026, 12, 25, 14, 0, tzinfo=tz)
+        now = datetime(2026, 12, 31, 22, 0, tzinfo=tz)
+        recent_attempt = (now.astimezone(timezone.utc) - timedelta(minutes=20)).isoformat()
         ledger = {"slots": {
-            "astrotobby:2026-12-24:first": {"verified_public": True},
-            "digital_nomad:2026-12-24:first": {
-                "last_attempt_at": datetime(2026, 12, 25, 13, 30, tzinfo=timezone.utc).isoformat()
-            },
+            "astrotobby:2026-12-31:first": {"verified_public": True},
+            "digital_nomad:2026-12-31:first": {"last_attempt_at": recent_attempt},
         }}
         due = module.due_overdue_slots(now=now, ledger=ledger)
         keys = [item["slot_key"] for item in due]
-        self.assertNotIn("astrotobby:2026-12-24:first", keys)
-        self.assertNotIn("digital_nomad:2026-12-24:first", keys)
-        self.assertEqual(keys[0], "astrotobby:2026-12-24:second")
+        self.assertNotIn("astrotobby:2026-12-31:first", keys)
+        self.assertNotIn("digital_nomad:2026-12-31:first", keys)
+        self.assertEqual(keys, [
+            "astrotobby:2026-12-31:second",
+            "digital_nomad:2026-12-31:second",
+        ])
+        self.assertTrue(all(item["date"] >= "2026-12-31" for item in due))
+
+    def test_overdue_recovery_does_not_republish_pre_campaign_backlog(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        now = datetime(2026, 12, 31, 23, 0, tzinfo=ZoneInfo("Africa/Nairobi"))
+        due = module.due_overdue_slots(now=now, ledger={"slots": {}})
+        self.assertTrue(due)
+        self.assertTrue(all(item["date"] >= module.RECOVERY_START_DATE.isoformat() for item in due))
+        self.assertFalse(any(item["date"] < "2026-12-31" for item in due))
 
     def test_render_clip_outputs_vertical_video_with_word_captions(self):
         if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
