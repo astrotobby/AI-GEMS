@@ -11,6 +11,7 @@ on:
       - ".github/scripts/test_schedule_recovery_heartbeat.py"
       - ".github/scripts/test_verify_youtube_publications.py"
       - ".github/workflows/verify-youtube-publications.yml"
+      - ".github/workflows/source-shorts.yml"
       - ".github/triggers/verify-youtube-publications-now.json"
       - ".github/workflows/longform-scheduler-recovery.yml"
       - ".github/workflows/longform-youtube.yml"

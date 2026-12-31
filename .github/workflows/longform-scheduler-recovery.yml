@@ -65,7 +65,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           LONGFORM_LIVE_ENABLED: ${{ vars.LONGFORM_LIVE_ENABLED }}
-          YOUTUBE_QUOTA_MODE: ${{ vars.YOUTUBE_QUOTA_MODE }}
           YOUTUBE_QUOTA_PRIORITY: ${{ vars.YOUTUBE_QUOTA_PRIORITY }}
         run: python3 .github/scripts/reconcile_longform_schedule.py
 
