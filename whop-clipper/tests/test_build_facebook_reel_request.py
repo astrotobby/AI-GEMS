@@ -1,0 +1,66 @@
+import unittest
+
+from build_facebook_reel_request import validate_reel, _strip_json_fence, _word_count
+
+
+def valid_payload():
+    segments = [
+        "First, define exactly what the agent is allowed to do and what must remain a human decision.",
+        "Next, give the agent only the minimum permissions it needs, rather than access to every account and file.",
+        "Then, validate every external input because a web page or email can contain instructions designed to manipulate the agent.",
+        "After that, make every important action idempotent and require confirmation before payments, publishing, or destructive changes.",
+        "Finally, log each tool call and test failure paths so the system can recover safely without repeating an action.",
+    ]
+    return {
+        "title": "Five safeguards for reliable AI agents",
+        "hook": "An AI agent needs boundaries before it gets tools.",
+        "caption": "Give agents clear boundaries",
+        "narration": " ".join(segments),
+        "scenes": [
+            {"query": f"distinct moving stock shot {i} of business team", "beat": f"Show action {i} related to the segment", "narration": part, "caption": f"Step {i} with care"}
+            for i, part in enumerate(segments, 1)
+        ],
+    }
+
+
+class FacebookReelRequestTests(unittest.TestCase):
+    def test_accepts_valid_partitioned_request(self):
+        result = validate_reel(valid_payload(), "AI agent security", "ai-agent-safety", "astrotobby")
+        self.assertEqual(result["id"], "ai-agent-safety")
+        self.assertEqual(result["target"], "facebook_page")
+        self.assertEqual(result["voice_channel"], "astrotobby")
+        self.assertEqual(len(result["scenes"]), 5)
+
+    def test_rejects_short_narration(self):
+        payload = valid_payload()
+        payload["narration"] = "Too short."
+        with self.assertRaisesRegex(ValueError, "120–180"):
+            validate_reel(payload, "AI agent security", "test", "astrotobby")
+
+    def test_rejects_duplicate_visual_queries(self):
+        payload = valid_payload()
+        payload["scenes"][1]["query"] = payload["scenes"][0]["query"]
+        with self.assertRaisesRegex(ValueError, "duplicated"):
+            validate_reel(payload, "AI agent security", "test", "astrotobby")
+
+    def test_rejects_scene_allocation_not_covering_narration(self):
+        payload = valid_payload()
+        payload["scenes"][0]["narration"] = "A short replacement sentence."
+        with self.assertRaisesRegex(ValueError, "cover the full narration"):
+            validate_reel(payload, "AI agent security", "test", "astrotobby")
+
+    def test_rejects_brand_names(self):
+        payload = valid_payload()
+        payload["caption"] = "Follow Astro Tobby for more"
+        with self.assertRaisesRegex(ValueError, "prohibited"):
+            validate_reel(payload, "AI agent security", "test", "astrotobby")
+
+    def test_strips_json_fence(self):
+        self.assertEqual(_strip_json_fence("```json\n{\"ok\":true}\n```"), "{\"ok\":true}")
+
+    def test_word_count_handles_apostrophes_and_hyphens(self):
+        self.assertEqual(_word_count("don't re-use an agent"), 4)
+
+
+if __name__ == "__main__":
+    unittest.main()
