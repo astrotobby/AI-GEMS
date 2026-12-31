@@ -716,6 +716,16 @@
       "verified_public": false,
       "last_failure_type": "RuntimeError",
       "last_failure_at": "2026-12-31T20:38:35.131315+00:00"
+    },
+    "astrotobby:2027-01-01:second": {
+      "attempt": 1,
+      "attempt_history": [],
+      "last_attempt_at": "2026-12-31T21:00:49.845576+00:00",
+      "recovery_attempts": 0,
+      "status": "retry_pending",
+      "verified_public": false,
+      "last_failure_type": "RuntimeError",
+      "last_failure_at": "2026-12-31T21:00:52.239788+00:00"
     }
   }
 }
