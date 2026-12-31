@@ -77,7 +77,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: astrotobby/astro-blog
-          ref: feat/facebook-reel-factory-visual-match-voice-20261231
+          ref: main
           path: astro-blog
           persist-credentials: false
 
@@ -168,7 +168,7 @@ jobs:
           if [ "$EVENT_NAME" = "schedule" ]; then
             TOPIC=""
             VOICE_CHANNEL="astrotobby"
-            RELEASE="true"
+            RELEASE="false"
             PUBLISH_AT="$(python -c 'from datetime import datetime,timedelta,timezone; print((datetime.now(timezone.utc)+timedelta(minutes=30)).replace(microsecond=0).isoformat().replace("+00:00","Z"))')"
           elif [ "$EVENT_NAME" = "push" ]; then
             mapfile -t VALUES < <(python -c 'import json; d=json.load(open(".github/triggers/facebook-reel-qc.json")); print(d.get("topic","")); print(d.get("voice_channel","astrotobby")); print(str(bool(d.get("release_to_page",False))).lower()); print(d.get("publish_at_utc",""))')
