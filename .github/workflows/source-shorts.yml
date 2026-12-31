@@ -95,9 +95,15 @@ jobs:
       - name: Restore durable OAuth credentials for both channels
         run: python .github/scripts/youtube_oauth_secret_storage.py --restore
 
+      - name: Select quota mode from verified Google Cloud OAuth projects
+        run: python .github/scripts/detect_youtube_quota_mode.py --write-github-env
+
+      - name: Test quota project detection
+        run: python .github/scripts/test_detect_youtube_quota_mode.py -v
+
       - name: Compile and test Shorts orchestration
         run: |
-          python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py .github/scripts/resolve_longform_source_media.py .github/scripts/test_resolve_longform_source_media.py .github/scripts/youtube_oauth_credentials.py .github/scripts/backfill_longform_source_releases.py
+          python -m py_compile .github/scripts/publish_source_shorts.py .github/scripts/test_publish_source_shorts.py .github/scripts/resolve_longform_source_media.py .github/scripts/test_resolve_longform_source_media.py .github/scripts/youtube_oauth_credentials.py .github/scripts/backfill_longform_source_releases.py .github/scripts/detect_youtube_quota_mode.py .github/scripts/test_detect_youtube_quota_mode.py
           python .github/scripts/test_publish_source_shorts.py -v
           python .github/scripts/test_youtube_oauth_credentials.py -v
 
@@ -290,6 +296,12 @@ jobs:
 
       - name: Restore durable OAuth credentials
         run: python .github/scripts/youtube_oauth_secret_storage.py --restore
+
+      - name: Select quota mode from verified Google Cloud OAuth projects
+        run: python .github/scripts/detect_youtube_quota_mode.py --write-github-env
+
+      - name: Test quota project detection
+        run: python .github/scripts/test_detect_youtube_quota_mode.py -v
 
       - name: Compile and test Shorts recovery
         run: |

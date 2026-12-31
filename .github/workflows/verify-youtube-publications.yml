@@ -5,6 +5,16 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+  # Run verification immediately after long-form processing completes as a backstop
+  # for delayed/missed cron triggers. The shared concurrency group waits for rendering.
+  workflow_run:
+    workflows: ["Daily long-form YouTube"]
+    types: [completed]
+  # One-use operator trigger to verify any already-due scheduled uploads after repairs.
+  push:
+    branches: [main]
+    paths:
+      - ".github/triggers/verify-youtube-publications-now.json"
 
 permissions:
   contents: write

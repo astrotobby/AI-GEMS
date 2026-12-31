@@ -3,12 +3,18 @@ name: Long-form scheduler recovery tests
 on:
   pull_request:
     paths:
+      - ".github/scripts/detect_youtube_quota_mode.py"
+      - ".github/scripts/test_detect_youtube_quota_mode.py"
       - ".github/scripts/reconcile_longform_schedule.py"
       - ".github/scripts/test_reconcile_longform_schedule.py"
       - ".github/scripts/schedule_recovery_heartbeat.py"
       - ".github/scripts/test_schedule_recovery_heartbeat.py"
+      - ".github/scripts/test_verify_youtube_publications.py"
+      - ".github/workflows/verify-youtube-publications.yml"
+      - ".github/triggers/verify-youtube-publications-now.json"
       - ".github/workflows/longform-scheduler-recovery.yml"
       - ".github/workflows/longform-youtube.yml"
+      - ".github/triggers/repair-dec31-dijitol-cloned-voice.json"
       - ".github/workflows/longform-scheduler-recovery-tests.yml"
   push:
     branches: [main]
@@ -41,5 +47,7 @@ jobs:
           python-version: "3.12"
       - name: Run long-form scheduler recovery regression tests
         run: |
+          python .github/scripts/test_detect_youtube_quota_mode.py
           python .github/scripts/test_reconcile_longform_schedule.py
           python .github/scripts/test_schedule_recovery_heartbeat.py
+          python .github/scripts/test_verify_youtube_publications.py

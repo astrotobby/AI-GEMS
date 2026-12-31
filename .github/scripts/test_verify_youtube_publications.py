@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
 from verify_youtube_publications import (
@@ -338,6 +339,19 @@ class YouTubePublicationExecutionTests(unittest.TestCase):
         source = __import__("inspect").getsource(_youtube_client)
         self.assertIn("select_working_credentials", source)
         self.assertNotIn("publish._yt_creds", source)
+
+
+class VerificationWorkflowTriggerTests(unittest.TestCase):
+    def test_publication_verifier_runs_after_longform_completion_and_operator_trigger(self):
+        workflow = (
+            Path(__file__).resolve().parents[1]
+            / "workflows"
+            / "verify-youtube-publications.yml"
+        ).read_text(encoding="utf-8")
+        self.assertIn('workflows: ["Daily long-form YouTube"]', workflow)
+        self.assertIn("types: [completed]", workflow)
+        self.assertIn(".github/triggers/verify-youtube-publications-now.json", workflow)
+        self.assertIn('cron: "*/15 * * * *"', workflow)
 
 
 if __name__ == "__main__":
