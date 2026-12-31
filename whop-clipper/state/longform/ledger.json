@@ -122886,7 +122886,7 @@
       ],
       "package": {
         "title": "Netflix Smashes Records With 36 Million Viewers in Bills-Broncos NFL Christmas Thriller",
-        "description": "Netflix scored a historic Christmas Day win as the Bills-Broncos clash drew a record 36 million U.S. viewers.",
+        "description": "Netflix scored a historic Christmas Day win as the Bills-Broncos clash drew a record 36 million U.S. viewers.\n\nVideos by Coverr: https://coverr.co/",
         "tags": [
           "Netflix",
           "NFL",
@@ -122925,12 +122925,13 @@
             "Organize the competitive comparison more clearly by separating the direct Netflix-versus-Amazon comparison from the broader Fox and NBA context.",
             "Make the final payoff more decisive by stating exactly what viewers and Netflix should watch next, while preserving uncertainty about whether holiday-scale audiences will become habitual."
           ]
-        }
+        },
+        "contains_synthetic_media": false
       },
       "status": "rendering",
       "attempt_count": 2,
       "created_at": "2026-12-30T23:47:10.943131+00:00",
-      "updated_at": "2026-12-31T01:51:04.264239+00:00",
+      "updated_at": "2026-12-31T02:44:36.322834+00:00",
       "attempt_history": [
         {
           "stage": "researching",
