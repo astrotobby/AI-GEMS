@@ -134,7 +134,7 @@ def generate_request(topic: str, reel_id: str, voice_channel: str, api_key: str,
 Create ONE high-retention Facebook Reel about this topic: {topic}
 
 The audience is a practical technology audience. Explain one useful, verifiable idea.
-Output 120–180 spoken narration words in natural conversational English.
+Write 145–165 spoken narration words in natural conversational English, aiming for 155. Count the narration words before returning; never return fewer than 135 words. Do not count the title, hook, captions or scene labels.
 Create 5 or 6 sequential scenes. Each scene's narration must partition the full
 narration in order, with no missing or duplicated sentences. For each scene:
 - query: a concise Pexels stock-video search phrase for a REAL moving shot;
@@ -154,14 +154,21 @@ unsupported statistics. Return only the JSON object requested by the response sc
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {
-            "temperature": 0.55,
+            "temperature": 0.45,
             "responseMimeType": "application/json",
             "responseSchema": SCHEMA,
         },
     }
     headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
     last_error = None
-    for attempt in range(3):
+    for attempt in range(4):
+        if last_error:
+            payload["contents"][0]["parts"][0]["text"] = (
+                prompt + "\n\nMANDATORY CORRECTION: your previous response failed validation: "
+                + last_error
+                + ". Rewrite from scratch with 150–160 narration words. Count them. "
+                + "Keep the scene narration an exact ordered partition. Do not shorten."
+            )
         try:
             response = requests.post(url, headers=headers, json=payload, timeout=(20, 120))
             if response.status_code in (429, 500, 502, 503, 504):
@@ -179,9 +186,9 @@ unsupported statistics. Return only the JSON object requested by the response sc
             return validate_reel(generated, topic, reel_id, voice_channel)
         except (requests.RequestException, ValueError, KeyError, IndexError, TypeError) as exc:
             last_error = f"{type(exc).__name__}: {str(exc)[:500]}"
-            if attempt < 2:
-                time.sleep(2 ** attempt)
-    raise RuntimeError(f"Could not produce a valid Reel request after three attempts: {last_error}")
+            if attempt < 3:
+                time.sleep(min(2 ** attempt, 8))
+    raise RuntimeError(f"Could not produce a valid Reel request after four attempts: {last_error}")
 
 
 def main(argv: list[str] | None = None) -> int:
