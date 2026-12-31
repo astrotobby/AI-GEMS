@@ -5,11 +5,11 @@ from build_facebook_reel_request import validate_reel, _strip_json_fence, _word_
 
 def valid_payload():
     segments = [
-        "First, define exactly what the agent is allowed to do and what must remain a human decision.",
-        "Next, give the agent only the minimum permissions it needs, rather than access to every account and file.",
-        "Then, validate every external input because a web page or email can contain instructions designed to manipulate the agent.",
-        "After that, make every important action idempotent and require confirmation before payments, publishing, or destructive changes.",
-        "Finally, log each tool call and test failure paths so the system can recover safely without repeating an action.",
+        "First, define exactly what the agent is allowed to do, which systems it may touch, and which decisions must always remain with a human operator.",
+        "Next, give the agent only the minimum permissions it needs, because broad access turns a small mistake into a serious account or data incident.",
+        "Then, validate every external input because a web page, email, or uploaded document can contain hidden instructions designed to manipulate the agent.",
+        "After that, make important actions idempotent and require confirmation before payments, publishing, account changes, or destructive operations can take place.",
+        "Finally, log every tool call, test the failure paths, and make retries safe so the system can recover without repeating an action or losing its audit trail.",
     ]
     return {
         "title": "Five safeguards for reliable AI agents",
@@ -17,7 +17,7 @@ def valid_payload():
         "caption": "Give agents clear boundaries",
         "narration": " ".join(segments),
         "scenes": [
-            {"query": f"distinct moving stock shot {i} of business team", "beat": f"Show action {i} related to the segment", "narration": part, "caption": f"Step {i} with care"}
+            {"query": f"distinct moving stock shot {i} of business team", "beat": f"Show action {i} related to the narration segment", "narration": part, "caption": f"Step {i} with care"}
             for i, part in enumerate(segments, 1)
         ],
     }
@@ -30,6 +30,7 @@ class FacebookReelRequestTests(unittest.TestCase):
         self.assertEqual(result["target"], "facebook_page")
         self.assertEqual(result["voice_channel"], "astrotobby")
         self.assertEqual(len(result["scenes"]), 5)
+        self.assertTrue(120 <= _word_count(result["narration"]) <= 180)
 
     def test_rejects_short_narration(self):
         payload = valid_payload()
@@ -56,7 +57,7 @@ class FacebookReelRequestTests(unittest.TestCase):
             validate_reel(payload, "AI agent security", "test", "astrotobby")
 
     def test_strips_json_fence(self):
-        self.assertEqual(_strip_json_fence("```json\n{\"ok\":true}\n```"), "{\"ok\":true}")
+        self.assertEqual(_strip_json_fence("+++json\n{\\\"ok\\\":true}\n+++"), "{\\\"ok\\\":true}")
 
     def test_word_count_handles_apostrophes_and_hyphens(self):
         self.assertEqual(_word_count("don't re-use an agent"), 4)
