@@ -455,15 +455,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         key = job_id(target, "astrotobby", "15:00")
         ledger = {
             "jobs": {
-                job_id(target, "astrotobby", "10:00"): {
-                    "status": "failed",
-                    "attempt_count": 4,
-                    "failure": {
-                        "stage": "rendering",
-                        "message": "Required footage credits make the YouTube description 6057 characters; the 5,000-character YouTube limit would be exceeded.",
-                        "failed_at": "2026-12-31T14:35:05+00:00",
-                    },
-                },
+                job_id(target, "astrotobby", "10:00"): {"status": "published", "video_id": "already-published"},
                 job_id(target, "digital_nomad", "12:00"): {"status": "published", "video_id": "already-public"},
                 key: {
                     "status": "failed",
