@@ -99,6 +99,49 @@ class LongformVoiceWorkflowTests(unittest.TestCase):
         pipeline = step("longform-youtube.yml", "Run end-to-end long-form pipeline")
         self.assertIn("CHATTERBOX_GITHUB_TOKEN", pipeline["env"])
 
+    def test_parallel_workers_install_ffmpeg_before_decoding_owner_reference(self):
+        main = yaml.safe_load((WORKFLOWS / "longform-youtube.yml").read_text())
+        worker = yaml.safe_load((WORKFLOWS / "parallel-voice-clone.yml").read_text())
+        parent_steps = [item.get("name") for item in main["jobs"]["render-and-publish"]["steps"]]
+        child_steps = [item.get("name") for item in worker["jobs"]["synthesize"]["steps"]]
+        synthesize = "Synthesize and checkpoint assigned narration chunks"
+        require_ffmpeg = "Require FFmpeg before decoding the owner voice reference"
+
+        self.assertEqual(worker["jobs"]["synthesize"]["runs-on"], "ubuntu-24.04")
+        self.assertEqual(worker["jobs"]["synthesize"]["env"]["REQUIRE_CLONED_VOICE"], "true")
+        self.assertEqual(worker["jobs"]["synthesize"]["env"]["CHATTERBOX_MODEL"], "standard")
+        self.assertIn("Restore cached FFmpeg packages", parent_steps)
+        self.assertIn("Install FFmpeg", parent_steps)
+        self.assertIn("Restore cached FFmpeg packages", child_steps)
+        self.assertIn("Install FFmpeg", child_steps)
+        self.assertIn(require_ffmpeg, child_steps)
+        self.assertLess(child_steps.index("Install FFmpeg"), child_steps.index(require_ffmpeg))
+        self.assertLess(child_steps.index(require_ffmpeg), child_steps.index(synthesize))
+
+        parent_cache = step("longform-youtube.yml", "Restore cached FFmpeg packages")
+        child_cache = step("parallel-voice-clone.yml", "Restore cached FFmpeg packages")
+        self.assertEqual(parent_cache["uses"], child_cache["uses"])
+        self.assertEqual(parent_cache["with"], child_cache["with"])
+
+        parent_install = step("longform-youtube.yml", "Install FFmpeg")["run"]
+        child_install = step("parallel-voice-clone.yml", "Install FFmpeg")["run"]
+        self.assertEqual(parent_install, child_install)
+        for needle in (
+            "apt-get install -y",
+            "--no-install-recommends ffmpeg",
+            "ffmpeg -version",
+            "ffprobe -version",
+        ):
+            self.assertIn(needle, child_install)
+
+        require = step("parallel-voice-clone.yml", require_ffmpeg)["run"]
+        self.assertIn("command -v ffmpeg", require)
+        self.assertIn("command -v ffprobe", require)
+
+        worker_text = (WORKFLOWS / "parallel-voice-clone.yml").read_text(encoding="utf-8")
+        for forbidden in ("edge-tts", "Edge TTS", "gTTS", "NARRATOR: edge", "macos-", "windows-", "self-hosted"):
+            self.assertNotIn(forbidden, worker_text)
+
 
 if __name__ == "__main__":
     unittest.main()
