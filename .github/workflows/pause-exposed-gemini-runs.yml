@@ -19,7 +19,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for run in 53023090611 53023381545 53021209869 53023356392; do
+          for run in 53023090611 53023381545 53021209869 53023356392 53023356392; do
             gh api --method POST "repos/astrotobby/AI-GEMS/actions/runs/$run/cancel" || true
             echo "Cancellation requested for run $run."
           done
