@@ -530,6 +530,7 @@ jobs:
           python scripts/test_video_pipeline.py LongformDurationGateTests
           python scripts/test_video_pipeline.py StrictVoiceRepairTests
           python scripts/test_video_pipeline.py RepairSourceArchiveTests
+          python scripts/test_video_pipeline.py RepairSourceArchiveTests
 
       - name: Resolve the channel and publication slot
         id: slot
