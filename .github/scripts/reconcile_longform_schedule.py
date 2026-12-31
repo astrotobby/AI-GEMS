@@ -42,7 +42,7 @@ POST_FIX_RETRY_MARKERS = (
 )
 # After this epoch, a held pre-upload slot may take one extra recovery attempt.
 # Bump the timestamp in this file whenever a renderer/scheduler fix lands.
-RENDERER_FIX_EPOCH = datetime.fromisoformat("2026-12-30T16:00:00+00:00")
+RENDERER_FIX_EPOCH = datetime.fromisoformat("2026-12-31T15:30:00+00:00")
 RENDERER_FIX_EPOCH_NOT_BEFORE = datetime.fromisoformat("2026-12-29T00:00:00+00:00")
 SLOTS = (
     ("astrotobby", "10:00"),
