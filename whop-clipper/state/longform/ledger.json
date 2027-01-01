@@ -181516,10 +181516,10 @@
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "researching",
+      "status": "failed",
       "attempt_count": 3,
       "created_at": "2027-01-01T14:02:44.596741+00:00",
-      "updated_at": "2027-01-01T17:02:33.009489+00:00",
+      "updated_at": "2027-01-01T17:10:24.251932+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -181537,7 +181537,15 @@
           "retry_after": "2027-01-01T16:56:04.690043+00:00",
           "attempt_count": 2
         }
-      ]
+      ],
+      "failure": {
+        "stage": "researching",
+        "type": "RuntimeError",
+        "message": "Primary and broadened discovery both failed to find a fresh, independently corroborated story. Primary scan: Could not find a fresh story with a substantive full-text lead, at least three independent, topic-matched full-text reports and 6,000 source-evidence characters. Headline-only leads and tangential corroboration are skipped so the script generator never has to invent detail or purchase web-search access. Search scope: primary scan of up to 24 candidates. Last checks: Trump signs ban on pre",
+        "failed_at": "2027-01-01T17:10:23.172779+00:00",
+        "retry_after": "2027-01-01T17:40:23.172779+00:00",
+        "attempt_count": 3
+      }
     },
     "20270102_astrotobby_1500": {
       "job_id": "20270102_astrotobby_1500",
