@@ -765,12 +765,66 @@
     "astrotobby:2026-12-31:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2027-01-01T00:03:56.881518+00:00",
-      "recovery_attempts": 2,
-      "status": "retry_pending",
-      "verified_public": false,
+      "last_attempt_at": "2027-01-01T16:29:26.430969+00:00",
+      "recovery_attempts": 3,
+      "status": "verified_public",
+      "verified_public": true,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2027-01-01T00:03:59.274983+00:00"
+      "last_failure_at": "2027-01-01T00:03:59.274983+00:00",
+      "marker": "AI-GEMS-SHORT:15eb43de3dd8dfce",
+      "source_video_id": "5kEcDrm6POU",
+      "source_title": "Seyi Vibez Surrenders After Fatal Lagos Concert Riot",
+      "short_video_id": "MTvCl7oYhVw",
+      "clip_start": 359.88,
+      "clip_end": 406.76,
+      "clip_text": "Did they riot because the star was absent? Or did they riot because they felt cheated by the entire enterprise? What we do know is the cost, three lies, five injuries, a shattered community trust, and a legal process that will take months, maybe years to conclude. As of today, Thursday, December 31, 26, the case is active. Sayyee Bibes remains in police custody, Toby Muhammad faces charges. The Lagos tape police command continues its inquiries. Emergency hotlines remain open for tips. We wait for the judicial outcome, but meanwhile, the focus stays on accountability. On finding out exactly how a night meant for joy ended in death, and ensuring that whoever failed to protect those fans faces the full weight of the law.",
+      "clip_analysis": {
+        "score": 10.0,
+        "standalone": true,
+        "hook": "Did they riot because the star was absent?",
+        "development": "Or did they riot because they felt cheated by the entire enterprise? What we do know is the cost, three lies, five injuries, a shattered community trust, and a legal process that will take months, maybe years to conclude. As of today, Thursday, December 31, 26, the case is active. Sayyee Bibes remains in police custody, Toby Muhammad faces charges. The Lagos tape police command continues its inquiries. Emergency hotlines remain open for tips. We wait for the judicial outcome, but meanwhile, the focus stays on accou",
+        "payoff": "On finding out exactly how a night meant for joy ended in death, and ensuring that whoever failed to protect those fans faces the full weight of the law.",
+        "hook_signals": [],
+        "development_signals": [
+          "because",
+          "but"
+        ],
+        "payoff_signals": [],
+        "word_count": 124,
+        "words_per_second": 2.645,
+        "sentence_count": 9,
+        "context_unit_ids": [
+          "context-0029",
+          "context-0030",
+          "context-0031",
+          "context-0032",
+          "context-0033"
+        ],
+        "topic_terms": [
+          "say",
+          "vibes",
+          "create",
+          "fog",
+          "around",
+          "truth",
+          "riot",
+          "because",
+          "star",
+          "absent",
+          "did",
+          "felt"
+        ],
+        "penalties": {
+          "context_dependent_opening": 0,
+          "trailing_fragment": 0
+        },
+        "semantic_similarity_to_previous": 0.0
+      },
+      "edit_plan_file": "astrotobby-2026-12-31-second-edit-plan.json",
+      "rendered_duration": 46.88,
+      "uploaded_at": "2027-01-01T16:29:31.643971+00:00",
+      "verified_at": "2027-01-01T16:30:11.828556+00:00",
+      "youtube_url": "https://youtu.be/MTvCl7oYhVw"
     },
     "astrotobby:2027-01-01:second": {
       "attempt": 1,
