@@ -737,6 +737,7 @@ _CLIP_QUESTION_STARTS = {
     "can", "could", "does", "did", "do", "is", "are", "was", "were",
     "will", "would", "should", "may", "might",
 }
+_CLIP_ARTICLE_DETERMINERS = {"a", "an", "the", "this", "that"}
 
 
 def build_context_map(words, duration: float | None = None,
@@ -932,6 +933,67 @@ def is_clean_clip_opening(token: str, *, mixed_case: bool) -> bool:
     return True
 
 
+def _is_bare_number_or_age_fragment(token: str) -> bool:
+    """True for openings like '35', '-year', '-old', or '35-year-old'."""
+    raw = str(token or "").strip().lstrip("\"'([{")
+    if not raw:
+        return False
+    core = _token_core(raw)
+    if core.isdigit():
+        return True
+    lowered = raw.casefold().strip(".,!?;:\"')]}>")
+    if re.fullmatch(r"-?(?:year|years|yr|yrs|old)", lowered):
+        return True
+    if re.match(r"^\d+\s*-?\s*(?:year|yr)", lowered):
+        return True
+    return False
+
+
+def _spoken_word_indexes(words) -> list[int]:
+    return [index for index, word in enumerate(words or []) if _word_text(word)]
+
+
+def _previous_spoken_text(words, index: int) -> str:
+    for previous in range(index - 1, -1, -1):
+        text = _word_text(words[previous])
+        if text:
+            return text
+    return ""
+
+
+def is_genuine_sentence_start(words, index: int) -> bool:
+    """Clip starts must be the first spoken word or immediately after . ? !"""
+    spoken = _spoken_word_indexes(words)
+    if index not in spoken:
+        return False
+    if index == spoken[0]:
+        return True
+    return _ends_sentence(_previous_spoken_text(words, index))
+
+
+def is_valid_clip_start(words, index: int, *, mixed_case: bool) -> bool:
+    """Reject mid-sentence, lowercase, and article-stripped age/number fragments."""
+    if not is_genuine_sentence_start(words, index):
+        return False
+    token = _word_text(words[index])
+    if not is_clean_clip_opening(token, mixed_case=mixed_case):
+        return False
+    previous = _previous_spoken_text(words, index)
+    if previous and _token_core(previous) in _CLIP_ARTICLE_DETERMINERS:
+        if _is_bare_number_or_age_fragment(token):
+            return False
+    return True
+
+
+def _index_for_word(words, target) -> int | None:
+    target_start = float((target or {}).get("start", -1))
+    target_text = _word_text(target)
+    for index, word in enumerate(words or []):
+        if _word_text(word) == target_text and abs(float(word.get("start", -2)) - target_start) < 1e-6:
+            return index
+    return None
+
+
 def iter_transcript_sentences(words) -> list[list[dict]]:
     """Group word timestamps into sentences using punctuation, pauses, and casing."""
     units: list[list[dict]] = []
@@ -990,7 +1052,10 @@ def complete_sentence_spans(words) -> list[tuple[float, float]]:
     mixed_case = _transcript_has_mixed_case(words)
     spans: list[tuple[float, float]] = []
     for index, first in enumerate(sentences):
-        if not first or not is_clean_clip_opening(_word_text(first[0]), mixed_case=mixed_case):
+        if not first:
+            continue
+        start_index = _index_for_word(words, first[0])
+        if start_index is None or not is_valid_clip_start(words, start_index, mixed_case=mixed_case):
             continue
         start = float(first[0].get("start", 0.0))
         for end_index in range(index, len(sentences)):
@@ -1106,6 +1171,18 @@ def build_short_title(hook: str, source_title: str = "") -> str:
     return candidate
 
 
+def validated_short_title(clip_text: str, source: dict | None = None, analysis: dict | None = None) -> str:
+    """Return the final Short title after hook, length, and hashtag checks."""
+    source = source or {}
+    hook = opening_hook_text(clip_text, analysis)
+    title = build_short_title(hook, source.get("title") or "")
+    if "#" in title or len(title) >= 70:
+        raise RuntimeError("Short title must be hashtag-free and under 70 characters")
+    if not title:
+        raise RuntimeError("Short title must be a non-empty hook-based title")
+    return title
+
+
 def select_clip_with_analysis(words, duration: int, used_ranges=None, used_texts=None):
     """Select the strongest context-complete, semantically unique source interval."""
     used_ranges = used_ranges or []
@@ -1122,7 +1199,8 @@ def select_clip_with_analysis(words, duration: int, used_ranges=None, used_texts
         ]
         if len(selected) < 35:
             continue
-        if not is_clean_clip_opening(_word_text(selected[0]), mixed_case=mixed_case):
+        start_index = _index_for_word(words, selected[0])
+        if start_index is None or not is_valid_clip_start(words, start_index, mixed_case=mixed_case):
             continue
         text = " ".join(word["text"] for word in selected).strip()
         if any(
@@ -1223,10 +1301,7 @@ def render_clip(source: Path, words, start: int, end: int, out: Path, work: Path
 def upload(yt, channel, clip: Path, source, slot_key, marker_value, clip_number,
            clip_text: str = "", analysis: dict | None = None):
     from googleapiclient.http import MediaFileUpload
-    hook = opening_hook_text(clip_text, analysis)
-    title = build_short_title(hook, source.get("title") or "")
-    if "#" in title or len(title) >= 70:
-        raise RuntimeError("Short title must be hashtag-free and under 70 characters")
+    title = validated_short_title(clip_text, source, analysis)
     # The idempotency marker goes in the description as well as the tags. Tags are
     # normalised (and sometimes dropped) by YouTube, and find_existing_marker()
     # already accepts a description hit, so relying on tags alone could let a
@@ -1520,9 +1595,11 @@ def publish_slot(args) -> int:
     })
     save_ledger(ledger)
     if args.dry_run:
+        title = validated_short_title(clip_text, source, clip_analysis)
+        print(f"SHORT_TITLE {title}")
         print(
             f"SHORT_DRY_RUN_OK channel={args.channel} source={source['id']} "
-            f"start={start:.1f} end={end:.1f} file={output}"
+            f"start={start:.1f} end={end:.1f} title={title} file={output}"
         )
         return 0
 

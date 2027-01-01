@@ -318,6 +318,11 @@ def usable_pool(results: list[AliasResult]) -> list[AliasResult]:
     return passed + transient
 
 
+def require_live_http_200(environ: dict[str, str] | None = None) -> bool:
+    env = environ if environ is not None else os.environ
+    return str(env.get("GEMINI_PREFLIGHT_REQUIRE_PASSED") or "").strip().lower() in {"1", "true", "yes"}
+
+
 def run_preflight(
     environ: dict[str, str] | None = None,
     post: Callable[..., requests.Response] | None = None,
@@ -357,6 +362,11 @@ def run_preflight(
                 + ", ".join(passed_aliases)
                 + f" on {model}; usable pool size={len(usable)}."
             )
+        if require_live_http_200(env) and not passed_aliases:
+            print(
+                "Gemini preflight requires at least one live key to return HTTP 200."
+            )
+            return 1
         if transient_aliases:
             print(
                 f"::warning::{', '.join(transient_aliases)} hit transient Gemini preflight "

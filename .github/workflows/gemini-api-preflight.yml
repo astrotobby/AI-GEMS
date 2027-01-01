@@ -18,8 +18,11 @@ permissions:
 jobs:
   preflight:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 12
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -30,83 +33,17 @@ jobs:
 
       - name: Test configured Gemini Developer API keys and report safe diagnostics
         env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_API_KEY_GEMINI_API: ${{ secrets.GEMINI_API }}
           GEMINI_API_KEY_PRIMARY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_GOOGLE: ${{ secrets.GOOGLE_API_KEY }}
           GEMINI_API_KEY_GOOGLE_GENAI: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
           GEMINI_API_KEY_GOOGLE_AI: ${{ secrets.GOOGLE_AI_API_KEY }}
           GEMINI_MODEL: ${{ inputs.model }}
+          GEMINI_PREFLIGHT_REQUIRE_PASSED: "true"
         run: |
-          python - <<'PY'
-          import os
-          import sys
-          import requests
-
-          model = os.environ["GEMINI_MODEL"]
-          allowed = {"gemini-3.5-flash-lite", "gemini-3.1-flash-lite"}
-          if model not in allowed:
-              raise SystemExit("Model is not on the approved free-tier allowlist.")
-
-          candidates = [
-              ("GEMINI_API", os.environ.get("GEMINI_API_KEY_GEMINI_API", "")),
-              ("GEMINI_API_KEY", os.environ.get("GEMINI_API_KEY_PRIMARY", "")),
-              ("GOOGLE_API_KEY", os.environ.get("GEMINI_API_KEY_GOOGLE", "")),
-              ("GOOGLE_GENERATIVE_AI_API_KEY", os.environ.get("GEMINI_API_KEY_GOOGLE_GENAI", "")),
-              ("GOOGLE_AI_API_KEY", os.environ.get("GEMINI_API_KEY_GOOGLE_AI", "")),
-          ]
-          configured = [(name, value.strip()) for name, value in candidates if value and value.strip()]
-          if not configured:
-              raise SystemExit("No Gemini or Google API key alias is present in repository Actions secrets.")
-
-          failures = []
-          for secret_name, key in configured:
-              print("::add-mask::" + key)
-              response = requests.post(
-                  f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                  headers={"x-goog-api-key": key, "Content-Type": "application/json"},
-                  json={
-                      "systemInstruction": {
-                          "parts": [{"text": "Connectivity test. Return exactly READY."}]
-                      },
-                      "contents": [
-                          {"role": "user", "parts": [{"text": "Return exactly READY."}]}
-                      ],
-                      "generationConfig": {"maxOutputTokens": 8},
-                  },
-                  timeout=(10, 30),
-              )
-              try:
-                  payload = response.json()
-              except ValueError:
-                  payload = {}
-
-              output = []
-              items = payload.get("candidates", []) if isinstance(payload, dict) else []
-              for candidate in items:
-                  if not isinstance(candidate, dict):
-                      continue
-                  candidate_content = candidate.get("content") or {}
-                  parts = candidate_content.get("parts") or []
-                  output.extend(
-                      str(part.get("text") or "")
-                      for part in parts
-                      if isinstance(part, dict) and part.get("text")
-                  )
-
-              if response.ok and "".join(output).strip():
-                  print(f"PASS: {secret_name} authenticated and generated text with {model}.")
-                  raise SystemExit(0)
-
-              if isinstance(payload, dict):
-                  error = payload.get("error", payload)
-                  detail = error.get("message") if isinstance(error, dict) else error
-              else:
-                  detail = "non-JSON response"
-              detail = str(detail).replace(key, "[REDACTED]")[:250]
-              failures.append(f"{secret_name}: HTTP {response.status_code}; {detail}")
-
-          print("All configured Gemini key aliases failed:", file=sys.stderr)
-          for failure in failures:
-              print(f" - {failure}", file=sys.stderr)
-          raise SystemExit(1)
-          PY
+          set -euo pipefail
+          # Probe every GEMINI_API_KEYS pool entry plus legacy aliases. Logs stay
+          # masked and indexed; secret values are never printed. Succeeds when at
+          # least one live key returns HTTP 200.
+          python .github/scripts/gemini_free_tier_preflight.py

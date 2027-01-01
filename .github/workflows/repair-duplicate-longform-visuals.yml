@@ -38,11 +38,11 @@ jobs:
       NARRATOR_ASTROTOBBY: f5-tts
       NARRATOR_DIGITAL_NOMAD: f5-tts
       F5_TTS_MODEL: F5TTS_v1_Base
-      F5_TTS_SPEED: '1.10'
+      F5_TTS_SPEED: '1.12'
       F5_TTS_NFE_STEP: '48'
       F5_TTS_CFG_STRENGTH: '2.5'
       F5_TTS_SEED: '42'
-      F5_TTS_REMOVE_SILENCE: 'false'
+      F5_TTS_REMOVE_SILENCE: 'true'
       F5_TTS_REF_AUDIO: assets/voice_reference/ref_66.70_76.95.wav
       F5_TTS_TIMEOUT: '14400'
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY || secrets.PEXELS_API }}
@@ -172,15 +172,20 @@ jobs:
           settings = approved_settings()
           expected = {
               "model": "F5TTS_v1_Base",
-              "speed": 1.10,
+              "speed": 1.12,
               "nfe_step": 48,
               "cfg_strength": 2.5,
               "seed": 42,
-              "remove_silence": False,
+              "remove_silence": True,
           }
           for key, value in expected.items():
               if settings[key] != value:
                   raise RuntimeError(f"Approved F5-TTS {key} must be {value!r}, got {settings[key]!r}")
+          if str(settings.get("audio_filters") or "").strip().lower() != "none":
+              raise RuntimeError("Approved F5-TTS master voice must keep zero pitch/EQ filters")
+          ref = Path("assets/voice_reference/ref_66.70_76.95.wav")
+          if settings["ref_audio"].resolve() != ref.resolve():
+              raise RuntimeError(f"YouTube speaker identity must be {ref}, got {settings['ref_audio']}")
           fingerprint = reference_fingerprint()
           if not fingerprint:
               raise RuntimeError("Approved F5-TTS reference fingerprint is unavailable")

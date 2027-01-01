@@ -41,11 +41,11 @@ jobs:
     env:
       REQUIRE_F5_TTS_MASTER_VOICE: 'true'
       F5_TTS_MODEL: F5TTS_v1_Base
-      F5_TTS_SPEED: '1.10'
+      F5_TTS_SPEED: '1.12'
       F5_TTS_NFE_STEP: '48'
       F5_TTS_CFG_STRENGTH: '2.5'
       F5_TTS_SEED: '42'
-      F5_TTS_REMOVE_SILENCE: 'false'
+      F5_TTS_REMOVE_SILENCE: 'true'
       F5_TTS_REF_AUDIO: assets/voice_reference/ref_66.70_76.95.wav
       F5_TTS_TIMEOUT: '14400'
     steps:
