@@ -1,11 +1,11 @@
 {
   "accounts": {
     "account-1": {
-      "checked_at": 1798786994,
+      "checked_at": 1798789444,
       "max_refresh_credits": 300,
       "next_refresh_time": 1798837200,
-      "refresh_credits": 288,
-      "total_credits": 288
+      "refresh_credits": 243,
+      "total_credits": 243
     },
     "account-2": {
       "checked_at": 1798016710,
@@ -682,6 +682,119 @@
       "submitted_at": 1798120927,
       "task_id": "MfVsxrKeA6uejyL9r9HppP",
       "title": "Longform story outline | 'I feel like an alien' says Zoella as she returns to YouTube"
+    },
+    "astrotobby:0a2a91a097ad7fb55b06940e:source-audit:v6": {
+      "account": 1,
+      "balance_after": 287,
+      "balance_before": 288,
+      "completed_at": 1798787890,
+      "created_at": 1798787850,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 287,
+      "refresh_before": 288,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "The excerpts describe CNN’s New Year’s Eve broadcast as taking place on Thursday while ringing in 2027; they do not explicitly give the event’s local calendar date or the time of the alleged remark. [S1; S3]",
+          "Supplied publication timestamps: The Hollywood Reporter, 2026-12-31 20:19 UTC; Decider, 2027-01-01 00:30 UTC; Deadline, 2027-01-01 05:04 UTC; Variety, 2027-01-01 05:55 UTC. These are publication times, not event times. [S1; S2; S3; S4]"
+        ],
+        "conflicts_or_unknowns": [
+          "No excerpt provides a substantive, independently corroborating account of the alleged Chappelle joke. Variety’s headline alone states the allegation and quote; its supplied excerpt contains no article body. [S4]",
+          "The supplied text does not establish whether Chappelle appeared or spoke live, the full context or exact timing of the alleged remark, Cohen’s response, or any resulting consequence. [S1; S2; S3; S4]",
+          "The sources do not offer competing accounts of the alleged joke; the main limitation is missing substantive reporting, not a documented disagreement. [S1; S2; S3; S4]",
+          "The bundle cannot support six distinct core-story facts from three independent publishers. The core-story list is limited to what the substantive excerpts support."
+        ],
+        "core_story_facts": [
+          "Deadline places Andy Cohen and Anderson Cooper together on CNN’s New Year’s Eve Live during the Thursday broadcast, establishing the setting and two principal participants; its excerpt does not mention Dave Chappelle or the alleged joke. [S3]"
+        ],
+        "critical_context": [
+          "Variety’s headline says Dave Chappelle made a homophobic joke about Andy Cohen’s engagement and quotes, “I thought you was a wife!” The supplied Variety excerpt has no substantive article text, so this remains a headline-only claim rather than a verified account. [S4]",
+          "Deadline’s excerpt reports a separate moment: Cohen condemned artificial intelligence with the quoted remark, “That b*tch is not our friend,” while he and Cooper played a game. This does not corroborate the Chappelle allegation. [S3]",
+          "Decider describes CNN’s New Year’s Eve coverage as welcoming 2027 with Cohen and Cooper, but its excerpt is truncated and gives no detail about the alleged joke. [S1]"
+        ],
+        "supported_facts": [
+          "CNN’s New Year’s Eve Live featured Andy Cohen and Anderson Cooper as co-hosts, according to Deadline’s excerpt. [S3]",
+          "Deadline says that during the Thursday broadcast Cohen condemned artificial intelligence with the quoted remark, “That b*tch is not our friend,” while he and Cooper played a game. This is a separate event from the alleged Chappelle joke. [S3]",
+          "Decider describes CNN’s New Year’s Eve coverage as saying goodbye to 2026 and welcoming 2027 with Cohen and Cooper. [S1]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798787851,
+      "task_id": "A4x9phKvJky4RwcspzAidF",
+      "title": "Longform source audit | Dave Chappelle Makes Homophobic Joke About Andy Cohen’s Engagement During ‘New Year’s Eve Live’:"
+    },
+    "astrotobby:0a2a91a097ad7fb55b06940e:source-audit:v6:fact-recovery": {
+      "account": 1,
+      "balance_after": 286,
+      "balance_before": 287,
+      "completed_at": 1798787945,
+      "created_at": 1798787911,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 286,
+      "refresh_before": 287,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "On Dec. 31, Dave Chappelle appeared in an interview with Andy Cohen and Anderson Cooper during CNN’s New Year’s Eve Live broadcast. [S4]"
+        ],
+        "conflicts_or_unknowns": [
+          "The excerpts do not meet the requested threshold of six distinct core facts from at least three publishers: only S4 directly reports the Chappelle-Cohen exchange.",
+          "S4’s excerpt ends mid-sentence after “It’s true, i”, so it does not provide further details about the exchange."
+        ],
+        "core_story_facts": [
+          "Andy Cohen and Anderson Cooper interviewed Dave Chappelle during CNN’s Dec. 31 New Year’s Eve Live broadcast. [S4]",
+          "The exchange concerned Cohen’s recent engagement. [S4]",
+          "Chappelle asked Cohen, “Andy, I heard some fella took the knee and is about to marry you. Is that true, Andy?” [S4]",
+          "Variety’s headline characterizes Chappelle’s remark about Cohen’s engagement as a homophobic joke and quotes its punchline: “I Thought You Was a Wife!” [S4]"
+        ],
+        "critical_context": [
+          "The report identifies the event as CNN’s New Year’s Eve Live and the date of the exchange as Dec. 31. [S4]",
+          "The other excerpts primarily cover general New Year’s Eve programming or separate events during CNN’s broadcast; they do not independently substantiate the Chappelle exchange. [S1; S2; S3]"
+        ],
+        "supported_facts": [
+          "CNN’s New Year’s Eve Live featured Andy Cohen and Anderson Cooper; Decider described the special as returning for its tenth year. [S1]",
+          "During the same broadcast, Cohen discussed artificial intelligence with Cooper and guest Bridget Everett, saying, “That bitch is not my friend.” This is separate from the Chappelle exchange. [S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798787913,
+      "task_id": "jWDq2jvN5yiKdKob6Vqmzh",
+      "title": "Longform source-audit recovery | Dave Chappelle Makes Homophobic Joke About Andy Cohen’s Engagement During ‘New Year’s E"
+    },
+    "astrotobby:0a2a91a097ad7fb55b06940e:story-outline:v7": {
+      "account": 1,
+      "balance_after": 287,
+      "balance_before": 287,
+      "completed_at": 1798787911,
+      "created_at": 1798787890,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 287,
+      "refresh_before": 287,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "The exact quote after establishing it in the opening.",
+          "Repeatedly restating that the headline calls the joke homophobic.",
+          "Claims about audience reaction, Cohen’s response, Chappelle’s intent, or later backlash that are not supported by the visible source text."
+        ],
+        "central_question": "What can the reported remark and the headline’s characterization establish about the joke—and what remains unknown without the surrounding exchange?",
+        "hook": "Dave Chappelle’s reported line to Andy Cohen—“I thought you was a wife!”—during New Year’s Eve Live, an exchange the headline describes as homophobic and links to Cohen’s engagement.",
+        "movements": [
+          "0:00–0:45 — Open on the reported quote and identify the program and people named in the headline. State the headline’s homophobic characterization without embellishing the scene.",
+          "0:45–1:45 — Explain the connection the headline makes between the joke and Cohen’s engagement. Distinguish the reported wording from the headline’s interpretation.",
+          "1:45–3:00 — Establish the evidence boundary: the visible text does not supply the surrounding exchange, delivery, or any response. Treat those as unresolved, not as facts.",
+          "3:00–4:30 — Explore the interpretive tension between comedic intent and the language used, while noting that the source does not establish Chappelle’s intent or how the remark was received.",
+          "4:30–6:00 — Return to the reported line and give a measured conclusion: the headline reports the remark and characterizes it as homophobic; broader claims about motive, reaction, or consequences are unsupported by the visible material."
+        ],
+        "payoff": "End with a precise, limited finding: the headline reports Chappelle’s remark about Cohen’s engagement on New Year’s Eve Live and labels it homophobic. The available text does not establish the full context, intent, reception, or aftermath."
+      },
+      "status": "completed",
+      "submitted_at": 1798787891,
+      "task_id": "3Geu638h4sq92q5hzvDATc",
+      "title": "Longform story outline | Dave Chappelle Makes Homophobic Joke About Andy Cohen’s Engagement During ‘New Year’s Eve Live’"
     },
     "astrotobby:0a3a24538543c1dbc3c48461:engagement-revision:v8:1": {
       "account": 4,
@@ -3688,6 +3801,127 @@
       "task_id": "KsdAsc5qu7zDf8aJHHDZ45",
       "title": "Longform story outline | Tributes paid after death of Robert Bell, founding member of The Blue Nile"
     },
+    "astrotobby:320e244921d4922cc8cd0ed3:source-audit:v6": {
+      "account": 1,
+      "balance_after": 244,
+      "balance_before": 246,
+      "completed_at": 1798789390,
+      "created_at": 1798789345,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 244,
+      "refresh_before": 246,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "All seven reports are dated 1 January 2027. The earliest supplied publication times are 00:01 UTC for S1, S2 and S7; BBC reports S3 and S4 are dated 02:07 UTC; S5 is dated 05:00 UTC; and S6 is dated 07:28 UTC. These are publication times, not dates of casting or filming. [S1–S7]",
+          "The BBC says the new series begins on New Year’s Day and that 23 hopefuls travelled to the Scottish Highlands. The excerpt does not give a separate filming or travel date. [S3; S4]"
+        ],
+        "conflicts_or_unknowns": [
+          "No clear factual disagreement appears in the excerpts about the lead. The wrestler is described as an amateur wrestler by the BBC, while other reports say “part-time wrestler” or simply “wrestler”; the excerpts do not establish a contradiction. [S2; S3; S4; S6; S7]",
+          "S3 and S4 are substantially the same BBC report, not independent confirmations. S6 and S7 have closely similar wording; the supplied text does not establish whether they share a reporting source. [S3; S4; S6; S7]",
+          "The excerpts do not identify which contestants are assigned as Traitors or Faithful, give the series outcome, or describe eliminations or contestant performance. [S2–S7]",
+          "The excerpts do not establish when casting decisions or filming occurred, or whether the castle mentioned by AOL is the filming location. [S3; S4; S7]",
+          "S1’s headline mentions a former aide to Shabana Mahmood, but its supplied body excerpt is cut off before that detail is substantiated. Treat it as unverified by the provided excerpt. [S1]",
+          "The supplied reports are clipped excerpts; missing details are unknown, not evidence that the complete articles did not contain them. [S1; S3; S5]"
+        ],
+        "core_story_facts": [
+          "The new *The Traitors* cast has 23 contestants; the BBC, The Sun and Manchester Evening News report this in their supplied article text. [S2; S3; S4; S5]",
+          "The 23 contestants travelled to the Scottish Highlands for the fifth regular series. [S3; S4]",
+          "The BBC reports that the new series begins on New Year’s Day. [S3; S4]",
+          "Andrew is identified as a professional poker player among the contestants. [S3; S4]",
+          "Caroline is identified as a former RAF pilot among the contestants. [S3; S4]",
+          "Taylor is identified as a supermarket brand manager and amateur wrestler. Other reports describe a wrestler more generally. [S3; S4; S6]",
+          "The Sun reports that contestant Amiel wants to be a Faithful and says people assume they are a Traitor because they work in politics. This reports Amiel’s stated preference and perception, not their actual game role. [S2]",
+          "Claudia Winkleman is identified as the host introducing or gathering the contestants. [S2; S7]"
+        ],
+        "critical_context": [
+          "The BBC identifies the series as the fifth regular series; The Sun also calls it the fifth series. [S2; S3; S4]",
+          "The BBC identifies Andrew, Caroline and Taylor by name and occupation. The Sun independently reports that the lineup includes a poker player and ex-RAF pilot, but its supplied excerpt does not name them. [S2; S3; S4]",
+          "The excerpts list additional contestant occupations, including political assistant, A&E nurse, bus driver, farmer, primary-school teacher, former magistrate, metal fabricator and accountant; lists vary in completeness. [S2; S3; S4; S6; S7]",
+          "The Manchester Evening News excerpt includes a 23-name cast list in an image caption. [S5]",
+          "The reports’ descriptions such as “ratings smash” are promotional characterizations, not measurable audience evidence in the supplied excerpts. [S2; S3; S4; S7]"
+        ],
+        "supported_facts": [
+          "The reports concern the fifth regular series of BBC show *The Traitors*. [S2; S3; S4]",
+          "The BBC calls the contestants hopefuls who travelled to the Scottish Highlands; The Sun and AOL also describe the group gathering at a castle in the Highlands. [S2; S3; S4; S7]",
+          "Other occupations named in the excerpts include a political assistant, A&E nurse, bus driver, farmer, primary-school teacher, former magistrate, metal fabricator and accountant. [S2; S3; S4; S6; S7]",
+          "The Manchester Evening News excerpt provides a 23-name cast list in an image caption. [S5]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798789346,
+      "task_id": "NEjcfVvLMQEhryimgrZLM9",
+      "title": "Longform source audit | Poker player, pilot and part-time wrestler among new Traitors contestants"
+    },
+    "astrotobby:320e244921d4922cc8cd0ed3:source-audit:v6:fact-recovery": {
+      "account": 1,
+      "balance_after": 243,
+      "balance_before": 244,
+      "completed_at": 1798789444,
+      "created_at": 1798789412,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 243,
+      "refresh_before": 244,
+      "rejection_history": [],
+      "result": {
+        "chronology": [],
+        "conflicts_or_unknowns": [],
+        "core_story_facts": [
+          "The fifth regular series has 23 contestants, one more than the previous year, according to The Telegraph and the BBC. [S1; S3]",
+          "The contestants travelled to Ardross Castle in the Scottish Highlands for the series. [S1; S3]",
+          "The new series begins on New Year's Day. [S3; S5]",
+          "The lineup includes professional poker player Andrew. [S3; S7]",
+          "Andrew, 44, is from London and said he planned to keep his poker profession under wraps by posing as a wine merchant in the castle. [S7]",
+          "The lineup includes former RAF pilot Caroline. [S3]",
+          "The lineup includes Taylor, described by the BBC as a supermarket brand manager and amateur wrestler. [S3]",
+          "The cast also includes a political assistant, an A&E nurse, a bus driver, a farmer and a primary school teacher. [S3]"
+        ],
+        "critical_context": [],
+        "supported_facts": [
+          "The second series of The Celebrity Traitors was reported as attracting 15 million viewers by The Telegraph, while the BBC reported 16 million viewers for the celebrity version; the excerpts give different figures. [S1; S3]",
+          "The Manchester Evening News lists 23 contestants by name: Clare, Sue, Curtis, Trisha, Foyzer, Shay, Maddy, Sharon, Henry, Josh, Pippa, Jack, Rebecca, JJ, Neil, Chloe, Kamala, Amiel, Amiyna, Courtney, Taylor, Andrew and Caroline. [S5]",
+          "AOL reports that the second celebrity spin-off was won by comedian Romesh Ranganathan and actor Sebastian Croft. [S7]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798789412,
+      "task_id": "TY75JKJYosSNtmCVhP8HNV",
+      "title": "Longform source-audit recovery | Poker player, pilot and part-time wrestler among new Traitors contestants"
+    },
+    "astrotobby:320e244921d4922cc8cd0ed3:story-outline:v7": {
+      "account": 1,
+      "balance_after": 244,
+      "balance_before": 244,
+      "completed_at": 1798789411,
+      "created_at": 1798789391,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 244,
+      "refresh_before": 244,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the three occupations in multiple movements without adding new verified information.",
+          "Do not infer that poker, piloting, or wrestling gives a contestant a strategic advantage or predicts their personality or performance.",
+          "Do not invent contestant names, show edition, announcement details, reactions, casting rationale, or competition outcomes."
+        ],
+        "central_question": "What can the headline alone tell us about the new Traitors contestants—and what remains unknown?",
+        "hook": "Among the new Traitors contestants are a poker player, a pilot, and a part-time wrestler.",
+        "movements": [
+          "0:00–1:00 — Introduce the casting announcement and the three occupations named in the headline. Establish that the story concerns the new cast, not their eventual performance.",
+          "1:00–2:30 — Set out the confirmed details: one contestant plays poker, one is a pilot, and one wrestles part-time. Keep the descriptions distinct without assigning traits or advantages.",
+          "2:30–4:00 — Identify the reporting limits: the source provides no names, show edition, backgrounds, announcement details, reactions, or casting rationale. Do not speculate to fill those gaps.",
+          "4:00–5:00 — Close on the supported takeaway: the headline brings together contestants with three different occupations; whether those backgrounds matter in the competition is unknown."
+        ],
+        "payoff": "The announcement’s supported point is the contrast among the three occupations. The contestants’ identities, roles in the competition, and eventual outcomes cannot be established from the supplied text."
+      },
+      "status": "completed",
+      "submitted_at": 1798789392,
+      "task_id": "6VZqAaoEGK2F3pKd7q7Z7f",
+      "title": "Longform story outline | Poker player, pilot and part-time wrestler among new Traitors contestants"
+    },
     "astrotobby:3b67c5e7d24e505a829ca78e:script-draft:v9": {
       "account": 1,
       "balance_after": 7,
@@ -5659,6 +5893,308 @@
       "submitted_at": 1798127219,
       "task_id": "Vk9wdkHL2qsnE7cY6yWZqH",
       "title": "Longform story outline | L.A. Lakers Sued By Charter Communications In Fight Over TV Network Spectrum SportsNet"
+    },
+    "astrotobby:4c2621442c201eaac92e2356:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 280,
+      "balance_before": 280,
+      "completed_at": 1798788241,
+      "created_at": 1798788221,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 280,
+      "refresh_before": 280,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and source excerpts are not visible in the provided message, so the requested review cannot be completed."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798788222,
+      "task_id": "agdtenLaD4xRJSnPSjJCrt",
+      "title": "Independent engagement re-review 0 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:4c2621442c201eaac92e2356:engagement-review:v1:1": {
+      "account": 1,
+      "balance_after": 277,
+      "balance_before": 277,
+      "completed_at": 1798788324,
+      "created_at": 1798788309,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 277,
+      "refresh_before": 277,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and full source excerpts are not visible in the provided text, so an honest review cannot be completed."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798788311,
+      "task_id": "GMXN8URBVRVSZe2hycr2yU",
+      "title": "Independent engagement re-review 1 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:4c2621442c201eaac92e2356:engagement-review:v1:2": {
+      "account": 1,
+      "balance_after": 275,
+      "balance_before": 275,
+      "completed_at": 1798788441,
+      "created_at": 1798788428,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 275,
+      "refresh_before": 275,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and complete source excerpts are not visible in the provided text, so a reliable review is not possible."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798788428,
+      "task_id": "M3z84a5teb6CCeYpeHbD2Q",
+      "title": "Independent engagement re-review 2 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:4c2621442c201eaac92e2356:engagement-review:v1:3": {
+      "account": 1,
+      "balance_after": 262,
+      "balance_before": 262,
+      "completed_at": 1798788644,
+      "created_at": 1798788623,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 262,
+      "refresh_before": 262,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and full source excerpts are not visible in the provided message, so I cannot assess or score the revision without inventing findings."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798788625,
+      "task_id": "VGmXP2XqoeqCUpJjkbLpHM",
+      "title": "Independent engagement re-review 3 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:4c2621442c201eaac92e2356:engagement-review:v1:4": {
+      "account": 1,
+      "balance_after": 259,
+      "balance_before": 259,
+      "completed_at": 1798788768,
+      "created_at": 1798788754,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 259,
+      "refresh_before": 259,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and source excerpts are not visible in the provided message, so I cannot assess the revision or verify its claims."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798788755,
+      "task_id": "RPvwNVPPDTZEsSVgAgcPTw",
+      "title": "Independent engagement re-review 4 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:4c2621442c201eaac92e2356:engagement-review:v1:5": {
+      "account": 1,
+      "balance_after": 252,
+      "balance_before": 252,
+      "completed_at": 1798788909,
+      "created_at": 1798788896,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 252,
+      "refresh_before": 252,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and complete source excerpts are not visible in the message, so I cannot assess the revision or verify its claims. Scores are unavailable."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798788896,
+      "task_id": "VSkdgfAdnmXCPpDf72zjir",
+      "title": "Independent engagement re-review 5 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:4c2621442c201eaac92e2356:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 277,
+      "balance_before": 279,
+      "completed_at": 1798788308,
+      "created_at": 1798788264,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 277,
+      "refresh_before": 279,
+      "rejection_history": [],
+      "result": {
+        "narration": "Pendulum opens with a couple preparing to welcome a child. Patrick, a veterinarian played by Joseph Gordon-Levitt, and Abigail, a social worker played by Phoebe Dynevor, are waiting for their doula during a home birth. Candles glow around the room. Bob Dylan’s “Forever Young” plays. Then Abigail’s labor turns into a crisis. The couple’s infant daughter, Maya, dies during the birth process.\n\nThe film stays close to Patrick and Abigail as they try to live with that loss. They travel to a retreat in New Mexico, where Jimmy, a colleague of Abigail’s played by Norman Reedus, hopes spiritual healing can help her. Patrick arrives doubtful. Abigail is more open to the promise of relief. That difference matters: the retreat offers them comfort, but it also gives the couple a new reason to disagree about what happened and what healing should mean.\n\nThe community follows Darius Belhor, a spiritual teacher whose words open the film: “The body is merely a vessel for the soul to dwell.” Belhor is dead, but the group believes his soul returns through Ella-Rose, played by Jacki Weaver. Cora, played by Anna Deavere Smith, leads healing sessions. The rituals include crystals and a weighted pendulum, which the group swings over Patrick to detect what they call negative energy.\n\nThe setup draws on the unnerving gap between care and control. The retreat speaks in the language of healing, but Patrick sees a community asking him to accept its beliefs before he can trust it. The Hollywood Reporter calls the New Age compound a powerful horror premise, with echoes of groups that began peacefully and later became violent. The film uses that unease without making every ritual an immediate threat. At first, the danger is harder to name: the group’s certainty, and the pressure it places on a couple who are already vulnerable.\n\nThat pressure sharpens when the women around Abigail tell her Maya is still alive in some sense. They say Abigail must acknowledge her daughter and separate from the baby’s spirit in order to heal. The idea offers Abigail a way to understand her grief. For Patrick, it sounds like a refusal to accept that Maya is gone. Their loss is the same, but the retreat gives them opposing explanations for it. As Abigail leans further into the group’s teachings, Patrick feels more alone.\n\nThe film builds its mood through close, uneasy scenes rather than a steady stream of explanations. Its camera style has the forceful, immersive feel associated with Darren Aronofsky’s Mother!, which writer-director Mark Heyman executive produced. But the film’s tone keeps shifting. It moves from the couple’s quiet sorrow to mirror visions, nightmares and deliberately lurid scares. One of the stranger moments involves a spaghetti and meat sauce meal prepared by Jimmy. The details can be creepy, but they also push the film toward the kind of overstatement that earns the word “schlocky.”\n\nThat contrast is part of the movie’s appeal and its problem. Patrick and Abigail’s grief gives the story a serious center. Around them, the retreat’s eccentric rituals and the film’s broad horror touches compete for attention. Variety describes the film as unpretentious, while noting that it finds some of the creepiness in a touchy-feely cult. That is a useful measure of its scale: Pendulum is not reaching for a grand statement about cults. It works best when the group’s soothing language starts to feel coercive, and less well when the scares become familiar or too emphatic.\n\nPatrick’s resistance leaves him isolated. He does make a connection with Joanna, a terminal cancer patient played by Jena Malone. She is clinging to the workshop as a last hope. The retreat largely prohibits drug use, but during a colorful group exercise Joanna offers Patrick a joint laced with hallucinogens. He takes it, and the story shifts into an altered state. What follows leaves him unsure whether he is experiencing reality or a nightmare.\n\nThe sequence brings the film’s separate pressures together. Patrick is grieving, cut off from Abigail and surrounded by people whose beliefs he distrusts. Now his perception is unreliable, too. The retreat’s influence has already widened the distance between the couple. The drug experience makes Patrick’s fear harder to separate from what is actually happening around him. Pendulum uses that uncertainty to intensify its atmosphere, even as the film’s later turns become less controlled.\n\nGordon-Levitt and Dynevor give the couple’s confusion and sorrow a grounded quality. Their performances help the story hold on to its human stakes when the surrounding material veers into spiritual hokum. The Hollywood Reporter finds the film sincere about a grieving couple, but too heavy-handed in its horror to fully satisfy. Other reviews also point to a messy stretch near the end. The tension between those sides is not resolved by a single trick or image. It is the film’s central balancing act: intimate loss on one side, pulpy cult horror on the other.\n\nHeyman’s connection to the subject is personal. The supplied account of the film says it grew out of his parents’ experiences around a New Age spiritual group in the late 1970s and a tragedy they experienced. That background helps explain the seriousness behind the story’s grief. It does not make every horror choice subtle. The movie is most persuasive when it watches Patrick and Abigail struggle to find a way through loss, then places the retreat’s promises beside their different needs.\n\nPendulum opened in theaters on January 1, a date often associated with horror releases and films that arrive after the holiday and awards-season rush. TheWrap treats that first-of-the-year slot as a familiar home for horror, while doubting the film will stay in viewers’ memories for long. The News-Herald, by contrast, sees something in the movie beyond the prospect of disposable January fare. Those reactions fit a film whose performances and atmosphere can hold attention, even when its story loses focus.\n\nThe production’s most relevant craft choice is the way it uses the New Mexico setting to frame the retreat as both a place of escape and a place Patrick cannot easily understand. The cinematography is by Sharon Meir, and Catrin Hedström edited the film. The score is by Ben Lovett. Those credits matter less as a roll call than as parts of the film’s uneasy texture: the landscape surrounds the couple, while the editing and sound help shift between grief, ritual and fear.\n\nPendulum is a sincere but uneven horror film. Its strongest thread is the widening divide between Patrick and Abigail as the retreat offers each of them a different answer to the same devastating loss. The cult’s influence gives that fracture a shape; the altered-state sequence makes Patrick’s isolation feel immediate. The film can be unsettling, and it can be clumsy. Viewers drawn to its performances and strange retreat setting may find more to appreciate on streaming, where its mood and set pieces can take center stage. But its final stretch does not fully bring its grief drama and schlocky horror into balance."
+      },
+      "status": "completed",
+      "submitted_at": 1798788264,
+      "task_id": "9fppmCRWgeoXpJknaimZid",
+      "title": "Manus targeted engagement revision 1 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schloc"
+    },
+    "astrotobby:4c2621442c201eaac92e2356:engagement-revision:v3:2": {
+      "account": 1,
+      "balance_after": 275,
+      "balance_before": 276,
+      "completed_at": 1798788389,
+      "created_at": 1798788347,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 275,
+      "refresh_before": 276,
+      "rejection_history": [],
+      "result": {
+        "narration": "At a New Mexico retreat, a grieving mother is told that her dead baby is still alive in some sense. For Abigail, that idea may offer a way to understand her loss. For Patrick, it sounds like the people around them are asking her to deny what happened. In “Pendulum,” the retreat’s promise of healing becomes a new source of distance between a couple already struggling to stay together.\n\nThe story begins before they arrive. Patrick, a veterinarian played by Joseph Gordon-Levitt, and Abigail, a social worker played by Phoebe Dynevor, are preparing for a home birth. Candles burn. Bob Dylan’s “Forever Young” plays. Then the birth turns into a crisis, and their infant daughter, Maya, dies. The film stays with the couple as they try to live with that loss, rather than treating it as a piece of backstory they can simply leave behind.\n\nThey travel to the retreat in New Mexico with Jimmy, Abigail’s colleague, played by Norman Reedus. Jimmy hopes the community can help her heal. Patrick arrives skeptical; Abigail is more willing to listen. That difference gives the retreat a foothold in their relationship. They share the same grief, but they do not agree on what healing should look like.\n\nThe group follows Darius Belhor, a spiritual teacher whose words open the film: “The body is merely a vessel for the soul to dwell.” Belhor is dead, but the community believes his soul returns through Ella-Rose, played by Jacki Weaver. Cora, played by Anna Deavere Smith, leads healing sessions. The rituals involve crystals and a weighted pendulum, swung over Patrick to detect what the group calls negative energy.\n\nThe practices are strange, but the sharper unease comes from the certainty behind them. The retreat presents its beliefs as a route to comfort. Patrick sees a group asking him to accept those beliefs before he can trust it. The Hollywood Reporter describes the New Age compound as a powerful horror premise, with echoes of groups that began peacefully and later became violent. The film draws on that possibility without making every ritual an immediate threat. At first, the pressure is quieter: a community speaking with confidence to people who are vulnerable and looking for answers.\n\nThen Abigail’s fellow retreat members tell her that Maya is still alive in some sense. They say she must acknowledge her daughter, then separate from the baby’s spirit in order to heal. Abigail can find meaning in that teaching. Patrick hears a refusal to accept that Maya is gone. Their disagreement is no longer just about whether the retreat is credible. It is about how each of them can face the same loss, and whether they can do it together.\n\nAs Abigail leans further into the group’s teachings, Patrick feels increasingly alone. The film builds this strain through close, uneasy scenes, not long explanations. Its camera has a forceful, immersive quality reminiscent of Darren Aronofsky’s “Mother!”—a comparison connected to writer-director Mark Heyman’s work as an executive producer on that film. But “Pendulum” does not stay in one register. It moves between quiet sorrow, mirror visions, nightmares and more lurid scares.\n\nA meal of spaghetti and meat sauce, prepared by Jimmy, shows how far the film is willing to push its oddness. The scene can unsettle, but it also captures the movie’s taste for broad, sometimes clumsy effects. Variety calls the film unpretentious and finds some of its nerve in the creepiness of a touchy-feely cult. That fits the way the retreat works best: its gentle language begins to feel coercive. The film is less convincing when a scare is made so emphatic that it draws attention away from the couple.\n\nPatrick’s skepticism has left him with few people to turn to. He connects with Joanna, a terminal cancer patient played by Jena Malone. She is holding on to the workshop as a last hope. The retreat largely prohibits drug use, but during a colorful group exercise Joanna offers Patrick a joint laced with hallucinogens. He accepts.\n\nThat choice changes the question driving the story. Until now, Patrick has been trying to decide whether the retreat’s beliefs are trustworthy. After taking the drug, he is no longer sure he can trust what he sees. The experience leaves him unsure whether he is in reality or a nightmare. His grief, his separation from Abigail and his distrust of the community are now tangled up with an altered state. The sequence makes his isolation immediate, while also making it harder to distinguish a genuine danger from a fear shaped by his own perception.\n\nGordon-Levitt and Dynevor keep the couple’s distress grounded. Their performances give the story a human scale even when the rituals and scares become extravagant. The Hollywood Reporter finds sincerity in the film’s portrait of grief, but argues that its horror is too heavy-handed to fully satisfy. That criticism is clearest when the film shifts away from the couple’s fragile connection and leans on a familiar or overstated shock.\n\nThe final stretch brings those competing elements together, but does not fully reconcile them. The retreat’s influence has changed how Abigail understands Maya’s death, while Patrick’s drug experience leaves his own account of events uncertain. Those threads create the possibility of a payoff built around what he can trust and what the couple can still share. Instead, the late turns are described by reviewers as messy, and the emotional story and pulpy horror do not settle into a single, satisfying shape. The film’s uncertainty adds atmosphere, but it does not by itself resolve the couple’s central divide.\n\nThat is where “Pendulum” is strongest and weakest at once. The retreat gives Patrick and Abigail different explanations for their grief, and each explanation pulls them further apart. The altered-state sequence puts Patrick’s doubt on screen. But the film’s closing movement does not make that tension feel fully earned or bring its emotional and horror elements into balance. It leaves a sincere portrait of two people in pain beside a string of increasingly lurid scares—and never quite makes those two sides feel like one story."
+      },
+      "status": "completed",
+      "submitted_at": 1798788349,
+      "task_id": "9odytcDLQkGnbSkAjhs54D",
+      "title": "Manus targeted engagement revision 2 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schloc"
+    },
+    "astrotobby:4c2621442c201eaac92e2356:engagement-revision:v3:3": {
+      "account": 1,
+      "balance_after": 273,
+      "balance_before": 274,
+      "completed_at": 1798788501,
+      "created_at": 1798788463,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 273,
+      "refresh_before": 274,
+      "rejection_history": [],
+      "result": {
+        "narration": "At a New Mexico retreat, a grieving mother hears that her dead baby is still alive in some sense. For Abigail, the idea may offer a way to make sense of her loss. For Patrick, it sounds like a demand to deny it. That difference is where “Pendulum” finds its story: two parents carrying the same grief, but reaching for very different answers.\n\nThe film begins before the retreat. Patrick, a veterinarian played by Joseph Gordon-Levitt, and Abigail, a social worker played by Phoebe Dynevor, are preparing for a home birth. Candles glow. Bob Dylan’s “Forever Young” plays. Then the birth becomes a crisis, and their infant daughter, Maya, dies. The loss is not just an event the film moves past. It shapes the choices that follow.\n\nAbigail’s colleague Jimmy, played by Norman Reedus, brings them to a spiritual community in New Mexico. He hopes it can help her heal. Patrick is skeptical. Abigail is more open to what the group has to offer. They arrive together, but they do not share a belief about what healing means. The retreat gives that disagreement room to grow.\n\nThe community follows Darius Belhor, a spiritual teacher whose words open the film: “The body is merely a vessel for the soul to dwell.” Belhor is dead, but members believe his soul returns through Ella-Rose, played by Jacki Weaver. Cora, played by Anna Deavere Smith, leads the healing sessions. The rituals include crystals and a weighted pendulum swung over Patrick to detect what the group calls negative energy.\n\nThe practices are strange. More unsettling is the certainty with which the retreat presents them. The Hollywood Reporter calls the New Age compound a powerful horror premise and points to the history of groups that began peacefully and turned violent. “Pendulum” draws on that possibility, but the first pressure is quieter. People in pain are being offered confident answers by a community with its own rules.\n\nThen the group tells Abigail that Maya is still alive in some sense. They say she must acknowledge her daughter, then separate from the baby’s spirit in order to heal. Abigail can find meaning in that teaching. Patrick hears a refusal to accept that Maya is gone. The question is no longer only whether the retreat can be trusted. It is whether the couple can face their loss together when they cannot agree on what it means.\n\nAs Abigail moves further into the group’s beliefs, Patrick feels more alone. The film builds that tension in close, uneasy scenes. Its camera has an immersive force that recalls Darren Aronofsky’s “Mother!”—a comparison linked to writer-director Mark Heyman’s work as an executive producer on that film. But “Pendulum” keeps shifting its tone. Quiet sorrow gives way to mirror visions, nightmares and broader scares.\n\nOne meal, spaghetti and meat sauce prepared by Jimmy, shows how far the film will go in pursuing its oddness. The scene may unsettle, but it also exposes the film’s taste for effects that can feel clumsy. Variety describes the movie as unpretentious and says it finds some of its nerve in the creepiness of a touchy-feely cult. That is a useful distinction: the retreat is most effective when its language of comfort starts to feel coercive. The bigger shocks are less effective when they pull attention away from Patrick and Abigail.\n\nPatrick has few people to turn to inside the compound. He connects with Joanna, a terminal cancer patient played by Jena Malone. She is holding on to the workshop as a last hope. The retreat largely prohibits drug use, but during a colorful group exercise, Joanna offers Patrick a joint laced with hallucinogens. He accepts.\n\nThat choice changes what Patrick can trust. Until then, he has been judging the retreat from the outside. Now he is unsure whether what he sees is real or part of a nightmare. His grief, his growing distance from Abigail and his distrust of the community all press in at once. The altered state makes his isolation immediate, but it also blurs the line between an actual threat and a fear shaped by his own perception.\n\nGordon-Levitt and Dynevor keep the couple’s distress grounded. Their performances give the story a human scale, even when the rituals and scares become extravagant. The Hollywood Reporter recognizes the sincerity in the film’s portrait of grief, while arguing that the horror is too heavy-handed to fully satisfy. The tension between those elements is clearest when a shock takes over a scene that depends on the couple’s fragile connection.\n\nIn the final movement, the retreat has changed how Abigail understands Maya’s death, while Patrick’s drug experience has made his own account of events uncertain. Those threads could bring the story’s emotional and horror elements together. Instead, reviewers describe the late turns as messy. The film leaves the couple’s divide and Patrick’s uncertainty unresolved, without making that lack of resolution feel like a complete payoff.\n\nThat is the decisive weakness of “Pendulum.” Its premise gives grief a frightening new shape, and its leads make the pain feel real. But as the scares grow more lurid, they compete with the relationship that gives the story its weight. The film is sincere about loss and sometimes unnerving about the people offering comfort. It never quite makes those strengths belong to the same story."
+      },
+      "status": "completed",
+      "submitted_at": 1798788464,
+      "task_id": "dev3oxFirZwwiuvFxQVJk3",
+      "title": "Manus targeted engagement revision 3 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schloc"
+    },
+    "astrotobby:4c2621442c201eaac92e2356:engagement-revision:v3:3:length-repair:v1": {
+      "account": 1,
+      "balance_after": 262,
+      "balance_before": 273,
+      "completed_at": 1798788622,
+      "created_at": 1798788502,
+      "credit_usage": 11,
+      "profile": "lite",
+      "refresh_after": 262,
+      "refresh_before": 273,
+      "rejection_history": [],
+      "result": {
+        "evidence_sufficient": true,
+        "narration": "Pendulum starts with a couple preparing for a birth and ends with a man unsure whether he has witnessed a supernatural threat or a nightmare. Between those points, Mark Heyman’s film follows Patrick and Abigail, two parents trying to live with the death of their baby. Their grief takes them to a New Age retreat in New Mexico, where comfort arrives packaged as ritual, spiritual authority and increasingly frightening claims about the child they lost. Joseph Gordon-Levitt and Phoebe Dynevor give the couple’s pain a human center. The movie’s strongest idea is that a promise of healing can become another source of pressure.\n\nPatrick is a veterinarian; Abigail is a social worker. At home, they dance to Bob Dylan’s Forever Young as Abigail approaches childbirth. The opening is filmed in a single, moving shot, the camera traveling through their lived-in house before settling into the room where the birth is under way. Candles and music give the scene an intimate calm, while Abigail’s pain and the arrival of the doula make clear that the couple are waiting for something difficult as well as joyful. The birth turns tragic. Their daughter, Maya, dies, and the film moves from domestic anticipation to the difficult quiet that follows a loss neither parent can undo.\n\nThey drive south in Patrick’s pickup and head to the retreat for a weekend. Jimmy, a colleague and friend of Abigail’s, has invited them, hoping spiritual practice might help her through her grief. Patrick goes because he is worried about his wife, not because he trusts the people waiting for them. The setting appears to evoke the New Age culture of the 1970s, though the period is not firmly established. That uncertainty does not blunt the film’s premise. A secluded compound where people gather for group healing, crystals and spiritual instruction is unsettling before anything openly threatening happens.\n\nThe community venerates Darius Belhor, a dead spiritual teacher known as the Shining One. Its members believe his soul returns through Ella-Rose, played by Jacki Weaver. The film opens with Belhor’s teaching that the body is a vessel for the soul. Ella-Rose is presented as the channel for that idea, while Cora, played by Anna Deavere Smith, leads group sessions. Patrick tries to participate, but the retreat’s weighted pendulum is swung over him to detect what its practitioners call negative energy. The scene turns an ordinary object into a test administered by people who already claim to know what is wrong with him.\n\nThe movie’s unease comes less from any single ritual than from the confidence around it. The retreat offers rules and interpretations to people who have arrived in pain. Abigail is told that Maya remains alive in a spiritual sense. She must acknowledge the child and then separate from her spirit if she is to heal. To Abigail, the teaching can become a way to keep a connection while facing a future without her daughter. Patrick hears something different: a demand to accept the group’s version of reality and a refusal to say plainly that Maya has died. The same words that might console one parent make the other more suspicious.\n\nThat difference is central to the film’s account of the couple. Patrick is defensive and rational, reluctant to surrender his judgment to the retreat. Abigail is more open to its language, but she does not remain entirely convinced. The reviews describe how the group draws on the gap between them: Abigail is drawn further in, while Patrick becomes isolated. Their shared bereavement is interpreted in incompatible ways inside a community that has its own answers ready.\n\nThe compound’s atmosphere can be genuinely eerie. The film includes group embraces, crystals, spiritual sessions and members dancing naked around a fire. One review connects that atmosphere to the broader history of groups that began peacefully and became violent, while another notes how cults can turn therapeutic togetherness into a means of eroding individual identity. Pendulum is not a detailed study of cults. Its more immediate question is how readily people seeking help can be asked to replace their own judgment with the group’s.\n\nHeyman’s camera stays close to the characters and moves through their spaces with an immersive, sometimes dizzying energy. The approach has been compared with Darren Aronofsky’s Mother!, which Heyman executive-produced. But the film’s shifts in tone are less controlled. Moments of grief and uneasy intimacy are interrupted by mirror visions, nightmares and deliberately lurid scares. The spaghetti dinner prepared by Jimmy is a conspicuous example: a meal becomes one of the film’s most grotesque set pieces. It may provoke a reaction, but it also illustrates the risk of substituting an outrageous image for a more sustained emotional development.\n\nJoanna, a cancer patient played by Jena Malone, offers Patrick a point of contact beyond his wife and the retreat’s leaders. She is clinging to the healing workshop as a last hope, yet she does not simply fit the role of a loyal follower. During a colorful group exercise, she makes a dirty joke and later gives Patrick a joint laced with hallucinogens. Drug use is largely prohibited on the property. Patrick accepts the joint, and his experience changes the terms of the story: he can no longer rely on his skepticism as a clear guide to what he sees. The frightening dinner and other unsettling events may be real, distorted by the drug, or part of a nightmare. The film leaves him questioning which account to trust.\n\nThe retreat’s objects also change their meaning as the film escalates. The weighted pendulum begins as a device used to diagnose supposedly negative energy; crystals are introduced as part of the community’s spiritual vocabulary. Later, Patrick wields a crystal in an act of violence. That turn converts a symbol of the group’s healing culture into a weapon, and shows the movie’s taste for shocks. But a startling image does not by itself resolve how grief, suggestion and altered perception have affected Patrick.\n\nGordon-Levitt is the film’s most reliable anchor. He plays Patrick as a skeptic whose resistance is not simply indifference: he has come to the retreat because Abigail is suffering, and he is trying to stay beside her while refusing the group’s claims. Dynevor’s Abigail moves between distress, hope and doubt, though one review finds her role narrower than Gordon-Levitt’s. Their performances keep the tragedy legible when the film’s horror becomes exaggerated. Weaver gives Ella-Rose an unsettling authority, and Malone’s Joanna complicates the simple divide between believer and skeptic.\n\nThere is a personal origin behind Heyman’s choice of setting: he has said the film grew out of his parents’ experiences around a New Age spiritual group in the late 1970s and a tragedy they experienced. That background helps explain why the story places a family’s loss beside a community’s promise of meaning. It does not make every scene persuasive, and the film’s premise should not be mistaken for proof that every spiritual community is dangerous. The movie’s focus is narrower: this retreat makes a vulnerable couple’s private crisis part of its own system of belief, and the consequences become harder to separate from Patrick’s altered perceptions.\n\nThe final stretch brings that system and Patrick’s uncertainty together, but the results divide the critical response. One review finds the late direction messy and says the film slides into hokum; another sees a broadly entertaining journey that reaches its destination, if somewhat bloodied. That disagreement describes the film’s balance. Pendulum is not a precise or consistently controlled horror story, but it is not empty of feeling. The grief at its center gives the rituals stakes, and the rituals give the grief a frightening social setting. The film is most effective when those elements press against each other; it is least effective when a shock takes over without clarifying either one.\n\nThe verdict is mixed, but not undecided. Pendulum has a sincere performance at its center and a premise that makes spiritual consolation feel uneasy from the start. Its New Age details, the parents’ opposing responses and Patrick’s disorienting turn after taking the drug give the story a distinct shape. Yet the louder horror repeatedly overshoots the emotional material, and the final movement does not make every escalation feel earned. The film can be disturbing and occasionally frightening, but its most lasting strength is the grief Gordon-Levitt and Dynevor make believable—not the lurid imagery competing for attention around them.",
+        "reason": "The cited reviews support a distinct, source-grounded narration within the requested range (about 1,394 words)."
+      },
+      "status": "completed",
+      "submitted_at": 1798788503,
+      "task_id": "2VudyDj6DJdc7AhTdHxbVo",
+      "title": "Manus length repair 3 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New Age Horr"
+    },
+    "astrotobby:4c2621442c201eaac92e2356:engagement-revision:v3:4": {
+      "account": 1,
+      "balance_after": 260,
+      "balance_before": 261,
+      "completed_at": 1798788712,
+      "created_at": 1798788673,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 260,
+      "refresh_before": 261,
+      "rejection_history": [],
+      "result": {
+        "narration": "At a secluded retreat, a weighted pendulum swings over a grieving man. The people around him say it can detect negative energy. Nearby, members dance naked around a fire. In Pendulum, the rituals are meant to heal. But for Patrick, they make the retreat feel less like a refuge and more like a place where other people have already decided what is wrong with him.\n\nPatrick, played by Joseph Gordon-Levitt, and his wife Abigail, played by Phoebe Dynevor, arrive in New Mexico after losing their baby daughter, Maya. Their grief is still raw, and they bring different hopes to the retreat. Abigail is willing to listen. Patrick comes because he is worried about her, not because he trusts the people offering help.\n\nThe film first shows what they have lost. At home, the couple dance to Bob Dylan’s “Forever Young” as Abigail approaches childbirth. The camera moves through their lived-in house in a single shot, settling in the room where the birth is under way. Candles and music give the scene a quiet intimacy. Then Maya dies, and that anticipation gives way to the silence of a loss neither parent can undo.\n\nTheir friend and colleague Jimmy invites them to the retreat, hoping its spiritual practices might help Abigail. The setting appears to evoke the New Age culture of the 1970s, though the film does not firmly establish the period. Even before anything openly frightening happens, the place has an uneasy quality: a secluded community built around group healing, crystals and spiritual instruction.\n\nIts members follow the teachings of Darius Belhor, a dead spiritual teacher known as the Shining One. They believe his soul returns through Ella-Rose, played by Jacki Weaver. Cora, played by Anna Deavere Smith, leads the group sessions. The film introduces Belhor with the idea that the body is a vessel for the soul. Here, that belief is not just a private comfort. It shapes what the community tells people about their lives and their losses.\n\nFor Abigail, the group’s explanation offers a way to remain connected to Maya. She is told that her daughter is still alive in a spiritual sense, and that healing means acknowledging Maya before separating from her spirit. Patrick hears the same teaching as a demand: accept the group’s account, even when it avoids saying plainly that Maya has died. The retreat’s promise lands differently for each of them, and the difference begins to pull them apart.\n\nPatrick tries to take part, but the pendulum ritual makes the power imbalance plain. The group treats the object as a way to identify what is wrong with him. Their certainty unsettles him more than the ritual itself. The retreat does not simply offer ideas for Abigail to consider. It supplies interpretations, rules and authority to people who have arrived in pain.\n\nAs Abigail is drawn toward the group’s language, Patrick becomes more isolated. Yet she is not portrayed as simply surrendering her judgment. She moves between distress, hope and doubt. Patrick’s skepticism, meanwhile, is not indifference. He came because he wants to stay beside his wife, even as he resists the retreat’s claims. Their shared grief does not make them respond in the same way.\n\nThe film builds its unease through the community’s rituals and its atmosphere. There are group embraces, crystals, spiritual sessions and the naked dance around the fire. One review compares the premise with groups that began peacefully and later became violent. Another notes how therapeutic togetherness can be used to erode individual identity. Pendulum does not offer a detailed study of cults. It stays closer to this couple, and to the pressure a community can place on people who are looking for help.\n\nThe horror grows less steadily than the tension between Patrick and Abigail. Heyman’s camera stays close to the characters and moves through their spaces with an immersive, sometimes dizzying energy. The approach has been compared with Darren Aronofsky’s Mother!, which Heyman executive-produced. But the shifts in tone are not always as controlled. Grief and uneasy intimacy give way to mirror visions, nightmares and lurid scares. In one conspicuous set piece, Jimmy’s spaghetti dinner becomes grotesque. It may provoke a reaction, but the shock can feel louder than the emotional development around it.\n\nJoanna, a cancer patient played by Jena Malone, gives Patrick another person to connect with. She is clinging to the healing workshop as a last hope, but she does not fit neatly into the role of a loyal follower. During a group exercise, she makes a dirty joke. Later, she gives Patrick a joint laced with hallucinogens, despite drug use being largely prohibited on the property.\n\nPatrick accepts it. After that, his skepticism can no longer tell him exactly what he is seeing. The frightening dinner and other disturbing events might be real, shaped by the drug, or part of a nightmare. The story’s uncertainty now reaches beyond what the retreat believes. Patrick has to question his own perceptions as well as the group’s explanations.\n\nThat change also gives the retreat’s objects a darker edge. The pendulum first appears as a tool for detecting supposedly negative energy. Crystals belong to the community’s spiritual vocabulary. Later, Patrick uses a crystal in an act of violence. The image turns a symbol of healing into a weapon, but it does not settle what has driven him there. The film keeps the boundary between grief, suggestion and altered perception unsettled.\n\nGordon-Levitt is the film’s most reliable anchor. He makes Patrick’s resistance feel tied to his concern for Abigail, not simply to a reflexive dismissal of belief. Dynevor gives Abigail moments of distress, hope and doubt, though one review finds her role narrower than his. Weaver lends Ella-Rose an unsettling authority, while Malone’s Joanna complicates the divide between believers and skeptics. The performances keep the couple’s loss in view even when the horror turns exaggerated.\n\nHeyman has said that the film grew out of his parents’ experiences around a New Age spiritual group in the late 1970s and a tragedy they experienced. That personal background helps explain the choice to place a family’s loss beside a community’s promise of meaning. It does not make every scene persuasive, or turn the film into a claim that spiritual communities are inherently dangerous. This retreat’s specific response to grief is what matters: it folds the couple’s private crisis into its own system of belief.\n\nThe final stretch brings Patrick’s uncertainty and the retreat’s influence together, but critics disagree about how well it lands. One review calls the late direction messy and says the film slips into hokum. Another finds the journey broadly entertaining, even if it reaches its destination bloodied. The disagreement fits a movie whose premise is stronger than its control of the scares.\n\nPendulum is sincere, but uneven. Its central horror is the retreat’s certainty: it offers a ready-made meaning for a loss that cannot be undone, then asks a grieving couple to live by that meaning. Gordon-Levitt and Dynevor make the cost of that pressure believable. The film’s lurid shocks sometimes drown them out, but the uneasy question remains: when comfort comes with instructions about what to believe, who gets to decide what healing means?"
+      },
+      "status": "completed",
+      "submitted_at": 1798788674,
+      "task_id": "Cr98mMThpRmFDFDympzjbo",
+      "title": "Manus targeted engagement revision 4 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schloc"
+    },
+    "astrotobby:4c2621442c201eaac92e2356:engagement-revision:v3:5": {
+      "account": 1,
+      "balance_after": 254,
+      "balance_before": 258,
+      "completed_at": 1798788855,
+      "created_at": 1798788797,
+      "credit_usage": 4,
+      "profile": "lite",
+      "refresh_after": 254,
+      "refresh_before": 258,
+      "rejection_history": [],
+      "result": {
+        "narration": "A weighted pendulum swings over a grieving man. The people around him say it can detect negative energy. Nearby, others dance naked around a fire. The rituals are presented as healing, but the scene raises a sharper question: what happens when a community claims the power to explain someone else’s pain?\n\nThat is the unease at the center of “Pendulum,” a horror film starring Joseph Gordon-Levitt and Phoebe Dynevor as Patrick and Abigail. They come to a secluded retreat in New Mexico after their baby daughter, Maya, dies. Abigail is willing to hear what the group has to say. Patrick comes because he is worried about his wife, not because he trusts the people offering help.\n\nThe film first takes us back to the life they had expected. At home, Patrick and Abigail dance to Bob Dylan’s “Forever Young” as Abigail approaches childbirth. The camera moves through their lived-in house in a single shot, then settles in the room where the birth is under way. Candles and music make the moment feel private and tender. Then Maya dies. The scene’s anticipation gives way to a silence neither parent can undo.\n\nTheir friend and colleague Jimmy invites them to the retreat, hoping its spiritual practices might help Abigail. The setting appears to evoke the New Age culture of the 1970s, though the film does not firmly establish when it takes place. The community is secluded, and its work revolves around group healing, crystals and spiritual instruction.\n\nIts members follow the teachings of Darius Belhor, a dead spiritual teacher known as the Shining One. They believe his soul returns through Ella-Rose, played by Jacki Weaver. Cora, played by Anna Deavere Smith, leads the group sessions. The film introduces Belhor’s teaching that the body is a vessel for the soul. At this retreat, that idea shapes how members talk about grief and what they expect grieving people to do.\n\nAbigail hears that Maya remains alive in a spiritual sense. The group says she must acknowledge her daughter before separating from her spirit. For Abigail, this offers a way to hold on to Maya while facing a loss that feels impossible to accept. Patrick hears the same teaching as a demand to adopt the group’s account, even when it will not plainly say that Maya has died. Their different responses turn the retreat into a pressure point in a marriage already under strain.\n\nPatrick tries to join in. Then the pendulum ritual makes the group’s authority personal. They treat the object as a way to identify what is wrong with him, and their certainty unsettles him more than the ritual itself. Abigail moves between distress, hope and doubt. Patrick’s resistance is not indifference. He is trying to stay beside her while refusing to accept the retreat’s answers as fact.\n\nThe film builds its unease through the rituals: group embraces, crystals, spiritual sessions and the dance around the fire. A review compares the premise with groups that began peacefully and later became violent. Another points to the creepiness of therapeutic togetherness when it starts to wear down individual identity. “Pendulum” does not become a detailed study of cults. It stays closer to Patrick and Abigail, and to what happens when a community’s rules meet a couple’s private loss.\n\nThat story gets a more immediate jolt through Joanna, a cancer patient played by Jena Malone. She gives Patrick someone else to talk to. She is clinging to the healing workshop as a last hope, but she does not behave like a simple believer. During a group exercise, she makes a dirty joke. Later, she gives Patrick a joint laced with hallucinogens, even though drug use is largely prohibited on the property. He accepts it.\n\nAfter that, Patrick cannot be sure what he is seeing. A grotesque spaghetti dinner hosted by Jimmy, along with other disturbing events, might be real, shaped by the drug, or part of a nightmare. The question is no longer only whether the group’s teachings are true. Patrick also has to question his own perceptions. Joanna’s joint brings that uncertainty into the action before the film’s larger ideas can settle into another explanation.\n\nThe retreat’s objects take on a different meaning as the story turns darker. The pendulum first appears as a tool for detecting supposedly negative energy. Crystals belong to the group’s spiritual language. Later, Patrick uses a crystal in an act of violence. The image changes a symbol of healing into a weapon, but it does not tell us exactly what has driven him there. Grief, suggestion and altered perception remain tangled together.\n\nDirector Heyman keeps the camera close to the characters and moves through their spaces with an immersive, sometimes dizzying energy. That approach has been compared with Darren Aronofsky’s “Mother!,” which Heyman executive-produced. Here, the movement can make the retreat feel hard to escape, matching Patrick’s growing uncertainty. But the tone does not always hold together. Quiet grief and uneasy intimacy give way to mirror visions, nightmares and lurid scares. The spaghetti dinner may provoke a reaction, yet its grotesque shock can feel louder than the couple’s emotional story.\n\nGordon-Levitt is the film’s most reliable anchor because he makes Patrick’s skepticism feel bound to his concern for Abigail. Dynevor gives Abigail moments of distress, hope and doubt, though one review finds her role narrower than his. Weaver gives Ella-Rose an unsettling authority. Malone makes Joanna harder to sort into believer or skeptic. Their performances keep the couple’s loss in view, even when the horror turns exaggerated.\n\nHeyman has said that the film grew out of his parents’ experiences around a New Age spiritual group in the late 1970s and a tragedy they experienced. That background helps explain why the story puts a family’s loss beside a community’s promise of meaning. The film’s conflict, though, rests on this particular retreat and the way it folds Patrick and Abigail’s crisis into its own beliefs.\n\nThe final stretch brings Patrick’s uncertainty and the retreat’s influence together, but reviewers disagree about the landing. One calls the late direction messy and says the film slips into hokum. Another finds the journey broadly entertaining, even if it reaches its destination bloodied. That split reflects a movie whose premise is more controlled than some of its scares.\n\nThe retreat offers Abigail a way to imagine that Maya is still near. For Patrick, the same promise carries the cost of accepting someone else’s rules for what his daughter’s death means. By the time a crystal becomes a weapon and Patrick can no longer trust his own senses, the question is no longer whether comfort matters. It is who gets to define it, and what happens when a grieving couple cannot agree."
+      },
+      "status": "completed",
+      "submitted_at": 1798788798,
+      "task_id": "nhT3wFzUP5XWDiPL82jvBU",
+      "title": "Manus targeted engagement revision 5 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schloc"
     },
     "astrotobby:4df4f059419fd95ef010c1cb:source-audit": {
       "account": 2,
@@ -10487,6 +11023,195 @@
       "task_id": "Nkx79eEkQHgdmccBKeUZ7t",
       "title": "Manus targeted engagement revision 3 | Bozoma Saint John Returns to Los Angeles After Three-Story Fall: “I’m Not the Sam"
     },
+    "astrotobby:81111069ae21a158ec049799:engagement-revision:v8:1": {
+      "account": 1,
+      "balance_before": 280,
+      "created_at": 1798788205,
+      "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+      "profile": "lite",
+      "refresh_before": 280,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New "
+    },
+    "astrotobby:81111069ae21a158ec049799:final-review:v8": {
+      "account": 1,
+      "balance_after": 280,
+      "balance_before": 281,
+      "completed_at": 1798788204,
+      "created_at": 1798788178,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 280,
+      "refresh_before": 281,
+      "rejection_history": [],
+      "result": {
+        "clarity": 8.0,
+        "hook": 7.0,
+        "overall": 5.0,
+        "pacing": 4.0,
+        "payoff": 3.0,
+        "repeated_ideas": [
+          "The sincerity-versus-schlock contrast is restated throughout without consistently adding a new point; consolidate the repetitions.",
+          "The draft repeatedly notes that the excerpts do not support a firm verdict. State this limitation once, then offer the strongest qualified assessment the evidence allows."
+        ],
+        "retention": 4.0,
+        "specificity": 6.0,
+        "story_arc": 5.0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The ending does not pay off the opening question of whether sincerity and schlock work together. It defers the answer to the film, then closes on the limits of the excerpts. Give a clear, qualified conclusion grounded in the cited reviews.",
+          "The narration reaches a conclusion several times, then starts a new review-by-review comparison. This late pivot weakens the arc; integrate or cut it.",
+          "Repeated caveats and abstract discussion of tone crowd out the concrete evidence, making the piece feel padded.",
+          "Repeated idea: The sincerity-versus-schlock contrast is restated throughout without consistently adding a new point; consolidate the repetitions.",
+          "Repeated idea: The draft repeatedly notes that the excerpts do not support a firm verdict. State this limitation once, then offer the strongest qualified assessment the evidence allows."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798788178,
+      "task_id": "fJBurrv2FejdSqrSFiswKp",
+      "title": "Longform fact and retention review | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:81111069ae21a158ec049799:script-draft:v9": {
+      "account": 1,
+      "balance_after": 282,
+      "balance_before": 284,
+      "completed_at": 1798788150,
+      "created_at": 1798788098,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 282,
+      "refresh_before": 284,
+      "rejection_history": [],
+      "result": {
+        "description": "Joseph Gordon-Levitt and Phoebe Dynevor lead a New Age retreat horror film framed by critics as both sincere and schlocky. The tension between those labels is the clearest guide to what Pendulum promises.",
+        "narration": "Pendulum arrives with a contradiction built right into its critical framing: sincere, but schlocky. That pairing is more revealing than either word on its own. “Sincere” suggests a film reaching for genuine unease or emotional weight. “Schlocky” warns that its methods may be blunt, exaggerated, or delightfully lurid. The question is whether those qualities work against each other, or whether the awkward friction between them is precisely where this New Age horror movie finds its charge.\n\nThe film stars Joseph Gordon-Levitt and Phoebe Dynevor as Patrick and Abigail, a couple who have recently experienced a devastating loss. The supplied review excerpt cuts off while describing that loss, so the details should not be filled in. What can be said is that the story places the couple at a New Age retreat, a setting that promises an uneasy collision between private grief and collective spirituality. That is a potent foundation for horror, but it is also a setup that depends on tone. A retreat can be welcoming, unsettling, or both; a movie has to make that uncertainty feel meaningful rather than merely peculiar.\n\nThe period is another part of the film’s atmosphere, although the available descriptions are not quite in agreement. One review calls the setting seemingly, but not definitely, the 1970s. Another places it at the height of that decade. Either way, the era matters as a frame for the retreat’s rituals and community, not as a license to assume details the reviews do not establish. The images that are specifically mentioned are vivid enough: group séances, crystals said to have healing powers, bongos, and people claiming to feel one another’s pain. Those details sketch a world where comfort and performance might be difficult to separate. They also make the word “schlocky” easier to understand. These are heightened, instantly legible ingredients, the kind that can tip into camp if handled without restraint. But in horror, a little theatricality can be a useful tool. A séance does not need subtle props to feel strange; sometimes the strangeness is the point.\n\nThat leaves the movie’s sincerity to do important work. The word is part of the lead review’s framing, not a guarantee that every scene lands or that the film earns every serious moment. Still, it invites a useful distinction: a story can take its emotional subject seriously even when its genre machinery is conspicuous. Patrick and Abigail’s loss gives the retreat a human context, while the retreat’s rituals supply an unnerving contrast. The two elements might deepen each other: unfamiliar practices can feel more unsettling when the people encountering them are already vulnerable. But the excerpts do not tell us exactly how the couple responds, what the retreat’s leaders do, or how the story develops. So the fair question is not whether the film proves a particular theory about grief or belief. It is whether the tension between intimate pain and strange communal ritual gives its horror a pulse.\n\nThe cult-thriller label sharpens that tension without resolving it. One review’s headline explicitly frames the story as a cult encounter, and another points to the atmosphere of touchy-feely cult creepiness. A separate review invokes the Manson Family and Jonestown as comparisons for the premise of a peace-loving group turning sinister. Those are critical references, not evidence that Pendulum depicts either real group, reproduces their histories, or follows the same events. Their function is to communicate a familiar horror anxiety: the possibility that a language of care and belonging could acquire a darker edge. The comparison raises expectations, but it also sets a demanding bar. A film can borrow the unease of that history without pretending that a handful of bongos or crystals explains real-world violence. The available excerpts do not give enough plot detail to say how Pendulum handles that distinction.\n\nThere is a small but telling split in the reviews’ descriptions of the experience. One calls the film disturbing and occasionally frightening. Another says it has no pretensions but hits a few nerves of touchy-feely cult creepiness. Those phrases do not promise an austere, prestige-style nightmare. They suggest a movie whose appeal may lie in direct, sometimes obvious genre sensations, with enough recognizable discomfort to get under the skin. That is where “sincere if schlocky” becomes more than a clever contrast. Sincerity can keep the film’s emotional stakes in view; schlock can make its unsettling world vivid and entertaining. The risk is that one side overwhelms the other. Go too solemn, and the strange rituals could feel like decoration. Go too broad, and the grief at the story’s center could lose its force.\n\nSo the clearest takeaway is also the most measured: Pendulum is being presented as a balancing act. Its central couple, its retreat setting, and its 1970s atmosphere provide the framework; séances, healing crystals, bongos, and claims of shared pain give that framework its offbeat texture. The reviews offer hints of real unease, but the excerpts do not support a scene-by-scene verdict or a confident claim about how the film resolves its ideas. What they do support is a specific promise: this is New Age horror that appears willing to be both earnest and pulpy, and whose creepiness comes from putting those modes in the same room.\n\nOne source reported that Pendulum was due in theaters on Jan. 1, though the supplied material does not confirm whether it opened as scheduled. For viewers deciding what to expect, the useful thing to carry forward is not a promise of refined, unbroken dread. It is the possibility that this film’s rougher edges and serious emotional premise may be part of the same experience. The pendulum swings between belief and performance, sincerity and schlock. Whether it settles into a satisfying rhythm is the question the film itself has to answer.",
+        "tags": [
+          "Pendulum",
+          "film review",
+          "horror",
+          "Joseph Gordon-Levitt",
+          "Phoebe Dynevor",
+          "New Age",
+          "cult thriller",
+          "1970s setting",
+          "movie news",
+          "entertainment",
+          "film criticism",
+          "theatrical release"
+        ],
+        "title": "Pendulum Review: Sincerity, Schlock and New Age Horror"
+      },
+      "status": "completed",
+      "submitted_at": 1798788100,
+      "task_id": "UDwKMnLbWYRtmb78BvSzA2",
+      "title": "Longform narration draft | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New Age H"
+    },
+    "astrotobby:81111069ae21a158ec049799:script-expansion:v8:1": {
+      "account": 1,
+      "balance_after": 281,
+      "balance_before": 282,
+      "completed_at": 1798788176,
+      "created_at": 1798788150,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 281,
+      "refresh_before": 282,
+      "rejection_history": [],
+      "result": {
+        "continuation": "The reviews also approach the film from noticeably different angles, and that matters when weighing what their descriptions can tell us. Variety’s framing emphasizes the retreat and its sinister atmosphere; The Hollywood Reporter puts the contrast between sincerity and schlock right up front. The News-Herald’s headline singles out Gordon-Levitt as a grounding presence, while TheWrap’s headline leans into the prospect of joining a cult with a wry, almost resigned punchline. Those are not interchangeable judgments. Together, they suggest that critics found more than one point of entry: mood, tone, a lead performance, and the premise’s dark humor. But a headline is a compressed signal, not a full account of how those elements play across an entire film. The News-Herald excerpt, for instance, begins by resisting the easy dismissal of Pendulum as forgettable January fare, then identifies the retreat and its uncertain period setting. That opening positions the movie against a seasonal expectation; it does not, by itself, prove that the film overturns it. TheWrap likewise describes the first horror release of the year as a kind of rite of passage, a critic’s framing of the calendar rather than a verified rule about every year’s films. Keeping those distinctions intact makes the available evidence more useful, not less. We can see the conversation forming around Pendulum: whether its odd rituals create atmosphere, whether its emotional seriousness survives its pulpy imagery, and whether the people at its center make the premise feel consequential. What we cannot responsibly supply is the missing review detail that would settle those questions. The tension is therefore not just inside the film’s advertised mix of earnestness and excess; it is also in the gap between a suggestive critical snapshot and a complete account of the movie."
+      },
+      "status": "completed",
+      "submitted_at": 1798788151,
+      "task_id": "4AhnWP8qLXE6rx9Vw3rhEY",
+      "title": "Longform sourced continuation 1 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky Ne"
+    },
+    "astrotobby:81111069ae21a158ec049799:source-audit:v6": {
+      "account": 1,
+      "balance_after": 284,
+      "balance_before": 286,
+      "completed_at": 1798788076,
+      "created_at": 1798788022,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 284,
+      "refresh_before": 286,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "S1, S2, and S4 are dated Dec. 30, 2026; S3 is dated Jan. 1, 2027. These are article publication dates, not dates of events in the film. [S1; S2; S3; S4]",
+          "S2 reports that the film was due in theaters on Jan. 1. The supplied excerpts do not confirm whether it opened as scheduled. [S2]"
+        ],
+        "conflicts_or_unknowns": [
+          "The period setting is uncertain in S2, which says it is seemingly but not definitely the 1970s; S3 describes it as the height of the 1970s. This is a difference in certainty and phrasing, not enough evidence to resolve the setting. [S2; S3]",
+          "S4 says the couple recently lost their “unborn d—,” but the excerpt ends mid-word. The full description and related details are unknown. [S4]",
+          "The excerpts do not establish the full plot, the retreat’s leadership or organization, whether the film is based on a real group, or whether the reported release date was met. [S2; S3; S4]",
+          "The excerpts provide no audience response, measurable outcome, or documented response from the filmmakers. [S1; S2; S3; S4]"
+        ],
+        "core_story_facts": [
+          "The film’s named central participants are Joseph Gordon-Levitt and Phoebe Dynevor, playing Patrick and Abigail, respectively. [S4]",
+          "S4 says the couple recently lost their “unborn d—”; its excerpt cuts off before the description is complete. [S4]",
+          "The film is set mainly at a New Age retreat or compound. [S2; S3]",
+          "S2 describes the period setting as seemingly, but not definitely, the 1970s. [S2]",
+          "S3 describes the setting as the height of the 1970s, differing from S2’s hedged wording. [S3]",
+          "S3 describes group séances, crystals with supposed healing powers, bongos, and people claiming to feel others’ pain at the retreat. These are details in the review’s description of the movie. [S3]",
+          "S2 reports that the film was due in theaters on Jan. 1; the excerpts do not confirm whether the release occurred as scheduled. [S2]"
+        ],
+        "critical_context": [
+          "All supplied sources are reviews of Pendulum, not independent reporting about a real-world cult or event. Descriptions of the film and its themes should be attributed to the reviews. [S1; S2; S3; S4]",
+          "S3 invokes the Manson Family and Jonestown as comparisons. The excerpt supports reporting that the reviewer made those comparisons, not that the film depicts either group or is based on them. [S3]",
+          "The critics’ tone varies: S2 calls the film disturbing and occasionally frightening; S3’s headline calls it sincere but schlocky; S4’s excerpt is dismissive of it as forgettable January fare. These are critical judgments, not established audience response. [S2; S3; S4]",
+          "S1’s supplied excerpt consists of headline/feed-style text and a short critical description, not substantive review text. S2, S3, and S4 excerpts are also incomplete; S2 and S4 end mid-sentence. Do not fill gaps by inference. [S1; S2; S3; S4]"
+        ],
+        "supported_facts": [
+          "S4’s article excerpt identifies Joseph Gordon-Levitt and Phoebe Dynevor as playing Patrick and Abigail; their names also appear in the S1 and S3 headlines. [S1; S3; S4]",
+          "S4’s excerpt states that the couple recently lost their “unborn d—”; the full word is not preserved. [S4]",
+          "S2 says the film is set mainly at a New Age retreat; S3 describes a New Age compound and spiritual retreat. [S2; S3]",
+          "S2 says the setting is seemingly but not definitely in the 1970s, while S3 describes it as the height of the 1970s. [S2; S3]",
+          "S3 describes group séances, crystals with supposed healing powers, bongos, and people claiming to feel others’ pain. These are the reviewer’s descriptions of the movie’s retreat. [S3]",
+          "S2 reports a Jan. 1 theatrical release date, without confirming in the excerpt that the release occurred as scheduled. [S2]",
+          "S1 characterizes the film as a sinister cult thriller with touchy-feely cult creepiness; S2 calls it disturbing and occasionally frightening; S3’s headline calls it sincere but schlocky; S4’s excerpt calls it forgettable January fare. These are reviewers’ assessments. [S1; S2; S3; S4]",
+          "The supplied excerpts support seven distinct core-story facts from substantive text by three publishers—News-Herald, The Hollywood Reporter, and TheWrap—but the evidence is fragmentary and does not support additional plot or outcome claims. [S2; S3; S4]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798788025,
+      "task_id": "dXCq2MvW9Um9UDaksqGUcL",
+      "title": "Longform source audit | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New Age Horr"
+    },
+    "astrotobby:81111069ae21a158ec049799:story-outline:v7": {
+      "account": 1,
+      "balance_after": 284,
+      "balance_before": 284,
+      "completed_at": 1798788097,
+      "created_at": 1798788076,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 284,
+      "refresh_before": 284,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not restate the cast or genre in multiple movements; introduce them once, then focus on the sincerity-versus-schlock tension.",
+          "Do not invent plot details, scenes, performances, or the reviewer’s final verdict; the visible source contains only the headline."
+        ],
+        "central_question": "Can Pendulum’s sincerity make its New Age horror effective despite—or because of—its schlocky qualities?",
+        "hook": "Pendulum swings between two labels in its headline: sincere and schlocky. That tension offers a concrete way into the review, without assuming anything about the film’s plot.",
+        "movements": [
+          "1. Hook and framing (0:45): Introduce the headline’s contrast between sincerity and schlock, and pose the central question. Supported by the headline’s wording.",
+          "2. Establish the film (1:00): Identify Pendulum as a New Age horror film starring Joseph Gordon-Levitt and Phoebe Dynevor. Do not infer plot or character details.",
+          "3. What sincerity suggests (1:15): Examine the headline’s characterization of the film as sincere. Treat this as a framing clue, not evidence of particular themes or scenes; the review’s examples are absent.",
+          "4. The schlock factor (1:15): Explore how the “schlocky” label complicates the film’s earnestness, and ask whether the two qualities coexist or clash. Specific examples are unavailable in the visible source.",
+          "5. Payoff: the defining tension (1:15): Return to the headline’s central contrast. The supported takeaway is that the film is framed as sincere yet schlocky; the available text does not establish the reviewer’s overall verdict or how that tension plays out."
+        ],
+        "payoff": "The headline frames Pendulum as a balancing act between earnestness and schlock. Because no review text beyond the headline is visible, the outline should not claim which side wins or whether the film succeeds overall."
+      },
+      "status": "completed",
+      "submitted_at": 1798788078,
+      "task_id": "jXqforBq39WRhMb4Gw9aL2",
+      "title": "Longform story outline | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New Age Hor"
+    },
     "astrotobby:81118ef8a990155ef959add7:engagement-revision:v8:1": {
       "account": 4,
       "balance_before": 73,
@@ -14125,6 +14850,135 @@
       "submitted_at": 1798148495,
       "task_id": "Gv4ojeGXVg6FjdBwFN8Gd4",
       "title": "Longform story outline | Musicians' emotional tribute to Glen Hansard at Christmas Eve busk"
+    },
+    "astrotobby:9860b324bc88d33e135de7f6:source-audit:v6": {
+      "account": 1,
+      "balance_after": 250,
+      "balance_before": 251,
+      "completed_at": 1798789041,
+      "created_at": 1798788996,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 250,
+      "refresh_before": 251,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "2019 and 2020: Alicia Keys hosted the Grammys; Deadline says those ceremonies were on CBS. [S2; S3]",
+          "2021–2026: Trevor Noah emceed the Grammys, according to The Hollywood Reporter. [S2]",
+          "2027: Keys is set to return as host, and the ceremony is moving to ABC. [S2; S3]",
+          "Deadline says the announcement came just after midnight; the excerpt does not specify a time zone or exact local date. [S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "No substantive excerpt directly conflicts with another about Keys returning or her prior hosting years. Deadline supplies the ABC/CBS network context; The Hollywood Reporter does not address the network change.",
+          "The request for support from at least three independent publishers cannot be met from these excerpts: Variety’s text is fragmentary page-feed material and does not substantively support the lead claim or its details. The core facts are supported by two publishers, The Hollywood Reporter and Deadline. [S1; S2; S3]",
+          "The excerpts do not establish the ceremony’s exact date or venue, who made or announced the hosting decision, Keys’ own response, reasons for her return or the network change, or expected format, ratings, nominations, or audience response. [S1; S2; S3]",
+          "Publication timestamps are not the ceremony date, and Deadline’s “just after midnight” statement does not specify a time zone or exact local announcement date. [S1; S2; S3]"
+        ],
+        "core_story_facts": [
+          "Alicia Keys is set to host the 2027 Grammys. [S2; S3]",
+          "The 2027 appearance would be Keys’ third time hosting the Grammys. [S3]",
+          "Keys previously hosted the Grammys in 2019 and 2020. [S2; S3]",
+          "Trevor Noah emceed the Grammys from 2021 through 2026, after Keys’ earlier hosting years. [S2]",
+          "The 2027 ceremony is moving to ABC; Deadline says Keys’ 2019 and 2020 hosting years were on CBS. [S3]",
+          "Deadline reports that the announcement came just after midnight, while its excerpt provides no time zone or more precise timestamp. [S3]"
+        ],
+        "critical_context": [
+          "The Hollywood Reporter describes Keys as a 17-time Grammy winner, says she won five Grammys in one night at age 21, and reports she performed on the Grammy stage nine times. These are background details, not evidence about the 2027 hosting decision. [S2]",
+          "Variety’s excerpt includes the headline and page-feed items, then cuts off at “Alicia Keys, who hosted the Grammy…”; it does not provide substantive confirmation of the 2027 return. [S1]"
+        ],
+        "supported_facts": [
+          "Alicia Keys is set to host the 2027 Grammys, according to The Hollywood Reporter and Deadline. [S2; S3]",
+          "Keys hosted the Grammys in 2019 and 2020; Deadline calls the 2027 appearance her third time hosting. [S2; S3]",
+          "Trevor Noah emceed the Grammys from 2021 through 2026. [S2]",
+          "The 2027 ceremony is moving to ABC. [S3]",
+          "Deadline says Keys’ 2019 and 2020 hosting years were on CBS. [S3]",
+          "Deadline reports the announcement came just after midnight, without specifying the time zone or exact local date. [S3]",
+          "The Hollywood Reporter describes Keys as a 17-time Grammy winner, says she won five Grammys in one night at age 21, and says she performed on the Grammy stage nine times. [S2]",
+          "Variety’s supplied excerpt is fragmentary and does not substantively verify the 2027 announcement or provide details about it. [S1]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798788997,
+      "task_id": "HttMSWLkGDMWrWpiNcn7ek",
+      "title": "Longform source audit | Alicia Keys to Return as Host of the 2027 Grammys"
+    },
+    "astrotobby:9860b324bc88d33e135de7f6:source-audit:v6:fact-recovery": {
+      "account": 1,
+      "balance_after": 249,
+      "balance_before": 250,
+      "completed_at": 1798789101,
+      "created_at": 1798789062,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 249,
+      "refresh_before": 250,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Keys hosted the Grammys in 2019 and 2020. [S1; S2; S3]",
+          "Trevor Noah emceed the Grammys from 2021 through 2026. [S2]",
+          "Keys is set to host the 2027 Grammys, her third time as host. [S1; S2; S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "The exact date of the 2027 ceremony is not established by the supplied excerpts."
+        ],
+        "core_story_facts": [
+          "Alicia Keys is set to host the 2027 Grammy Awards. [S1; S2; S3]",
+          "The 2027 ceremony will be Keys’ third time hosting the Grammys. [S1; S3]",
+          "Keys previously hosted the Grammys in 2019 and 2020. [S1; S2; S3]",
+          "Trevor Noah hosted the Grammys from 2021 through 2026, following Keys’ two hosting years. [S2]",
+          "The ceremony is moving to ABC; Keys’ prior Grammy hosting years were on CBS. [S1; S3]",
+          "The hosting announcement was made during ABC’s broadcast of Dick Clark’s New Year’s Rockin’ Eve with Ryan Seacrest 2027. [S1; S3]",
+          "Deadline reports the announcement came just after midnight Friday and was carried live on ABC and Disney+. [S3]"
+        ],
+        "critical_context": [
+          "The supplied excerpts establish a change in broadcaster: the 2027 ceremony moves to ABC, while Keys’ previous hosting years were on CBS. [S1; S3]"
+        ],
+        "supported_facts": [
+          "Keys is a 17-time Grammy winner. [S2; S3]",
+          "At age 21, Keys won five Grammys in a single night. [S2; S3]",
+          "Keys has performed on the Grammy stage nine times. [S2; S3]",
+          "When Keys hosted the 2020 Grammys, Kobe Bryant had died just hours before the ceremony. [S2]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798789064,
+      "task_id": "TWBX4QwUtbffLbxneqYdQo",
+      "title": "Longform source-audit recovery | Alicia Keys to Return as Host of the 2027 Grammys"
+    },
+    "astrotobby:9860b324bc88d33e135de7f6:story-outline:v7": {
+      "account": 1,
+      "balance_after": 250,
+      "balance_before": 250,
+      "completed_at": 1798789061,
+      "created_at": 1798789041,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 250,
+      "refresh_before": 250,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the headline without adding context.",
+          "Do not present unverified hosting history, ceremony details, reactions, or organizer rationale as fact.",
+          "Do not speculate that the booking signals a broader Grammy strategy."
+        ],
+        "central_question": "What makes Alicia Keys’s return as host of the 2027 Grammys significant, beyond the booking itself?",
+        "hook": "A host’s return can signal continuity—or a fresh attempt to shape the biggest night in music. The supplied headline identifies Alicia Keys as returning to host the 2027 Grammys, but gives no details explaining what the return means.",
+        "movements": [
+          "1. The return is the story (0:45): Establish only what the headline supports: Keys, the hosting role, and the 2027 ceremony. Note that the visible source supplies no announcement date or further confirmation details.",
+          "2. What “return” means (1:10): Explain that the source does not describe Keys’s prior Grammy hosting. Verify when and how she previously hosted before claiming what the 2027 booking continues or changes.",
+          "3. The assignment behind the headline (1:15): Examine the scope of the hosting role. The source gives no format, production, performance, or creative-role details; treat those as reporting needs, not facts.",
+          "4. What the booking does—and does not—tell us (1:10): A named host gives the ceremony a central onstage figure, but the supplied material includes no rationale from Keys or organizers, and no audience or industry reaction.",
+          "5. The payoff: a return with key context still to come (1:20): Reaffirm the supported point that Keys is identified as returning to host the 2027 Grammys. The distinctive significance depends on verified prior-hosting context and details of the role; those are absent from the visible source."
+        ],
+        "payoff": "The headline establishes the booking, but the visible source does not establish what makes this return distinctive. The outline closes by identifying the key context needed to explain its significance without inventing it."
+      },
+      "status": "completed",
+      "submitted_at": 1798789042,
+      "task_id": "5tjQdz8prGQyBbRWTkJBzk",
+      "title": "Longform story outline | Alicia Keys to Return as Host of the 2027 Grammys"
     },
     "astrotobby:9945340dc6996c7cf9f31f11:source-audit:v5": {
       "account": 3,
@@ -18029,6 +18883,140 @@
       "submitted_at": 1797984976,
       "task_id": "72dvkC9tgYUXb3GdbeFfSD",
       "title": "Longform source audit | Inside Trump's $25m deal to buy American Red Cross building"
+    },
+    "astrotobby:b828ca6ffcb58207dd6081e2:source-audit:v6": {
+      "account": 1,
+      "balance_after": 247,
+      "balance_before": 249,
+      "completed_at": 1798789213,
+      "created_at": 1798789166,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 247,
+      "refresh_before": 249,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "The supplied publication metadata lists S2 at 2027-01-01 02:30 UTC, S3 at 04:16 UTC, and S1 at 04:33 UTC; these are publication timestamps, not stated event dates. [S1; S2; S3]",
+          "S1 says the project was unveiled on a Friday to coincide with Kalpataru Utsab; the excerpt gives no separate event date. [S1]",
+          "Filming is due to begin in March 2027. [S1]",
+          "The planned release sequence is Part One during Kali Puja 2027, followed by Part Two on Poila Boishakh 2028. [S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "The bundle does not meet the requested three-publisher threshold for substantive project details: S1 and S3 provide project information in their supplied article text, while S2's excerpt is truncated before it supplies substantive project details. The six-plus core facts below are supported by two publishers, not three. [S1; S2; S3]",
+          "S1 says the two parts will run for about six hours combined; S3's supplied excerpt gives no runtime. This is a difference in coverage, not a contradiction. [S1; S3]",
+          "S3 gives festival-specific release timing. S1's headline refers generally to 2027 and 2028 releases, but its supplied article excerpt does not substantiate those dates; the headline is not counted as substantive evidence. [S1; S3]",
+          "No exact unveiling date is supplied; do not infer it solely from the publication timestamp. [S1]",
+          "The supplied excerpts do not identify cast, producers, financiers, distributors, shooting locations, budget, or whether the runtime and release schedule are firm. [S1; S2; S3]",
+          "S1 cuts off at an embedded Instagram block, S2 mid-sentence, and S3 mid-sentence; additional details cannot be verified from the supplied text. [S1; S2; S3]",
+          "S2's URL contains “2026,” while its supplied publication metadata is dated 2027; the URL path does not establish the publication date or project chronology. [S2]"
+        ],
+        "core_story_facts": [
+          "Director Subhrajit Mitra is making a two-part biographical film about Sri Ramakrishna Paramahamsa. [S1; S3]",
+          "The project is titled Yugavatar Sri Ramakrishna. [S1; S3]",
+          "The instalments are titled Part One: Lilaprasanga and Part Two: Kathamrita. [S3]",
+          "The planned combined runtime is about six hours. [S1]",
+          "Filming is due to start in March 2027. [S1]",
+          "The instalments are scheduled for release during Kali Puja 2027 and Poila Boishakh 2028, respectively. [S3]",
+          "S1 reports that the project was unveiled on a Friday to coincide with Kalpataru Utsab. [S1]",
+          "S3 says the story follows Gadadhar Chattopadhyay from childhood in Kamarpukur through spiritual awakening; its excerpt cuts off while describing his emergence as “Sri Ram…”. [S3]"
+        ],
+        "critical_context": [
+          "S2 describes Sri Ramakrishna Paramahamsa as a 19th-century Bengali mystic and says his followers carried his teachings “well bey…”; the supplied excerpt ends before the phrase is completed. [S2]",
+          "S1 describes Mitra as National Film Award-winning and S3 as National Award-winning; the excerpts supply no further award details. [S1; S3]",
+          "S1's six-hour figure refers to both parts combined, not a stated runtime for either instalment individually. [S1]"
+        ],
+        "supported_facts": [
+          "Subhrajit Mitra is identified as the filmmaker behind the two-part Sri Ramakrishna biopic. [S1; S3]",
+          "The project title is Yugavatar Sri Ramakrishna. [S1; S3]",
+          "S1 reports an approximate six-hour total runtime and a planned March 2027 start to filming. [S1]",
+          "S3 names the two parts and gives their scheduled release occasions: Kali Puja 2027 and Poila Boishakh 2028. [S3]",
+          "S3's supplied synopsis begins with Gadadhar Chattopadhyay's childhood in Kamarpukur and spiritual awakening, but the excerpt truncates during its account of his emergence. [S3]",
+          "S2's supplied excerpt characterizes Sri Ramakrishna as a 19th-century Bengali mystic and mentions the spread of his teachings by followers, but the excerpt is cut off. [S2]",
+          "The supplied metadata gives publication timestamps on 2027-01-01 for all three reports; these timestamps are not, by themselves, dates for the announcement or other project events. [S1; S2; S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798789166,
+      "task_id": "QtcnUdfUFGPf8TMcYViPmP",
+      "title": "Longform source audit | Sri Ramakrishna Two-Part Biopic in the Works From ‘Avijatrik’ Director Subhrajit Mitra (EXCLUSIV"
+    },
+    "astrotobby:b828ca6ffcb58207dd6081e2:source-audit:v6:fact-recovery": {
+      "account": 1,
+      "balance_after": 246,
+      "balance_before": 247,
+      "completed_at": 1798789267,
+      "created_at": 1798789233,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 246,
+      "refresh_before": 247,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "The project was unveiled to coincide with Kalpataru Utsab; the excerpt does not give the specific date of the unveiling. [S1]",
+          "Filming is due to start in March 2027. [S1]",
+          "Part One, “Lilaprasanga,” is scheduled for release during Kali Puja 2027; Part Two, “Kathamrita,” is scheduled for Poila Boishakh 2028. [S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "The excerpts do not provide a complete cast list; Filmfare names several figures the film will feature but does not establish who will portray them. [S3]",
+          "The Variety excerpt ends mid-sentence after “Dr. Moon C”; the rest of its reporting is unavailable. [S2]",
+          "The Filmfare excerpt ends after “The screenplay”; further details are unavailable. [S3]"
+        ],
+        "core_story_facts": [
+          "Mitra is making a two-part biographical film about Sri Ramakrishna Paramahamsa, titled “Yugavatar Sri Ramakrishna.” [S1; S2; S3]",
+          "The two parts are planned to run for about six hours in total. [S1; S2]",
+          "Filming is due to start in March 2027. [S1]",
+          "Mitra is writing and directing the project, which is being produced by Smriti Rekha Creation. [S2]",
+          "The installments are titled “Part One: Lilaprasanga” and “Part Two: Kathamrita,” and are scheduled for release during Kali Puja 2027 and Poila Boishakh 2028, respectively. [S3]",
+          "The story follows Gadadhar Chattopadhyay from his childhood in Kamarpukur through his spiritual awakening and emergence as Sri Ramakrishna Paramahamsa. [S3]",
+          "The films are set to feature figures associated with Ramakrishna’s life and times, including Swami Vivekananda, Sri Sarada Devi, Maharshi Debendranath Tagore, Keshab Chandra Sen, Ishwar Chandra Vidyasagar, Girish Chandra Ghosh, Binodini Dasi, Mahendranath Gupta and Dr Mahendralal Sarkar. [S3]"
+        ],
+        "critical_context": [
+          "The project was unveiled to coincide with Kalpataru Utsab. [S1]"
+        ],
+        "supported_facts": [
+          "Subhrajit Mitra is described as a National Film Award-winning director or filmmaker. [S1; S2; S3]",
+          "Sri Ramakrishna Paramahamsa is described as a 19th-century Bengali mystic whose followers carried his teachings beyond India. [S2]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798789235,
+      "task_id": "QbediydRfhWEhVGzEduZsU",
+      "title": "Longform source-audit recovery | Sri Ramakrishna Two-Part Biopic in the Works From ‘Avijatrik’ Director Subhrajit Mitra "
+    },
+    "astrotobby:b828ca6ffcb58207dd6081e2:story-outline:v7": {
+      "account": 1,
+      "balance_after": 247,
+      "balance_before": 247,
+      "completed_at": 1798789233,
+      "created_at": 1798789213,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 247,
+      "refresh_before": 247,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the headline’s basic announcement in every movement.",
+          "Do not speculate about cast, production status, release plans, plot, or why the project is split in two.",
+          "Do not infer a creative connection between Avijatrik and the biopic beyond the headline identifying Subhrajit Mitra as the director of Avijatrik."
+        ],
+        "central_question": "What can we responsibly conclude from the announcement of a two-part Sri Ramakrishna biopic—and what key details remain unknown?",
+        "hook": "A Sri Ramakrishna biopic is being developed as two parts, with Subhrajit Mitra—identified in the headline as the director of Avijatrik—attached. The format makes the announcement notable, but the visible source offers few details about the project itself.",
+        "movements": [
+          "1. The announcement (0:00–1:00): Establish the supported facts: the project is a two-part biopic about Sri Ramakrishna, directed by Subhrajit Mitra. The headline also identifies him with Avijatrik.",
+          "2. What the format signals (1:00–2:15): Explore the two-part structure as the project’s defining reported feature. Keep the distinction clear: the headline does not say why the filmmakers chose this format or how the story will be divided.",
+          "3. The director’s connection (2:15–3:30): Use Mitra’s Avijatrik association as the available filmmaker context. Note that the supplied text does not provide his comments or explain how his earlier work relates to this project.",
+          "4. The unanswered production questions (3:30–4:45): Identify what the visible source does not establish: cast, producers, production stage, story scope, and release timing. Present these as missing information, not implied developments.",
+          "5. The supported takeaway (4:45–5:30): Conclude that the announcement establishes the subject, two-part format, and director, while leaving the project’s creative plan and production details unknown. The next substantive update would need to answer those questions."
+        ],
+        "payoff": "The headline supports a clear but limited conclusion: a two-part Sri Ramakrishna biopic is in the works from Subhrajit Mitra, identified as the director of Avijatrik. Its format sets it apart in the announcement, but cast, schedule, scope, and artistic approach are not established by the visible source."
+      },
+      "status": "completed",
+      "submitted_at": 1798789214,
+      "task_id": "cGJW9a2jVmMLsYC6yv9VFq",
+      "title": "Longform story outline | Sri Ramakrishna Two-Part Biopic in the Works From ‘Avijatrik’ Director Subhrajit Mitra (EXCLUSI"
     },
     "astrotobby:b85ac7d51e2273e25954d7a7:engagement-revision:v8:1": {
       "account": 4,
@@ -30574,6 +31562,25 @@
       "submitted_at": 1798327065,
       "task_id": "2Uzd3QsZF9SncM7B2fR7QJ",
       "title": "Long-form provider fallback | gemini-unconfigured"
+    },
+    "generic-fallback:independent-editorial-stage:4f5476819179b91bb75729e39108a6fe3af7acfa": {
+      "account": 1,
+      "balance_after": 251,
+      "balance_before": 252,
+      "completed_at": 1798788950,
+      "created_at": 1798788910,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 251,
+      "refresh_before": 252,
+      "rejection_history": [],
+      "result": {
+        "text": "{\"hook\":8,\"story_arc\":7,\"retention\":6,\"pacing\":6,\"specificity\":8,\"payoff\":7,\"clarity\":8,\"overall\":7,\"weaknesses\":[\"Trim the long retreat-and-character setup; reach the pendulum’s effect on Patrick sooner.\",\"Break up the dense middle with sharper turns or questions that create a reason to keep watching.\",\"Cut repeated explanations of Patrick and Abigail’s opposing responses to the group’s beliefs.\",\"Make the late-film payoff more decisive: the ending restates the central question but offers little fresh insight or forward-looking takeaway.\"]}"
+      },
+      "status": "completed",
+      "submitted_at": 1798788912,
+      "task_id": "4ryjEhMALxggpTN8msCwrm",
+      "title": "Long-form provider fallback | independent-editorial-stage"
     },
     "generic-fallback:independent-editorial-stage:d2e97258365a155e6de170951337fd422d5a0a66": {
       "account": 1,
