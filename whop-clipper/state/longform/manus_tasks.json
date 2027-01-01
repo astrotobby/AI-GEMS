@@ -1,11 +1,11 @@
 {
   "accounts": {
     "account-1": {
-      "checked_at": 1798809609,
+      "checked_at": 1798811043,
       "max_refresh_credits": 300,
       "next_refresh_time": 1798837200,
-      "refresh_credits": 55,
-      "total_credits": 55
+      "refresh_credits": 33,
+      "total_credits": 33
     },
     "account-2": {
       "checked_at": 1798016710,
@@ -3427,6 +3427,77 @@
       "submitted_at": 1798119985,
       "task_id": "RfiUYF8atXY8QqGtoZHZPj",
       "title": "Longform story outline | Russell Brand’s Production Company Threatened With Closure"
+    },
+    "astrotobby:23788c953b63a4e4843d24b5:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 51,
+      "balance_before": 51,
+      "completed_at": 1798810627,
+      "created_at": 1798810606,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 51,
+      "refresh_before": 51,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and complete source excerpts are not visible in the message, so an evidence-based re-review and honest score are not possible."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798810608,
+      "task_id": "Aj5bAYk3EV7ghFKp2zfnAZ",
+      "title": "Independent engagement re-review 0 | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
+    "astrotobby:23788c953b63a4e4843d24b5:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 43,
+      "balance_before": 50,
+      "completed_at": 1798810743,
+      "created_at": 1798810654,
+      "credit_usage": 7,
+      "profile": "lite",
+      "refresh_after": 43,
+      "refresh_before": 50,
+      "rejection_history": [],
+      "result": {
+        "narration": "Pope Leo XIV opened 2027 with a concrete demand: ban lethal autonomous weapons. He also wants binding, verifiable international rules for artificial intelligence. The proposals appeared in a written message for the World Day of Peace. On New Year’s Day, Leo brought the concern behind them into his homily.\n\nHe celebrated Mass in St. Peter’s Basilica for the Solemnity of Mary, Mother of God, which the Catholic Church also marks as the World Day of Peace. It was the sixtieth observance. Leo described a world dominated by the “worship of power” and a thirst for technological progress.\n\nIn the homily, he said the world feels a profound need for salvation, “which neither the worship of power nor the acceleration of technological progress can in any way guarantee.” He then turned to what he saw growing amid change: a thirst for peace and freedom, and a hunger for what is freely given and true, untainted by interests and calculations.\n\nThat was the broad appeal. The earlier written message made the policy position specific. Dedicated to artificial intelligence, it called for “disarming technology.” Leo urged an outright ban on lethal autonomous weapons and international rules for AI that would be both binding and verifiable.\n\nThose words set a higher bar than a general call for restraint. A ban would prohibit a category of weapons. Binding rules would create international obligations, while verification would make it possible to check whether they were followed. The reports do not describe how that checking would work, or how governments would negotiate the rules. They identify the standards Leo wants, not a process for putting them in place.\n\nThe order of events connects the two messages without making them identical. The written appeal focused on AI and weapons. At Mass, Leo spoke about salvation, peace, freedom, and a society drawn toward power and technological acceleration. His homily did not lay out a technical plan. It supplied the moral argument surrounding the demands in his written message.\n\nThe setting was the Church’s annual World Day of Peace, not a policy negotiation. Still, the requested measures are specific enough to test against government decisions. Would states accept an outright prohibition on lethal autonomous weapons? Would they agree to rules on AI that bind them and can be verified? The reports leave both questions open.\n\nThat gap is the unresolved part of the story. Leo stated what he wants changed, but the accounts do not report an agreement, a timetable, or a verification mechanism. Without those steps, the appeal remains a proposal rather than a new international rule.\n\nIts practical aim is clear: stop lethal autonomous weapons through a ban, and place AI under international rules that are binding and verifiable. That is what would change if governments adopted the proposal. The question is no longer only how leaders speak about peace and technology; it is whether they will accept common, checkable limits."
+      },
+      "status": "completed",
+      "submitted_at": 1798810656,
+      "task_id": "nHrDBTfeZJM4PNcUkAfX2M",
+      "title": "Manus targeted engagement revision 1 | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
+    "astrotobby:23788c953b63a4e4843d24b5:engagement-revision:v3:1:length-repair:v1": {
+      "account": 1,
+      "balance_after": 42,
+      "balance_before": 43,
+      "completed_at": 1798810769,
+      "created_at": 1798810743,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 42,
+      "refresh_before": 43,
+      "rejection_history": [],
+      "result": {
+        "evidence_sufficient": false,
+        "narration": "",
+        "reason": "The supplied excerpts are truncated and support only a few details about the New Year’s message, homily, and World Day of Peace. They do not substantiate the draft’s specific AI-policy claims or provide enough distinct verified material for 1,000 useful spoken words without padding."
+      },
+      "status": "completed",
+      "submitted_at": 1798810744,
+      "task_id": "7MbcezCtzZozCdQazWF8aj",
+      "title": "Manus length repair 1 | Pope urges peace and salvation for world dominated by 'worship of power'"
     },
     "astrotobby:27f9479b3d87fb9b6b70fba2:engagement-expansion:1:1": {
       "account": 2,
@@ -8730,6 +8801,175 @@
       "task_id": "fDrF8ktDNAwy5ETUNqMaFe",
       "title": "Longform story outline | Doctor Foster on BBC recap , what series 3 is about , full cast list and episodes"
     },
+    "astrotobby:5ac52e6e8693a738e276194a:engagement-revision:v8:1": {
+      "account": 1,
+      "balance_before": 51,
+      "created_at": 1798810548,
+      "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+      "profile": "lite",
+      "refresh_before": 51,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
+    "astrotobby:5ac52e6e8693a738e276194a:final-review:v8": {
+      "account": 1,
+      "balance_after": 51,
+      "balance_before": 52,
+      "completed_at": 1798810548,
+      "created_at": 1798810514,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 51,
+      "refresh_before": 52,
+      "rejection_history": [],
+      "result": {
+        "clarity": 8.0,
+        "hook": 7.0,
+        "overall": 6.0,
+        "pacing": 5.0,
+        "payoff": 6.0,
+        "repeated_ideas": [
+          "The contrast between power or technological progress and the need for peace or salvation is restated throughout, often without adding a new point. Keep the clearest statement and develop later sections with distinct reported details.",
+          "The draft repeatedly notes that no policy, plan, outcome, or further event details are reported. Consolidate these caveats into one brief passage."
+        ],
+        "retention": 5.0,
+        "specificity": 6.0,
+        "story_arc": 6.0,
+        "unsupported_claims": [
+          "The draft presents peace, freedom, and truth as the homily’s answer to the need for salvation, and says the Pope sets a “test” of whether those values can be more than words. The audit supports that he called for peace and salvation and described growing thirsts or hungers, but not that he explicitly framed them as a solution or set that test. [S2; S4] Label this connection as the narration’s interpretation."
+        ],
+        "weaknesses": [
+          "The late turn to forgotten wars and Mozambique adds human stakes, but the narration does not show how those references advance its central question; the ending feels more like a recap than a developed payoff. Make the connection cautiously and close on the distinction between the reported appeal and the narration’s interpretation.",
+          "Unsupported or overstated claim: The draft presents peace, freedom, and truth as the homily’s answer to the need for salvation, and says the Pope sets a “test” of whether those values can be more than words. The audit supports that he called for peace and salvation and described growing thirsts or hungers, but not that he explicitly framed them as a solution or set that test. [S2; S4] Label this connection as the narration’s interpretation.",
+          "Repeated idea: The contrast between power or technological progress and the need for peace or salvation is restated throughout, often without adding a new point. Keep the clearest statement and develop later sections with distinct reported details.",
+          "Repeated idea: The draft repeatedly notes that no policy, plan, outcome, or further event details are reported. Consolidate these caveats into one brief passage."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798810516,
+      "task_id": "kXCR9Rd88RCAMyAkiMZ4LC",
+      "title": "Longform fact and retention review | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
+    "astrotobby:5ac52e6e8693a738e276194a:script-draft:v9": {
+      "account": 1,
+      "balance_after": 52,
+      "balance_before": 53,
+      "completed_at": 1798810513,
+      "created_at": 1798810469,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 52,
+      "refresh_before": 53,
+      "rejection_history": [],
+      "result": {
+        "description": "In his January 1, 2027 homily at St. Peter’s Basilica, Pope Leo XIV called for peace and salvation, arguing that power and technological progress cannot provide them. His message also recalled forgotten wars and violence against Christians in Mozambique.",
+        "narration": "On the first day of 2027, Pope Leo XIV brought a stark contrast into his New Year’s homily: a world described as dominated by the worship of power, and a call for peace and salvation. The words were delivered during Mass at St. Peter’s Basilica in Rome, in connection with the Catholic Church’s World Day of Peace. They set up a question that is larger than the occasion itself: if power and technological progress cannot save the world, what can answer its need for peace?\n\nLeo’s message began from that need. He spoke of a world with a profound need for salvation, and argued that neither the worship of power nor accelerating technological progress could guarantee it. That is a pointed claim, but the available account does not tie it to a particular country, leader, technology, or conflict. Its scope is broader: the homily places power and progress alongside a human longing that they cannot, by themselves, satisfy.\n\nThe setting matters because this was not presented as a policy announcement or a proposal for a specific diplomatic step. It was a New Year’s religious appeal, delivered at Mass on the Catholic Church’s World Day of Peace. The focus was on what people need and what, in Leo’s account, cannot provide it. The contrast is not between one named power and another. It is between reliance on power as an answer and the search for peace and salvation.\n\nThat distinction also keeps the message from being reduced to a slogan. “Worship of power” is a forceful phrase, but the supplied reporting does not say that Leo applied it to a specific government or event. Instead, it places the phrase beside his warning about accelerating technological progress. The two ideas are not interchangeable: one concerns power, the other the pace of progress. But in the homily’s argument, neither is enough to guarantee salvation. Advancement may change how quickly the world changes; it does not, on its own, resolve the need the Pope describes.\n\nAnd that need, he said, is growing rather than fading. Amid rapid change, people’s thirst for peace and freedom is growing too. So is a hunger for what is freely given and true, untainted by interests and calculations. In that framing, the desire for peace is not a decorative hope added to the start of a new year. It sits alongside freedom and truth as something people increasingly seek while the world changes around them.\n\nThe detail about what is freely given adds another layer to the argument. It suggests a contrast between what is offered without calculation and what is shaped by interests. The excerpts do not define that contrast more specifically, and they do not identify particular people or institutions responsible for it. But the point that is supported is clear enough: Leo linked the hunger for truth and freely given things to a world where interests and calculations can intrude. His appeal places value on what is not simply measured by power or advantage.\n\nThat is one way to understand why the homily joined peace with salvation. Peace is the appeal most plainly named in its New Year message. Salvation reaches toward the deeper need Leo described: a need that power and technological acceleration cannot guarantee. The message does not offer a step-by-step plan for meeting that need. It offers a different measure of what matters, centered on peace, freedom, and truth rather than on the assumption that greater power or faster progress will be sufficient.\n\nThen the address turns from that broad diagnosis toward suffering made visible by war and violence. The AP account says Leo recalled forgotten wars. It does not identify those wars in the supplied excerpt, so there is no basis here to assign names, locations, or details. Even without that detail, the phrase matters: these are conflicts the address presented as forgotten, brought back into view in a moment when the Pope was asking for peace.\n\nThe same account says Leo expressed shock at a recent slaughter of Christians in Mozambique. The available material provides no further detail about when or where it happened, who was responsible, or the number of people killed. Those limits matter. They prevent a fuller account of the event, but they do not erase the significance of its inclusion in the New Year’s address. A call for peace was accompanied by a reference to people subjected to severe violence, and by a reminder of wars that risk slipping from attention.\n\nThat combination gives the appeal a human focus without requiring the story to claim more than the reporting supports. The homily’s language about power and progress is broad; the references to forgotten wars and Mozambique point toward suffering. Yet the excerpts do not explain how Leo connected each example to the wider argument, or name a response he called for beyond peace and salvation. The careful takeaway is not that this homily changed policy, settled a conflict, or produced a particular reaction. No such outcome is reported here.\n\nInstead, the message asks listeners to hold two things together: a world described as dominated by power, and people’s growing thirst for peace, freedom, and truth. The first describes the challenge as Leo framed it. The second identifies the human desire that he placed against it. The words do not resolve the tension. They make it the center of the appeal.\n\nThat tension is especially clear at the start of a new year. A date on the calendar does not, by itself, guarantee a new direction. The supplied reports do not claim that it does. Leo’s homily uses the occasion to call for peace and salvation, and to point beyond the idea that power or technological progress can guarantee either. It is a call made in a particular religious setting, but the question inside it is plainly stated: what can answer a profound need when the things often treated as signs of strength cannot promise salvation?\n\nThe answer offered in the homily is not a named initiative or a forecast. It is a set of values and a plea: peace, freedom, and what is freely given and true. The references to forgotten wars and violence in Mozambique keep that plea from remaining entirely abstract, while the limits of the excerpt remind us that the address, as reported here, does not supply the missing details or a concrete next step.\n\nSo what happens next is not specified in the available reporting. There is no stated policy to track, negotiation to watch, or outcome announced. What remains is the appeal itself, and the test it sets: whether peace and truth can be treated as more than words in a world the Pope described as worshipping power. The memorable point is not that this New Year’s message solved that conflict. It is that Leo challenged the promise that power and progress alone can save, and called instead for peace, freedom, and truth.",
+        "tags": [
+          "Pope Leo XIV",
+          "Vatican",
+          "World Day of Peace",
+          "New Year",
+          "peace",
+          "salvation",
+          "Catholic Church",
+          "St. Peter’s Basilica",
+          "technology",
+          "power",
+          "Mozambique",
+          "forgotten wars"
+        ],
+        "title": "Pope Leo XIV’s New Year Appeal: Peace Beyond the ‘Worship of Power’"
+      },
+      "status": "completed",
+      "submitted_at": 1798810469,
+      "task_id": "mqYhh22unfHViLrj3EFYfq",
+      "title": "Longform narration draft | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
+    "astrotobby:5ac52e6e8693a738e276194a:source-audit:v6": {
+      "account": 1,
+      "balance_after": 53,
+      "balance_before": 55,
+      "completed_at": 1798810447,
+      "created_at": 1798810409,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 53,
+      "refresh_before": 55,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "The supplied publication timestamps are dated January 1, 2027: S3–S7 list 10:21–10:22 UTC, S1 lists 10:23 UTC, and S2 lists 12:55 UTC. These are publication times, not the time of the homily. [S1; S2; S3; S4; S5; S6; S7]",
+          "The event is described as occurring Friday, January 1, 2027. The excerpts give no more precise time for the Mass or homily. [S2; S4; S7]"
+        ],
+        "conflicts_or_unknowns": [
+          "The excerpts do not identify the “forgotten wars” Leo recalled or give details beyond that summary. [S3; S4]",
+          "The excerpts do not specify when or where the reported slaughter of Christians in Mozambique occurred, how many people were killed, or who was responsible. [S3; S4]",
+          "No specific policy, decision, or action following the homily, nor any reaction by governments, church officials, or other named parties, is documented in the supplied excerpts.",
+          "The bundle gives no measurable outcome or concrete next development.",
+          "The excerpts support describing the remarks as a New Year’s homily at Mass; they do not establish details of a separate formal message.",
+          "The bundle does not provide six core facts corroborated by three demonstrably independent reporting sources. S3–S7 carry AP material, and S4 expressly says AP is responsible for its content; these outlets should not be counted as independent reporting. S2 contains substantive homily text, but its reporting independence from AP cannot be established from the excerpt. S1 and S8 provide no substantive article text. [S1; S2; S3; S4; S5; S6; S7; S8]"
+        ],
+        "core_story_facts": [
+          "On January 1, 2027, Pope Leo XIV used his New Year’s homily to call for peace and salvation. [S2; S4; S7]",
+          "He delivered the homily during Mass at St. Peter’s Basilica in Rome, in connection with the Catholic Church’s World Day of Peace. [S3; S4]",
+          "Leo argued that salvation cannot be guaranteed by either the “worship of power” or the acceleration of technological progress. [S2; S4]",
+          "He said that amid change, the thirst for peace and freedom was growing. [S2; S4]",
+          "He also described a growing hunger for what is freely given and true, “untainted by interests and calculations.” [S2; S4]",
+          "In the same New Year’s address, he recalled forgotten wars and expressed shock at a recent slaughter of Christians in Mozambique. The excerpts provide no further particulars. [S3; S4]"
+        ],
+        "critical_context": [
+          "The AP excerpt describes the Mass as marking the 60th World Day of Peace, but this detail appears in a photo caption rather than supplied article text. [S3]",
+          "S2 and S4 contain substantially matching wording from the homily. S3–S7 share AP reporting or excerpts, so repetition across those outlets is not independent corroboration.",
+          "S1 has a matching headline but its excerpt contains no substantive reporting on the Pope’s remarks and includes unrelated material. S8 supplies a headline and URL but no report excerpt; neither supports additional story details. [S1; S8]"
+        ],
+        "supported_facts": [
+          "Pope Leo XIV’s New Year’s homily on Friday, January 1, 2027, called for peace and salvation. [S2; S4; S7]",
+          "The homily was delivered during Mass at St. Peter’s Basilica in Rome to mark the Catholic Church’s World Day of Peace, according to the AP excerpt. [S3; S4]",
+          "Leo said the world has a “profound need for salvation” that neither “the worship of power” nor accelerating technological progress can guarantee. [S2; S4]",
+          "He said that amid rapid change, people’s thirst for peace and freedom was growing, along with a hunger for what is freely given and true, “untainted by interests and calculations.” [S2; S4]",
+          "The AP report says Leo recalled forgotten wars and expressed shock at a recent slaughter of Christians in Mozambique. The supplied excerpts do not identify the wars or provide details about the violence in Mozambique. [S3; S4; S5; S6; S7]",
+          "An AP photo caption in S3 describes the Mass as marking the 60th World Day of Peace; this detail is in a caption, not the supplied article text. [S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798810410,
+      "task_id": "3D27tv4wdoYMxSYniwKZC5",
+      "title": "Longform source audit | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
+    "astrotobby:5ac52e6e8693a738e276194a:story-outline:v7": {
+      "account": 1,
+      "balance_after": 53,
+      "balance_before": 53,
+      "completed_at": 1798810468,
+      "created_at": 1798810448,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 53,
+      "refresh_before": 53,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the headline’s contrast in every movement; develop it once, then use new reported detail in each section.",
+          "Do not attribute the warning to a particular country, leader, conflict, or institution unless the reports support it.",
+          "Do not claim the appeal changed policy, resolved a conflict, or prompted a response without evidence."
+        ],
+        "central_question": "What alternative does the Pope’s appeal for peace and salvation offer to a world described as dominated by the “worship of power”?",
+        "hook": "Open with the headline’s stark contrast: a world described as worshipping power, and a Pope urging peace and salvation. The visible source provides no speech setting or further context.",
+        "movements": [
+          "1. The central tension (0:00–0:50): Establish the contrast in the headline and identify the Pope’s appeal. The occasion and exact wording are unknown from the visible material.",
+          "2. What the appeal asks for (0:50–2:00): Separate the calls for peace and salvation, and establish from the reports how the Pope connects them and whom he addresses. That relationship and audience are unknown here.",
+          "3. What is at stake (2:00–3:40): Examine the phrase “worship of power.” Add only examples or consequences the reports explicitly provide. Whether the warning responds to a specific crisis is unknown.",
+          "4. The supported payoff (3:40–5:00): Return to the headline’s contrast and land on the limited supported takeaway: the Pope urges listeners toward peace and salvation rather than the dominance of power. Make no claims about outcomes or responses."
+        ],
+        "payoff": "The story resolves around the appeal’s contrast: power is described as dominant, while peace and salvation are urged as an alternative. The visible source does not support claims about the speech’s occasion, specific examples, or effects."
+      },
+      "status": "completed",
+      "submitted_at": 1798810450,
+      "task_id": "XTsfXb2nmCLfoLdLYmUSPk",
+      "title": "Longform story outline | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
     "astrotobby:5ad9629f5461bae8d9380b6b:source-audit:v6": {
       "account": 1,
       "balance_after": 288,
@@ -12026,6 +12266,178 @@
       "submitted_at": 1798001231,
       "task_id": "KBvxuDSp6g66qQZDsy8Yr7",
       "title": "Longform story outline | Last call for 2026 Black Friday streaming deals! Here’s a list"
+    },
+    "astrotobby:77358bde5760791ad26b0bf4:engagement-revision:v8:1": {
+      "account": 1,
+      "balance_before": 34,
+      "created_at": 1798810995,
+      "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+      "profile": "lite",
+      "refresh_before": 34,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | Christina Ricci Says Her “Lack Of Shame” Made People “Uncomfortable” During Topless ‘Yel"
+    },
+    "astrotobby:77358bde5760791ad26b0bf4:final-review:v8": {
+      "account": 1,
+      "balance_after": 34,
+      "balance_before": 35,
+      "completed_at": 1798810994,
+      "created_at": 1798810968,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 34,
+      "refresh_before": 35,
+      "rejection_history": [],
+      "result": {
+        "clarity": 8.0,
+        "hook": 7.0,
+        "overall": 4.0,
+        "pacing": 3.0,
+        "payoff": 5.0,
+        "repeated_ideas": [
+          "The draft repeatedly says the excerpts do not explain the discomfort, identify the coordinator, or justify connecting Kadler to Ricci’s scene.",
+          "The episode context and separate orgy-scene/Kadler detail are reintroduced in the later payoff section."
+        ],
+        "retention": 3.0,
+        "specificity": 6.0,
+        "story_arc": 5.0,
+        "unsupported_claims": [
+          "The exact publication timestamps and ordering are not substantiated by the supplied audit; verify or remove. [S1–S3]",
+          "The final takeaway frames Ricci’s comfort as causing others’ discomfort. The audit supports a reported remark from an intimacy coordinator, but does not establish the precise connection to her “lack of shame.” [S1–S3]"
+        ],
+        "weaknesses": [
+          "Substantially compress the repeated caveats and reporting-timestamp section; preserve the scene context, coordinator distinction, and unresolved question.",
+          "The ending reiterates the established uncertainty rather than delivering a stronger payoff; end on the supported contrast without restating the same limitation at length.",
+          "Unsupported or overstated claim: The exact publication timestamps and ordering are not substantiated by the supplied audit; verify or remove. [S1–S3]",
+          "Unsupported or overstated claim: The final takeaway frames Ricci’s comfort as causing others’ discomfort. The audit supports a reported remark from an intimacy coordinator, but does not establish the precise connection to her “lack of shame.” [S1–S3]",
+          "Repeated idea: The draft repeatedly says the excerpts do not explain the discomfort, identify the coordinator, or justify connecting Kadler to Ricci’s scene.",
+          "Repeated idea: The episode context and separate orgy-scene/Kadler detail are reintroduced in the later payoff section."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798810969,
+      "task_id": "jQrY63nVuTjt4qoa8ZCXgX",
+      "title": "Longform fact and retention review | Christina Ricci Says Her “Lack Of Shame” Made People “Uncomfortable” During Topless"
+    },
+    "astrotobby:77358bde5760791ad26b0bf4:script-draft:v9": {
+      "account": 1,
+      "balance_after": 35,
+      "balance_before": 40,
+      "completed_at": 1798810967,
+      "created_at": 1798810885,
+      "credit_usage": 5,
+      "profile": "lite",
+      "refresh_after": 35,
+      "refresh_before": 40,
+      "rejection_history": [],
+      "result": {
+        "description": "Christina Ricci’s reported comfort during a topless Yellowjackets scene contrasted with discomfort she said others felt. The accounts place the scene in Tai’s concussion dream but leave the source and reason for that discomfort unexplained.",
+        "narration": "Christina Ricci says her comfort with her own body made other people uncomfortable on the set of Yellowjackets. The detail that sharpens the story is unusually specific: reports say she stayed naked between takes of a topless scene. Yet the most important part is also the least explained. The accounts say an intimacy coordinator told Ricci that she was making people uncomfortable, but they do not identify that coordinator or explain what, exactly, caused the reaction.\n\nThe headline’s wording also compresses two reported details into a neat cause and effect. Ricci’s lack of shame is presented alongside other people’s discomfort, but the excerpts do not quote a fuller explanation of that connection. The distinction matters because a reader can hear the headline as an explanation of why the set reacted, when it gives only the contrast Ricci described. That is a strong lead, but it is not a complete account of the exchange.\n\nThat gap matters. “Lack of shame” is a striking phrase, and it can easily turn into a headline that sounds like a complete account of what happened. It is not. The supported story is narrower and more interesting: Ricci described herself as unashamed about her body, and that ease reportedly stood out to people around her while she filmed one scene. The reports give us the contrast. They do not give us every conversation behind it.\n\nThe scene belongs to a particular moment in Yellowjackets. Deadline places Ricci’s topless scene in a concussion dream involving Tai, the character played by Tawny Cypress, in the episode “Oops! All Berries.” That context locates the scene inside the show’s story, rather than leaving it as a free-floating image from a headline. It also gives the account a clear anchor: this is a scene associated with Tai’s dream, and Ricci’s reported experience on set while filming it.\n\nThat is enough to understand why the detail caught attention, but not enough to reconstruct the scene or its production. The supplied reporting does not describe how the scene was staged, how long the filming took, or the specific exchange between Ricci and the coordinator. So the responsible focus stays on what Ricci reportedly said about her own reaction and the reaction she was told she was creating. Her phrase is personal. The discomfort belongs to other people, as relayed to her. Those are related points, but they are not interchangeable.\n\nThe phrase “lack of shame” also invites a question about tone. It might sound defiant, casual, or simply matter-of-fact when removed from the interview around it. The excerpts do not provide enough of that interview to settle which reading Ricci intended. What they do support is that she characterized her attitude toward her body as unashamed. The phrase tells us how she framed her own comfort. It does not tell us that everyone on set shared the same comfort, or why anyone might have felt awkward.\n\nThere is a second scene in the coverage, and it is important not to merge the two. The reports describe an orgy scene in the previous week’s episode, with a group of naked people being hosed down in a yard. Deadline says Melanie Lynskey praised intimacy coordinator Kathy Kadler’s work on that scene. That is a separate detail about a separate scene. The excerpts do not establish that Kadler was the coordinator who spoke to Ricci about the topless scene.\n\nKeeping that distinction in place changes how the story reads. There is a report about a coordinator’s conversation with Ricci, and there is a report about Lynskey praising Kadler’s work on another scene. The shared subject of intimacy coordination can make those details seem connected, but the evidence does not name them as the same person or the same interaction. A careful account should resist joining them just because they appear near each other in coverage.\n\nThe reports also carry different amounts of context. Deadline identifies the episode and the dream involving Tai. NewsBreak and Inquisitr say Ricci stayed naked between takes and that an intimacy coordinator told her she was making people uncomfortable. Their excerpts are essentially identical, so they should not be mistaken for two separate confirmations of every detail. Together, the supplied accounts establish the shape of the claim, while leaving its full setting and wording out of view.\n\nThat is why the central question is not simply whether Ricci was comfortable being topless. The reports say she was unashamed, and that she stayed naked between takes. The question left open is what “making people uncomfortable” meant in that particular moment. Was it a comment about the contrast between her ease and other people’s expectations? Was there some other context in the exchange? The excerpts do not answer. Naming possibilities as if they were facts would turn an unresolved detail into an invented explanation.\n\nThe episode context offers one small payoff: the scene was part of Tai’s concussion dream in “Oops! All Berries.” The separate orgy-scene detail offers another: the coverage also mentions Lynskey’s praise for Kadler’s work, but does not connect Kadler to Ricci’s conversation. Those details help orient the story. Neither resolves why people were uncomfortable, who those people were, or what the coordinator said beyond the reported message.\n\nThe publication timestamps place Deadline’s report at 13:02:09 UTC on January 1, 2027, followed by NewsBreak and Inquisitr at 13:22:53 UTC. That order describes when these supplied reports appeared. It does not add another event from the set, and the later pair’s nearly identical excerpts should be read as repeated coverage, not as a new scene or a separate interview. The timeline here is a timeline of reporting, not a fuller production chronology.\n\nSo the durable takeaway is the contrast Ricci described: she felt no shame about her body, while an intimacy coordinator reportedly told her that her comfort was making others uncomfortable. It is a revealing fragment precisely because it stops before explaining that tension. What comes next in understanding the story would be the missing context: a fuller account of the exchange, and a clear identification of who was speaking. Until then, the account is specific about Ricci’s reported ease, specific about what she was told, and silent about the reason. That silence is not a license to guess; it is the boundary around what this story can responsibly say.",
+        "tags": [
+          "Christina Ricci",
+          "Yellowjackets",
+          "Television",
+          "Entertainment News",
+          "Tawny Cypress",
+          "Melanie Lynskey",
+          "Intimacy Coordination",
+          "Oops! All Berries",
+          "Film and TV",
+          "On-Set Stories",
+          "Deadline",
+          "Pop Culture"
+        ],
+        "title": "Christina Ricci’s “Lack of Shame” on the Yellowjackets Set"
+      },
+      "status": "completed",
+      "submitted_at": 1798810886,
+      "task_id": "eAsP29RzyDmuLYUZthpeeP",
+      "title": "Longform narration draft | Christina Ricci Says Her “Lack Of Shame” Made People “Uncomfortable” During Topless ‘Yellowja"
+    },
+    "astrotobby:77358bde5760791ad26b0bf4:source-audit:v6": {
+      "account": 1,
+      "balance_after": 40,
+      "balance_before": 42,
+      "completed_at": 1798810862,
+      "created_at": 1798810817,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 40,
+      "refresh_before": 42,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "The supplied publication timestamps are 2027-01-01 13:02:09 UTC for Deadline and 2027-01-01 13:22:53 UTC for NewsBreak and Inquisitr. These are publication times, not filming or episode dates. [S1; S2; S3]",
+          "The reports describe the orgy scene as appearing in the previous week's episode and place the topless scene in “Oops! All Berries.” No calendar air dates or more precise event sequence are supplied. [S1; S2; S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "There is no clear factual contradiction among the excerpts. Deadline provides the dream-scene and episode details; NewsBreak and Inquisitr add that Ricci stayed naked between takes and that an intimacy coordinator told her she made people uncomfortable. [S1; S2; S3]",
+          "NewsBreak and Inquisitr contain a fragment about consent and stress whose wording does not clearly establish who said each part. Do not attribute it to Ricci or Lynskey without fuller text. [S1; S2]",
+          "The excerpts do not establish that Kathy Kadler was the coordinator who spoke to Ricci about the topless scene; Deadline names Kadler in connection with the orgy scene. [S1; S2; S3]",
+          "The filming date, episode air dates, and date of the coordinator interaction are unknown. The excerpts do not identify who was uncomfortable, explain the reason, describe a formal complaint or production response, or report any resulting change or measurable consequence. [S1; S2; S3]",
+          "The source bundle supports six distinct core-story facts, but not from three independent publishers: NewsBreak and Inquisitr carry essentially identical report text, leaving two apparent reporting origins, those outlets' shared account and Deadline. [S1; S2; S3]"
+        ],
+        "core_story_facts": [
+          "Ricci's topless scene was part of Tai's concussion dream in the Yellowjackets episode “Oops! All Berries.” [S3]",
+          "Ricci said her lack of shame about her body made people uncomfortable on set while she filmed the topless scene. [S1; S2; S3]",
+          "The NewsBreak and Inquisitr accounts say Ricci stayed naked between takes of the scene. [S1; S2]",
+          "Those accounts say an intimacy coordinator told Ricci she was making people uncomfortable; they do not identify the coordinator in connection with this interaction. [S1; S2]",
+          "The reports describe an orgy scene in the previous week's episode in which a group of naked people was hosed down in a yard. [S1; S2; S3]",
+          "Deadline reports that Melanie Lynskey praised intimacy coordinator Kathy Kadler's work on the orgy scene. [S3]"
+        ],
+        "critical_context": [
+          "NewsBreak and Inquisitr's excerpts are essentially identical, so they should not be counted as independent corroboration. Deadline is the other apparent reporting origin. [S1; S2; S3]",
+          "Deadline identifies Tai as played by Tawny Cypress and connects the topless scene to Tai's concussion dream. [S3]",
+          "The material is excerpted reporting about an interview; it does not provide the full interview or additional production-side evidence. [S1; S2; S3]"
+        ],
+        "supported_facts": [
+          "Christina Ricci told Deadline that her “lack of shame” about her body made other people uncomfortable during a topless Yellowjackets scene. [S1; S2; S3]",
+          "NewsBreak and Inquisitr say Ricci stayed naked between takes and that an intimacy coordinator told her she was making people uncomfortable. They do not name that coordinator in this account. [S1; S2]",
+          "Deadline places the topless scene in a concussion dream involving Tai, played by Tawny Cypress, in the episode “Oops! All Berries.” [S3]",
+          "The reports discuss an orgy scene involving a group of naked people being hosed down in a yard; Deadline says Melanie Lynskey praised intimacy coordinator Kathy Kadler's work on that scene. [S1; S2; S3]",
+          "The supplied publication timestamps are 2027-01-01: Deadline at 13:02:09 UTC, and NewsBreak and Inquisitr at 13:22:53 UTC. These timestamps do not establish when filming or episode events occurred. [S1; S2; S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798810818,
+      "task_id": "mA9Hi8PyAcyxxaeCSLiJ3S",
+      "title": "Longform source audit | Christina Ricci Says Her “Lack Of Shame” Made People “Uncomfortable” During Topless ‘Yellowjacke"
+    },
+    "astrotobby:77358bde5760791ad26b0bf4:story-outline:v7": {
+      "account": 1,
+      "balance_after": 40,
+      "balance_before": 40,
+      "completed_at": 1798810885,
+      "created_at": 1798810862,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 40,
+      "refresh_before": 40,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not restate the headline without adding the distinction between Ricci’s reported comfort and the discomfort she described.",
+          "Do not repeat the phrase “lack of shame” as if its meaning or context were established; explain that the source text does not provide her full remarks.",
+          "Do not imply that nudity itself caused the discomfort or identify who was uncomfortable without support.",
+          "Do not invent the scene’s episode, character context, production circumstances, or reactions from cast, crew, or viewers."
+        ],
+        "central_question": "What did Christina Ricci mean when she said her “lack of shame” made people uncomfortable during a topless Yellowjackets scene—and who was uncomfortable?",
+        "hook": "Ricci’s reported “lack of shame” is set against other people’s discomfort, making the story less about nudity alone than about the contrast she described.",
+        "movements": [
+          "Hook (0:45–1:00): Introduce the contrast in the headline. The available source supports Ricci’s statement, but not the circumstances behind it.",
+          "Scene context (1:00–1:15): Establish only that the headline refers to a topless Yellowjackets scene. The episode, character, and scene purpose are not provided.",
+          "The phrase (1:15–1:30): Examine “lack of shame,” while distinguishing the quoted phrase from the headline’s summary. The full interview is needed to establish her meaning and context.",
+          "Whose discomfort? (1:00–1:30): Identify who Ricci referred to and what their reaction was, if the full report supplies it. The headline alone does not say.",
+          "Payoff (0:45–1:00): Return to the supported contrast—Ricci described herself as unashamed and said that made others uncomfortable—without claiming why or generalizing beyond her account."
+        ],
+        "payoff": "The headline supports a contrast between Ricci’s reported comfort and others’ discomfort, but the visible source does not explain who felt uncomfortable or why. Treating that distinction as the limit of what is known gives the outline an evidence-led close."
+      },
+      "status": "completed",
+      "submitted_at": 1798810865,
+      "task_id": "JmaMafyLoF6TaUAHuNgRjU",
+      "title": "Longform story outline | Christina Ricci Says Her “Lack Of Shame” Made People “Uncomfortable” During Topless ‘Yellowjack"
     },
     "astrotobby:780729a189eda6ad92eea143:engagement-revision:v8:1": {
       "account": 1,
@@ -35427,6 +35839,25 @@
       "submitted_at": 1798115895,
       "task_id": "RCuPbWrF57YVjKjJvY8eeQ",
       "title": "Longform story outline | Sale of Meta smart glasses banned in Netherlands"
+    },
+    "generic-fallback:gemini-unconfigured:0d803e361430ef28e106978248dff73a1277e4e5": {
+      "account": 1,
+      "balance_after": 33,
+      "balance_before": 34,
+      "completed_at": 1798811043,
+      "created_at": 1798811003,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 33,
+      "refresh_before": 34,
+      "rejection_history": [],
+      "result": {
+        "text": "# Christina Ricci’s “Lack of Shame” on the *Yellowjackets* Set\n\n**Channel:** Astro Tobby  \n**Spoiler warning:** This script discusses details from the *Yellowjackets* Season 4 episode “Oops! All Berries.”\n\n## Script\n\nChristina Ricci says a behind-the-scenes moment during a topless *Yellowjackets* scene made people on set uncomfortable—but not for the reason you might expect.\n\nIn an interview with *Deadline*, Ricci described staying undressed between takes. As she put it, her “lack of shame” about her body was apparently making other people uncomfortable. She said she did it because she wanted to feel comfortable and avoid becoming self-conscious.\n\nThe scene was filmed for a concussion dream involving Tai, played by Tawny Cypress, in the episode “Oops! All Berries.” The *Deadline* report describes it as a topless scene featuring Ricci’s character, Misty. A separate account carried by NewsBreak, citing *Deadline*, adds that Ricci remained undressed between takes and says an intimacy coordinator spoke with her about the effect this was having on others on set.\n\nThere’s an important distinction here: Ricci’s comments, as reported, are about her own comfort and the reactions around her—not a detailed account of the conversation with the coordinator. The excerpts available here don’t provide the coordinator’s exact words or explain how the matter was resolved. So the clearest version is also the simplest: Ricci said she preferred to stay undressed between takes, and she understood that her ease with her own body was making some people uncomfortable.\n\nThat small detail points to a tension that can arise on a set filming intimate or revealing material. A performer may experience the situation one way, while people working around them may feel differently. Ricci’s explanation gives her perspective; it doesn’t, by itself, tell us what every person on set thought or why they felt uncomfortable.\n\nThe report also mentions Melanie Lynskey, Ricci’s co-star, praising the show’s intimacy coordinator. The supplied account doesn’t include Lynskey’s full remarks, so it would be a stretch to infer exactly what she said or connect her comments to a specific moment in the scene.\n\nWhat we can say is that the story is less about a dramatic on-set dispute and more about a personal difference in comfort. Ricci says she was trying to avoid feeling self-conscious. At the same time, she recognized that her approach affected people around her. Both points matter—and the available reporting doesn’t give us enough detail to make a bigger claim about the production or the people involved.\n\nFor viewers, that contrast may add another layer to an episode already centered on an unusual scene: what audiences see on screen is one thing, and how performers and crew navigate the work behind it is another. But in this case, the public account is limited. We have Ricci’s explanation, the reported role of an intimacy coordinator, and the brief mention of Lynskey’s praise. Anything beyond that would be speculation.\n\nThat’s the story: Christina Ricci says she stayed undressed between takes because it helped her feel comfortable—and that her lack of shame about her body made others uncomfortable. The available reports don’t offer enough detail to turn that into a broader behind-the-scenes controversy.\n\n## Suggested on-screen text\n\n- Christina Ricci on a *Yellowjackets* scene\n- “Apparently my lack of shame…”\n- Scene: “Oops! All Berries”\n- Ricci says staying undressed helped her feel comfortable\n- The supplied reports offer limited detail about the conversation\n\n## Source notes\n\n- *Deadline*, “Christina Ricci Says Her ‘Lack Of Shame’ Made People ‘Uncomfortable’ During Topless ‘Yellowjackets’ Scene,” dated January 1, 2027. https://deadline.com/2027/01/christina-ricci-uncomfortable-topless-yellowjackets-scene-1237261037/\n- NewsBreak carried an Inquisitr report citing *Deadline*, dated January 1, 2027. https://www.newsbreak.com/inquisitr-news-522568/5102463685896-christina-ricci-says-lack-of-shame-bothered-yellowjackets-set\n\n**Editorial note:** The supplied excerpts end mid-sentence and contain limited detail. This script avoids filling in the missing context or attributing unprovided remarks to Ricci, Lynskey, or the intimacy coordinator."
+      },
+      "status": "completed",
+      "submitted_at": 1798811004,
+      "task_id": "JXML2rMhB38kmYhbrxBqm5",
+      "title": "Long-form provider fallback | gemini-unconfigured"
     },
     "generic-fallback:gemini-unconfigured:17eed034ca73d708481ad20097ea353045bb1a27": {
       "account": 1,
