@@ -181308,10 +181308,10 @@
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "researching",
+      "status": "failed",
       "attempt_count": 4,
       "created_at": "2027-01-01T06:55:20.575781+00:00",
-      "updated_at": "2027-01-01T15:37:10.685178+00:00",
+      "updated_at": "2027-01-01T15:38:45.563822+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -181337,7 +181337,15 @@
           "retry_after": "2027-01-01T11:54:41.248946+00:00",
           "attempt_count": 3
         }
-      ]
+      ],
+      "failure": {
+        "stage": "researching",
+        "type": "RuntimeError",
+        "message": "Gemini visual verifier returned an invalid result object.",
+        "failed_at": "2027-01-01T15:38:44.129343+00:00",
+        "retry_after": null,
+        "attempt_count": 4
+      }
     },
     "20270101_astrotobby_2000": {
       "job_id": "20270101_astrotobby_2000",
