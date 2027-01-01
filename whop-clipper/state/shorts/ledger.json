@@ -1080,6 +1080,63 @@
       },
       "edit_plan_file": "astrotobby-2027-01-02-first-edit-plan.json",
       "rendered_duration": 38.0
+    },
+    "astrotobby:2027-01-02:second": {
+      "attempt": 1,
+      "attempt_history": [],
+      "last_attempt_at": "2027-01-01T19:08:37.617610+00:00",
+      "recovery_attempts": 0,
+      "marker": "AI-GEMS-SHORT:f28d5038d6fbec58",
+      "source_video_id": "5kEcDrm6POU",
+      "source_title": "Seyi Vibez Surrenders After Fatal Lagos Concert Riot",
+      "status": "rendered",
+      "short_video_id": null,
+      "verified_public": false,
+      "clip_start": 0.0,
+      "clip_end": 47.38,
+      "clip_text": "Three people are dead, five others are fighting for their lives in a hospital bed. And the man who was supposed to be singing on stage is now sitting in a police cell waiting for his fate to be decided. This isn't just a bad night at a concert. It is a total collapse of trust that turned a celebration into a crime scene. It happened in Lagos on Tuesday night December 29th. The venue was Tafaba Baliva Square, an open airspace that had promised music from 9 .30 in the evening until 4 in the morning. Fans paid roughly $25 each for tickets to see Saiyevaybiz, one of Nigeria's biggest stars. For many young people in Lagos, that price tag was a significant sacrifice. They showed up early, they danced, they cheered, they waited. But the headliner did not appear, not",
+      "clip_analysis": {
+        "score": 8.5,
+        "standalone": true,
+        "hook": "Three people are dead, five others are fighting for their lives in a hospital bed.",
+        "development": "And the man who was supposed to be singing on stage is now sitting in a police cell waiting for his fate to be decided. This isn't just a bad night at a concert. It is a total collapse of trust that turned a celebration into a crime scene. It happened in Lagos on Tuesday night December 29th. The venue was Tafaba Baliva Square, an open airspace that had promised music from 9 .30 in the evening until 4 in the morning. Fans paid roughly $25 each for tickets to see Saiyevaybiz, one of Nigeria's biggest stars. For many ",
+        "payoff": "But the headliner did not appear, not",
+        "hook_signals": [],
+        "development_signals": [
+          "but"
+        ],
+        "payoff_signals": [],
+        "word_count": 142,
+        "words_per_second": 2.997,
+        "sentence_count": 9,
+        "context_unit_ids": [
+          "context-0000",
+          "context-0001",
+          "context-0002",
+          "context-0003"
+        ],
+        "topic_terms": [
+          "three",
+          "people",
+          "dead",
+          "five",
+          "others",
+          "fighting",
+          "night",
+          "just",
+          "bad",
+          "concert",
+          "total",
+          "collapse"
+        ],
+        "penalties": {
+          "context_dependent_opening": 0,
+          "trailing_fragment": 0
+        },
+        "semantic_similarity_to_previous": 0.2324
+      },
+      "edit_plan_file": "astrotobby-2027-01-02-second-edit-plan.json",
+      "rendered_duration": 47.4
     }
   }
 }
