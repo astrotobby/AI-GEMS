@@ -138,6 +138,7 @@ jobs:
       # Free-tier fallback is enabled by default; only gemini-3.5-flash-lite and gemini-3.1-flash-lite are allowed.
       ALLOW_GEMINI_API: 'true'
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+      GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API || secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY || secrets.GOOGLE_GENERATIVE_AI_API_KEY || secrets.GOOGLE_AI_API_KEY }}
       GEMINI_VISUAL_MODEL: ${{ vars.GEMINI_VISUAL_MODEL || vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
       GEMINI_VISUAL_MATCH_MIN_SCORE: '0.78'
@@ -676,6 +677,7 @@ jobs:
           EXPLABS_API_KEY: ${{ secrets.EXPLABS_API_KEY || secrets.EXPERIENTIAL_API_KEY || secrets.EXPERIENTIAL_API }}
           EXPLABS_FREE_MODELS: ${{ vars.EXPLABS_FREE_MODELS || 'deepseek-v4.1-flash-uncensored:free,deepseek-v4.1-flash-1214-uncensored:free,gpt-6-luna:free' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API || secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY || secrets.GOOGLE_GENERATIVE_AI_API_KEY || secrets.GOOGLE_AI_API_KEY }}
           XKIRO_API_KEY: ${{ secrets.XKIRO_API_KEY || secrets.XKIRO_API }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL || 'openrouter/auto' }}
@@ -696,7 +698,7 @@ jobs:
           import os, tomllib
           from pathlib import Path
           manus_ready = all(os.environ.get(f"MANUS_API_KEY_{index}") for index in range(1, 5))
-          gemini_ready = bool(os.environ.get("GEMINI_API_KEY"))
+          gemini_ready = bool(os.environ.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEYS"))
           openrouter_ready = bool(os.environ.get("OPENROUTER_API_KEY"))
           xkiro_ready = bool(os.environ.get("XKIRO_API_KEY"))
           opencode_ready = bool(os.environ.get("OPENCODE_API_KEY"))
@@ -865,84 +867,19 @@ jobs:
         continue-on-error: true
         shell: bash
         env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_API_KEY_GEMINI_API: ${{ secrets.GEMINI_API }}
           GEMINI_API_KEY_PRIMARY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_GOOGLE: ${{ secrets.GOOGLE_API_KEY }}
           GEMINI_API_KEY_GOOGLE_GENAI: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
           GEMINI_API_KEY_GOOGLE_AI: ${{ secrets.GOOGLE_AI_API_KEY }}
+        timeout-minutes: 12
         run: |
           set -euo pipefail
-          python - <<'PY'
-          import os
-          import sys
-          import requests
-
-          model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
-          allowed_models = {"gemini-3.5-flash-lite", "gemini-3.1-flash-lite"}
-          if model not in allowed_models:
-              raise SystemExit(f"Refusing non-Free-Tier Gemini model in preflight: {model}")
-
-          candidates = [
-              # GEMINI_API was updated more recently than the currently failing legacy key.
-              # Probe it first, then fall back through the established Google key aliases.
-              ("GEMINI_API", os.environ.get("GEMINI_API_KEY_GEMINI_API", "")),
-              ("GEMINI_API_KEY", os.environ.get("GEMINI_API_KEY_PRIMARY", "")),
-              ("GOOGLE_API_KEY", os.environ.get("GEMINI_API_KEY_GOOGLE", "")),
-              ("GOOGLE_GENERATIVE_AI_API_KEY", os.environ.get("GEMINI_API_KEY_GOOGLE_GENAI", "")),
-              ("GOOGLE_AI_API_KEY", os.environ.get("GEMINI_API_KEY_GOOGLE_AI", "")),
-          ]
-          configured = [(name, key.strip()) for name, key in candidates if key and key.strip()]
-          if not configured:
-              raise SystemExit(
-                  "Gemini is enabled but no key is configured. Add GEMINI_API, GEMINI_API_KEY "
-                  "or one of GOOGLE_API_KEY, GOOGLE_GENERATIVE_AI_API_KEY, GOOGLE_AI_API_KEY."
-              )
-
-          last_failure = "no usable text returned"
-          for secret_name, key in configured:
-              try:
-                  response = requests.post(
-                      f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                      headers={"x-goog-api-key": key, "Content-Type": "application/json"},
-                      json={
-                          "systemInstruction": {
-                              "parts": [{"text": "You are a short provider connectivity check. Return exactly READY."}]
-                          },
-                          "contents": [
-                              {"role": "user", "parts": [{"text": "Return exactly READY."}]}
-                          ],
-                          "generationConfig": {"maxOutputTokens": 8},
-                      },
-                      timeout=(10, 30),
-                  )
-                  try:
-                      payload = response.json()
-                  except ValueError:
-                      payload = {}
-                  output_parts = []
-                  candidates_payload = payload.get("candidates", []) if isinstance(payload, dict) else []
-                  for candidate in candidates_payload:
-                      if not isinstance(candidate, dict):
-                          continue
-                      candidate_content = candidate.get("content") or {}
-                      parts = candidate_content.get("parts") or []
-                      output_parts.extend(
-                          str(part.get("text") or "")
-                          for part in parts
-                          if isinstance(part, dict) and part.get("text")
-                      )
-                  generated_text = "".join(output_parts).strip()
-                  if response.ok and generated_text:
-                      print("::add-mask::" + key)
-                      with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
-                          stream.write("GEMINI_API_KEY=" + key + "\n")
-                      print(f"Gemini Free Tier preflight passed using {secret_name} on {model}.")
-                      sys.exit(0)
-                  last_failure = f"{secret_name}: HTTP {response.status_code}"
-              except requests.RequestException as exc:
-                  last_failure = f"{secret_name}: {type(exc).__name__}"
-          raise SystemExit("All configured Gemini key aliases failed live preflight (" + last_failure + ").")
-          PY
+          # Validate every GEMINI_API_KEYS pool entry and alias, retry transient
+          # 429/5xx/timeout/empty-text failures, and export only healthy keys so
+          # generation can rotate without depending on a single Gemini secret.
+          python .github/scripts/gemini_free_tier_preflight.py
 
       - name: Verify OpenRouter free inference route
         id: openrouter_preflight
@@ -1348,8 +1285,9 @@ jobs:
           QUALITY_CHECK_PACKAGE_PATH: ${{ steps.slot.outputs.qa_package_path }}
           YOUTUBE_QUOTA_PRIORITY: ${{ vars.YOUTUBE_QUOTA_PRIORITY }}
           LONGFORM_ALLOW_PAST_SLOT: ${{ steps.slot.outputs.allow_past_slot }}
-          # The preflight exports only the first Gemini key alias that passed live inference.
-          # Do not override that validated GITHUB_ENV value with an unverified secret.
+          # The preflight exports the validated Gemini key pool through GITHUB_ENV.
+          # Do not override those values with unverified secrets. Other providers
+          # stay independently gated so Gemini is never the only script route.
           ALLOW_GEMINI_API: ${{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}
           MANUS_API_KEY_1: ${{ steps.manus_preflight.outputs.ready == 'true' && secrets.MANUS_API_KEY_1 || '' }}
           MANUS_API_KEY_2: ${{ steps.manus_preflight.outputs.ready == 'true' && secrets.MANUS_API_KEY_2 || '' }}
