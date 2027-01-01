@@ -1,5 +1,7 @@
 {
   "purpose": "DIJITOL NOMAD live source resolver validation: scan up to 50 public long-form uploads for checksum-verified retained master, render a Short locally, no YouTube upload.",
   "created": "2026-12-27",
-  "retry": 4
+  "retry": 5,
+  "last_validation_requested": "2027-01-01T10:17:00+03:00",
+  "validation_commit": "source-shorts-recovery-883b4b4"
 }
