@@ -139983,7 +139983,7 @@
         },
         "contains_synthetic_media": false
       },
-      "status": "scheduled",
+      "status": "published",
       "attempt_count": 2,
       "created_at": "2026-12-30T23:47:10.943131+00:00",
       "updated_at": "2026-12-31T03:18:06.341633+00:00",
@@ -161935,7 +161935,13 @@
       "upload_response_received_at": "2026-12-31T03:17:53.447700+00:00",
       "thumbnail_verified": true,
       "thumbnail_verified_at": "2026-12-31T03:17:58.355958+00:00",
-      "scheduled_at": "2026-12-31T03:18:06.341465+00:00"
+      "scheduled_at": "2026-12-31T03:18:06.341465+00:00",
+      "published_verified_at": "2027-01-01T07:44:42.534545+00:00",
+      "publication_check": {
+        "state": "public_verified",
+        "checked_at": "2027-01-01T07:44:42.534545+00:00",
+        "reason": "YouTube reports public; channel, title, description, thumbnail and processing verified"
+      }
     },
     "20270101_digital_nomad_1200": {
       "job_id": "20270101_digital_nomad_1200",
