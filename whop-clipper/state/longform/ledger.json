@@ -181516,10 +181516,10 @@
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "researching",
+      "status": "failed",
       "attempt_count": 2,
       "created_at": "2027-01-01T14:02:44.596741+00:00",
-      "updated_at": "2027-01-01T16:18:44.065221+00:00",
+      "updated_at": "2027-01-01T16:26:06.146004+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -181529,7 +181529,15 @@
           "retry_after": "2027-01-01T14:48:50.884066+00:00",
           "attempt_count": 1
         }
-      ]
+      ],
+      "failure": {
+        "stage": "researching",
+        "type": "RuntimeError",
+        "message": "All configured long-form script-generation providers were exhausted under the zero-cost policy; every candidate either failed or violated the current stage's output contract. Gemini status: no Gemini route was live. Provider chain: Manus:unavailable, xKiro:unavailable, Experiential Labs:unavailable, FreeLLMAPI:invalid (FreeLLMAPI returned text, but it failed this stage's output contract (JSON parse error at line 1 column 1: Expecting value; output length 7359 chars)), OpenRouter:unavailable, Ope",
+        "failed_at": "2027-01-01T16:26:04.690043+00:00",
+        "retry_after": "2027-01-01T16:56:04.690043+00:00",
+        "attempt_count": 2
+      }
     }
   },
   "recent_topics": [
