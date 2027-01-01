@@ -181440,18 +181440,18 @@
       "owner_account": "goodlucktobby@gmail.com",
       "slot": "10:00",
       "publish_at": "2027-01-02T07:00:00+00:00",
-      "workflow_run_id": "53145088173",
+      "workflow_run_id": "53151846789",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-astrotobby-53145088173",
+      "artifact_name": "longform-astrotobby-53151846789",
       "title": "",
       "topic_title": "",
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "failed",
-      "attempt_count": 2,
+      "status": "researching",
+      "attempt_count": 3,
       "created_at": "2027-01-01T12:17:37.806624+00:00",
-      "updated_at": "2027-01-01T13:46:03.961667+00:00",
+      "updated_at": "2027-01-01T14:32:08.064301+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -181460,16 +181460,16 @@
           "failed_at": "2027-01-01T12:41:02.887004+00:00",
           "retry_after": "2027-01-01T13:11:02.887004+00:00",
           "attempt_count": 1
+        },
+        {
+          "stage": "researching",
+          "type": "RuntimeError",
+          "message": "All configured long-form script-generation providers were exhausted under the zero-cost policy; every candidate either failed or violated the current stage's output contract. Gemini status: no Gemini route was live. Provider chain: Manus:invalid (Manus returned text, but it failed this stage's output contract (JSON parse error at line 1 column 1: Expecting value; output length 4248 chars)), Experiential Labs:unavailable, xKiro:invalid (xKiro returned text, but it failed this stage's output contr",
+          "failed_at": "2027-01-01T13:46:02.743287+00:00",
+          "retry_after": "2027-01-01T14:16:02.743287+00:00",
+          "attempt_count": 2
         }
-      ],
-      "failure": {
-        "stage": "researching",
-        "type": "RuntimeError",
-        "message": "All configured long-form script-generation providers were exhausted under the zero-cost policy; every candidate either failed or violated the current stage's output contract. Gemini status: no Gemini route was live. Provider chain: Manus:invalid (Manus returned text, but it failed this stage's output contract (JSON parse error at line 1 column 1: Expecting value; output length 4248 chars)), Experiential Labs:unavailable, xKiro:invalid (xKiro returned text, but it failed this stage's output contr",
-        "failed_at": "2027-01-01T13:46:02.743287+00:00",
-        "retry_after": "2027-01-01T14:16:02.743287+00:00",
-        "attempt_count": 2
-      }
+      ]
     },
     "20270102_digital_nomad_1200": {
       "job_id": "20270102_digital_nomad_1200",
