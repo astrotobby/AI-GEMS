@@ -119,7 +119,7 @@ jobs:
     if: ${{ vars.GEMINI_KEY_ROTATION_CONFIRMED == 'true' }}
     # Owner requested activation: scheduled production and publication are enabled.
     runs-on: ubuntu-24.04
-    timeout-minutes: 350
+    timeout-minutes: 360
     env:
       LONGFORM_STATE_DIR: ${{ github.workspace }}/whop-clipper/state/longform
       AI_GEMS_LONGFORM_REQUIRE_REAL_VISUALS: 'true'
@@ -198,29 +198,20 @@ jobs:
       CLAUDE_CODE_FALLBACK_MODEL: ${{ vars.CLAUDE_CODE_FALLBACK_MODEL || 'claude-sonnet-5-6' }}
       ELEVENLABS_API_KEY: ''
       ELEVENLABS_VOICE_ID: ''
-      # All channels receive the exact same canonical owner reference, regardless of target channel.
-      REQUIRE_CLONED_VOICE: 'true'
-      NARRATOR: voice_clone
-      NARRATOR_ASTROTOBBY: voice_clone
-      NARRATOR_DIGITAL_NOMAD: voice_clone
-      CHATTERBOX_MODEL: standard
-      CHATTERBOX_CFG_WEIGHT: '0.7'
-      CHATTERBOX_EXAGGERATION: '0.4'
-      CHATTERBOX_TEMPERATURE: '0.6'
-      CHATTERBOX_CHUNK_CACHE: ${{ github.workspace }}/.voice-chunk-cache
-      CHATTERBOX_PARALLEL_ENABLED: 'true'
-      CHATTERBOX_PARALLEL_WORKERS: '4'
-      CHATTERBOX_JOB_TIMEOUT_MINUTES: '350'
-      CHATTERBOX_RENDER_RESERVE_MINUTES: '45'
-      VOICE_CLONE_REF_B64: ${{ secrets.VOICE_CLONE_REF_B64 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY }}
-      VOICE_CLONE_REF_B64_1: ${{ secrets.VOICE_CLONE_REF_B64_1 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_1 }}
-      VOICE_CLONE_REF_B64_2: ${{ secrets.VOICE_CLONE_REF_B64_2 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_2 }}
-      VOICE_CLONE_REF_B64_3: ${{ secrets.VOICE_CLONE_REF_B64_3 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_3 }}
-      VOICE_CLONE_REF_B64_4: ${{ secrets.VOICE_CLONE_REF_B64_4 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_4 }}
-      VOICE_CLONE_REF_B64_5: ${{ secrets.VOICE_CLONE_REF_B64_5 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_5 }}
-      VOICE_CLONE_REF_B64_6: ${{ secrets.VOICE_CLONE_REF_B64_6 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_6 }}
-      VOICE_CLONE_REF_B64_7: ${{ secrets.VOICE_CLONE_REF_B64_7 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_7 }}
-      VOICE_CLONE_REF_B64_8: ${{ secrets.VOICE_CLONE_REF_B64_8 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_8 }}
+      # YouTube narration uses astro-blog's committed F5-TTS master-voice slice.
+      REQUIRE_F5_TTS_MASTER_VOICE: 'true'
+      NARRATOR: f5-tts
+      NARRATOR_ASTROTOBBY: f5-tts
+      NARRATOR_DIGITAL_NOMAD: f5-tts
+      F5_TTS_MODEL: F5TTS_v1_Base
+      F5_TTS_SPEED: '1.10'
+      F5_TTS_NFE_STEP: '48'
+      F5_TTS_CFG_STRENGTH: '2.5'
+      F5_TTS_SEED: '42'
+      F5_TTS_REMOVE_SILENCE: 'false'
+      F5_TTS_REF_AUDIO: assets/voice_reference/ref_66.70_76.95.wav
+      # nfe_step=48 on GitHub-hosted CPU can take hours for 5-10 minute scripts.
+      F5_TTS_TIMEOUT: '14400'
       COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
       COVERR_API_KEY_2: ${{ secrets.COVERR_API_KEY_2 || secrets.COVERR_API_KEY2 }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY || secrets.PEXELS_API }}
@@ -382,75 +373,83 @@ jobs:
           python -m pip install --disable-pip-version-check -r astro-blog/requirements-longform.txt
           python -m pip install --disable-pip-version-check imageio-ffmpeg pynacl
 
-      - name: Require owner voice-clone references
-        id: voice_clone_check
+      - name: Require approved F5-TTS master-voice reference
+        id: f5_tts_check
+        working-directory: astro-blog
         shell: bash
         run: |
           set -euo pipefail
-          if [ "${REQUIRE_CLONED_VOICE,,}" != "true" ]; then
-            echo "::error::Production must set REQUIRE_CLONED_VOICE=true."
+          if [ "${REQUIRE_F5_TTS_MASTER_VOICE,,}" != "true" ]; then
+            echo "::error::Production must set REQUIRE_F5_TTS_MASTER_VOICE=true."
             exit 1
           fi
-          if ! { [ -n "${VOICE_CLONE_REF_B64:-}" ] || [ -n "${VOICE_CLONE_REF_B64_1:-}" ] || [ -n "${VOICE_CLONE_REF_B64_2:-}" ] || [ -n "${VOICE_CLONE_REF_B64_3:-}" ] || [ -n "${VOICE_CLONE_REF_B64_4:-}" ] || [ -n "${VOICE_CLONE_REF_B64_5:-}" ] || [ -n "${VOICE_CLONE_REF_B64_6:-}" ] || [ -n "${VOICE_CLONE_REF_B64_7:-}" ] || [ -n "${VOICE_CLONE_REF_B64_8:-}" ]; }; then
-            echo "::error::Owner voice-clone reference secrets are missing. Refusing stock or generic narration."
+          REF="${F5_TTS_REF_AUDIO:-assets/voice_reference/ref_66.70_76.95.wav}"
+          if [ ! -f "$REF" ]; then
+            echo "::error::Approved F5-TTS reference slice is missing: $REF"
             exit 1
           fi
           echo "enabled=true" >> "$GITHUB_OUTPUT"
-          echo "Owner voice-clone reference secrets are present (values redacted)."
+          echo "Committed F5-TTS master-voice reference is present."
 
-      - name: Cache Chatterbox runtime and weights
-        if: steps.voice_clone_check.outputs.enabled == 'true'
+      - name: Cache F5-TTS runtime and weights
+        if: steps.f5_tts_check.outputs.enabled == 'true'
         uses: actions/cache@v4
         with:
           path: |
-            astro-blog/.venv-chatterbox
-            ~/.cache/huggingface/hub/models--ResembleAI--chatterbox-turbo
-            ~/.cache/huggingface/hub/models--ResembleAI--chatterbox
-          key: chatterbox-${{ runner.os }}-py312-v2
+            astro-blog/.venv-f5tts
+            ~/.cache/huggingface
+          key: f5-tts-${{ runner.os }}-py312-v1
 
-      - name: Set up required Chatterbox CPU voice-cloning runtime
-        if: steps.voice_clone_check.outputs.enabled == 'true'
+      - name: Set up required F5-TTS CPU master-voice runtime
+        if: steps.f5_tts_check.outputs.enabled == 'true'
         working-directory: astro-blog
-        timeout-minutes: 15
+        timeout-minutes: 30
         shell: bash
-        run: bash scripts/setup_chatterbox.sh
+        run: bash scripts/setup_f5_tts.sh
 
-      - name: Verify owner voice-clone reference and Chatterbox runtime for both channels
-        if: steps.voice_clone_check.outputs.enabled == 'true'
+      - name: Verify committed F5-TTS master voice for both channels
+        if: steps.f5_tts_check.outputs.enabled == 'true'
         working-directory: astro-blog
+        timeout-minutes: 10
         shell: bash
         run: |
           set -euo pipefail
           python - <<'PY'
-          import base64
-          import os
           import sys
           from pathlib import Path
 
           sys.path.insert(0, str(Path.cwd() / "scripts"))
-          from voice_clone import _chatterbox_python, _get_b64_secret, _get_reference_path, resolve_narrator_mode
+          from tts_f5 import _f5_python, approved_settings, reference_fingerprint
 
-          os.environ["REQUIRE_CLONED_VOICE"] = "true"
-          for channel in ("astrotobby", "digital_nomad"):
-              encoded = _get_b64_secret(channel)
-              reference_path = _get_reference_path({}, channel)
-              if encoded:
-                  try:
-                      decoded = base64.b64decode(encoded, validate=True)
-                  except Exception as exc:
-                      raise RuntimeError(f"{channel}: owner voice reference is not valid base64 ({type(exc).__name__})") from exc
-                  if len(decoded) < 1024:
-                      raise RuntimeError(f"{channel}: owner voice reference is too small to be usable")
-              elif reference_path is None:
-                  raise RuntimeError(f"{channel}: owner voice-clone reference is missing")
-              mode, reason = resolve_narrator_mode(channel, {"voice": {"clone_required": True}})
-              if mode != "voice_clone":
-                  raise RuntimeError(f"{channel}: clone-only narrator resolved to {mode!r}")
-              print(f"{channel}: owner voice reference present; narrator={mode}; {reason}")
-          python_bin = _chatterbox_python()
+          settings = approved_settings()
+          expected = {
+              "model": "F5TTS_v1_Base",
+              "speed": 1.10,
+              "nfe_step": 48,
+              "cfg_strength": 2.5,
+              "seed": 42,
+              "remove_silence": False,
+          }
+          for key, value in expected.items():
+              if settings[key] != value:
+                  raise RuntimeError(f"Approved F5-TTS {key} must be {value!r}, got {settings[key]!r}")
+          ref = Path("assets/voice_reference/ref_66.70_76.95.wav")
+          if settings["ref_audio"].resolve() != ref.resolve():
+              raise RuntimeError(f"YouTube speaker identity must be {ref}, got {settings['ref_audio']}")
+          fingerprint = reference_fingerprint()
+          if not fingerprint:
+              raise RuntimeError("Approved F5-TTS reference fingerprint is unavailable")
+          python_bin = _f5_python()
           if python_bin is None:
-              raise RuntimeError("Required Chatterbox runtime is unavailable")
-          print("Chatterbox runtime present; clone-only narration preflight passed.")
+              raise RuntimeError("Required F5-TTS runtime is unavailable")
+          for channel in ("astrotobby", "digital_nomad"):
+              print(
+                  f"{channel}: narrator=f5-tts model={settings['model']} "
+                  f"speed={settings['speed']} nfe_step={settings['nfe_step']} "
+                  f"cfg_strength={settings['cfg_strength']} seed={settings['seed']} "
+                  f"fingerprint=sha256:{fingerprint}"
+              )
+          print("F5-TTS runtime present; master-voice narration preflight passed.")
           PY
 
       - name: Start optional FreeLLMAPI script-generation fallback
@@ -1335,18 +1334,11 @@ jobs:
           echo "::error::No configured text-generation provider is available after credential, quota and opt-in checks. Research and rendering are stopped before work is wasted. Check provider keys, shared quotas and the configured per-render spend caps."
           exit 1
 
-      - name: Restore completed Chatterbox narration chunks
-        uses: actions/cache/restore@v4
-        with:
-          path: .voice-chunk-cache
-          key: voice-chunks-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            voice-chunks-${{ github.ref_name }}-
       - name: Run end-to-end long-form pipeline
         if: steps.slot.outputs.repair_job_ids == '' && (steps.slot.outputs.qa_package_path != '' || steps.provider_gate.outputs.provider_ready == 'true')
+        timeout-minutes: 300
         working-directory: whop-clipper
         env:
-          CHATTERBOX_GITHUB_TOKEN: ${{ github.token }}
           CHANNEL: ${{ steps.slot.outputs.channel }}
           SLOT: ${{ steps.slot.outputs.slot }}
           TARGET_DATE: ${{ steps.slot.outputs.target_date }}
@@ -1459,6 +1451,7 @@ jobs:
 
       - name: Repair existing video using its saved topic and narration
         if: steps.slot.outputs.repair_job_ids != ''
+        timeout-minutes: 300
         working-directory: whop-clipper
         env:
           REPAIR_JOB_IDS: ${{ steps.slot.outputs.repair_job_ids }}
@@ -1648,17 +1641,10 @@ jobs:
           path: whop-clipper/state/longform/manus_tasks.json
           key: manus-tasks-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
-      - name: Save completed Chatterbox narration chunks
-        if: always() && hashFiles('.voice-chunk-cache/*.wav') != ''
-        continue-on-error: true
-        uses: actions/cache/save@v4
-        with:
-          path: .voice-chunk-cache
-          key: voice-chunks-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Scrub temporary voice-clone reference files
+      - name: Scrub temporary F5-TTS narration files
         if: always()
         shell: bash
-        run: rm -rf "${RUNNER_TEMP}/private_voice" astro-blog/.pipeline/private_voice /tmp/private_voice_clone_* 2>/dev/null || true
+        run: rm -rf "${RUNNER_TEMP}/private_voice" astro-blog/.pipeline/private_voice /tmp/private_voice_clone_* /tmp/f5_tts_* 2>/dev/null || true
 
       - name: Preserve rendered video and job result
         if: always()

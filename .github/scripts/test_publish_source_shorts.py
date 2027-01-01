@@ -43,6 +43,20 @@ class SourceShortsTests(unittest.TestCase):
         self.assertFalse(module.job_has_owner_clone_voice(job, "astrotobby"))
         job["voice_provider"] = "edge-tts"
         self.assertFalse(module.job_has_owner_clone_voice(job, "digital_nomad"))
+        f5_job = {
+            "channel": "digital_nomad",
+            "video_id": "f5-master-source",
+            "voice_provider": "f5-tts",
+            "voice_clone": {
+                "provider": "f5-tts",
+                "channel": "digital_nomad",
+                "model": "F5TTS_v1_Base",
+                "reference_fingerprint": module.F5_TTS_MASTER_FINGERPRINT,
+            },
+        }
+        self.assertTrue(module.job_has_owner_clone_voice(f5_job, "digital_nomad"))
+        f5_job["voice_clone"]["reference_fingerprint"] = "sha256:0123456789abcdefabcd"
+        self.assertFalse(module.job_has_owner_clone_voice(f5_job, "digital_nomad"))
 
     def test_clone_only_source_resolver_rejects_old_edge_narrated_archive(self):
         import os
@@ -854,7 +868,7 @@ class SourceShortsTests(unittest.TestCase):
                      {"id": "legacy-edge", "title": "Legacy", "published_at": "2026-12-27T08:00:00Z"}
                  ]), \
                  patch.dict(os.environ, {"REQUIRE_CLONED_VOICE": "true"}):
-                with self.assertRaisesRegex(RuntimeError, "lacks verified owner Chatterbox"):
+                with self.assertRaisesRegex(RuntimeError, "lacks verified approved owner"):
                     module.select_source_for_slot(
                         object(), "astrotobby", Path(directory), "/runner/source.mp4",
                         source_video_id="legacy-edge",
@@ -968,7 +982,7 @@ class SourceShortsTests(unittest.TestCase):
                  patch.object(module, "render_clip"), \
                  patch.object(module.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "40.0", "")), \
                  patch.object(module, "upload") as upload:
-                with self.assertRaisesRegex(RuntimeError, "lacks verified owner Chatterbox"):
+                with self.assertRaisesRegex(RuntimeError, "lacks verified approved owner"):
                     module.publish_slot(args)
                 upload.assert_not_called()
 

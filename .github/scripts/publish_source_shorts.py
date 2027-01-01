@@ -38,6 +38,8 @@ SEMANTIC_DUPLICATE_THRESHOLD = 0.62
 RECOVERY_START_DATE = date(2026, 12, 31)
 RECOVERY_RETRY_COOLDOWN = timedelta(minutes=50)
 TERMINAL_UPLOAD_STATES = {"failed", "rejected", "deleted"}
+# First 20 hex chars of the approved F5-TTS reference WAV SHA-256.
+F5_TTS_MASTER_FINGERPRINT = "sha256:f9c2d900665dcbad114b"
 SHORTS_PER_CHANNEL_PER_DAY = 2
 SHORTS_SCHEDULE = (
     ("astrotobby", "first", local_time(11, 30)),
@@ -184,19 +186,30 @@ def owner_clone_required() -> bool:
     return value in {"1", "true", "yes", "on"}
 
 
+def _voice_fingerprint_ok(fingerprint: str) -> bool:
+    return fingerprint.startswith("sha256:") and len(fingerprint) == len("sha256:") + 20
+
+
 def job_has_owner_clone_voice(job: dict, channel: str) -> bool:
-    """Return True only when the long-form ledger records this channel's Chatterbox clone."""
+    """Return True when the ledger records approved YouTube master-voice provenance.
+
+    New long-form renders must use the committed F5-TTS master voice. Historical
+    Chatterbox owner-clone jobs remain eligible so already-published sources can
+    still be clipped into Shorts.
+    """
     clone = job.get("voice_clone") if isinstance(job, dict) else None
     if not isinstance(clone, dict):
         return False
     fingerprint = str(clone.get("reference_fingerprint") or "")
-    return (
-        str(job.get("voice_provider") or "").strip().lower() == "chatterbox"
-        and str(clone.get("provider") or "").strip().lower() == "chatterbox"
-        and str(clone.get("channel") or "").strip().lower() == channel
-        and fingerprint.startswith("sha256:")
-        and len(fingerprint) == len("sha256:") + 20
-    )
+    if str(clone.get("channel") or "").strip().lower() != channel:
+        return False
+    if not _voice_fingerprint_ok(fingerprint):
+        return False
+    provider = str(job.get("voice_provider") or "").strip().lower()
+    clone_provider = str(clone.get("provider") or "").strip().lower()
+    if provider == "f5-tts" and clone_provider == "f5-tts":
+        return fingerprint == F5_TTS_MASTER_FINGERPRINT
+    return provider == "chatterbox" and clone_provider == "chatterbox"
 
 
 def owner_clone_source_is_eligible(channel: str, source_video_id: str) -> bool:
@@ -353,7 +366,7 @@ def resolve_saved_longform_source(channel: str, source: dict, work: Path) -> Pat
         if not matches:
             print(
                 f"SHORTS_SOURCE_REJECTED_NON_CLONED_NARRATION channel={channel} "
-                f"video={source.get('id')}; owner Chatterbox voice provenance is required"
+                f"video={source.get('id')}; approved owner master-voice provenance is required"
             )
             return None
     if not matches:
@@ -366,7 +379,7 @@ def resolve_saved_longform_source(channel: str, source: dict, work: Path) -> Pat
     if owner_clone_required() and not job_has_owner_clone_voice(job, channel):
         print(
             f"SHORTS_SOURCE_REJECTED_NON_CLONED_NARRATION channel={channel} "
-            f"video={source.get('id')}; owner Chatterbox voice provenance is required"
+            f"video={source.get('id')}; approved owner master-voice provenance is required"
         )
         return None
     repo = os.environ.get("GITHUB_REPOSITORY", "astrotobby/AI-GEMS")
@@ -445,8 +458,8 @@ def select_source_for_slot(
             )
         if owner_clone_required() and not owner_clone_source_is_eligible(channel, source_video_id):
             raise RuntimeError(
-                f"Requested source {source_video_id} on {channel} lacks verified owner Chatterbox "
-                "voice provenance; refusing to create a Short from it."
+                f"Requested source {source_video_id} on {channel} lacks verified approved owner "
+                "master-voice provenance; refusing to create a Short from it."
             )
         if source_file == "__latest_retained__":
             restored = resolve_saved_longform_source(channel, source, work)
@@ -460,7 +473,7 @@ def select_source_for_slot(
 
     if owner_clone_required() and not owner_clone_source_is_eligible(channel, str(candidates[0].get("id") or "")):
         raise RuntimeError(
-            "No eligible source video has verified owner Chatterbox narration; refusing to create a Short."
+            "No eligible source video has verified approved owner master-voice narration; refusing to create a Short."
         )
     return candidates[0], None
 
@@ -1145,8 +1158,8 @@ def publish_slot(args) -> int:
     )
     if owner_clone_required() and not owner_clone_source_is_eligible(args.channel, str(source["id"])):
         raise RuntimeError(
-            f"Short source {source['id']} on {args.channel} lacks verified owner Chatterbox "
-            "voice provenance; refusing to create or upload a Short from it."
+            f"Short source {source['id']} on {args.channel} lacks verified approved owner "
+            "master-voice provenance; refusing to create or upload a Short from it."
         )
 
     # Search for a prior upload carrying this attempt's hidden idempotency marker.
@@ -1286,8 +1299,8 @@ def publish_slot(args) -> int:
 
     if owner_clone_required() and not owner_clone_source_is_eligible(args.channel, str(source["id"])):
         raise RuntimeError(
-            f"Short source {source['id']} on {args.channel} lacks verified owner Chatterbox "
-            "voice provenance; refusing to upload."
+            f"Short source {source['id']} on {args.channel} lacks verified approved owner "
+            "master-voice provenance; refusing to upload."
         )
 
     already = channel_date_short_uploads(ledger, args.channel, args.date, exclude_slot=args.slot)

@@ -74,52 +74,73 @@ class LongformVoiceWorkflowTests(unittest.TestCase):
         self.assertEqual(result.returncode, 23, result.stderr)
         self.assertNotIn("PIPELINE_REACHED", result.stdout)
 
-    def test_parallel_workers_preserve_approved_voice(self):
+    def test_longform_uses_committed_f5_tts_master_voice(self):
         main = yaml.safe_load((WORKFLOWS / "longform-youtube.yml").read_text())
-        worker = yaml.safe_load((WORKFLOWS / "parallel-voice-clone.yml").read_text())
         parent = main["jobs"]["render-and-publish"]
-        child = worker["jobs"]["synthesize"]
-        self.assertEqual(main["permissions"]["actions"], "write")
-        self.assertEqual(parent["env"]["CHATTERBOX_PARALLEL_ENABLED"], "true")
-        self.assertEqual(parent["env"]["CHATTERBOX_JOB_TIMEOUT_MINUTES"], str(parent["timeout-minutes"]))
-        self.assertEqual(parent["env"]["CHATTERBOX_RENDER_RESERVE_MINUTES"], "45")
-        self.assertEqual(parent["env"]["REQUIRE_CLONED_VOICE"], "true")
-        self.assertLessEqual(parent["timeout-minutes"], 360)
-        for key in (
-            "REQUIRE_CLONED_VOICE", "CHATTERBOX_MODEL", "CHATTERBOX_CFG_WEIGHT",
-            "CHATTERBOX_EXAGGERATION", "CHATTERBOX_TEMPERATURE",
-        ):
-            self.assertEqual(parent["env"][key], child["env"][key])
-        self.assertEqual(child["env"]["REQUIRE_CLONED_VOICE"], "true")
-        self.assertEqual(child["env"]["CHATTERBOX_MODEL"], "standard")
-        self.assertEqual(child["runs-on"], "ubuntu-24.04")
-        self.assertEqual(
-            {k: v for k, v in parent["env"].items() if k.startswith("VOICE_CLONE_REF_B64")},
-            {k: v for k, v in child["env"].items() if k.startswith("VOICE_CLONE_REF_B64")},
-        )
-        save = step("longform-youtube.yml", "Save completed Chatterbox narration chunks")
-        self.assertTrue(save["if"].startswith("always()"))
+        workflow = (WORKFLOWS / "longform-youtube.yml").read_text(encoding="utf-8")
+        self.assertEqual(parent["env"]["REQUIRE_F5_TTS_MASTER_VOICE"], "true")
+        self.assertEqual(parent["env"]["NARRATOR"], "f5-tts")
+        self.assertEqual(parent["env"]["F5_TTS_MODEL"], "F5TTS_v1_Base")
+        self.assertEqual(parent["env"]["F5_TTS_SPEED"], "1.10")
+        self.assertEqual(parent["env"]["F5_TTS_NFE_STEP"], "48")
+        self.assertEqual(parent["env"]["F5_TTS_CFG_STRENGTH"], "2.5")
+        self.assertEqual(parent["env"]["F5_TTS_SEED"], "42")
+        self.assertEqual(parent["env"]["F5_TTS_REMOVE_SILENCE"], "false")
+        self.assertEqual(parent["env"]["F5_TTS_REF_AUDIO"], "assets/voice_reference/ref_66.70_76.95.wav")
+        self.assertGreaterEqual(int(parent["env"]["F5_TTS_TIMEOUT"]), 14400)
+        self.assertEqual(parent["timeout-minutes"], 360)
+        self.assertGreaterEqual(int(parent["env"]["F5_TTS_TIMEOUT"]) // 60, 180)
+        setup = step("longform-youtube.yml", "Set up required F5-TTS CPU master-voice runtime")
+        self.assertEqual(setup["run"], "bash scripts/setup_f5_tts.sh")
+        self.assertGreaterEqual(setup["timeout-minutes"], 30)
         pipeline = step("longform-youtube.yml", "Run end-to-end long-form pipeline")
-        self.assertIn("CHATTERBOX_GITHUB_TOKEN", pipeline["env"])
+        self.assertGreaterEqual(pipeline["timeout-minutes"], 300)
+        repair = step("longform-youtube.yml", "Repair existing video using its saved topic and narration")
+        self.assertGreaterEqual(repair["timeout-minutes"], 300)
+        for forbidden in (
+            "VOICE_CLONE_REF_B64",
+            "setup_chatterbox.sh",
+            "CHATTERBOX_PARALLEL_ENABLED",
+            "CHATTERBOX_GITHUB_TOKEN",
+            ".venv-chatterbox",
+        ):
+            self.assertNotIn(forbidden, workflow)
+
+    def test_repair_and_retired_parallel_worker_do_not_use_clone_secrets(self):
+        repair = (WORKFLOWS / "repair-duplicate-longform-visuals.yml").read_text(encoding="utf-8")
+        worker = yaml.safe_load((WORKFLOWS / "parallel-voice-clone.yml").read_text())
+        worker_text = (WORKFLOWS / "parallel-voice-clone.yml").read_text(encoding="utf-8")
+        facebook = (WORKFLOWS / "facebook-reels.yml").read_text(encoding="utf-8")
+        self.assertIn("bash scripts/setup_f5_tts.sh", repair)
+        self.assertNotIn("VOICE_CLONE_REF_B64", repair)
+        self.assertNotIn("setup_chatterbox.sh", repair)
+        self.assertEqual(worker["jobs"]["synthesize"]["runs-on"], "ubuntu-24.04")
+        self.assertEqual(worker["jobs"]["synthesize"]["timeout-minutes"], 360)
+        self.assertEqual(worker["jobs"]["synthesize"]["env"]["F5_TTS_MODEL"], "F5TTS_v1_Base")
+        self.assertIn("bash scripts/setup_f5_tts.sh", worker_text)
+        self.assertNotIn("VOICE_CLONE_REF_B64", worker_text)
+        self.assertNotIn("setup_chatterbox.sh", worker_text)
+        self.assertIn("VOICE_CLONE_REF_B64", facebook)
+        self.assertIn("bash scripts/setup_chatterbox.sh", facebook)
+        for forbidden in ("edge-tts", "Edge TTS", "gTTS", "NARRATOR: edge", "macos-", "windows-", "self-hosted"):
+            self.assertNotIn(forbidden, worker_text)
 
     def test_parallel_workers_install_ffmpeg_before_decoding_owner_reference(self):
         main = yaml.safe_load((WORKFLOWS / "longform-youtube.yml").read_text())
         worker = yaml.safe_load((WORKFLOWS / "parallel-voice-clone.yml").read_text())
         parent_steps = [item.get("name") for item in main["jobs"]["render-and-publish"]["steps"]]
         child_steps = [item.get("name") for item in worker["jobs"]["synthesize"]["steps"]]
-        synthesize = "Synthesize and checkpoint assigned narration chunks"
+        setup = "Set up required F5-TTS CPU master-voice runtime"
         require_ffmpeg = "Require FFmpeg before decoding the owner voice reference"
 
         self.assertEqual(worker["jobs"]["synthesize"]["runs-on"], "ubuntu-24.04")
-        self.assertEqual(worker["jobs"]["synthesize"]["env"]["REQUIRE_CLONED_VOICE"], "true")
-        self.assertEqual(worker["jobs"]["synthesize"]["env"]["CHATTERBOX_MODEL"], "standard")
         self.assertIn("Restore cached FFmpeg packages", parent_steps)
         self.assertIn("Install FFmpeg", parent_steps)
         self.assertIn("Restore cached FFmpeg packages", child_steps)
         self.assertIn("Install FFmpeg", child_steps)
         self.assertIn(require_ffmpeg, child_steps)
         self.assertLess(child_steps.index("Install FFmpeg"), child_steps.index(require_ffmpeg))
-        self.assertLess(child_steps.index(require_ffmpeg), child_steps.index(synthesize))
+        self.assertLess(child_steps.index(require_ffmpeg), child_steps.index(setup))
 
         parent_cache = step("longform-youtube.yml", "Restore cached FFmpeg packages")
         child_cache = step("parallel-voice-clone.yml", "Restore cached FFmpeg packages")
@@ -140,10 +161,6 @@ class LongformVoiceWorkflowTests(unittest.TestCase):
         require = step("parallel-voice-clone.yml", require_ffmpeg)["run"]
         self.assertIn("command -v ffmpeg", require)
         self.assertIn("command -v ffprobe", require)
-
-        worker_text = (WORKFLOWS / "parallel-voice-clone.yml").read_text(encoding="utf-8")
-        for forbidden in ("edge-tts", "Edge TTS", "gTTS", "NARRATOR: edge", "macos-", "windows-", "self-hosted"):
-            self.assertNotIn(forbidden, worker_text)
 
 
 if __name__ == "__main__":
