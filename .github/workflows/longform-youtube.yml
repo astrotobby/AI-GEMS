@@ -1175,9 +1175,9 @@ jobs:
         continue-on-error: true
         shell: bash
         env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROQ_API || secrets.GROQ_KEY }}
+          GROQ_API_KEY: ''
           GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
-          ALLOW_GROQ_API: ${{ vars.ALLOW_GROQ_API || 'true' }}
+          ALLOW_GROQ_API: 'false'
         run: |
           set -euo pipefail
           python - <<'PY'
