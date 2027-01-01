@@ -1,11 +1,11 @@
 {
   "accounts": {
     "account-1": {
-      "checked_at": 1798791758,
+      "checked_at": 1798795253,
       "max_refresh_credits": 300,
       "next_refresh_time": 1798837200,
-      "refresh_credits": 194,
-      "total_credits": 194
+      "refresh_credits": 127,
+      "total_credits": 127
     },
     "account-2": {
       "checked_at": 1798016710,
@@ -2354,6 +2354,168 @@
       "task_id": "PwjfVqXViNAtLjGv3EogYP",
       "title": "Longform story outline | Arizona appeals court rules film tax credits could violate Gift Clause - KJZZ"
     },
+    "astrotobby:1ae5dba9dfc8aadb5c35be6f:engagement-revision:v8:1": {
+      "account": 1,
+      "balance_before": 132,
+      "created_at": 1798795053,
+      "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+      "profile": "lite",
+      "refresh_before": 132,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | Elon Musk Misses His Own Deadline to Release a Full-Length AI ‘Odyssey’ Movie"
+    },
+    "astrotobby:1ae5dba9dfc8aadb5c35be6f:final-review:v8": {
+      "account": 1,
+      "balance_after": 132,
+      "balance_before": 133,
+      "completed_at": 1798795053,
+      "created_at": 1798795026,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 132,
+      "refresh_before": 133,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0.0,
+        "hook": 0.0,
+        "overall": 0.0,
+        "pacing": 0.0,
+        "payoff": 0.0,
+        "repeated_ideas": [],
+        "retention": 0.0,
+        "specificity": 0.0,
+        "story_arc": 0.0,
+        "unsupported_claims": [],
+        "weaknesses": []
+      },
+      "status": "completed",
+      "submitted_at": 1798795028,
+      "task_id": "JvZyU6VSGaoP5evwmH6X3J",
+      "title": "Longform fact and retention review | Elon Musk Misses His Own Deadline to Release a Full-Length AI ‘Odyssey’ Movie"
+    },
+    "astrotobby:1ae5dba9dfc8aadb5c35be6f:script-draft:v9": {
+      "account": 1,
+      "balance_after": 133,
+      "balance_before": 134,
+      "completed_at": 1798795025,
+      "created_at": 1798794974,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 133,
+      "refresh_before": 134,
+      "rejection_history": [],
+      "result": {
+        "description": "Elon Musk promised a full-length AI adaptation of Homer’s The Odyssey by the end of 2026. A seven-minute chapter appeared in October, but the promised movie had not arrived when the deadline passed.",
+        "narration": "Elon Musk said a full-length, AI-generated movie of Homer’s The Odyssey would arrive by the end of 2026. The year ended, and the promised movie did not. What had appeared in the meantime was much smaller: a seven-minute chapter released in October. That gap between the commitment and what audiences could actually see is the story—not proof that the project was abandoned, and not an explanation for why it missed its deadline. The reports available now establish a clear outcome, but leave the reasons unresolved.\n\nThe commitment came in July, when Musk said on X that Grok Imagine would make a full-length movie adaptation of The Odyssey before the end of the year. That is the scope he announced: a movie, not merely an opening, a sample, or a series of installments. He also described the intended approach as “historically accurate and true to the art of Homer.” The promise therefore carried two distinct ideas. There was the practical one—a full-length film by a stated deadline—and there was the artistic ambition implied by that description. The sources tell us what Musk said he intended. They do not tell us how far the production had progressed, what process it used, or how the finished work would have handled Homer’s poem.\n\nThat distinction matters because the first public material arrived in October, and it was a seven-minute chapter or clip. The Hollywood Reporter and FlipItMoney both describe it as seven minutes long. FlipItMoney says the post presented it as the first episode of an ongoing series, rather than as a completed movie. So there was something viewers could watch, but the format described at that point was not the full-length film Musk had promised. A chapter can be a real release and still fall short of a commitment to deliver a complete movie. The October appearance did not close the gap between the July promise and the year-end deadline; it made the gap visible.\n\nThere is also a small but important detail in how that October chapter was received. The Hollywood Reporter says it received “heavy praise,” but the supplied report excerpt does not give supporting details. That tells us the chapter was described positively by that publication. It does not tell us who offered the praise, what they praised, or whether viewers saw it as evidence that the full film was on track. Without those details, it would be a mistake to turn that phrase into a broader verdict about the adaptation, its quality, or its audience response. The limited point is enough: the short chapter attracted favorable attention, while remaining a short chapter rather than the promised full-length release.\n\nAs the deadline approached, the missing feature became the main development. On December 30, FlipItMoney reported that X users were questioning the absence of the full-length film. That was before the stated year-end deadline, so the promise had not yet technically run out when that report appeared. But the questions show that the October installment had not settled the matter for people waiting for the movie. A first episode of an ongoing series could suggest a project continuing in installments; it did not answer whether a complete film would arrive by the end of 2026. The report captures that uncertainty near the deadline, rather than a confirmed explanation from Musk about a delay.\n\nThen the deadline passed. The Chenab Times reported on January 1, 2027, that the self-imposed deadline had been missed and that only a short episode had been delivered. The Hollywood Reporter likewise reported that the promised end-of-year release had not been fulfilled. Taken together, the reports support a straightforward conclusion: the full-length AI Odyssey announced for release before the end of 2026 was not delivered by that deadline. They do not establish that no version existed privately, that work had stopped, or that the project would never be completed. Those are different claims, and the supplied evidence does not support them.\n\nThat boundary between what is known and what remains unknown is especially important with a project described as AI-generated. The announcement named Grok Imagine as the system that would make the movie. The reports establish the stated tool and the stated ambition, but offer no production account: no completion percentage, no budget, no explanation of the delay, and no detailed release plan. There is no basis here to say whether the obstacle was technical, creative, organizational, or something else. A missed deadline is evidence that the public commitment was not met on time. By itself, it cannot tell us why.\n\nNor does the October clip resolve the question of what the finished adaptation might have been. The promise joined a full-length format to a description of fidelity to Homer’s art. Yet the released chapter, as described in these reports, was only seven minutes long, and the excerpts do not provide enough material to assess its relationship to the poem or its historical accuracy. The title The Odyssey evokes a specific literary work, but the announcement and a short installment are not the same thing as a completed adaptation. Until a full version appears, audiences have no complete film to judge against the ambition Musk described.\n\nThe story, then, is not that an AI film has been proven impossible, nor that this one has been canceled. It is narrower—and more concrete. In July, Musk publicly promised a full-length movie before the end of the year. In October, a seven-minute chapter appeared, described by FlipItMoney as the first episode of a continuing series. On December 30, users were still questioning where the full film was. By January 1, reports were calling the deadline missed. Each step sharpens the same distinction: a promised movie, a released chapter, and a deadline that came and went are three separate things.\n\nWhat happens next is not established by the available reports. They do not say whether a full-length version is still in production, whether another release date has been set, or whether the project will continue as a series. So the next meaningful development would be a concrete update—or the arrival of the complete movie itself. Until then, the supported takeaway is simple: Musk’s AI adaptation of The Odyssey had a public deadline, and the full-length film did not meet it. The seven-minute chapter showed that a piece of the project had reached the public. It did not deliver the ending to this story.",
+        "tags": [
+          "Elon Musk",
+          "Grok Imagine",
+          "The Odyssey",
+          "AI film",
+          "artificial intelligence",
+          "film news",
+          "movie release",
+          "Homer",
+          "X",
+          "technology",
+          "entertainment news",
+          "2026"
+        ],
+        "title": "Elon Musk Misses His Own Deadline to Release a Full-Length AI ‘Odyssey’ Movie"
+      },
+      "status": "completed",
+      "submitted_at": 1798794975,
+      "task_id": "4E6qCTRLAjw65ky2PXkoiX",
+      "title": "Longform narration draft | Elon Musk Misses His Own Deadline to Release a Full-Length AI ‘Odyssey’ Movie"
+    },
+    "astrotobby:1ae5dba9dfc8aadb5c35be6f:source-audit:v6": {
+      "account": 1,
+      "balance_after": 134,
+      "balance_before": 136,
+      "completed_at": 1798794954,
+      "created_at": 1798794897,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 134,
+      "refresh_before": 136,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "July 2026: The Hollywood Reporter says Musk declared on X that Grok Imagine would make a full-length movie of The Odyssey before the year ended. [S2]",
+          "October 2026: A seven-minute chapter or clip was released on X. The excerpts do not provide an exact date. [S2; S3]",
+          "Dec. 30, 2026: FlipItMoney reported that X users were questioning the missing full-length film while the stated deadline was still approaching. [S3]",
+          "Jan. 1, 2027: The Chenab Times reported that the promise had not been met and only a short episode had been delivered. [S1]",
+          "The Hollywood Reporter’s Jan. 1 headline also says Musk missed the deadline; its excerpt provides the July commitment and October chapter details. [S2]"
+        ],
+        "conflicts_or_unknowns": [
+          "The sources’ framing differs with publication timing: FlipItMoney’s Dec. 30 report says the deadline was looming, while the Jan. 1 reports assess the promise after the end of 2026. This is not necessarily a factual disagreement. [S1; S2; S3]",
+          "The supplied excerpts do not establish whether a full-length version existed privately, remained in production, or was abandoned; The Chenab Times says the promise was unmet as of its Jan. 1 report. [S1]",
+          "No exact October release date, film runtime, completion percentage, budget, or release plan is given. [S2; S3]",
+          "The excerpts include no direct post-deadline explanation from Musk or xAI. [S1; S2; S3]",
+          "The Hollywood Reporter’s description of “heavy praise” gives no reviewers, details, or measure of the reception. [S2]"
+        ],
+        "core_story_facts": [
+          "In July, Musk publicly committed on X to a full-length movie adaptation of The Odyssey before the end of 2026. [S2]",
+          "Musk named Grok Imagine as the system that would make the promised movie; The Chenab Times describes the proposed work as AI-generated. [S1; S2]",
+          "The stated deadline was the end of 2026; the supplied reports do not give a more precise deadline. [S1; S2]",
+          "In October, a seven-minute first chapter or clip was released on X. [S2; S3]",
+          "FlipItMoney reports that the October post described the clip as the first episode of an ongoing series, rather than a completed movie. [S3]",
+          "On Dec. 30, before the stated year-end deadline, FlipItMoney reported that X users were questioning the absence of the full-length film. [S3]",
+          "As of The Chenab Times’ Jan. 1, 2027 report, the full-length-film promise had not been met and only a short episode had been delivered. [S1]"
+        ],
+        "critical_context": [
+          "Source labels: [S1] The Chenab Times, “Elon Musk’s AI ‘Odyssey’ Film Misses Self-Imposed Deadline, Delivers Only Short Episode,” published Jan. 1, 2027; [S2] The Hollywood Reporter, “Elon Musk Misses His Own Deadline to Release a Full-Length AI ‘Odyssey’ Movie,” published Jan. 1, 2027; [S3] FlipItMoney, “X users question missing full-length 'Odyssey' Grok promised by Musk for 2026,” published Dec. 30, 2026.",
+          "Musk had characterized the adaptation as “historically accurate and true to the art of Homer.” The excerpt does not explain what that meant in production terms. [S3]",
+          "The Hollywood Reporter’s aside about a SpaceX/Mars deadline is separate from the Odyssey story and does not establish a cause or motive. The Chenab Times excerpt also contains unrelated headlines and a payment-terms sentence; these do not provide evidence about the film. [S1; S2]"
+        ],
+        "supported_facts": [
+          "Musk’s July statement, as quoted by The Hollywood Reporter, named Grok Imagine and promised a full-length movie of The Odyssey before the year ended. [S2]",
+          "The Chenab Times describes the promised work as an AI-generated adaptation of Homer’s The Odyssey. [S1]",
+          "FlipItMoney says the adaptation had been characterized as “historically accurate and true to the art of Homer.” [S3]",
+          "The October release was seven minutes long, according to The Hollywood Reporter and FlipItMoney. [S2; S3]",
+          "The Hollywood Reporter says the chapter received “heavy praise,” but provides no supporting details in the excerpt. [S2]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798794898,
+      "task_id": "EBgpGQ6UbDMBXuRkCHsG46",
+      "title": "Longform source audit | Elon Musk Misses His Own Deadline to Release a Full-Length AI ‘Odyssey’ Movie"
+    },
+    "astrotobby:1ae5dba9dfc8aadb5c35be6f:story-outline:v7": {
+      "account": 1,
+      "balance_after": 134,
+      "balance_before": 134,
+      "completed_at": 1798794974,
+      "created_at": 1798794954,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 134,
+      "refresh_before": 134,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not restate the headline in every movement; establish the missed deadline once, then develop the promise, the gap, and the limits of what can be inferred.",
+          "Do not treat a missed release date as proof that the film was abandoned, impossible to make, or representative of AI filmmaking as a whole.",
+          "Do not invent the deadline date, production details, explanations, reactions, or a revised release plan; these are unknown from the visible source."
+        ],
+        "central_question": "What, if anything, was ready when the announced deadline for Elon Musk’s full-length AI movie “Odyssey” arrived?",
+        "hook": "The headline sets up a clear contradiction: Musk promised a release deadline for a full-length AI movie called “Odyssey,” and the deadline passed without the promised release.",
+        "movements": [
+          "1. The deadline comes and goes (0:00–1:00): Establish the missed release as the story’s concrete event. The deadline date, how it was announced, and whether any footage or version appeared are unknown.",
+          "2. What was promised (1:00–2:00): Define the stated scope—a full-length movie described as AI—without guessing at runtime, production method, team, or intended audience.",
+          "3. The gap between promise and release (2:00–3:30): Treat the missed deadline as the turning point. The source does not establish whether production, distribution, a changed plan, or another factor explains it.",
+          "4. What the miss does—and does not—prove (3:30–4:45): Distinguish the missed promise from unsupported conclusions about abandonment, feasibility, or AI filmmaking broadly. The project’s current status is unknown.",
+          "5. The unresolved payoff (4:45–5:30): Close on the supported result: “Odyssey” did not arrive by the stated deadline. Whether it will be released, and in what form, remains unknown."
+        ],
+        "payoff": "The supported resolution is narrow but clear: the promised full-length AI “Odyssey” release missed its deadline. The available source does not establish the reason, the film’s status, or whether a later release will follow."
+      },
+      "status": "completed",
+      "submitted_at": 1798794955,
+      "task_id": "MkcgC5hujT4RNJRdaTowu2",
+      "title": "Longform story outline | Elon Musk Misses His Own Deadline to Release a Full-Length AI ‘Odyssey’ Movie"
+    },
     "astrotobby:1f2d0ec8982b6d918a4c6f2f:engagement-revision:v8:1": {
       "account": 1,
       "balance_before": 237,
@@ -3475,6 +3637,56 @@
       "submitted_at": 1798270282,
       "task_id": "mGn5gesitWhYbh4PCuKrSE",
       "title": "Longform story outline | ‘Harry Potter’ Review: HBO’s Sumptuous, Detail-Rich Series Adaptation Is Exactly What Fans Have"
+    },
+    "astrotobby:2e152926d5f89c155094ac41:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 132,
+      "balance_before": 132,
+      "completed_at": 1798795101,
+      "created_at": 1798795087,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 132,
+      "refresh_before": 132,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The revised narration and full source excerpts are not visible in the prompt, so the requested review cannot be assessed."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798795088,
+      "task_id": "EvSdycdWZqkEtSUk5FHy2f",
+      "title": "Independent engagement re-review 0 | Elon Musk Misses His Own Deadline to Release a Full-Length AI ‘Odyssey’ Movie"
+    },
+    "astrotobby:2e152926d5f89c155094ac41:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 128,
+      "balance_before": 131,
+      "completed_at": 1798795211,
+      "created_at": 1798795130,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": 128,
+      "refresh_before": 131,
+      "rejection_history": [],
+      "result": {
+        "narration": "The deadline passed without the full-length movie. Elon Musk had said Grok Imagine would make a feature-length version of Homer’s *The Odyssey* before the end of 2026. But when December 31 came and went, the release to point to was a seven-minute episode posted in October. That is the gap at the center of this story: a promise of a feature, followed by a short first chapter.\n\nMusk made the promise in July, on X. His wording was specific: “Before this year ends, Grok Imagine will make a full-length movie of *The Odyssey*.” He also described the film as “historically accurate and true to the art of Homer.” That set two expectations at once. The project was meant to be a full movie, and it was meant to offer a particular kind of retelling: one faithful to the poem’s art and history. The deadline made it possible to check the promise against a clear date and a concrete result.\n\nThere was another *Odyssey* on screen that summer. The Chenab Times reported that Christopher Nolan’s live-action adaptation was released in July 2026. Musk had criticized Nolan’s film, including its casting and historical approach, FlipItMoney reported. He also pushed back against positive reviews, including a post by British historian Tom Holland, according to the same report. In that context, Musk’s announcement sounded like more than a plan to experiment with AI video. It set up a contrast between Nolan’s film and a proposed version that Musk described as truer to Homer. The two projects used different approaches, but the comparison became part of the public conversation around the AI film.\n\nNolan’s movie had already become a major box-office success. The Hollywood Reporter said it had made more than $1.8 billion worldwide, the highest-grossing film of Nolan’s career. That figure does not tell us what an AI version might have earned, and the promised film never reached a point where the public could make that comparison. The question by the end of 2026 was more basic: would Grok Imagine deliver the full-length movie Musk had named, on the schedule he had set?\n\nIn October, the project did produce something viewers could watch. On October 23, the Grok Imagine account posted what it called “Episode 1” of an *Odyssey* series, made with Wonder Studios and director Dev Walker. The post invited viewers to comment if they wanted a breakdown of how it was done. FlipItMoney reported that the clip ran about seven minutes and that the production involved a small team of three to five creatives working in public. This was a visible installment of the project, and the post presented it as the start of a series. But it was not the feature-length movie promised for December.\n\nThat difference matters. A first episode can introduce a project, and a short clip can show what a team is trying to make. Neither, on its own, is a completed feature. By October, viewers had an early installment rather than the full story Musk had pledged. The change in format was plain: the post described an episode, while the original promise was for a full-length movie. Then the year ended without a feature-length release. The short was not evidence that the deadline had been met; it was evidence of what had been released so far.\n\nThe response to the episode was not all the same, but the cited reactions were sharp. The Hollywood Reporter quoted a *Telegraph* critic describing the visuals as “so unsettling you can feel your eyeballs twitch at its sloppy gruesomeness.” The paper also quoted an X user calling it “soulless slop with no thought or anything.” The *Telegraph* critic also described the characters as “glassy-eyed” and their voices as “expressionless.” The Chenab Times reported that some viewers found the pacing weak and the narrative momentum lacking, with some saying the clip felt more like a trailer than the start of an epic. These are reactions to the episode viewers saw, not reviews of a feature that never arrived.\n\nThe project also carried a tension inside its own stated ambition. Musk had promised historical accuracy, but *The Odyssey* is a mythic poem, with magical creatures and journeys between different planes of existence. The Chenab Times reported that Grok itself assessed the episode as falling short of a strict historical standard, pointing to visual discrepancies and a lack of archaeological or linguistic fidelity. The same report noted the difficulty of reconciling a strictly historical reconstruction with a story built around the fantastical. That assessment does not explain the missed deadline by itself. It does show that the two parts of the promise—historical accuracy and fidelity to Homer’s art—could pull in different directions.\n\nThere was also speculation about the project’s politics. FlipItMoney reported that some people wondered whether the film was meant as an “anti-woke” alternative to Nolan’s. But Wonder Studios cofounder Xavier Collins told *The Guardian* that the studio had received no such direction. He said the team wanted to reimagine a classic story using AI. That reported response gives a clearer account of the collaborators’ stated aim, without treating outside speculation as established fact.\n\nBy December 30, with one day left before the deadline, FlipItMoney reported that X users were asking for updates. A day later, The Hollywood Reporter confirmed the central result: the promised full-length AI *Odyssey* had not been released by year’s end. The October episode remained the concrete output described in the reports. The available sources do not establish that the project was canceled, or say what the team will do next. They establish the missed date and the difference between the promised feature and the short installment viewers could see.\n\nThat is the clearest way to measure this experiment. There is no need to guess what the finished film might have been, or to treat one short episode as proof of everything AI can or cannot do. The public promise was specific: a full-length movie by the end of 2026. The release was specific too: a seven-minute first episode in October. When the deadline passed, those two things did not match. For now, Musk’s AI *Odyssey* is a feature-length ambition with a short opening chapter—and no released ending."
+      },
+      "status": "completed",
+      "submitted_at": 1798795130,
+      "task_id": "NhibC3uCMgdbosDRsb3SHw",
+      "title": "Manus targeted engagement revision 1 | Elon Musk Misses His Own Deadline to Release a Full-Length AI ‘Odyssey’ Movie"
     },
     "astrotobby:2e2591f63d5db47bc645b79b:engagement-revision:v8:1": {
       "account": 1,
@@ -6239,6 +6451,190 @@
       "task_id": "Vk9wdkHL2qsnE7cY6yWZqH",
       "title": "Longform story outline | L.A. Lakers Sued By Charter Communications In Fight Over TV Network Spectrum SportsNet"
     },
+    "astrotobby:4bd8f90d14a281807c737143:engagement-revision:v8:1": {
+      "account": 1,
+      "balance_before": 190,
+      "created_at": 1798793478,
+      "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+      "profile": "lite",
+      "refresh_before": 190,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | Louie Perez Death : Los Lobos Co - Founder , Songwriter Dies at 73"
+    },
+    "astrotobby:4bd8f90d14a281807c737143:final-review:v8": {
+      "account": 1,
+      "balance_after": 190,
+      "balance_before": 191,
+      "completed_at": 1798793478,
+      "created_at": 1798793446,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 190,
+      "refresh_before": 191,
+      "rejection_history": [],
+      "result": {
+        "clarity": 7.0,
+        "hook": 6.0,
+        "overall": 5.0,
+        "pacing": 4.0,
+        "payoff": 5.0,
+        "repeated_ideas": [
+          "The reports do not provide individual song credits, titles, or enough detail to identify Pérez’s role in La Bamba.",
+          "The sources are incomplete about Pérez’s biography, projects outside Los Lobos, and final days.",
+          "Pérez’s central takeaway as co-founder and songwriter is stated in the opening, middle, and conclusion."
+        ],
+        "retention": 4.0,
+        "specificity": 6.0,
+        "story_arc": 6.0,
+        "unsupported_claims": [
+          "The prediction that the public story will next provide a deeper accounting of Pérez’s career is unsupported by the reports.",
+          "The narration says the band announced Pérez’s death on a Thursday and later says it posted about his death on New Year’s Eve; clarify whether these describe different events. [S2; S3]"
+        ],
+        "weaknesses": [
+          "The narration repeatedly lists what the reports do not establish—individual credits, song titles, personal history, project details, and medical chronology. Keep only limitations needed to prevent misunderstanding; cut the rest as padding.",
+          "The La Bamba section repeats that the hit was Los Lobos’ achievement, Pérez’s specific role is unconfirmed, and the group’s success demonstrates its reach. Consolidate these points.",
+          "The recent-activity and death-timeline section repeats uncertainty about the heart attack, stroke, timing, and Pérez’s participation in performances. State the verified details once and remove the repeated caveats.",
+          "The conclusion largely restates the opening’s co-founder/songwriter frame, while promising a future accounting the narration does not deliver. End on a supported takeaway without the unfulfilled tease.",
+          "Unsupported or overstated claim: The prediction that the public story will next provide a deeper accounting of Pérez’s career is unsupported by the reports.",
+          "Unsupported or overstated claim: The narration says the band announced Pérez’s death on a Thursday and later says it posted about his death on New Year’s Eve; clarify whether these describe different events. [S2; S3]",
+          "Repeated idea: The reports do not provide individual song credits, titles, or enough detail to identify Pérez’s role in La Bamba.",
+          "Repeated idea: The sources are incomplete about Pérez’s biography, projects outside Los Lobos, and final days.",
+          "Repeated idea: Pérez’s central takeaway as co-founder and songwriter is stated in the opening, middle, and conclusion."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798793447,
+      "task_id": "jDDExw3SdcgLjV35Ts4oeR",
+      "title": "Longform fact and retention review | Louie Perez Death : Los Lobos Co - Founder , Songwriter Dies at 73"
+    },
+    "astrotobby:4bd8f90d14a281807c737143:script-draft:v9": {
+      "account": 1,
+      "balance_after": 191,
+      "balance_before": 192,
+      "completed_at": 1798793446,
+      "created_at": 1798793395,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 191,
+      "refresh_before": 192,
+      "rejection_history": [],
+      "result": {
+        "description": "Louie Pérez’s death closes a chapter for Los Lobos, the East Los Angeles band he co-founded. The reports establish his roles in the group and songwriting, while leaving important details of his life and death unstated.",
+        "narration": "Louie Pérez, the Los Lobos co-founder and songwriter, has died at 73. The reports establish that he died after suffering a stroke, and that the band announced his death on a Thursday. But the clearest starting point for understanding his place in the story is not a detailed account of his final hours. It is the pair of roles in that headline: he helped found Los Lobos, and he wrote songs for the band. Those facts offer a concise frame for remembering him, while leaving much of the story beyond the available reports.\n\nLos Lobos came from East Los Angeles. NBC News describes the group’s sound as Mexican folk played with a punk attitude, and traces its early path from gigs in local clubs to stages farther afield. That description supplies important context for Pérez’s title as a co-founder. He was not simply someone who joined a group after its identity had already been established; he was part of the band at its beginning. Variety describes him as a songwriter, guitarist, acoustic multi-instrumentalist and the group’s original drummer. Taken together, those descriptions show several kinds of participation, across rhythm, instruments and writing. The sources do not offer a full personal history, or explain how each part of that work unfolded. They do establish that Pérez’s connection to Los Lobos began with the band itself.\n\nThose roles also caution against reducing his contribution to a single job. The reporting does not give a detailed account of how Pérez divided his time among drums, guitar, other acoustic instruments and songwriting, or how the band made its music. But it does name him in each of those capacities. That combination gives a fuller, if still brief, outline of his place in the group: he was among the musicians who performed as Los Lobos and a writer whose work helped shape its recorded output. The distinction is useful because the sources do not offer individual credits for every song or recording. What they do give is a consistent picture of a founding member whose work crossed performance and composition.\n\nSongwriting is the other essential part of that picture. Billboard identifies Pérez as the band’s primary lyricist. NBC News reports that he wrote songs for every Los Lobos recording through the 2015 album Gates of Gold. That is a substantial span of the group’s recorded work, and it gives the word songwriter a specific meaning here: not a credit attached to one isolated release, but a role continuing across the band’s catalog through that album. The reports do not name individual songs or provide lyrics, so there is no basis here to single out one composition as the defining example. What they do document is the breadth of his writing connection to Los Lobos, and the fact that lyric-writing was central enough to be one of the main ways the reports describe him.\n\nThe band’s reach grew beyond its East Los Angeles beginnings. In 1987, Los Lobos recorded La Bamba, which Billboard describes as a No. 1 breakthrough hit on both the Billboard Hot 100 and Hot Latin Songs charts. That achievement gives a concrete measure of the group’s international prominence, a rise Variety says Pérez helped lead over the course of 53 years. The distinction matters: the reports identify the recording as a Los Lobos hit, not as a solo release by Pérez. His place in this account is as a founding member and primary lyricist within the band. The hit helps show the scale of the group’s success, while his documented writing role explains one way he contributed to the ensemble behind it.\n\nThose chart positions provide a specific marker of the band’s breakthrough, but they do not, by themselves, tell the story of Pérez’s personal career. The supplied reports do not identify his particular role in the making of La Bamba, or say whether he wrote that song. Keeping the achievement with Los Lobos as a group is important. It lets the success illuminate the scale of the band’s reach without assigning Pérez a credit the sources do not establish. The better-supported connection is the larger one: he was a founder and a primary lyricist in a group that moved from local East Los Angeles gigs to a No. 1 recording and international prominence.\n\nThe reporting also places Pérez’s songwriting outside the band’s own recordings. NBC News says he wrote songs for a 1994 adaptation by Tony Kushner. That detail widens the view of his work, but the available account does not provide the songs’ titles, describe the production, or explain how that work came about. It is worth holding both parts of the fact together: there was a project beyond Los Lobos, and the sources say he contributed songs to it; the details needed to tell a fuller story of that project are not here. A responsible remembrance can note the breadth without pretending to know more than the reporting establishes.\n\nThere is also a contrast between the news of Pérez’s death and the band’s recent activity. Billboard reports that Los Lobos toured through 2026 and performed together as recently as December. The band posted about his death on its website and social media on New Year’s Eve, while NBC News quoted the group’s announcement that he had transitioned that afternoon. Variety reports that a heart attack had sidelined Pérez earlier in the year, but the supplied reporting does not make the timing precise. It also reports that he died after a stroke. The accounts do not provide a precise date, time or location of death, nor do they give a detailed medical chronology. Those limits matter: they prevent the outline of events from being made more definite than the reports allow.\n\nThe reports place the band’s recent performances close to the announcement of Pérez’s death, but they do not describe his participation in those specific shows. Nor do they establish a precise sequence connecting the reported heart attack, his final performance, and the stroke. It is tempting to turn those few timeline points into a fuller account, but the evidence does not support that. What can be said is that Los Lobos remained active through 2026, and that the band shared news of its co-founder’s death at the end of the year. The contrast makes the announcement especially immediate: the group’s work was still part of the present, not only a story about its beginnings.\n\nSo what can be said with confidence? Louie Pérez was a co-founder of Los Lobos, its original drummer, a guitarist and acoustic multi-instrumentalist, and a songwriter whom Billboard identifies as the group’s primary lyricist. NBC News says his writing continued across Los Lobos recordings through Gates of Gold in 2015. The band’s story included East Los Angeles beginnings, a distinctive combination of Mexican folk and punk attitude, a major chart breakthrough with La Bamba, and work that continued into recent years. The available reports do not supply a complete biography, a catalog of his individual songs, or a full account of his final days. What happens next in the public story is a deeper accounting of a career the initial reports can only sketch. For now, the strongest takeaway is also the simplest: Pérez helped build Los Lobos from the beginning, and songwriting remained part of that bond across decades.",
+        "tags": [
+          "Louie Pérez",
+          "Los Lobos",
+          "music news",
+          "East Los Angeles",
+          "songwriter",
+          "co-founder",
+          "Mexican-American music",
+          "rock",
+          "La Bamba",
+          "Grammy-winning band",
+          "music history",
+          "obituary"
+        ],
+        "title": "Louie Pérez, Los Lobos Co-Founder and Songwriter, Dies at 73"
+      },
+      "status": "completed",
+      "submitted_at": 1798793396,
+      "task_id": "C8oZtQ4RXQNZZpGFL7biZJ",
+      "title": "Longform narration draft | Louie Perez Death : Los Lobos Co - Founder , Songwriter Dies at 73"
+    },
+    "astrotobby:4bd8f90d14a281807c737143:source-audit:v6": {
+      "account": 1,
+      "balance_after": 192,
+      "balance_before": 194,
+      "completed_at": 1798793374,
+      "created_at": 1798793317,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 192,
+      "refresh_before": 194,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "The supplied reports say Los Lobos toured through 2026 and performed together as recently as December; the Billboard excerpt does not give the exact date or venue. [S3]",
+          "Variety says a heart attack had sidelined Pérez earlier in the year, but its January 1, 2027 publication timestamp makes the phrase “earlier this year” ambiguous; no exact date is supplied. [S1]",
+          "Variety and NBC News place the death or the band’s announcement on Thursday; Billboard says Los Lobos posted about the death on New Year’s Eve. The supplied context points to the same occasion, but the excerpts do not state a complete exact date-and-time account. [S1; S2; S3]",
+          "The supplied publication metadata dates all three reports to January 1, 2027; those are publication dates, not the reported date of death. [S1; S2; S3]",
+          "NBC News says Pérez wrote songs for every Los Lobos recording through the 2015 album Gates of Gold. [S2]"
+        ],
+        "conflicts_or_unknowns": [
+          "The reports do not materially disagree about the death or age. Variety gives stroke as the cause; NBC News does not state a cause in its excerpt. [S1; S2]",
+          "The timing of the heart attack is unclear: Variety says “earlier this year,” but the report is dated January 1, 2027. Its exact date and year are not established unambiguously. [S1]",
+          "The exact date, time, and location of Pérez’s death are not fully stated. The band’s quoted “this afternoon” identifies no clock time or location. [S1; S2]",
+          "The timing and medical details of the stroke, and the date and details of the heart attack, are not supplied. [S1]",
+          "The Billboard excerpt is truncated or interleaved with other headlines. It cuts off after “who had a No.” and after “as recently as Dec.”; the chart reference and exact December performance details cannot be recovered from the supplied text. [S3]",
+          "The supplied reports do not specify funeral or memorial arrangements, detailed family comments, or concrete next steps for Los Lobos. [S1; S2; S3]"
+        ],
+        "core_story_facts": [
+          "Louie Pérez died at age 73; Variety reports that he died after a stroke, and NBC News independently reports his death and age. [S1; S2]",
+          "Los Lobos announced the death on Thursday; the band’s statement, as quoted by NBC News, said Pérez had “transitioned this afternoon.” [S2]",
+          "Billboard reports that Los Lobos posted about Pérez’s death on the band’s website and social media on New Year’s Eve. [S3]",
+          "Variety reports that a heart attack had sidelined Pérez earlier in the year before his death, though the source does not provide the heart attack’s date. [S1]",
+          "Pérez was a Los Lobos co-founder, according to NBC News, and a founding member and primary lyricist, according to Billboard; Variety identifies him as the band’s original drummer and as a songwriter, guitarist, and acoustic multi-instrumentalist. [S1; S2; S3]",
+          "Pérez wrote songs for every Los Lobos recording through the band’s 2015 album Gates of Gold, according to NBC News’s account of a Texas Tech University Press biography. [S2]",
+          "Los Lobos toured actively through 2026 and performed together as recently as December, according to Billboard; the supplied excerpt does not identify the specific performance. [S3]"
+        ],
+        "critical_context": [
+          "Variety describes Pérez as having helped lead Los Lobos to international prominence over a 53-year span; this is the source’s characterization of the band’s history. [S1]",
+          "NBC News describes Los Lobos as an East Los Angeles band playing Mexican folk with a punk attitude, and says the group progressed from restaurant and party gigs to Los Angeles’s punk scene. [S2]",
+          "NBC News says Pérez also wrote songs for Tony Kushner’s 1994 adaptation of The Good Person of Szechwan. This is relevant career context, not a separate development in the death story. [S2]",
+          "The reporting supports a death announcement, biographical role, prior health setback, songwriting contribution, and recent touring, but does not provide a fuller medical timeline or concrete post-announcement plans. [S1; S2; S3]"
+        ],
+        "supported_facts": [
+          "Variety describes Pérez as a songwriter, guitarist, acoustic multi-instrumentalist, and Los Lobos’s original drummer. [S1]",
+          "NBC News identifies Pérez as a co-founder of Los Lobos; Billboard calls him a founding member and primary lyricist. [S2; S3]",
+          "NBC News says Pérez wrote songs for every Los Lobos recording through the 2015 album Gates of Gold, citing a Texas Tech University Press biography. [S2]",
+          "Variety says a heart attack had sidelined Pérez earlier in the year; the excerpt does not give its date. [S1]",
+          "Billboard says Los Lobos toured through 2026 and performed together as recently as December, but its excerpt is truncated before the specific date or venue. [S3]",
+          "NBC News describes Los Lobos as an East Los Angeles band that played Mexican folk with a punk attitude and moved from gigs in restaurants and at parties to the Los Angeles punk scene. [S2]",
+          "NBC News says Pérez wrote songs for Tony Kushner’s 1994 adaptation of The Good Person of Szechwan. [S2]",
+          "The Billboard excerpt includes incomplete material about a chart reference and an Austin, Texas, festival; the missing text prevents reliable completion of those details. [S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798793318,
+      "task_id": "cWTusGNJN3WXkfPFSTvstS",
+      "title": "Longform source audit | Louie Perez Death : Los Lobos Co - Founder , Songwriter Dies at 73"
+    },
+    "astrotobby:4bd8f90d14a281807c737143:story-outline:v7": {
+      "account": 1,
+      "balance_after": 192,
+      "balance_before": 192,
+      "completed_at": 1798793395,
+      "created_at": 1798793374,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 192,
+      "refresh_before": 192,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not restate the headline in every movement.",
+          "Do not repeat claims about his legacy without supporting details.",
+          "Do not infer the cause or circumstances of death, career milestones, particular songs, influence, or reactions."
+        ],
+        "central_question": "What does the available report establish about Louie Pérez’s place in Los Lobos, and what remains unknown?",
+        "hook": "Louie Pérez, identified in the headline as a Los Lobos co-founder and songwriter, has died at 73.",
+        "movements": [
+          "Open with the reported death and the two roles the headline identifies. Set the story’s scope without implying a cause or circumstances.",
+          "Explore what the co-founder label establishes: Pérez was connected to Los Lobos from its beginning. The supplied text gives no founding history, so do not embellish.",
+          "Turn to songwriting as a second dimension of his role. No song titles, credits, lyrics, or examples are available in the supplied material.",
+          "Draw a clear boundary around what is unknown: the available text does not provide death details, a career chronology, personal background, or tributes from collaborators and fans.",
+          "Close on the supported takeaway: the report frames Pérez through his place in Los Lobos’ founding and songwriting, while a fuller account of his life and work requires evidence not present here."
+        ],
+        "payoff": "The headline supplies a concise, supported frame for remembrance: Pérez was both a Los Lobos co-founder and a songwriter. End with those facts rather than making broader claims the source does not support."
+      },
+      "status": "completed",
+      "submitted_at": 1798793375,
+      "task_id": "AnjVArwSZHYeWQAmKyCX86",
+      "title": "Longform story outline | Louie Perez Death : Los Lobos Co - Founder , Songwriter Dies at 73"
+    },
     "astrotobby:4c2621442c201eaac92e2356:engagement-review:v1:0": {
       "account": 1,
       "balance_after": 280,
@@ -7207,6 +7603,308 @@
       "submitted_at": 1798040451,
       "task_id": "8nNSUiu6fhgGBkxaDQk4Qj",
       "title": "Longform story outline | Fisher Stevens Set Out to Find the Real Justin Timberlake. He Filmed His Reckoning Instead"
+    },
+    "astrotobby:59fc7d5595f4841c9a5005f9:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 190,
+      "balance_before": 190,
+      "completed_at": 1798793517,
+      "created_at": 1798793503,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 190,
+      "refresh_before": 190,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [
+          "The narration and full source excerpts are not visible in the provided message, so factual claims cannot be checked."
+        ],
+        "weaknesses": [
+          "The narration itself is unavailable in the visible prompt, preventing a reliable assessment of its hook, arc, pacing, retention, specificity, payoff, and clarity."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798793505,
+      "task_id": "5LtaNEHehRWmUrsddkHStj",
+      "title": "Independent engagement re-review 0 | Louie Perez Death : Los Lobos Co - Founder , Songwriter Dies at 73"
+    },
+    "astrotobby:59fc7d5595f4841c9a5005f9:engagement-review:v1:1": {
+      "account": 1,
+      "balance_after": 184,
+      "balance_before": 184,
+      "completed_at": 1798793638,
+      "created_at": 1798793617,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 184,
+      "refresh_before": 184,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and full source excerpts are not visible in the provided message, so the revised script cannot be evaluated."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798793619,
+      "task_id": "RzCebUDRE3BbBE46MFAetQ",
+      "title": "Independent engagement re-review 1 | Louie Perez Death : Los Lobos Co - Founder , Songwriter Dies at 73"
+    },
+    "astrotobby:59fc7d5595f4841c9a5005f9:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 184,
+      "balance_before": 189,
+      "completed_at": 1798793617,
+      "created_at": 1798793546,
+      "credit_usage": 5,
+      "profile": "lite",
+      "refresh_after": 184,
+      "refresh_before": 189,
+      "rejection_history": [],
+      "result": {
+        "narration": "On December 19, Louie Pérez was still onstage with Los Lobos, performing with the band he had helped build more than five decades earlier. Twelve days later, the group announced that he had died. He was 73.\n\nThat short distance between a concert and a farewell captures the central question of his story: how did a band rooted in East Los Angeles reach audiences around the world without leaving its own musical identity behind? Pérez was there from the beginning. He helped shape the group’s sound, and he wrote most of its lyrics.\n\nLos Lobos confirmed his death on Thursday, December 31. Variety reported that he died after suffering a stroke. The report also said he had been sidelined by a heart attack earlier in the year. The band called him their beloved brother. In its statement, the members described more than fifty years of music, friendship, laughter and brotherhood.\n\nThat word, brotherhood, points beyond the public milestones. Pérez was not simply a member of a successful band. He was one of the people who made it a band in the first place. To understand what his loss means, it helps to go back to the question Los Lobos kept answering through their choices: what could their music become without ceasing to be theirs?\n\nPérez and David Hidalgo formed the group in 1973. The name Los Lobos grew from Los Lobos del Este de Los Angeles: the wolves of East Los Angeles. In the early years, the band played weddings, quinceañeras and neighborhood parties. Those were working gigs, close to home. The group performed the traditional Mexican music its members knew, alongside the rock, rhythm and blues, and soul they had grown up hearing.\n\nFor years, the audience was local. The work was steady, and it gave the musicians room to play across styles. Pérez, whose main instruments included guitar and other acoustic instruments, also took the drum chair as the band moved toward a more rock-focused sound. The lineup’s flexibility mattered. Los Lobos could change what they played without discarding the musical roots that had brought them together.\n\nThe next change came through the punk scene. A connection to the Los Angeles roots-rock group the Blasters helped bring Los Lobos into contact with that world. The band signed with Slash Records and released the EP “And a Time to Dance.” Its song “Anselma,” a lively norteño dance number, won the group its first Grammy Award, in the Mexican-American recording category.\n\nThat recognition arrived after years of playing for community celebrations. It opened a new door, but it did not decide what the band should sound like. Los Lobos’ biggest public breakthrough came in 1987, when they recorded “La Bamba” for the film about Ritchie Valens. The Mexican folk song became a No. 1 hit on the Billboard Hot 100 and Hot Latin Songs charts. For a band that had built its life playing locally, the reach of that record was enormous.\n\nBut a chart-topping cover could have become a definition imposed from outside: one song, one moment, one version of Los Lobos. The band’s next decision showed a different priority. After “La Bamba,” the musicians asked Warner Bros. to let them make a low-cost album of traditional Mexican music. The result was “La Pistola y El Corazón,” which won their second Grammy. The success of “La Bamba” gave the band a wider audience; the follow-up let them choose what that audience heard next.\n\nPérez’s role ran through those choices. As the group’s primary lyricist, he helped give its music a point of view rooted in lived experience. He and Hidalgo kept writing together, including in a small workspace above a bookstore in Whittier. Their partnership did not stop at the band’s central sound. It also led them toward more experimental music.\n\nIn the early 1990s, Los Lobos took that turn with producer Mitchell Froom and engineer-producer Tchad Blake. Their 1992 album “Kiko” became one of the records most closely associated with the band’s adventurous side. Pérez and Hidalgo also formed the Latin Playboys, a project that gave them another place to test unusual ideas. On “Sesame Street,” Los Lobos performed a surreal version of “Kiko” with Elmo. The appearance carried the group’s strangeness into a very different setting, without sanding it away.\n\nFor Pérez, the songs could reach outward while still drawing on intimate memory. “Saint Behind the Glass,” from “Kiko,” was especially meaningful to him. The song looked back at his childhood and the cramped home where people had to walk sideways between beds at night. It took a precise detail of family life and made it part of a song heard far beyond that room. That connection between a specific place and a wider audience is one way to understand the path Los Lobos had taken.\n\nPérez later returned to his own memories in another form. His 2019 memoir, “Good Morning, Aztlán,” combined writing with his poems, sketches, paintings and photographs. It offered readers a view of the artist behind the lyrics, through more than one medium. The book did not separate his creative life into neat categories. It gathered the forms through which he had been observing and recording the world.\n\nThe band’s career continued to add new chapters. Los Lobos have won four Grammy Awards. Their album “Native Sons” won the Grammy for best Americana album in 2022, and it was Pérez’s final recorded effort with the group. The title also became the name of a career-retrospective documentary. Pérez appeared with his bandmates at the film’s premiere at South by Southwest. The film turned attention back to the group’s shared history while he was still there to take part in telling it.\n\nThen came the final concert. Pérez performed with Los Lobos in Iowa City on December 19. Less than two weeks later, the band announced his death. The news changed the meaning of the performances and recordings that came before it, but the group’s own statement did not reduce their relationship to a career summary. It described a shared life that had lasted more than fifty years.\n\nThat is the answer to the question at the center of Pérez’s story. Los Lobos reached the top of the charts with “La Bamba,” then chose to make traditional Mexican music. They moved from local parties to punk clubs, from a Grammy-winning song to an experimental album, and from the stage to a documentary about their own history. Through those changes, Pérez’s writing and musicianship remained part of the band’s work.\n\nHis death leaves the group without one of its founders. The band has not announced in the supplied statements what comes next, and the story does not need to guess. The concrete record is already there: songs, albums and decades of playing together. The final image is not an imagined future for Los Lobos. It is Pérez onstage with his bandmates, still making music twelve days before they said goodbye."
+      },
+      "status": "completed",
+      "submitted_at": 1798793547,
+      "task_id": "aHSaQaqzjhhyVmTG28cP4b",
+      "title": "Manus targeted engagement revision 1 | Louie Perez Death : Los Lobos Co - Founder , Songwriter Dies at 73"
+    },
+    "astrotobby:59fc7d5595f4841c9a5005f9:engagement-revision:v3:2": {
+      "account": 1,
+      "balance_after": 181,
+      "balance_before": 183,
+      "completed_at": 1798793711,
+      "created_at": 1798793660,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 181,
+      "refresh_before": 183,
+      "rejection_history": [],
+      "result": {
+        "narration": "On December 19, Louie Pérez performed with Los Lobos in Iowa City. Twelve days later, the band announced that its co-founder had died. He was 73.\n\nFor more than five decades, Pérez helped shape the band’s music. He played guitar and other acoustic instruments, and he was its primary lyricist. His path with Los Lobos ran from neighborhood parties in East Los Angeles to a No. 1 hit, experimental records and a documentary about the group’s history.\n\nVariety reported that Pérez died after suffering a stroke. The report also said a heart attack earlier in the year had sidelined him. Los Lobos announced his death on Thursday, December 31. In its statement, the band remembered a life shared through music, friendship, laughter and brotherhood.\n\nTo see how that partnership began, go back to 1973. Pérez and David Hidalgo formed Los Lobos in East Los Angeles. The band’s name came from Los Lobos del Este de Los Angeles: the wolves of East Los Angeles.\n\nIn those early years, the musicians played weddings, quinceañeras and neighborhood parties. They performed traditional Mexican music alongside rock, rhythm and blues, and soul. These were local gigs, and the band’s repertoire reflected the sounds its members knew.\n\nPérez took on different roles as the group’s music developed. Though he was known as a guitarist and acoustic multi-instrumentalist, he also played drums as Los Lobos moved toward a more rock-focused sound. The band did not have to choose between its musical roots and its other influences. It could carry both into the same set.\n\nA new audience came into view through the Los Angeles punk scene. A connection with the roots-rock group the Blasters helped bring Los Lobos into contact with that scene. The band signed with Slash Records and released the EP “And a Time to Dance.”\n\nOne song on it, “Anselma,” was a lively norteño dance number. It won Los Lobos their first Grammy, in the Mexican-American recording category. The award marked a change in the band’s reach. But its next major turn would bring a far larger audience—and a familiar risk for a group whose sound could not be reduced to one style.\n\nIn 1987, Los Lobos recorded “La Bamba” for the film about Ritchie Valens. Their version of the Mexican folk song topped the Billboard Hot 100 and Hot Latin Songs charts. It became the band’s breakthrough hit.\n\nThe song’s success put Los Lobos in front of listeners far beyond the East Los Angeles celebrations where the group had started. But the next album did not simply repeat that success. After “La Bamba,” the musicians asked Warner Bros. to let them make a low-cost album of traditional Mexican music. The result was “La Pistola y El Corazón,” which earned the band its second Grammy.\n\nThat album is a concrete part of what followed the hit: Los Lobos used the opportunity to record music drawn from a tradition they had played from the beginning. The band’s growing audience did not dictate a single direction. Its members continued to make choices across styles.\n\nPérez’s writing was central to that work. He was the group’s primary lyricist, and he and Hidalgo continued to write together. At one point, they worked in a small space above a bookstore in Whittier. Their partnership also took them beyond the band’s established sound.\n\nIn the early 1990s, Los Lobos worked with producer Mitchell Froom and engineer-producer Tchad Blake. The result included “Kiko,” the 1992 album that became closely associated with the band’s experimental side. Pérez and Hidalgo also formed the Latin Playboys, giving their musical experiments another outlet.\n\nThat adventurous sound even reached “Sesame Street.” Los Lobos performed a surreal version of “Kiko” with Elmo. It was a very different setting from a neighborhood party or a punk club, but the band did not have to make the music conventional to take it there.\n\nOne song on “Kiko” came from a particularly intimate memory. “Saint Behind the Glass” recalled Pérez’s childhood home, where the rooms were so cramped that people had to walk sideways between beds at night. It is a small, specific detail in a song from an album heard well beyond that home.\n\nPérez later gathered more of his personal work in “Good Morning, Aztlán,” his 2019 memoir. The book combined writing with poems, sketches, paintings and photographs. It offered another way to encounter the artist whose lyrics had been part of Los Lobos for decades.\n\nMeanwhile, the band’s recorded history continued. Los Lobos have won four Grammy Awards. Their album “Native Sons” won the Grammy for best Americana album in 2022. It was Pérez’s final recorded effort with the group.\n\n“Native Sons” also became the title of a career-retrospective documentary. Pérez appeared with his bandmates at the film’s premiere at South by Southwest. The documentary looked back at the group’s shared history while one of its founders could still take part in presenting it.\n\nThen, on December 19, Pérez played with Los Lobos in Iowa City. The band announced his death less than two weeks later. His final recorded work with the group and his final concert now mark two different points near the end of a long collaboration: one preserved on an album, the other in the account of a live performance.\n\nLos Lobos has not announced in the supplied statements what comes next. There is no need to fill that silence with a prediction. The group’s statement instead looks back on what its members shared for more than fifty years. It describes a life of music, friendship, laughter and brotherhood—and a co-founder who helped make Los Lobos what it became."
+      },
+      "status": "completed",
+      "submitted_at": 1798793660,
+      "task_id": "bL6UoQ49Q62pnxDnCnkf3M",
+      "title": "Manus targeted engagement revision 2 | Louie Perez Death : Los Lobos Co - Founder , Songwriter Dies at 73"
+    },
+    "astrotobby:59fc7d5595f4841c9a5005f9:engagement-revision:v3:2:length-repair:v1": {
+      "account": 1,
+      "balance_after": 180,
+      "balance_before": 181,
+      "completed_at": 1798793747,
+      "created_at": 1798793711,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 180,
+      "refresh_before": 181,
+      "rejection_history": [],
+      "result": {
+        "evidence_sufficient": false,
+        "narration": "Louie Pérez, a co-founder and primary lyricist of Los Lobos, has died at 73. The East Los Angeles band confirmed his death on Thursday, December 31. Variety reported that Pérez died after suffering a stroke and had been sidelined by a heart attack earlier in the year. Across a career spanning 53 years, he was a songwriter, guitarist, acoustic multi-instrumentalist and the group’s original drummer. Los Lobos reached international prominence over that period. In 1987, the band’s recording of “La Bamba” became its breakthrough hit, reaching No. 1 on both the Billboard Hot 100 and Hot Latin Songs charts. Los Lobos has won four Grammy Awards. The band’s statement remembered more than five decades of shared music, friendship, laughter and brotherhood. The excerpts provided establish these facts, but do not substantiate enough of the draft’s other career details to support a longer account without adding unsupported material.",
+        "reason": "The supplied excerpts support only a limited set of biographical and career facts; they do not substantiate enough distinct detail for a useful narration of at least 1,000 words."
+      },
+      "status": "completed",
+      "submitted_at": 1798793715,
+      "task_id": "EAEKMdQRmwUTT53SRfuPdF",
+      "title": "Manus length repair 2 | Louie Perez Death : Los Lobos Co - Founder , Songwriter Dies at 73"
+    },
+    "astrotobby:5a6333e1ecac30341f47f9cc:engagement-revision:v8:1": {
+      "account": 1,
+      "balance_before": 174,
+      "created_at": 1798793985,
+      "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+      "profile": "lite",
+      "refresh_before": 174,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | Doctor Foster on BBC recap , what series 3 is about , full cast list and episodes"
+    },
+    "astrotobby:5a6333e1ecac30341f47f9cc:final-review:v8": {
+      "account": 1,
+      "balance_after": 174,
+      "balance_before": 175,
+      "completed_at": 1798793985,
+      "created_at": 1798793959,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 174,
+      "refresh_before": 175,
+      "rejection_history": [],
+      "result": {
+        "clarity": 8.0,
+        "hook": 6.0,
+        "overall": 6.0,
+        "pacing": 5.0,
+        "payoff": 6.0,
+        "repeated_ideas": [
+          "The cast section repeatedly says the excerpts do not establish the full cast, and the conclusion repeats the point. Consolidate the caveat while retaining the confirmed casting detail.",
+          "The episode section repeats that the sources provide a schedule rather than titles or plot summaries; the conclusion also recaps the schedule. State each limitation once."
+        ],
+        "retention": 5.0,
+        "specificity": 6.0,
+        "story_arc": 7.0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The title promises a story, cast and episode guide, but the narration provides only a premise, one confirmed cast member and a release schedule. Narrow the title’s promise to match the piece’s content.",
+          "Repeated idea: The cast section repeatedly says the excerpts do not establish the full cast, and the conclusion repeats the point. Consolidate the caveat while retaining the confirmed casting detail.",
+          "Repeated idea: The episode section repeats that the sources provide a schedule rather than titles or plot summaries; the conclusion also recaps the schedule. State each limitation once."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798793959,
+      "task_id": "RiJtdPWaACfgRjfxRZoaAG",
+      "title": "Longform fact and retention review | Doctor Foster on BBC recap , what series 3 is about , full cast list and episodes"
+    },
+    "astrotobby:5a6333e1ecac30341f47f9cc:script-draft:v9": {
+      "account": 1,
+      "balance_after": 175,
+      "balance_before": 177,
+      "completed_at": 1798793958,
+      "created_at": 1798793907,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 175,
+      "refresh_before": 177,
+      "rejection_history": [],
+      "result": {
+        "description": "Doctor Foster returns for a third and final series, with Gemma facing a new chapter a decade after the original events. Here’s what the reports confirm about the story, cast and release plan—and what they don’t.",
+        "narration": "Doctor Foster is back for a third and final series, with Suranne Jones returning as Dr Gemma Foster. The new story is set a decade after the events of the original series, and it begins with Gemma having found love again and preparing to marry. But the question hanging over this return is not simply whether she can start over. The BBC’s teaser puts the past, justice and the future in the same frame: can Gemma put what happened behind her, and what will it cost to claim a new life? There is a clear answer about the show’s return and a useful outline of its setup. There are also limits to what the available reporting can confirm, especially when it comes to a complete cast list and the details of every episode. So here is the recap and guide, separating the established facts from the questions still left open.\n\nTo understand why this continuation matters, it helps to go back to the first two series. Doctor Foster was created by Mike Bartlett, and the original seasons aired in 2015 and 2017. The supplied reports give only a concise account of the central story: Gemma discovers her husband’s infidelity, and the drama follows her taking revenge on him. That is the verified starting point available here; more detailed, scene-by-scene recap information is not included in the excerpts. Even so, the outline tells us why the return carries more weight than an ordinary catch-up. Gemma’s story was built around personal betrayal, and the new series places her ten years on, trying to build something different. The second series finale drew nearly ten million viewers, according to the Manchester Evening News excerpt, while the first two seasons received awards, including a BAFTA for best drama series, as reported by Radio Times. The reports describe the time between seasons in slightly different ways: some call it a ten-year break, while another says more than nine years after series two. The shared point is the long wait, rather than an exact anniversary. In the BBC interview excerpt, an unnamed participant recalls that after ten years, they thought the show would not happen again. Now the characters and creative team have reunited for a last chapter.\n\nThat reunion brings us to the new premise. Gemma has found love again and is preparing to marry, a striking change from the crisis that defined the original story. Yet the reports do not present this as a simple wedding tale or a clean break from the past. The Daily Express excerpt frames the conflict around Gemma protecting the people she loves and exposing whoever is intent on harming her. It does not identify that person, explain how the threat begins, or reveal how the danger develops. The BBC teaser asks whether Gemma can put the past to bed, dispense justice and claim the future. Those are useful clues to the emotional territory, but they are not a full plot synopsis. The careful takeaway is that the series sets up a collision between a new future and unresolved danger, with Gemma at its centre. Beyond that, naming an adversary, describing a specific scheme or claiming how the story ends would go beyond the supplied evidence. The reports promise intrigue and drama, and mention a new dinner-party scene; they do not disclose what happens at that gathering. That small detail is a reminder of the show’s social tension, without giving away more than the available material says. The wedding plans signal change, but the reported threat makes clear that change does not mean the story has become a straightforward romance.\n\nFor viewers looking for the full cast, the confirmed list in these excerpts is notably short. Suranne Jones is named as returning in the lead role of Gemma Foster. Mike Bartlett is identified as the creator, not as a cast member. The BBC excerpt refers to an unnamed interviewee and mentions Jude in a recollection about how the reunion came together, but it does not provide enough information to identify Jude’s actor or establish a full set of returning and new performers. Some source headlines promise a full cast list, yet the supplied text cuts off before those names appear. That means it would be misleading to fill in a longer list from memory or guess who might return. The reliable cast guide from this evidence is simple: Jones is confirmed as Gemma, while the excerpts provided here do not establish the rest of the ensemble. This is a gap in the material, not a hint that the cast is small. Even a familiar character’s name, without the actor attached and clear context, is not enough to claim a confirmed casting credit. So the most accurate answer to a request for the full cast is that the available reports do not supply it.\n\nThe episode information is more complete, though still not a title-by-title guide. Cosmopolitan reports that the final series consists of five episodes, each an hour long. The first episode was scheduled for Friday, 1 January 2027, at 9:30 p.m. on BBC One and BBC iPlayer. The report also says the second episode was scheduled to arrive on iPlayer on New Year’s Day, with later episodes planned for Sunday evenings. Those are reported release plans, not a list of episode titles or detailed summaries. No individual titles, plot descriptions for each instalment, or exact later dates appear in the supplied excerpts. For anyone planning a watch, the usable information is the five-episode, hour-long format, the scheduled opening slot, and the split between the first two New Year’s Day releases and subsequent Sunday evenings. It is worth keeping the distinction clear: a schedule tells you when to look, while an episode guide tells you what happens in each instalment. The reports provide the former, not the latter. That leaves viewers with a dependable framework for the launch, but not a detailed map of the season.\n\nSo, what is Doctor Foster series three about? A decade after the original events, Gemma has found love again and is preparing to marry, while a threat to her loved ones appears to pull her back into a struggle to expose the person behind it. Suranne Jones returns for the final chapter, and Mike Bartlett is named as the creator. The series is scheduled as five hour-long episodes, beginning on BBC One and BBC iPlayer on New Year’s Day, with the later instalments planned for Sunday evenings. The reports set up the central tension, but they do not provide a complete cast list, episode titles, or the identity of the person threatening Gemma. That’s the memorable point about this return: after a story rooted in betrayal, Gemma’s next test is whether a new future can survive the past catching up with her. The next step for viewers is the opening episode; the available reporting leaves the answers to the series itself.",
+        "tags": [
+          "Doctor Foster",
+          "BBC",
+          "BBC One",
+          "BBC iPlayer",
+          "Suranne Jones",
+          "Mike Bartlett",
+          "British television",
+          "TV drama",
+          "psychological thriller",
+          "series recap",
+          "cast guide",
+          "episode guide"
+        ],
+        "title": "Doctor Foster Series 3: The Story, Cast and Episode Guide"
+      },
+      "status": "completed",
+      "submitted_at": 1798793908,
+      "task_id": "37QK3aYkovFUXwjUGNrzTq",
+      "title": "Longform narration draft | Doctor Foster on BBC recap , what series 3 is about , full cast list and episodes"
+    },
+    "astrotobby:5a6333e1ecac30341f47f9cc:source-audit:v6": {
+      "account": 1,
+      "balance_after": 177,
+      "balance_before": 180,
+      "completed_at": 1798793880,
+      "created_at": 1798793818,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": 177,
+      "refresh_before": 180,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "The first two series aired in 2015 and 2017, according to Radio Times and the Dunmow Broadcast/Southend Echo report. [S2; S7; S8]",
+          "On 30 December 2026, BBC published an interview excerpt about the possibility of a third series and a call that led to an affirmative response. The excerpt does not identify the speaker. [S1]",
+          "On 31 December 2026, Daily Star, Daily Express, Cosmopolitan, Dunmow Broadcast, and Southend Echo published reports about the return, schedule, or premise. [S3; S4; S6; S7; S8]",
+          "The third series was scheduled to begin on Friday, 1 January 2027 at 9:30 p.m. on BBC One and BBC iPlayer. Daily Express and Cosmopolitan also report that episode two would be available on iPlayer that day. These are scheduled-release reports, not confirmation in the supplied material that release occurred as planned. [S4; S6; S7]",
+          "Later episodes were scheduled for Sunday evenings at 9 p.m.; Daily Star specifies BBC One and BBC iPlayer. [S3; S6]"
+        ],
+        "conflicts_or_unknowns": [
+          "The gap is variously described as “after 10 years,” a “10-year” break, “more than nine years” after series two, or a decade after the original series’ events. These are approximate descriptions with different reference points; the excerpts do not provide exact dates to establish a precise interval. [S1; S3; S5; S6]",
+          "Release details are mostly compatible but not identically specified: Cosmopolitan says the first episode is on BBC One and iPlayer at 9:30 p.m.; Dunmow Broadcast specifies BBC One at that time; Daily Express specifies both platforms and says episode two is also released on iPlayer then. The excerpts do not present a clear contradiction. [S4; S6; S7]",
+          "Daily Express’s headline promises the “real reason” for the break, but its supplied excerpt does not give a detailed explanation from Bartlett. Daily Star briefly reports that the family’s last chapter needed time to breathe; a fuller rationale is not present. [S3; S4]",
+          "The BBC excerpt does not identify the speaker recalling the call, or explain who Jude is or what their role was. [S1]",
+          "The supplied excerpts do not contain the promised full cast list, episode-by-episode summaries, or a detailed account of the new series’ events, despite some headlines advertising cast information. [S5; S7; S8]",
+          "The identity of the person or people threatening Gemma, the outcome of her efforts, and whether she receives the advertised happy ending are not established. [S2; S4]",
+          "Dunmow Broadcast and Southend Echo carry the same headline and substantially identical excerpt, so they should be treated as repeated coverage, not independent corroboration. [S7; S8]",
+          "The supplied excerpts call this a final series, but provide no further production documentation about that designation. [S3; S6]"
+        ],
+        "core_story_facts": [
+          "Doctor Foster is returning for a third and final series, with Suranne Jones back as GP Gemma Foster; Mike Bartlett is identified as the creator. [S3]",
+          "In the BBC excerpt, an unnamed interviewee recalls that after 10 years they thought the show would not return; they say Jude called after a meeting at the BBC and asked whether they would do it again, and the interviewee answered yes. The excerpt does not identify the speaker. [S1]",
+          "The third series was scheduled to begin on Friday, 1 January 2027 at 9:30 p.m. on BBC One and BBC iPlayer. [S6; S7]",
+          "The release plan was five hour-long episodes; episode two was also scheduled for BBC iPlayer on New Year’s Day, with later episodes on Sunday evenings at 9 p.m. [S6]",
+          "The new story is set a decade after the original series’ events; Gemma has found love again and is preparing to marry. [S6]",
+          "Daily Express frames the conflict around Gemma trying to protect loved ones and expose whoever is intent on harming her; the excerpt does not identify the antagonist or reveal the outcome. [S4]",
+          "Bartlett says he hopes viewers feel the story has reached the right ending and that its audience is satisfied with a happy ending. The excerpt records his aim, not the actual ending. [S2]",
+          "Daily Star reports that Bartlett said the family’s final chapter needed time to breathe. The supplied excerpt does not include a direct quotation elaborating on that rationale. [S3]"
+        ],
+        "critical_context": [
+          "The original plot is summarized as Dr Gemma Foster taking revenge on her husband after his affair. This is background to the return, not a detailed account of the new series. [S7; S8]",
+          "Manchester Evening News reports that nearly 10 million people watched the series-two finale and that all 10 episodes of the first two series were streaming on BBC iPlayer at the time of its report. [S5]",
+          "Radio Times says the first two series received awards, including a BAFTA for best drama series. [S2]",
+          "The “protect those she loves,” “dispense justice,” and happy-ending language describes promotional stakes or a creator’s stated hope; none establishes how the plot resolves. [S2; S4]",
+          "The BBC call anecdote’s speaker is unnamed in the supplied excerpt; do not attribute it to Suranne Jones, Mike Bartlett, or another person. [S1]"
+        ],
+        "supported_facts": [
+          "The reports describe a third series of Doctor Foster returning to BBC One and BBC iPlayer, with Suranne Jones reprising Dr Gemma Foster. Daily Star calls it the third and final series. [S3; S7; S8]",
+          "Mike Bartlett is identified as the show’s creator. The first two series are reported to have aired in 2015 and 2017. [S2; S7]",
+          "The Dunmow Broadcast/Southend Echo excerpt summarizes the original story as Dr Gemma Foster taking revenge on her husband after his affair. [S7; S8]",
+          "Manchester Evening News reports nearly 10 million viewers for the series-two finale and says all 10 episodes of the first two series were streaming on BBC iPlayer at the time of its report. [S5]",
+          "Radio Times says the first two series received awards, including a BAFTA for best drama series. [S2]",
+          "Cosmopolitan reports five hour-long episodes, a first-episode release scheduled for 1 January 2027 at 9:30 p.m. on BBC One and BBC iPlayer, a same-day iPlayer release for episode two, and later episodes on Sunday evenings at 9 p.m. [S6]",
+          "Cosmopolitan describes the new story as set a decade after the original series’ events, with Gemma having found love again and preparing to marry. [S6]",
+          "Daily Express describes Gemma as fighting to protect people she loves and expose whoever is intent on hurting her. This is presented as a promotional question, not a confirmed account of the resolution. [S4]",
+          "Radio Times quotes Bartlett saying he would like viewers to feel the story got the right ending and that its audience receives a satisfying happy ending. This is a stated aim, not confirmation of the ending. [S2]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798793818,
+      "task_id": "UbamQpbBruZPgegfWMxvx6",
+      "title": "Longform source audit | Doctor Foster on BBC recap , what series 3 is about , full cast list and episodes"
+    },
+    "astrotobby:5a6333e1ecac30341f47f9cc:story-outline:v7": {
+      "account": 1,
+      "balance_after": 177,
+      "balance_before": 177,
+      "completed_at": 1798793907,
+      "created_at": 1798793881,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 177,
+      "refresh_before": 177,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not restate that Series 3, its cast, and its episodes are unverified in every movement; establish the limitation once, then distinguish the specific unknowns.",
+          "Do not pad the recap section with plot details absent from the supplied text.",
+          "Do not present speculation as a confirmed commission or storyline."
+        ],
+        "central_question": "What can the supplied material actually establish about a possible Doctor Foster Series 3, its story, cast, and episodes?",
+        "hook": "Viewers are looking for a Doctor Foster Series 3 guide, but the visible source names the topics without supplying evidence that a third series exists or details about it.",
+        "movements": [
+          "Opening (0:45): Frame the audience’s search and the evidence gap. Make clear that the source does not confirm a Series 3.",
+          "Recap (1:15): Explain that a useful recap needs verified plot information; none appears in the supplied text, so specific recap details remain unknown.",
+          "Series 3 status and story (1:30): State that the source provides no commissioning confirmation or official premise. Separate any future reporting from speculation; do not invent a storyline.",
+          "Cast and episode guide (1:30): Note that no cast names, episode titles, episode count, or release details are supplied. Mark these details as unknown rather than guessing.",
+          "Payoff (0:45): Conclude that the material cannot support claims about Series 3’s premise, cast, or episode list. The reliable takeaway is the boundary between the question viewers want answered and the evidence provided."
+        ],
+        "payoff": "The supplied text does not establish whether Series 3 exists or provide its story, cast, or episode details; a responsible outline makes those gaps explicit instead of filling them with guesses."
+      },
+      "status": "completed",
+      "submitted_at": 1798793882,
+      "task_id": "fDrF8ktDNAwy5ETUNqMaFe",
+      "title": "Longform story outline | Doctor Foster on BBC recap , what series 3 is about , full cast list and episodes"
     },
     "astrotobby:5ad9629f5461bae8d9380b6b:source-audit:v6": {
       "account": 1,
@@ -23650,6 +24348,299 @@
       "task_id": "SDXNopkYY6YcvwUSPU7r3t",
       "title": "Longform source audit | Trump names new White House communications director - CNN"
     },
+    "astrotobby:d849697b5e30877d375ba893:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 174,
+      "balance_before": 174,
+      "completed_at": 1798794027,
+      "created_at": 1798794014,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 174,
+      "refresh_before": 174,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "Unable to assess: the narration and source excerpts are not visible in the provided message."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798794014,
+      "task_id": "JX9q9HZfvdAz5oKJs5nQH7",
+      "title": "Independent engagement re-review 0 | Doctor Foster on BBC recap , what series 3 is about , full cast list and episodes"
+    },
+    "astrotobby:d849697b5e30877d375ba893:engagement-review:v1:1": {
+      "account": 1,
+      "balance_after": 152,
+      "balance_before": 154,
+      "completed_at": 1798794398,
+      "created_at": 1798794339,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 152,
+      "refresh_before": 154,
+      "rejection_history": [],
+      "result": {
+        "clarity": 8,
+        "hook": 7.8,
+        "overall": 7.1,
+        "pacing": 6.7,
+        "payoff": 6.8,
+        "repeated_ideas": [
+          "The wedding is framed repeatedly as both Gemma’s new beginning and the point where danger threatens her future.",
+          "The narration reiterates that the community knows Gemma’s history and that the past with Simon and Tom remains unresolved.",
+          "The need to protect loved ones, the threat to Gemma’s reputation, and the unknown identity of the person targeting her recur in the opening, middle, and closing sections."
+        ],
+        "retention": 6.8,
+        "specificity": 8.1,
+        "story_arc": 7.2,
+        "unsupported_claims": [
+          "The claim that Jones and Carvel not seeing each other before filming helped preserve their on-screen tension is a causal interpretation; the meeting sequence alone does not establish that effect."
+        ],
+        "weaknesses": [
+          "Pacing: The extended production-background section about Jones’s executive-producer role and development process stalls the forward motion; shorten it or tie each detail more directly to Gemma’s conflict.",
+          "Retention: The threat, wedding, reputation risk, and need to protect loved ones are restated several times; consolidate the setup and use the space for escalation or new information.",
+          "Story arc: The narration shifts among the central threat, backstory, cast, production, awards, and scheduling without consistently rising stakes; group supporting context around the wedding-and-threat arc.",
+          "Payoff: The ending returns to the opening danger but adds little beyond confirming that the threat’s source remains unknown; give the final beat a sharper consequence or new question within the spoiler limits.",
+          "Clarity: Story chronology and broadcast details arrive in quick succession; distinguish the timeline of events from release and scheduling information."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798794342,
+      "task_id": "graW8LJYrytyat4X9297uK",
+      "title": "Independent engagement re-review 1 | Doctor Foster on BBC recap , what series 3 is about , full cast list and episodes"
+    },
+    "astrotobby:d849697b5e30877d375ba893:engagement-review:v1:2": {
+      "account": 1,
+      "balance_after": 150,
+      "balance_before": 150,
+      "completed_at": 1798794473,
+      "created_at": 1798794453,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 150,
+      "refresh_before": 150,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and source excerpts aren’t visible here, so I can’t assess the script or verify its claims."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798794455,
+      "task_id": "YXaQPuJB8DdLfoGk645w9n",
+      "title": "Independent engagement re-review 2 | Doctor Foster on BBC recap , what series 3 is about , full cast list and episodes"
+    },
+    "astrotobby:d849697b5e30877d375ba893:engagement-review:v1:3": {
+      "account": 1,
+      "balance_after": 146,
+      "balance_before": 146,
+      "completed_at": 1798794586,
+      "created_at": 1798794573,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 146,
+      "refresh_before": 146,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and source excerpts are not visible in the provided text, so an evidence-based review and score cannot be made."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798794573,
+      "task_id": "8uAFBiG3ycTQkFamdUWFoX",
+      "title": "Independent engagement re-review 3 | Doctor Foster on BBC recap , what series 3 is about , full cast list and episodes"
+    },
+    "astrotobby:d849697b5e30877d375ba893:engagement-review:v1:4": {
+      "account": 1,
+      "balance_after": 140,
+      "balance_before": 140,
+      "completed_at": 1798794704,
+      "created_at": 1798794690,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 140,
+      "refresh_before": 140,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and full source excerpts are not visible in the provided text, so they cannot be assessed or fact-checked."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798794691,
+      "task_id": "T5nkt2Mcyp9fcqzv6qhqHZ",
+      "title": "Independent engagement re-review 4 | Doctor Foster on BBC recap , what series 3 is about , full cast list and episodes"
+    },
+    "astrotobby:d849697b5e30877d375ba893:engagement-review:v1:5": {
+      "account": 1,
+      "balance_after": 137,
+      "balance_before": 137,
+      "completed_at": 1798794804,
+      "created_at": 1798794784,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 137,
+      "refresh_before": 137,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [
+          "The narration and source excerpts are not available in the visible prompt, so claims cannot be checked."
+        ],
+        "weaknesses": [
+          "Unable to evaluate the narration or assign meaningful scores without its text."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798794785,
+      "task_id": "T7uXoYiEy2xN5vcuu7uQCk",
+      "title": "Independent engagement re-review 5 | Doctor Foster on BBC recap , what series 3 is about , full cast list and episodes"
+    },
+    "astrotobby:d849697b5e30877d375ba893:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 156,
+      "balance_before": 173,
+      "completed_at": 1798794261,
+      "created_at": 1798794055,
+      "credit_usage": 17,
+      "profile": "lite",
+      "refresh_after": 156,
+      "refresh_before": 173,
+      "rejection_history": [],
+      "result": {
+        "narration": "Gemma Foster is about to get married. Friends and family have gathered for what should be a new beginning. But a threat from her past has reached the wedding. Her happiness and reputation are at risk. Gemma must protect the people she loves and discover who wants to hurt her.\n\nWhen Doctor Foster returns, Gemma is still a GP. She lives in the same house, in the same village where her private life was once laid bare. A decade has passed since the events that tore her family apart. The community has not forgotten what happened. Gemma has had to harden herself and carry on where everyone knows her history.\n\nThat history began with her husband, Simon. Gemma discovered that he was having an affair. She answered with a calculated act of revenge, and the fallout reached far beyond their marriage. Their son Tom was caught in that damage. He was ten when he went missing, a development that remains part of the family story Gemma is returning to.\n\nThe years have changed Gemma’s life, but they have not erased that history. She kept working as a doctor through the COVID-19 pandemic. The series brings that stretch of time into the character’s life, showing the years that passed between the original story and this one. Gemma has continued to work and live among people who know what happened to her family.\n\nNow there is Callum. Played by Dustin Demri-Burns, he is the man Gemma has chosen to marry. His arrival brings warmth that was absent from her relationship with Simon. Suranne Jones said it mattered to find someone who could bring a genuine smile to Gemma’s face. Demri-Burns’s comedy background helped create that change in tone. Callum offers Gemma the chance of a relationship that does not begin with betrayal.\n\nThat makes the threat around the wedding more than a passing disruption. As the day approaches, shadows from Gemma’s past return. The series synopsis says she must protect those she loves and expose whoever is trying to hurt her. Her reputation is at stake as well. The wedding gathers friends and family around her, making the question of who to trust part of the danger.\n\nSimon is part of that past, and Bertie Carvel returns to play him. Jones and Carvel did not see each other before filming. They met again at the readthrough. The separation helped preserve the unsettled edge between them on screen. Their characters share a history that cannot be reduced to the affair that began the story. Carvel described returning to Simon as like developing a photograph. He said the role emerged through a fluid mix of human traits and history, rather than arriving all at once. Becoming a father himself also gave him a moving new perspective on the family story.\n\nThe series brings back another familiar pressure point: the Doctor Foster dinner party. This time, the scene leans on poetry and psychological tension. The focus falls not only on what people say, but on what others are thinking while the awkwardness builds. The result shifts attention to the feelings beneath the conversation, while the people in the room try to keep their composure.\n\nGemma’s friend and colleague Ros returns, played by Thusitha Jayasundera. The new cast includes Gracie Oddie-James, Anjana Vasan and Christina Balmer, alongside Demri-Burns as Callum. They join Jones and Carvel in a story where old relationships and new attachments meet around Gemma’s attempt to protect her future.\n\nFor writer Mike Bartlett, this series completes the story he conceived as a Medea trilogy, drawing on Greek mythology. He has described time as an active presence in the drama, much as it is in Shakespeare’s The Winter’s Tale. That idea gives the return room to show how people change while the consequences of their earlier choices remain. Bartlett’s scripts arrived as page-turning thrillers, but their shape was closer to a stage play built around an argument. The pandemic is one part of the changed world Gemma has lived through; the history with Simon and Tom is another.\n\nJones returned not only as Gemma, but also as an executive producer through her company, TeamAkers. She worked with Bartlett and the production team for almost two years before filming. Their decisions included casting, director choices, costumes, colour palettes and the final edit. That preparation shaped the return before Jones stepped back into the role.\n\nJude, an executive producer at Drama Republic, called Jones while she was at a local cinema. She had thought the door on Gemma was closed, but agreed to return after finding a new connection to the story. Jones’s son was approaching nine, close to the age of Gemma’s missing son Tom when the earlier events unfolded. That made the material feel different to her. She also considered how Gemma had changed after years of working as a GP and living in a community where her private life was known. The contrast with Callum’s warmth gave Jones a new way to play a character who had spent years protecting herself.\n\nDoctor Foster began in 2015 and returned for a second series in 2017. Its finales drew nearly 10 million viewers. Both series won National Television Awards, and Jones won a BAFTA for her performance as Gemma. The first two series together contain all ten episodes. The new story returns to that family, but its central concern is what Gemma can still build after everything that happened.\n\nThe third series has five episodes. It starts on New Year’s Day at 9:30 p.m. on BBC One and BBC iPlayer. The second episode is also available on iPlayer that evening, ahead of its television broadcast on Sunday, January 3, at 9 p.m. The remaining episodes are scheduled for 9 p.m. on Sundays in January. The first two series are also available on iPlayer.\n\nThe preview does not identify who is behind the threat. Gemma’s wedding is where the new life she has chosen meets the danger she has not yet been able to leave behind."
+      },
+      "status": "completed",
+      "submitted_at": 1798794056,
+      "task_id": "ZVBn6UA3fjdy5NTtVhHRTa",
+      "title": "Manus targeted engagement revision 1 | Doctor Foster on BBC recap , what series 3 is about , full cast list and episodes"
+    },
+    "astrotobby:d849697b5e30877d375ba893:engagement-revision:v3:2": {
+      "account": 1,
+      "balance_after": 150,
+      "balance_before": 152,
+      "completed_at": 1798794453,
+      "created_at": 1798794399,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 150,
+      "refresh_before": 152,
+      "rejection_history": [],
+      "result": {
+        "narration": "Gemma Foster is getting married. Friends and family have gathered for what should be a fresh start. But the new series brings a threat from her past to the wedding. Gemma must protect the people around her and find out who is trying to hurt her. The preview does not reveal who is behind it. That unanswered question hangs over the day she has chosen to begin again.\n\nTo understand why this wedding matters, the story reaches back ten years. Gemma discovered that her husband, Simon, was having an affair. She answered with a calculated act of revenge. The fallout did not stay between the two of them. Their son, Tom, was caught in the damage. He was fifteen when he disappeared, and his loss remains part of the family story Gemma has to face.\n\nNow Gemma is still a GP, living and working in the village where those events became public knowledge. The new series returns her to the same house and community. A decade has passed, but the people around her know what happened. The story follows the years between the original events and this new chapter, including the time Gemma spent working through the COVID-19 pandemic.\n\nThat stretch of time has changed the world Gemma lives in. It has also given the story a way to show the years that passed rather than simply skip over them. Gemma has kept working as a doctor. She has continued to live among people who know her history. What has not changed is that the past still shapes her family.\n\nThen there is Callum, the man Gemma has chosen to marry. Dustin Demri-Burns plays him. Callum brings a warmth that was missing from Gemma’s relationship with Simon. Suranne Jones said it mattered to find someone who could bring a genuine smile to Gemma’s face. Demri-Burns’s comedy background helped create that change in tone.\n\nCallum gives Gemma the possibility of a different kind of relationship. But that future is being tested before the wedding can become a new beginning. The series synopsis says Gemma must protect the people she loves and expose whoever is trying to hurt her. Her reputation is also at risk. With friends and family gathered, the question of whom she can trust is part of the danger.\n\nSimon returns too, played again by Bertie Carvel. Jones and Carvel did not meet before filming. They saw each other again at the readthrough, a separation that helped keep an unsettled edge between them on screen. Their characters carry more than the memory of the affair. They share the history of a family whose life was changed by what followed.\n\nCarvel described returning to Simon as like developing a photograph. He said the character emerged through a fluid mix of human traits and history, rather than arriving all at once. Becoming a father himself also gave Carvel a new perspective on the family story. That perspective matters in a series where the choices made by the adults have shaped Tom’s life as well as their own.\n\nThe return also brings back one of the show’s familiar pressure points: the Doctor Foster dinner party. This time, the scene uses poetry and psychological tension. The focus falls on what people are thinking as well as what they say. As awkwardness builds, the people in the room try to keep their composure. The scene brings the strain of the characters’ relationships into an ordinary social gathering.\n\nGemma’s friend and colleague Ros is back, played by Thusitha Jayasundera. The new cast includes Gracie Oddie-James, Anjana Vasan and Christina Balmer. They join Jones, Carvel and Demri-Burns as old relationships and new attachments meet around Gemma’s wedding and the threat surrounding it.\n\nWriter Mike Bartlett has said the series completes the story he conceived as a Medea trilogy, drawing on Greek mythology. He has also described time as an active presence in the drama, as it is in Shakespeare’s The Winter’s Tale. That idea gives the new season space to show what a decade can change, while the consequences of earlier choices remain.\n\nBartlett’s scripts arrived as page-turning thrillers, but their shape was closer to a stage play built around an argument. That approach continues in the return: the story moves through the relationships and the tension between its characters. Jones returned as Gemma and as an executive producer through her company, TeamAkers. She worked with Bartlett and the production team for almost two years before filming. Their work included casting, director choices, costumes, colour palettes and the final edit.\n\nThe decision to return began with a phone call from Jude, an executive producer at Drama Republic. Jones was at a local cinema when the call came. She had thought the door on Gemma was closed, but a new connection to the story changed her mind. Her son was approaching nine, close to the age Tom was when the earlier events unfolded. That made the material feel different to her. She also considered how Gemma had changed after years as a GP, in a community where her private life was known.\n\nThe contrast between Callum’s warmth and Gemma’s guarded life gave Jones another way into the role. It also helps explain why the wedding is more than a gathering at the start of the season. It brings the future Gemma has chosen into the same story as the family history she cannot simply leave behind.\n\nDoctor Foster began in 2015 and returned for a second series in 2017. The second series finale drew nearly ten million viewers. Both series won National Television Awards, and the first series received a BAFTA for best drama series. Together, the first two series contain ten episodes. The new story is a five-episode third series.\n\nThe fictional timeline and the broadcast schedule are separate. In the story, ten years have passed since the events that broke apart Gemma’s family. For viewers, the series begins on New Year’s Day at 9:30 p.m. on BBC One and BBC iPlayer. The second episode is also available on iPlayer that evening, before its television broadcast on Sunday, January 3, at 9 p.m. The remaining episodes are scheduled for 9 p.m. on Sundays in January. The first two series are also available on iPlayer.\n\nThe new season brings Gemma to her wedding with a future she has chosen and a threat she has not yet traced. The question is no longer only what happened to her family ten years ago. It is whether she can make a new life with Callum while that history is still reaching into the present."
+      },
+      "status": "completed",
+      "submitted_at": 1798794403,
+      "task_id": "csyTCqhULTcjGRD2zZMVK4",
+      "title": "Manus targeted engagement revision 2 | Doctor Foster on BBC recap , what series 3 is about , full cast list and episodes"
+    },
+    "astrotobby:d849697b5e30877d375ba893:engagement-revision:v3:3": {
+      "account": 1,
+      "balance_after": 146,
+      "balance_before": 149,
+      "completed_at": 1798794571,
+      "created_at": 1798794501,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": 146,
+      "refresh_before": 149,
+      "rejection_history": [],
+      "result": {
+        "narration": "Gemma Foster is about to get married. Then someone threatens the wedding. Friends and family are gathered for a day meant to begin a new chapter, but the danger comes from a past Gemma thought she had left behind. She has to protect the people around her and discover who is trying to hurt her. The preview keeps that person’s identity secret. So the first question is simple: who wants to stop Gemma now?\n\nThe answer may lie ten years back, when Gemma found out that her husband, Simon, was having an affair. She did not let the discovery pass quietly. She planned her revenge, and the fallout reached far beyond their marriage. Their son, Tom, was caught between the adults. At fifteen, he disappeared. That absence is part of what Gemma and Simon bring with them into this new story.\n\nA decade later, Gemma is still a GP in the village where the family’s private crisis became public knowledge. She has not left the place or the work that tie her to it. The people around her know her history. Time has moved on, but the past has not become private again. And now, on the day Gemma is preparing to marry someone new, that history is back in the room.\n\nThe new man is Callum, played by Dustin Demri-Burns. He offers Gemma a different kind of relationship from the one she had with Simon. Suranne Jones has said that it mattered to find someone who could bring a genuine smile to Gemma’s face. Demri-Burns’s comedy background helped bring warmth to the role. Callum is not simply a new name in the family story. He represents the life Gemma has chosen after everything that came before.\n\nBut choosing a future does not guarantee that the past will stay away. The series synopsis says Gemma must protect the people she loves and expose whoever is trying to hurt her. Her reputation is also in danger. With friends and family gathered for the wedding, the threat has an audience. Gemma has to work out whom she can trust while the people closest to her are all part of the occasion.\n\nThen Simon returns. Bertie Carvel plays him again, opposite Jones as Gemma. The actors had not seen each other before filming. They met again at the readthrough, a gap that helped preserve an unsettled feeling between them on screen. Their characters are joined by more than the memory of the affair. They share the consequences of a family breaking apart, and Tom’s disappearance remains part of that history.\n\nCarvel has described finding Simon again as like developing a photograph. He said the character came into focus through a fluid mix of human traits and history. Becoming a father himself also gave Carvel a new perspective on the family story. That does not resolve what happened to Tom. It changes the point of view from which Simon’s role in the family can be played.\n\nThe return of Simon also brings back one of the drama’s most familiar tests: the dinner party. This time, the scene uses poetry and psychological tension. The characters have to manage what is happening inside them while maintaining appearances in front of one another. The setting is ordinary, but the pressure is not. It gives the story a place where Gemma’s old relationships and her new life can collide face to face.\n\nRos, Gemma’s friend and colleague, is also back, played by Thusitha Jayasundera. New cast members include Gracie Oddie-James, Anjana Vasan and Christina Balmer. Their arrival expands the circle around Gemma, as established relationships and new attachments meet at a wedding already overshadowed by a threat. The names matter less than the question their presence raises: how much of Gemma’s past will the people in her present be asked to carry?\n\nThat question is one reason the story makes room for the years between the earlier crisis and this wedding. The series follows Gemma through time, including the period when she worked through the COVID-19 pandemic. This gives the audience a view of the years that passed, rather than asking us to treat a decade as a blank space. Gemma continues her work as a doctor, in the same community. The timeline shows how life went on around the unresolved family history.\n\nCreator Mike Bartlett has said the series completes the story he conceived as a Medea trilogy, drawing on Greek mythology. He has also pointed to time as an active force in the drama, as in Shakespeare’s The Winter’s Tale. That idea connects directly to the gap in the story: time can change the people who lived through a crisis, but it cannot erase the consequences of their choices. The new chapter asks what those consequences look like after years of ordinary life have accumulated around them.\n\nThe long wait between seasons also mattered to the people making the show. Jones had thought the door on Gemma was closed. She reconsidered after a call from Jude, an executive producer at Drama Republic. Jones was at a local cinema when the call came. At home, her son was approaching nine, close to the age Tom had been when the earlier events unfolded. Jones said that connection made the material feel different to her. It gave her a new way to think about Gemma as a mother, not only as a doctor or a woman betrayed by her husband.\n\nJones returned as Gemma and as an executive producer through her company, TeamAkers. She worked with Bartlett and the production team for nearly two years before filming. That work included casting, choosing directors, costumes, colour palettes and the final edit. This time behind the camera sits alongside the performance: Jones was helping shape how Gemma’s next chapter would be told, as well as playing it.\n\nThe first two series turned a private affair into a public reckoning. This season asks whether Gemma can put the past to bed, dispense justice, and claim the future she deserves."
+      },
+      "status": "completed",
+      "submitted_at": 1798794502,
+      "task_id": "n8sJUAcsaqfx9Tu6Y8QaA9",
+      "title": "Manus targeted engagement revision 3 | Doctor Foster on BBC recap , what series 3 is about , full cast list and episodes"
+    },
+    "astrotobby:d849697b5e30877d375ba893:engagement-revision:v3:4": {
+      "account": 1,
+      "balance_after": 140,
+      "balance_before": 145,
+      "completed_at": 1798794690,
+      "created_at": 1798794608,
+      "credit_usage": 5,
+      "profile": "lite",
+      "refresh_after": 140,
+      "refresh_before": 145,
+      "rejection_history": [],
+      "result": {
+        "narration": "Gemma Foster is preparing to marry Callum when shadows from her past threaten her happiness and reputation. Friends and family are gathering, and Gemma must work out who is trying to hurt her before the wedding becomes another public reckoning. The series keeps that person’s identity under wraps. But the threat points back to the family crisis that once changed all their lives.\n\nA decade earlier, Gemma discovered that her husband, Simon, was having an affair. She answered with revenge. The consequences reached their son, Tom, who disappeared at fifteen. That is where the new story begins to take shape: Tom is no longer a child caught between his parents. He is an adult, and Gemma is hoping they can see each other again.\n\nThe long break between seasons reflects the scale of that ending. Creator Mike Bartlett has said Tom’s departure carried a bigger emotional impact than he expected. The team did not want to return too soon. They waited until there was a clear story to tell. Now Tom has grown up, and the family has to face what happened from a different distance. The years between the two crises are part of the story, not a blank space to skip over.\n\nGemma is still a GP, still living in the same house. She has spent those years in the community that knows her private life. She also worked as a doctor through the COVID-19 pandemic. Suranne Jones has said that Gemma would have had to harden herself as village life carried on around her. The wedding puts her plans for a fresh start in front of the same community that remembers the old one.\n\nThere is reason for Gemma to feel hopeful. She has met Callum, a new partner played by Dustin Demri-Burns, and is preparing to marry him. Jones wanted this relationship to show a side of Gemma viewers had rarely seen: someone who could make her smile. She said Simon had not often brought that out in her. Callum is described by Bartlett as kind, fun, and deeply in love with Gemma. Their relationship gives the wedding a real future to protect.\n\nTom’s return complicates that future in a more personal way. Tom Taylor plays him as an adult who has tried to build a life after the trauma of his childhood. He is studying a BTEC course in health and social care, following a path close to Gemma’s work. He has also found love with Mia, played by Gracie Oddie-James. But Taylor says Tom’s outlook shifts as the series goes on. His apparent steadiness does not settle the question of what he wants from his parents.\n\nFor Tom, seeing Gemma again is not a simple reunion. Taylor describes their relationship as tentative and painful. Tom knows his mother, but he has to figure out who she is now. He fears being put back in the position he occupied as a child: caught between his parents and used as a pawn. That fear explains why a meeting between them carries more weight than a greeting after years apart. Gemma wants to see her son and make things right. Tom has his own reasons to be cautious.\n\nSimon returns too. Bartlett says he has been living a quiet life near London and has spent time in therapy, trying to understand his past actions. That information changes the question around him. The story is not simply whether he will come back; it is what a decade has done to someone who helped break the family apart. Gemma, Simon, and Tom have all lived through the same history, but they have not lived it in the same way.\n\nJones, Carvel, and Taylor had not reunited as the Foster family in person for ten years. Jones and Bertie Carvel first saw each other again at the readthrough. They wanted to keep some distance until that moment, then discover the characters together on set. Carvel described returning to Simon as a gradual process, like developing a photograph. For the drama, that gap gives the family’s first new encounters a real sense of uncertainty.\n\nThe people around Gemma matter because the threat reaches beyond the couple at the centre of the old story. Her neighbour Naomi, played by Rosalie Craig, has become her best friend. Bartlett describes Naomi as someone Gemma can rely on. Ros, Gemma’s friend and colleague, also returns, along with Neil, her neighbour, and Lucy. Their presence gives Gemma a circle of relationships in the present. It also raises the stakes when friends and family gather for a wedding under threat.\n\nThe show brings back its dinner-party tension as well. Jones says this new scene is more poetic than before. The writing pays attention not only to what people say, but to what others at the table are thinking. That makes the dinner an opportunity for the characters’ private feelings to press against their public behaviour. It fits a story where appearances matter, and where Gemma’s reputation is now part of what she stands to lose.\n\nTime has changed the people in the story, but it has not removed the history they share. Jones has said she did not want Gemma to fixate on the past. Instead, she looked at how the years had changed her: the community had seen her private life, she had kept working, and she had fallen in love again. The series begins with an optimistic Gemma. The threat tests whether that optimism can survive when the family she hoped to reconnect with is close again.\n\nBartlett has said the return was never meant to keep the series running indefinitely. He wanted to finish the story he had conceived as a Medea trilogy. Jones, as an executive producer, worked with him and the production team during development. She said she kept returning to what Gemma wanted most: to see Tom and make things right. That gives the final chapter a clear personal centre, even as the wedding threat drives the suspense.\n\nThe five-part series brings the Foster family to a final test. Gemma must protect the people she loves and expose whoever is trying to hurt her. She is also trying to claim a future with Callum and rebuild a relationship with Tom, while facing the man whose affair began the earlier collapse. Bartlett has said he hopes viewers feel the story has reached a satisfying happy ending. Whether Gemma can get there is the question the wedding leaves hanging."
+      },
+      "status": "completed",
+      "submitted_at": 1798794608,
+      "task_id": "dshYVak3ZfdimtS2VhxZrF",
+      "title": "Manus targeted engagement revision 4 | Doctor Foster on BBC recap , what series 3 is about , full cast list and episodes"
+    },
+    "astrotobby:d849697b5e30877d375ba893:engagement-revision:v3:5": {
+      "account": 1,
+      "balance_after": 137,
+      "balance_before": 139,
+      "completed_at": 1798794783,
+      "created_at": 1798794731,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 137,
+      "refresh_before": 139,
+      "rejection_history": [],
+      "result": {
+        "narration": "Gemma Foster is preparing to marry Callum when someone begins trying to hurt her. The threat arrives as friends and family gather around the wedding, putting her reputation and her new start at risk. Gemma has to find out who is behind it before the day turns into another public reckoning. The identity is kept under wraps, but the danger points straight back to the family she has spent years trying to leave behind.\n\nNearly a decade ago, Gemma discovered that her husband, Simon, was having an affair. She chose revenge, and the damage spread through the family. Their son, Tom, disappeared when he was fifteen. Now he is an adult, and the question facing Gemma is no longer how to protect a child caught between his parents. It is whether she and Tom can meet again as the people they have become.\n\nThat return gives the wedding threat a personal cost. Gemma is not only trying to protect a celebration. She is hoping to see her son and make things right, while building a future with someone new. The past she wants to repair is also the part of her life that could undo the present. The series keeps those pressures together: the approaching wedding, Tom’s return, and the unresolved consequences of Simon’s affair.\n\nThe wait between seasons matters because Tom’s departure left a deep mark on the story. Creator Mike Bartlett has said that it affected him more than he expected. He did not want to bring the drama back without a clear reason. The years have now given Tom time to grow up and build a life beyond his parents’ conflict. They have also left Gemma to face the consequences without knowing what a reunion with him will look like.\n\nGemma has stayed in the same house and continued working as a GP. She has lived in the community that knows what happened in her private life. She also worked as a doctor during the COVID-19 pandemic. Suranne Jones has said that Gemma would have had to harden herself as village life carried on around her. The wedding places her hopes for a fresh start in front of people who remember the old one.\n\nThere is something real for Gemma to lose. Callum, played by Dustin Demri-Burns, is the person she has chosen to marry. Bartlett describes him as kind and fun, and as deeply in love with her. Jones wanted the relationship to reveal a happier side of Gemma than viewers often saw with Simon. Their wedding is not just a way to begin a new chapter. It shows how much Gemma believes she can now have a life beyond the marriage that ended in betrayal.\n\nTom’s return puts that hope under strain. Tom Taylor plays him as someone who has tried to build a life after a traumatic childhood. He is studying a BTEC course in health and social care, close to the work Gemma does. He has also found love with Mia, played by Gracie Oddie-James. Those parts of his life show that he has grown beyond the boy who left. They do not mean he is ready to trust his mother again.\n\nTaylor describes Tom and Gemma’s reunion as tentative and painful. Tom knows who Gemma was, but has to work out who she is now. He is afraid of being put back in the position he occupied as a child: caught between his parents and used as a pawn. Gemma wants to reconnect, but wanting that does not settle the question for Tom. He has reasons to approach her carefully, and his own life to protect.\n\nSimon also returns to the story. Bartlett says that he has been living quietly near London and has spent time in therapy, trying to understand his past actions. That detail adds a different complication to the family’s reunion. Simon is not simply the figure from Gemma’s old life; he is someone who has spent years reflecting on what he did. The series can bring him back without making Gemma and Tom’s history disappear. Each of them has carried the same family rupture from a different place.\n\nThe conflict reaches beyond the three of them because Gemma’s life is public within the community around her. Her neighbour Naomi, played by Rosalie Craig, has become her best friend. Bartlett describes Naomi as someone Gemma can rely on. Friends and family gathered for a wedding create a setting where private loyalties and public appearances meet. That is familiar territory for Doctor Foster, where people can sit together and still be guarding what they really think.\n\nThe returning dinner-party scene brings that tension into the room. Jones has described it as more poetic than the earlier one, with attention to what people say and to what the others at the table are thinking. The scene gives the characters a chance to behave politely while their private feelings press close to the surface. In a story where Gemma’s reputation is exposed to the people around her, what stays unsaid can matter as much as what is spoken.\n\nThe production’s long gap also shaped how the cast approached the reunion. Jones and Bertie Carvel had not played Gemma and Simon together in person for ten years. They first saw each other again at the readthrough and chose to keep some distance until then. Carvel described returning to Simon as a gradual process. That careful approach fits a family that cannot simply resume where it left off. The actors themselves had to meet the characters again after a long separation.\n\nJones has said she did not want Gemma to spend the new series fixating on the past. She focused instead on the life Gemma had made: she had kept working, lived with the knowledge of the community, and fallen in love again. That choice helps explain why the wedding is central. Gemma is looking forward, but the people and events that shaped her are close enough to test whether that future can hold.\n\nBartlett has said the story was conceived as a Medea trilogy, with an ending in mind rather than an indefinite continuation. Jones, also an executive producer, worked with him and the production team during development. She said she kept returning to what Gemma wanted most: to see Tom and make things right. That gives the final chapter a clear destination. The threat around the wedding drives the immediate suspense, while Gemma’s effort to reconnect with her son gives the family story its central question.\n\nThe five-part series brings the Foster family to its last test. Gemma is trying to hold on to her relationship with Callum and reach Tom without asking him to erase what happened. Simon’s return brings the original rupture back into view, while the threat surrounding the wedding makes the present feel uncertain. The final chapter is meant to bring this family story to a close, with Gemma’s attempt to see Tom and make things right at its heart. Bartlett has said he hopes viewers feel it reaches a satisfying happy ending. That is the payoff the wedding now has to earn."
+      },
+      "status": "completed",
+      "submitted_at": 1798794733,
+      "task_id": "fxpST9TcYM9NAQJRzzRhEC",
+      "title": "Manus targeted engagement revision 5 | Doctor Foster on BBC recap , what series 3 is about , full cast list and episodes"
+    },
     "astrotobby:df434f7a4646a11c4147c10b:engagement-revision:v8:1": {
       "account": 4,
       "balance_before": 153,
@@ -32462,6 +33453,25 @@
       "task_id": "ABeLcTo4yp2YNr2zR5xjkz",
       "title": "Long-form provider fallback | independent-editorial-stage"
     },
+    "generic-fallback:independent-editorial-stage:9c01027343fe370fc9ef81fa3b6105df3e80967e": {
+      "account": 1,
+      "balance_after": 127,
+      "balance_before": 128,
+      "completed_at": 1798795253,
+      "created_at": 1798795213,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 127,
+      "refresh_before": 128,
+      "rejection_history": [],
+      "result": {
+        "text": "By the end of 2026, Elon Musk’s promised full-length AI version of Homer’s *The Odyssey* had not been released. The concrete installment described in the reports was a seven-minute video posted in October and presented as the first episode of a series. The difference between those two things is the central fact: a feature-length movie had been promised by a stated deadline, while the public release was a short opening episode.\n\nMusk made the promise in July on X. His words, as reported by *The Hollywood Reporter*, were direct: “Before this year ends, Grok Imagine will make a full-length movie of *The Odyssey*.” The project’s stated ambition went beyond duration. Musk also described the adaptation as “historically accurate and true to the art of Homer.” That gave the announcement a specific finish line, and a specific description of what the film was meant to be.\n\nA promise with a deadline can be assessed against what was released by that date. Here, the stated deadline was the end of the year, and the stated deliverable was a full-length movie. In October, viewers did get a piece of the project: a seven-minute first chapter. But a short episode, even one that introduces a larger work, is not the same deliverable as a full-length film. When the year ended, the reports said the promised feature had not arrived.\n\nThe October post framed the clip as the start of something ongoing. According to FlipItMoney, Grok Imagine described it as the first episode of a series rather than as a completed movie. The report identified the project as a collaboration involving Grok Imagine, AI film studio Wonder Studios, and director Dev Walker. It also described the team’s size as reportedly between three and five people. Those details help establish what viewers saw: an installment presented as part of a continuing project, not a feature announced as finished.\n\nThat distinction does not make the episode irrelevant. It was a visible output, and it offered an early look at the project. But it cannot be used to say the original deadline was met. The promise was not simply to release something related to *The Odyssey* before the year was over. It was to make a full-length movie. The October episode and the promised film belong to the same project, but they are different in scale and format.\n\nThe first episode also prompted sharply different descriptions in the reporting. *The Hollywood Reporter* characterized its release as having drawn heavy praise, then cited a *Telegraph* critic who called it “so unsettling you can feel your eyeballs twitch at its sloppy gruesomeness.” The report also quoted an X user describing it as “soulless slop with no thought or anything.” These are attributed reactions to the short installment. They do not amount to a response to a full-length film, because no such film was reported as released by the deadline.\n\nThat separation matters when discussing reception. A viewer can react to the images and sounds in a seven-minute episode; a critic can describe that excerpt; and people can debate whether it works as the beginning of a series. None of those judgments settles how a completed feature would have turned out. The available accounts give us reactions to the material that appeared, not a basis for reviewing an unreleased movie. The episode is evidence of a release. It is not evidence that the larger promised work was completed.\n\nThe description of the project’s intended character also deserves care. Musk’s words joined historical accuracy with fidelity to Homer’s art. Those were the standards he invoked, not an independent finding that the eventual work had achieved them. FlipItMoney reported that the project’s status became less clear after the October post presented the video as the beginning of a series. That change in framing does not, by itself, explain what happened to the feature-length plan. It does make the public output easier to distinguish from the July promise: an ongoing series had an opening episode, while the announced movie remained unreleased.\n\nThe supplied accounts do not establish why the full-length version missed its deadline. They do not show that the project was canceled, and they do not say what its collaborators planned to do next. Without that information, it would be a mistake to turn the missed date into a claim about the team’s motives, the project’s future, or the limits of AI filmmaking. The fact that can be stated plainly is narrower: the deadline passed, and the feature-length movie described in July was not among the releases reported by year’s end.\n\nNor does the short episode answer every question about the ambition behind the announcement. A first installment can demonstrate that work has been made and shared; it does not, on its own, establish that a full movie is finished or that it will arrive on a particular schedule. The phrase “Episode 1” points toward continuation, while the July statement set an expectation of a full-length film before the year ended. The reports leave the distance between those expectations unresolved, except for the outcome at the deadline.\n\nThe simplest test is therefore also the fairest one. It is not whether some material appeared, because the October episode did. It is not whether viewers had opinions, because the reports include both positive framing and sharply negative reactions. The question set by the July statement was whether a full-length movie would be released before the year ended. Judged against that question, the episode is relevant as a project installment, but it does not change the reported outcome. Keeping those categories separate avoids treating a short release as either nothing at all or as fulfillment of the larger promise.\n\nSo the fairest account keeps the promise and the release in view at the same time. Musk said Grok Imagine would make a full-length *Odyssey* movie before the end of 2026, and he described it as historically accurate and true to Homer’s art. In October, a seven-minute episode appeared, identified as the first installment of a series. The episode drew contrasting reactions, but those responses concerned the clip viewers could watch. When the year ended, the full-length film had not been released, according to the reports.\n\nThat is the measure of this particular deadline—not a verdict on a finished film that audiences never received, and not a conclusion about what the team might do later. The public promise was specific: a full-length movie by the end of 2026. The reported release was specific too: a seven-minute first episode in October. Those two things did not match. For now, the AI *Odyssey* is a feature-length ambition with a short opening chapter, and no released ending."
+      },
+      "status": "completed",
+      "submitted_at": 1798795214,
+      "task_id": "SHnVp3yEUWKwT9QK3wCv8i",
+      "title": "Long-form provider fallback | independent-editorial-stage"
+    },
     "generic-fallback:independent-editorial-stage:d2e97258365a155e6de170951337fd422d5a0a66": {
       "account": 1,
       "balance_after": 288,
@@ -32498,6 +33508,25 @@
       "status": "completed",
       "submitted_at": 1798791098,
       "task_id": "jiKhQyhe6b8EMwipbQL2iR",
+      "title": "Long-form provider fallback | independent-editorial-stage"
+    },
+    "generic-fallback:independent-editorial-stage:f519b2f64cd7d35d8f7ac10af71d27e382b75a45": {
+      "account": 1,
+      "balance_after": 136,
+      "balance_before": 137,
+      "completed_at": 1798794831,
+      "created_at": 1798794805,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 136,
+      "refresh_before": 137,
+      "rejection_history": [],
+      "result": {
+        "text": "{\"hook\":7,\"story_arc\":7,\"retention\":6,\"pacing\":5,\"specificity\":8,\"payoff\":6,\"clarity\":8,\"overall\":6,\"weaknesses\":[\"Make the wedding threat concrete in the opening; its nature stays vague throughout.\",\"Cut repeated summaries of Gemma’s wish to reconnect with Tom and build a new life.\",\"Replace extended production and actor-process details with developments that advance the family conflict.\",\"Vary the steady explanatory rhythm with sharper transitions and shorter beats.\",\"Deliver a more definite ending: the script frames a hoped-for happy ending but does not show what changes or resolve the wedding threat.\"]}"
+      },
+      "status": "completed",
+      "submitted_at": 1798794806,
+      "task_id": "TR5kSVKufAC22kf9hHWXxB",
       "title": "Long-form provider fallback | independent-editorial-stage"
     }
   }
