@@ -145,7 +145,7 @@ class YoutubeQuotaTests(unittest.TestCase):
         ledger_99 = upload_ledger(99)
         self.assertEqual(uploads_today_count(None, ledger_99, {"slots": {}}, NOW), 99)
         allowed, reason = slot_allowed(
-            "shorts", "digital_nomad", "second", {}, ledger_99, {"slots": {}}, NOW
+            "longform", "astrotobby", "10:00", {}, ledger_99, {"slots": {}}, NOW
         )
         self.assertTrue(allowed, reason)
 
