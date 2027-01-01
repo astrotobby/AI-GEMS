@@ -161950,9 +161950,9 @@
       "owner_account": "chanzera3@gmail.com",
       "slot": "12:00",
       "publish_at": "2027-01-01T09:00:00+00:00",
-      "workflow_run_id": "52938220732",
+      "workflow_run_id": "53119486245",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-digital_nomad-52938220732",
+      "artifact_name": "longform-digital_nomad-53119486245",
       "title": "What Happens When a Cyber Attack Forces 14 Million Records Offline",
       "topic_title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
       "lead": {
@@ -162036,19 +162036,21 @@
           ]
         }
       },
-      "status": "failed",
-      "attempt_count": 1,
+      "status": "scripted",
+      "attempt_count": 2,
       "created_at": "2026-12-31T09:22:44.963300+00:00",
-      "updated_at": "2026-12-31T10:49:02.239583+00:00",
+      "updated_at": "2027-01-01T09:32:51.358193+00:00",
       "scripted_at": "2026-12-31T09:52:50.903955+00:00",
-      "failure": {
-        "stage": "rendering",
-        "type": "RuntimeError",
-        "message": "Scene 45 has no sufficiently active unique real-world footage from Coverr, Pexels, Pixabay, Wikimedia Commons Video, or NASA Images Video. The long-form standard requires genuine moving footage; AI-generated scenes, still images, slideshows, pan/zoom, looped clips, and motion-graphic substitutes are not accepted.",
-        "failed_at": "2026-12-31T10:49:02.239318+00:00",
-        "retry_after": "2026-12-31T11:19:02.239318+00:00",
-        "attempt_count": 1
-      }
+      "attempt_history": [
+        {
+          "stage": "rendering",
+          "type": "RuntimeError",
+          "message": "Scene 45 has no sufficiently active unique real-world footage from Coverr, Pexels, Pixabay, Wikimedia Commons Video, or NASA Images Video. The long-form standard requires genuine moving footage; AI-generated scenes, still images, slideshows, pan/zoom, looped clips, and motion-graphic substitutes are not accepted.",
+          "failed_at": "2026-12-31T10:49:02.239318+00:00",
+          "retry_after": "2026-12-31T11:19:02.239318+00:00",
+          "attempt_count": 1
+        }
+      ]
     },
     "20270101_astrotobby_1500": {
       "job_id": "20270101_astrotobby_1500",
