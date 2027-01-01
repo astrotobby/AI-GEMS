@@ -21,9 +21,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout AI-GEMS configuration
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Restore channel-specific YouTube OAuth credentials
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             whop-clipper/work
@@ -37,14 +37,14 @@ jobs:
           YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
         run: python .github/scripts/youtube_oauth_secret_storage.py --restore
       - name: Checkout long-form pipeline
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: astrotobby/astro-blog
           ref: main
           path: astro-blog
           persist-credentials: false
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install YouTube API client

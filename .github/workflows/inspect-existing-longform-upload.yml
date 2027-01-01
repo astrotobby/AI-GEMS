@@ -35,12 +35,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout AI-GEMS
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
 
       - name: Restore existing channel-specific YouTube OAuth credentials
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             whop-clipper/work
@@ -50,7 +50,7 @@ jobs:
             clipper-
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Restore permanent encrypted YouTube OAuth secrets when configured

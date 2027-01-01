@@ -30,10 +30,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Checkout AI-GEMS
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Restore Astro Tobby YouTube OAuth credentials
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             whop-clipper/work
@@ -49,7 +49,7 @@ jobs:
         run: python .github/scripts/youtube_oauth_secret_storage.py --restore
 
       - name: Download original rendered video
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: longform-astrotobby-${{ inputs.source_run_id }}
           path: source
@@ -107,7 +107,7 @@ jobs:
           PY
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 

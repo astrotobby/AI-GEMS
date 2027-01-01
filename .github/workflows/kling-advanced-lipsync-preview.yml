@@ -22,16 +22,16 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Checkout AI-GEMS configuration
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Checkout approved influencer source media
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: astrotobby/astro-blog
           ref: main
           path: astro-blog
           persist-credentials: false
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - name: Install FFmpeg and API client
@@ -241,7 +241,7 @@ jobs:
           PY
       - name: Preserve preview for private inspection
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: kling-lipsync-preview-${{ github.run_id }}
           path: kling-lipsync-preview/

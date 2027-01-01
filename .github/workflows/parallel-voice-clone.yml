@@ -50,18 +50,18 @@ jobs:
       F5_TTS_TIMEOUT: '14400'
     steps:
     - name: Checkout exact astro-blog synthesis code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         repository: astrotobby/astro-blog
         ref: ${{ inputs.blog_sha }}
         path: astro-blog
         persist-credentials: false
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: '3.12'
     - name: Restore cached FFmpeg packages
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ${{ runner.temp }}/ffmpeg-apt-cache
         key: ${{ runner.os }}-ubuntu-24.04-ffmpeg-6.1.1-v1
@@ -110,7 +110,7 @@ jobs:
         test -f "$REF" || { echo "::error::Approved F5-TTS reference slice is missing: $REF"; exit 1; }
         echo "Committed F5-TTS master-voice reference is present."
     - name: Cache F5-TTS runtime and weights
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: |
           astro-blog/.venv-f5tts

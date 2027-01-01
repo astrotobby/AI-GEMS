@@ -234,12 +234,12 @@ jobs:
       YOUTUBE_SECRETS_MIGRATION_TOKEN: ${{ secrets.YOUTUBE_SECRETS_MIGRATION_TOKEN }}
     steps:
       - name: Checkout AI-GEMS (credential and scheduler repository)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Restore YouTube OAuth token/client cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             whop-clipper/work
@@ -260,7 +260,7 @@ jobs:
         run: python .github/scripts/test_detect_youtube_quota_mode.py -v
 
       - name: Checkout astro-blog production pipeline
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: astrotobby/astro-blog
           ref: ${{ github.ref_name }}
@@ -270,7 +270,7 @@ jobs:
       # This cache contains non-secret provider IDs and perceptual hashes, not credentials.
       # Keep visual no-repeat history shared by both channels across fresh cloud runners.
       - name: Restore cross-run visual asset history
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             astro-blog/.pipeline/state/footage_history.json
@@ -280,7 +280,7 @@ jobs:
             visual-assets-${{ github.ref_name }}-
 
       - name: Restore resumable Manus task state
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: whop-clipper/state/longform/manus_tasks.json
           key: manus-tasks-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -300,7 +300,7 @@ jobs:
         run: python scripts/seed_footage_history.py --ledger ../whop-clipper/state/longform/ledger.json
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -327,7 +327,7 @@ jobs:
           opencode --version
 
       - name: Restore cached FFmpeg packages
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/ffmpeg-apt-cache
           key: ${{ runner.os }}-ubuntu-24.04-ffmpeg-6.1.1-v1
@@ -357,12 +357,12 @@ jobs:
           echo "Verified FFmpeg and ffprobe are available; package cache staged."
 
       - name: Set up Node.js for motion graphics
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
 
       - name: Cache HyperFrames motion-graphics runtime
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: astro-blog/.hyperframes/node_modules
           key: hyperframes-${{ runner.os }}-node22-v0.9.65
@@ -396,7 +396,7 @@ jobs:
 
       - name: Cache F5-TTS runtime and weights
         if: steps.f5_tts_check.outputs.enabled == 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             astro-blog/.venv-f5tts
@@ -1569,7 +1569,7 @@ jobs:
       # Save only non-secret visual search/history files; leave OAuth and other state untouched.
       - name: Persist cross-run visual asset history
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             astro-blog/.pipeline/state/footage_history.json
@@ -1578,7 +1578,7 @@ jobs:
 
       - name: Persist resumable Manus task state
         if: always() && hashFiles('whop-clipper/state/longform/manus_tasks.json') != ''
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: whop-clipper/state/longform/manus_tasks.json
           key: manus-tasks-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -1590,7 +1590,7 @@ jobs:
 
       - name: Preserve rendered video and job result
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: longform-${{ steps.slot.outputs.channel || 'manual' }}-${{ github.run_id }}
           path: |
