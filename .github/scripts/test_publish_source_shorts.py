@@ -493,13 +493,30 @@ class SourceShortsTests(unittest.TestCase):
         self.assertNotIn("YOUTUBE_COOKIES:", workflow)
 
 
-    def test_clip_selection_avoids_used_source_ranges(self):
+    def _transcript_from_sentences(self, sentences, start=0.0, duration=180.0):
         words = []
-        for i in range(1200):
-            start = i * 0.5
-            words.append({"start": start, "end": start + 0.3, "text": "because"})
-        first = module.select_clip(words, 600)
-        second = module.select_clip(words, 600, [(first[1], first[2])])
+        cursor = float(start)
+        index = 0
+        while cursor < duration:
+            sentence = sentences[index % len(sentences)]
+            for token in sentence.split():
+                words.append({"start": round(cursor, 3), "end": round(cursor + 0.28, 3), "text": token})
+                cursor += 0.34
+            cursor += 0.28
+            index += 1
+        return words
+
+    def test_clip_selection_avoids_used_source_ranges(self):
+        words = self._transcript_from_sentences(
+            [
+                "Why did the cooling system stop during the overnight render?",
+                "Because the backup fans never started after the power flicker.",
+                "That is why the whole rack overheated before morning.",
+            ],
+            duration=240.0,
+        )
+        first = module.select_clip(words, 240)
+        second = module.select_clip(words, 240, [(first[1], first[2])])
         self.assertTrue(second[2] <= first[1] or second[1] >= first[2])
         self.assertGreaterEqual(second[2] - second[1], module.CLIP_MIN_SECONDS)
         self.assertLessEqual(second[2] - second[1], module.CLIP_MAX_SECONDS)
@@ -595,6 +612,86 @@ class SourceShortsTests(unittest.TestCase):
         start, end = module.align_clip_sentence_boundaries(words, 21.8, 48.8)
         self.assertAlmostEqual(start, 21.1, places=2)
         self.assertAlmostEqual(end, 48.1, places=2)
+
+    def test_sentence_boundary_alignment_never_falls_back_to_mid_sentence_start(self):
+        words = []
+        cursor = 0.0
+        script = [
+            "The stolen source code created a real security problem.",
+            "and it may help a competitor understand design choices that stay hidden.",
+            "The company later confirmed the intrusion and cut off access.",
+            "quoted in the reporting, described it as the first disclosed event.",
+            "Investigators still do not know who received the copied files.",
+            "Why would leaked model code matter to a rival lab?",
+            "Because it can reveal design choices that took years to invent.",
+            "That is why the disclosure is narrower than a total compromise.",
+        ]
+        while cursor < 90:
+            for sentence in script:
+                for token in sentence.split():
+                    words.append({"start": round(cursor, 3), "end": round(cursor + 0.28, 3), "text": token})
+                    cursor += 0.34
+                cursor += 0.28
+        mid_start = next(word["start"] for word in words if word["text"] == "and")
+        aligned = module.align_clip_sentence_boundaries(words, mid_start, mid_start + 40)
+        self.assertIsNotNone(aligned)
+        start, end = aligned
+        opening = next(word["text"] for word in words if word["start"] >= start)
+        self.assertFalse(opening[:1].islower(), opening)
+        self.assertNotIn(module._token_core(opening), module._CLIP_CONJUNCTION_STARTS)
+        self.assertNotIn(module._token_core(opening), module._CLIP_PREPOSITION_STARTS)
+        self.assertGreaterEqual(end - start, module.CLIP_MIN_SECONDS)
+        self.assertLessEqual(end - start, module.CLIP_MAX_SECONDS)
+        selected = [word for word in words if word["start"] >= start and word["end"] <= end]
+        self.assertTrue(module._ends_sentence(selected[-1]["text"]))
+        self.assertNotEqual(start, mid_start)
+
+        text, clip_start, clip_end, selected_words, _ = module.select_clip_with_analysis(words, 90)
+        first = selected_words[0]["text"]
+        self.assertTrue(module.is_clean_clip_opening(first, mixed_case=True), text)
+        self.assertFalse(text.lower().startswith("and "))
+        self.assertFalse(text.lower().startswith("quoted "))
+        self.assertTrue(module._ends_sentence(selected_words[-1]["text"]))
+        self.assertGreaterEqual(clip_end - clip_start, module.CLIP_MIN_SECONDS)
+
+    def test_short_title_is_hook_derived_hashtag_free_and_distinct(self):
+        source_title = "Google Gemini Source Code Theft Explained In Full Detail"
+        question_title = module.build_short_title(
+            "Why would leaked model code matter to a rival lab?",
+            source_title,
+        )
+        self.assertNotIn("#", question_title)
+        self.assertLess(len(question_title), 70)
+        self.assertNotEqual(question_title.casefold(), source_title.casefold())
+        self.assertIn("leaked model code", question_title.casefold())
+
+        statement_title = module.build_short_title(
+            "The company later confirmed the intrusion and cut off access.",
+            source_title,
+        )
+        self.assertNotIn("#", statement_title)
+        self.assertLess(len(statement_title), 70)
+        self.assertNotEqual(statement_title.casefold(), source_title.casefold())
+        self.assertTrue(statement_title)
+
+        colliding = module.build_short_title(source_title, source_title)
+        self.assertNotIn("#", colliding)
+        self.assertLess(len(colliding), 70)
+        self.assertNotEqual(
+            module._normalize_title_key(colliding),
+            module._normalize_title_key(source_title),
+        )
+
+        hashed = module.build_short_title("Why this leak matters #Shorts #AI", source_title)
+        self.assertNotIn("#", hashed)
+        self.assertLess(len(hashed), 70)
+
+    def test_shorts_workflow_uses_base_whisper_model(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertNotIn("SHORTS_WHISPER_MODEL: tiny", workflow)
+        self.assertEqual(workflow.count("SHORTS_WHISPER_MODEL: base"), 2)
+        source = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn('SHORTS_WHISPER_MODEL", "base"', source)
 
     def test_edit_plan_keeps_source_identity_and_word_timestamps(self):
         words = [
@@ -724,12 +821,16 @@ class SourceShortsTests(unittest.TestCase):
             self.assertIn("word59", caption_text)
 
     def test_source_clips_are_distinct(self):
-        words = []
-        for i in range(1200):
-            start = i * 0.5
-            words.append({"start": start, "end": start + 0.3, "text": "why"})
-        a = module.select_clip(words, 600)
-        b = module.select_clip(words, 600, [(a[1], a[2])])
+        words = self._transcript_from_sentences(
+            [
+                "Why did the cooling system stop during the overnight render?",
+                "The backup fans never started after the sudden power flicker.",
+                "That is why the whole rack overheated before morning.",
+            ],
+            duration=240.0,
+        )
+        a = module.select_clip(words, 240)
+        b = module.select_clip(words, 240, [(a[1], a[2])])
         self.assertNotEqual((a[1], a[2]), (b[1], b[2]))
 
 
@@ -779,6 +880,8 @@ class SourceShortsTests(unittest.TestCase):
                     "astrotobby:2026-12-27:first",
                     marker_value,
                     1,
+                    clip_text="Why did the cooling system stop during the overnight render?",
+                    analysis={"hook": "Why did the cooling system stop during the overnight render?"},
                 )
         finally:
             for name, value in saved.items():
@@ -792,6 +895,11 @@ class SourceShortsTests(unittest.TestCase):
         self.assertIn(marker_value, snippet["description"])
         self.assertTrue(snippet["description"].startswith(marker_value),
                         "marker must survive the description length cap")
+        self.assertNotIn("#", snippet["title"])
+        self.assertNotIn("#", snippet["description"])
+        self.assertLess(len(snippet["title"]), 70)
+        self.assertNotEqual(snippet["title"], "A long-form source title")
+        self.assertIn("cooling system", snippet["title"].casefold())
 
 
 

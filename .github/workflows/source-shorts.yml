@@ -61,7 +61,7 @@ jobs:
     env:
       TZ: Africa/Nairobi
       GH_TOKEN: ${{ github.token }}
-      SHORTS_WHISPER_MODEL: tiny
+      SHORTS_WHISPER_MODEL: base
       # Source Shorts reuse long-form audio; F5-TTS master-voice provenance is required.
       REQUIRE_CLONED_VOICE: 'true'
       YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
@@ -265,7 +265,7 @@ jobs:
     timeout-minutes: 180
     env:
       TZ: Africa/Nairobi
-      SHORTS_WHISPER_MODEL: tiny
+      SHORTS_WHISPER_MODEL: base
       # Source Shorts reuse long-form audio; F5-TTS master-voice provenance is required.
       REQUIRE_CLONED_VOICE: 'true'
       YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}

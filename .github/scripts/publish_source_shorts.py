@@ -32,8 +32,9 @@ CHANNELS = {
 }
 CLIP_MIN_SECONDS = 25
 CLIP_MAX_SECONDS = 55
-CLIP_SCAN_STEP_SECONDS = 4
 CLIP_CONTEXT_WINDOW_SECONDS = 12
+CLIP_SENTENCE_PAUSE_SECONDS = 0.55
+SHORT_TITLE_MAX_CHARS = 69  # YouTube Shorts titles stay strictly under 70 characters.
 SEMANTIC_DUPLICATE_THRESHOLD = 0.62
 RECOVERY_START_DATE = date(2026, 12, 31)
 RECOVERY_RETRY_COOLDOWN = timedelta(minutes=50)
@@ -670,7 +671,7 @@ def scheduled_slot_date(schedule: str, now: datetime | None = None) -> str:
 
 def transcribe(video: Path):
     from faster_whisper import WhisperModel
-    model = WhisperModel(os.environ.get("SHORTS_WHISPER_MODEL", "tiny"), device="cpu", compute_type="int8")
+    model = WhisperModel(os.environ.get("SHORTS_WHISPER_MODEL", "base"), device="cpu", compute_type="int8")
     segments, _ = model.transcribe(str(video), vad_filter=True, word_timestamps=True, beam_size=1)
     words = []
     for segment in segments:
@@ -718,6 +719,23 @@ _CLIP_DANGLING_OPENERS = {
 _CLIP_DANGLING_ENDINGS = {
     "and", "or", "but", "because", "which", "who", "that", "although",
     "however", "so", "if", "when", "while", "to", "with",
+}
+_CLIP_CONJUNCTION_STARTS = {
+    "and", "or", "but", "nor", "yet", "so", "because", "although", "though",
+    "unless", "until", "while", "if",
+}
+_CLIP_PREPOSITION_STARTS = {
+    "of", "in", "on", "at", "to", "for", "from", "with", "by", "about",
+    "into", "onto", "upon", "over", "under", "after", "before", "between",
+    "among", "through", "during", "without", "within", "against", "toward",
+    "towards", "across", "around", "behind", "beyond", "despite", "except",
+    "inside", "outside", "near", "off", "out", "past", "via", "along",
+    "as", "than", "since",
+}
+_CLIP_QUESTION_STARTS = {
+    "why", "how", "what", "when", "where", "who", "whom", "whose", "which",
+    "can", "could", "does", "did", "do", "is", "are", "was", "were",
+    "will", "would", "should", "may", "might",
 }
 
 
@@ -856,31 +874,236 @@ def _semantic_clip_similarity(left: str, right: str) -> float:
     return round(max(jaccard, containment * 0.78, sequence * 0.92), 4)
 
 
-def align_clip_sentence_boundaries(words, start: float, end: float) -> tuple[float, float]:
-    """Nudge candidate in/out points to nearby real sentence boundaries when safe."""
-    sentence_starts = []
-    sentence_ends = []
-    for index, word in enumerate(words or []):
-        token = str(word.get("text") or "").strip()
-        if not token:
+def _word_text(word) -> str:
+    return str((word or {}).get("text") or "").strip()
+
+
+def _token_core(token: str) -> str:
+    tokens = _clip_tokens(token)
+    return tokens[0] if tokens else ""
+
+
+def _strip_token_wrappers(token: str) -> str:
+    return str(token or "").strip().rstrip("\"')]}>")
+
+
+def _ends_sentence(token: str) -> bool:
+    cleaned = _strip_token_wrappers(token)
+    return bool(cleaned) and cleaned[-1] in ".!?"
+
+
+def _ends_clause_pause(token: str) -> bool:
+    cleaned = _strip_token_wrappers(token)
+    return bool(cleaned) and cleaned[-1] in ",;:"
+
+
+def _starts_with_lowercase(token: str) -> bool:
+    for char in str(token or ""):
+        if char.isalpha():
+            return char.islower()
+    return False
+
+
+def _transcript_has_mixed_case(words) -> bool:
+    saw_lower = False
+    saw_upper = False
+    for word in words or []:
+        for char in _word_text(word):
+            if char.islower():
+                saw_lower = True
+            elif char.isupper():
+                saw_upper = True
+            if saw_lower and saw_upper:
+                return True
+    return False
+
+
+def is_clean_clip_opening(token: str, *, mixed_case: bool) -> bool:
+    """Return True when a clip may open on this word without starting mid-clause."""
+    core = _token_core(token)
+    if not core:
+        return False
+    if core in _CLIP_QUESTION_STARTS:
+        return not (mixed_case and _starts_with_lowercase(token))
+    if core in _CLIP_CONJUNCTION_STARTS or core in _CLIP_PREPOSITION_STARTS:
+        return False
+    if mixed_case and _starts_with_lowercase(token):
+        return False
+    return True
+
+
+def iter_transcript_sentences(words) -> list[list[dict]]:
+    """Group word timestamps into sentences using punctuation, pauses, and casing."""
+    units: list[list[dict]] = []
+    current: list[dict] = []
+    mixed_case = _transcript_has_mixed_case(words)
+    previous_end = None
+    previous_text = ""
+    for word in words or []:
+        text = _word_text(word)
+        if not text:
             continue
-        previous = str(words[index - 1].get("text") or "").strip() if index else ""
-        if index == 0 or previous.endswith((".", "!", "?")):
-            value = float(word.get("start", start))
-            if abs(value - start) <= 1.6:
-                sentence_starts.append(value)
-        if token.endswith((".", "!", "?")):
-            value = float(word.get("end", end))
-            if abs(value - end) <= 1.6:
-                sentence_ends.append(value)
-    start_options = sorted(sentence_starts, key=lambda x: abs(x - start)) or [float(start)]
-    end_options = sorted(sentence_ends, key=lambda x: abs(x - end)) or [float(end)]
-    for candidate_start in start_options:
-        for candidate_end in end_options:
-            length = candidate_end - candidate_start
-            if CLIP_MIN_SECONDS <= length <= CLIP_MAX_SECONDS:
-                return round(candidate_start, 3), round(candidate_end, 3)
-    return round(float(start), 3), round(float(end), 3)
+        start = float(word.get("start", 0.0))
+        gap = (start - previous_end) if previous_end is not None else 0.0
+        starts_new = False
+        if current:
+            if _ends_sentence(previous_text):
+                starts_new = True
+            elif gap >= CLIP_SENTENCE_PAUSE_SECONDS and not _ends_clause_pause(previous_text):
+                starts_new = True
+            elif (
+                mixed_case
+                and not _starts_with_lowercase(text)
+                and _starts_with_lowercase(previous_text)
+                and not _ends_clause_pause(previous_text)
+            ):
+                starts_new = True
+        if starts_new and current:
+            units.append(current)
+            current = []
+        current.append(word)
+        previous_end = float(word.get("end", start))
+        previous_text = text
+    if current:
+        units.append(current)
+    return units
+
+
+def _sentence_is_complete(unit: list[dict], next_unit: list[dict] | None, mixed_case: bool) -> bool:
+    if not unit:
+        return False
+    last = _word_text(unit[-1])
+    last_core = _token_core(last)
+    if last_core in _CLIP_DANGLING_ENDINGS:
+        return False
+    if _ends_sentence(last):
+        return True
+    if next_unit is None:
+        return not (mixed_case and _starts_with_lowercase(last))
+    next_text = _word_text(next_unit[0])
+    return is_clean_clip_opening(next_text, mixed_case=mixed_case) or _ends_sentence(last)
+
+
+def complete_sentence_spans(words) -> list[tuple[float, float]]:
+    """Return every complete-sentence clip window that already fits duration bounds."""
+    sentences = iter_transcript_sentences(words)
+    mixed_case = _transcript_has_mixed_case(words)
+    spans: list[tuple[float, float]] = []
+    for index, first in enumerate(sentences):
+        if not first or not is_clean_clip_opening(_word_text(first[0]), mixed_case=mixed_case):
+            continue
+        start = float(first[0].get("start", 0.0))
+        for end_index in range(index, len(sentences)):
+            last = sentences[end_index]
+            if not last:
+                continue
+            end = float(last[-1].get("end", start))
+            length = end - start
+            if length > CLIP_MAX_SECONDS:
+                break
+            if length < CLIP_MIN_SECONDS:
+                continue
+            next_unit = sentences[end_index + 1] if end_index + 1 < len(sentences) else None
+            if not _sentence_is_complete(last, next_unit, mixed_case):
+                continue
+            spans.append((round(start, 3), round(end, 3)))
+    return spans
+
+
+def align_clip_sentence_boundaries(words, start: float, end: float) -> tuple[float, float] | None:
+    """Snap a candidate window onto a clean complete-sentence span.
+
+    Mid-sentence, conjunction, and preposition openings are rejected. When the
+    nearby nudge cannot satisfy duration bounds, the next clean complete-sentence
+    candidate is used. Raw mid-sentence timestamps are never returned.
+    """
+    spans = complete_sentence_spans(words)
+    if not spans:
+        return None
+    start = float(start)
+    end = float(end)
+
+    def rank(span: tuple[float, float]) -> tuple[float, float, float]:
+        span_start, span_end = span
+        start_cost = abs(span_start - start)
+        end_cost = abs(span_end - end)
+        late_penalty = 8.0 if span_start >= end else 0.0
+        return (start_cost + end_cost + late_penalty, start_cost, span_start)
+
+    best_start, best_end = min(spans, key=rank)
+    return best_start, best_end
+
+
+def _strip_hashtags(text: str) -> str:
+    cleaned = re.sub(r"#\S*", " ", str(text or ""))
+    cleaned = cleaned.replace("#", " ")
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _normalize_title_key(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", _strip_hashtags(text).casefold()).strip()
+
+
+def opening_hook_text(clip_text: str, analysis: dict | None = None) -> str:
+    hook = _strip_hashtags(str((analysis or {}).get("hook") or ""))
+    if hook:
+        return hook
+    text = _strip_hashtags(clip_text)
+    parts = [part.strip() for part in re.split(r"(?<=[.!?])\s+", text) if part.strip()]
+    return parts[0] if parts else text
+
+
+def _trim_title(text: str, limit: int = SHORT_TITLE_MAX_CHARS) -> str:
+    text = re.sub(r"\s+", " ", str(text or "")).strip(" -–—|,;:")
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rstrip()
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" -–—|,;:.")
+
+
+def _titles_collide(left: str, right: str) -> bool:
+    first, second = _normalize_title_key(left), _normalize_title_key(right)
+    if not first or not second:
+        return False
+    return first == second or first in second or second in first
+
+
+def _curiosity_title_from_hook(hook: str) -> str:
+    cleaned = _strip_hashtags(hook).strip(" \"'")
+    if not cleaned:
+        return "What happens next in this story?"
+    statement = cleaned[:-1].strip() if cleaned.endswith((".", "!")) else cleaned
+    if statement.endswith("?"):
+        return statement
+    if statement.lower().startswith(("why ", "how ", "what ", "when ", "who ", "where ")):
+        return statement if statement.endswith("?") else f"{statement}?"
+    if 12 <= len(statement) <= SHORT_TITLE_MAX_CHARS:
+        return statement
+    clause = re.split(r"[,:;]| because | which | that ", statement, maxsplit=1)[0].strip()
+    if 12 <= len(clause) <= SHORT_TITLE_MAX_CHARS:
+        return clause
+    lowered = statement[0].lower() + statement[1:] if statement else statement
+    return f"Why {lowered}?"
+
+
+def build_short_title(hook: str, source_title: str = "") -> str:
+    """Build a punchy Short-native title from the clip opening hook."""
+    candidate = _trim_title(_curiosity_title_from_hook(hook))
+    source_title = _strip_hashtags(source_title)
+    if (not candidate) or _titles_collide(candidate, source_title):
+        hook_text = _strip_hashtags(hook).rstrip(".!?")
+        rewritten = _trim_title(
+            f"What this moment reveals: {hook_text or 'the hidden detail'}"
+        )
+        if (not rewritten) or _titles_collide(rewritten, source_title):
+            rewritten = _trim_title("The detail most people miss in this story")
+        candidate = rewritten
+    candidate = candidate.replace("#", "").strip()
+    if len(candidate) >= 70:
+        candidate = _trim_title(candidate, SHORT_TITLE_MAX_CHARS)
+    return candidate
 
 
 def select_clip_with_analysis(words, duration: int, used_ranges=None, used_texts=None):
@@ -888,20 +1111,18 @@ def select_clip_with_analysis(words, duration: int, used_ranges=None, used_texts
     used_ranges = used_ranges or []
     used_texts = [str(item or "") for item in (used_texts or []) if str(item or "").strip()]
     context_map = build_context_map(words, duration)
+    mixed_case = _transcript_has_mixed_case(words)
     candidates = []
-    for start in range(0, max(1, int(duration - CLIP_MIN_SECONDS)), CLIP_SCAN_STEP_SECONDS):
-        end = min(float(duration), float(start + CLIP_MAX_SECONDS))
-        raw = [word for word in words if word["start"] >= start and word["end"] <= end]
-        if len(raw) < 35:
+    for aligned_start, aligned_end in complete_sentence_spans(words):
+        if aligned_end > float(duration) + 0.05:
             continue
-        aligned_start, aligned_end = align_clip_sentence_boundaries(words, start, end)
-        if not (CLIP_MIN_SECONDS <= aligned_end - aligned_start <= CLIP_MAX_SECONDS):
-            aligned_start, aligned_end = float(start), float(end)
         selected = [
             word for word in words
             if word["start"] >= aligned_start and word["end"] <= aligned_end
         ]
         if len(selected) < 35:
+            continue
+        if not is_clean_clip_opening(_word_text(selected[0]), mixed_case=mixed_case):
             continue
         text = " ".join(word["text"] for word in selected).strip()
         if any(
@@ -999,20 +1220,26 @@ def render_clip(source: Path, words, start: int, end: int, out: Path, work: Path
         raise RuntimeError("FFmpeg did not produce a valid vertical Short")
 
 
-def upload(yt, channel, clip: Path, source, slot_key, marker_value, clip_number):
+def upload(yt, channel, clip: Path, source, slot_key, marker_value, clip_number,
+           clip_text: str = "", analysis: dict | None = None):
     from googleapiclient.http import MediaFileUpload
-    title = f"{source['title'][:65]} — Key Moment {clip_number} #Shorts"
+    hook = opening_hook_text(clip_text, analysis)
+    title = build_short_title(hook, source.get("title") or "")
+    if "#" in title or len(title) >= 70:
+        raise RuntimeError("Short title must be hashtag-free and under 70 characters")
     # The idempotency marker goes in the description as well as the tags. Tags are
     # normalised (and sometimes dropped) by YouTube, and find_existing_marker()
     # already accepts a description hit, so relying on tags alone could let a
     # recovery run upload the same Short twice. The marker is emitted first so it
     # survives the length cap below.
+    source_title = _strip_hashtags(source.get("title") or "")
     description = (
         f"{marker_value}\n\n"
-        f"A key moment from: {source['title']}\n"
-        f"Watch the full video: https://youtu.be/{source['id']}\n\n"
-        f"#Shorts #AI #Technology"
+        f"A key moment from: {source_title}\n"
+        f"Watch the full video: https://youtu.be/{source['id']}"
     )
+    if "#" in description:
+        raise RuntimeError("Short description must stay hashtag-free")
     body = {"snippet": {"title": title[:100], "description": description[:4900],
                         "tags": ["Shorts", "AI", "technology", marker_value], "categoryId": "28"},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
@@ -1341,7 +1568,10 @@ def publish_slot(args) -> int:
     entry["status"] = "uploading"
     save_ledger(ledger)
     try:
-        video_id = upload(yt, args.channel, output, source, slot_key, marker_value, clip_number)
+        video_id = upload(
+            yt, args.channel, output, source, slot_key, marker_value, clip_number,
+            clip_text=clip_text, analysis=clip_analysis,
+        )
     except Exception as exc:
         if is_quota_exceeded_error(exc):
             entry.update({
