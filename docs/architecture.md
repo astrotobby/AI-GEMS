@@ -54,12 +54,15 @@ Rules of thumb for changes here:
 - **Long-form**: the heavy lifting lives in the **`astrotobby/astro-blog`**
   repository (`scripts/longform_pipeline.py` and friends). `longform-youtube.yml`
   checks that repository out at `pipeline_ref` (default `main`) and calls it.
+  YouTube narration uses the committed F5-TTS `F5TTS_v1_Base` master voice
+  (`assets/voice_reference/ref_66.70_76.95.wav`) after `bash scripts/setup_f5_tts.sh`.
   Tests that inspect the renderer read `ASTRO_BLOG_ROOT` and skip when the
   checkout is absent.
 - **Shorts**: `.github/scripts/publish_source_shorts.py` derives two Shorts per
   day per channel from the latest published long-form source, with an
   idempotency marker in the upload (tags *and* description) and a durable ledger
-  at `whop-clipper/state/shorts/ledger.json`.
+  at `whop-clipper/state/shorts/ledger.json`. Source clips reuse the long-form
+  master-voice audio.
 - **Whop clipper**: `whop-clipper/clipper/` is a standalone pipeline driven by
   `whop-clipper/config.toml`; `whop-clipper/state/` is its durable state.
 

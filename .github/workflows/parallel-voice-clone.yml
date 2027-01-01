@@ -33,33 +33,21 @@ permissions:
 jobs:
   synthesize:
     runs-on: ubuntu-24.04
-    timeout-minutes: 100
+    timeout-minutes: 360
     strategy:
       fail-fast: false
       matrix:
         shard: ${{ fromJSON(inputs.shards) }}
     env:
-      REQUIRE_CLONED_VOICE: 'true'
-      CHATTERBOX_MODEL: standard
-      CHATTERBOX_CFG_WEIGHT: '0.7'
-      CHATTERBOX_EXAGGERATION: '0.4'
-      CHATTERBOX_TEMPERATURE: '0.6'
-      CHATTERBOX_CHUNK_CACHE: ${{ github.workspace }}/.voice-chunk-cache
-      VOICE_CLONE_REF_B64: ${{ secrets.VOICE_CLONE_REF_B64 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY }}
-      VOICE_CLONE_REF_B64_1: ${{ secrets.VOICE_CLONE_REF_B64_1 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_1 }}
-      VOICE_CLONE_REF_B64_2: ${{ secrets.VOICE_CLONE_REF_B64_2 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_2 }}
-      VOICE_CLONE_REF_B64_3: ${{ secrets.VOICE_CLONE_REF_B64_3 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_3 }}
-      VOICE_CLONE_REF_B64_4: ${{ secrets.VOICE_CLONE_REF_B64_4 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_4 }}
-      VOICE_CLONE_REF_B64_5: ${{ secrets.VOICE_CLONE_REF_B64_5 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_5 }}
-      VOICE_CLONE_REF_B64_6: ${{ secrets.VOICE_CLONE_REF_B64_6 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_6 }}
-      VOICE_CLONE_REF_B64_7: ${{ secrets.VOICE_CLONE_REF_B64_7 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_7 }}
-      VOICE_CLONE_REF_B64_8: ${{ secrets.VOICE_CLONE_REF_B64_8 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_8 }}
-      CHATTERBOX_GITHUB_TOKEN: ${{ github.token }}
-      CHATTERBOX_PARALLEL_ENABLED: 'false'
-      VOICE_RELEASE_ID: ${{ inputs.release_id }}
-      VOICE_REQUEST_ID: ${{ inputs.request_id }}
-      VOICE_SHARD: ${{ matrix.shard }}
-      VOICE_WORKERS: ${{ inputs.workers }}
+      REQUIRE_F5_TTS_MASTER_VOICE: 'true'
+      F5_TTS_MODEL: F5TTS_v1_Base
+      F5_TTS_SPEED: '1.10'
+      F5_TTS_NFE_STEP: '48'
+      F5_TTS_CFG_STRENGTH: '2.5'
+      F5_TTS_SEED: '42'
+      F5_TTS_REMOVE_SILENCE: 'false'
+      F5_TTS_REF_AUDIO: assets/voice_reference/ref_66.70_76.95.wav
+      F5_TTS_TIMEOUT: '14400'
     steps:
     - name: Checkout exact astro-blog synthesis code
       uses: actions/checkout@v4
@@ -100,20 +88,6 @@ jobs:
         mkdir -p "$RUNNER_TEMP/ffmpeg-apt-cache"
         sudo cp -n /var/cache/apt/archives/*.deb "$RUNNER_TEMP/ffmpeg-apt-cache/" 2>/dev/null || true
         echo "Verified FFmpeg and ffprobe are available; package cache staged."
-    - name: Install coordinator dependencies
-      run: python -m pip install --disable-pip-version-check requests PyYAML
-    - name: Restore Chatterbox runtime and weights
-      uses: actions/cache/restore@v4
-      with:
-        path: |
-          astro-blog/.venv-chatterbox
-          ~/.cache/huggingface/hub/models--ResembleAI--chatterbox-turbo
-          ~/.cache/huggingface/hub/models--ResembleAI--chatterbox
-        key: chatterbox-${{ runner.os }}-py312-v2
-    - name: Set up Chatterbox CPU runtime
-      working-directory: astro-blog
-      timeout-minutes: 15
-      run: bash scripts/setup_chatterbox.sh
     - name: Require FFmpeg before decoding the owner voice reference
       shell: bash
       run: |
@@ -122,10 +96,51 @@ jobs:
         command -v ffprobe >/dev/null
         ffmpeg -version >/dev/null
         ffprobe -version >/dev/null
-        echo "FFmpeg is available to decode the owner voice-clone reference."
-    - name: Synthesize and checkpoint assigned narration chunks
+        echo "FFmpeg is available to decode the approved F5-TTS master-voice reference."
+    - name: Require approved F5-TTS master-voice reference
       working-directory: astro-blog
-      run: python scripts/voice_parallel.py
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [ "${REQUIRE_F5_TTS_MASTER_VOICE,,}" != "true" ]; then
+          echo "::error::Production must set REQUIRE_F5_TTS_MASTER_VOICE=true."
+          exit 1
+        fi
+        REF="${F5_TTS_REF_AUDIO:-assets/voice_reference/ref_66.70_76.95.wav}"
+        test -f "$REF" || { echo "::error::Approved F5-TTS reference slice is missing: $REF"; exit 1; }
+        echo "Committed F5-TTS master-voice reference is present."
+    - name: Cache F5-TTS runtime and weights
+      uses: actions/cache@v4
+      with:
+        path: |
+          astro-blog/.venv-f5tts
+          ~/.cache/huggingface
+        key: f5-tts-${{ runner.os }}-py312-v1
+    - name: Set up required F5-TTS CPU master-voice runtime
+      working-directory: astro-blog
+      timeout-minutes: 30
+      run: bash scripts/setup_f5_tts.sh
+    - name: Refuse retired Chatterbox parallel narration
+      working-directory: astro-blog
+      shell: bash
+      run: |
+        set -euo pipefail
+        python - <<'PY'
+        import sys
+        from pathlib import Path
+        sys.path.insert(0, str(Path.cwd() / "scripts"))
+        from tts_f5 import _f5_python, approved_settings, reference_fingerprint
+        settings = approved_settings()
+        if settings["model"] != "F5TTS_v1_Base" or int(settings["nfe_step"]) != 48:
+            raise SystemExit("Approved F5-TTS master-voice settings are not locked")
+        if _f5_python() is None:
+            raise SystemExit("Required F5-TTS runtime is unavailable")
+        print(f"F5-TTS master voice ready fingerprint=sha256:{reference_fingerprint()}")
+        raise SystemExit(
+            "YouTube narration now runs in-process with the approved F5-TTS master voice; "
+            "parallel Chatterbox workers are retired and will not synthesize a substitute voice."
+        )
+        PY
     - name: Scrub temporary voice reference files
       if: always()
-      run: rm -rf /tmp/private_voice_clone_*
+      run: rm -rf /tmp/private_voice_clone_* /tmp/f5_tts_*
