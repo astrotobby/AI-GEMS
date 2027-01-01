@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "date": "2027-01-01",
+  "timezone": "Africa/Nairobi",
+  "generated_at": "2027-01-01T01:57:25.031420+00:00",
+  "published_requires_youtube_data_api_public": true,
+  "slots": [
+    {
+      "job_id": "20270101_astrotobby_1000",
+      "channel": "astrotobby",
+      "slot": "10:00",
+      "ledger_status": "scheduled",
+      "video_id": "UW_KwK8Av_E",
+      "duration_seconds": 455.0,
+      "visibility": "private",
+      "publication_state": "uploaded_unverified",
+      "published": false,
+      "shorts_ids": [],
+      "quota_reason": null,
+      "scheduler_recovery_is_not_publication": true
+    },
+    {
+      "job_id": "20270101_digital_nomad_1200",
+      "channel": "digital_nomad",
+      "slot": "12:00",
+      "ledger_status": "failed",
+      "video_id": null,
+      "duration_seconds": null,
+      "visibility": null,
+      "publication_state": "failed",
+      "published": false,
+      "shorts_ids": [],
+      "quota_reason": null,
+      "scheduler_recovery_is_not_publication": true
+    },
+    {
+      "job_id": "20270101_astrotobby_1500",
+      "channel": "astrotobby",
+      "slot": "15:00",
+      "ledger_status": "scheduled",
+      "video_id": "5kEcDrm6POU",
+      "duration_seconds": 408.0,
+      "visibility": "private",
+      "publication_state": "uploaded_unverified",
+      "published": false,
+      "shorts_ids": [],
+      "quota_reason": null,
+      "scheduler_recovery_is_not_publication": true
+    },
+    {
+      "job_id": "20270101_digital_nomad_1800",
+      "channel": "digital_nomad",
+      "slot": "18:00",
+      "ledger_status": null,
+      "video_id": null,
+      "duration_seconds": null,
+      "visibility": null,
+      "publication_state": "missing",
+      "published": false,
+      "shorts_ids": [],
+      "quota_reason": null,
+      "scheduler_recovery_is_not_publication": true
+    },
+    {
+      "job_id": "20270101_astrotobby_2000",
+      "channel": "astrotobby",
+      "slot": "20:00",
+      "ledger_status": null,
+      "video_id": null,
+      "duration_seconds": null,
+      "visibility": null,
+      "publication_state": "missing",
+      "published": false,
+      "shorts_ids": [],
+      "quota_reason": null,
+      "scheduler_recovery_is_not_publication": true
+    }
+  ]
+}
