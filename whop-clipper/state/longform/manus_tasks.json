@@ -1,11 +1,11 @@
 {
   "accounts": {
     "account-1": {
-      "checked_at": 1798804167,
+      "checked_at": 1798807261,
       "max_refresh_credits": 300,
       "next_refresh_time": 1798837200,
-      "refresh_credits": 106,
-      "total_credits": 106
+      "refresh_credits": 71,
+      "total_credits": 71
     },
     "account-2": {
       "checked_at": 1798016710,
@@ -1843,6 +1843,225 @@
       "submitted_at": 1798023129,
       "task_id": "8qY2yhYrKsEpBT95KUhBD3",
       "title": "Longform story outline | Tributes paid after death of Robert Bell, founding member of The Blue Nile (inline-text retry)"
+    },
+    "astrotobby:14d98db2ee33bed980712902:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 95,
+      "balance_before": 95,
+      "completed_at": 1798806455,
+      "created_at": 1798806442,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 95,
+      "refresh_before": 95,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and source excerpts are not visible in the provided prompt, so I cannot assess the revision or verify its claims."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798806442,
+      "task_id": "dWLDsMQvwXjwwDFyD8EmkB",
+      "title": "Independent engagement re-review 0 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:14d98db2ee33bed980712902:engagement-review:v1:1": {
+      "account": 1,
+      "balance_after": 90,
+      "balance_before": 90,
+      "completed_at": 1798806581,
+      "created_at": 1798806561,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 90,
+      "refresh_before": 90,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and full source excerpts are not visible in the provided message, so I cannot assess the revision or verify its claims."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798806562,
+      "task_id": "3qyz8qtC2vgk4MUS54HEVp",
+      "title": "Independent engagement re-review 1 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:14d98db2ee33bed980712902:engagement-review:v1:2": {
+      "account": 1,
+      "balance_after": 82,
+      "balance_before": 82,
+      "completed_at": 1798806735,
+      "created_at": 1798806720,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 82,
+      "refresh_before": 82,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and complete source excerpts are not visible in the provided text, so an evidence-based re-review is not possible."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798806722,
+      "task_id": "DavhKpWagfnJvRNwpEtFra",
+      "title": "Independent engagement re-review 2 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:14d98db2ee33bed980712902:engagement-review:v1:3": {
+      "account": 1,
+      "balance_after": 79,
+      "balance_before": 79,
+      "completed_at": 1798806827,
+      "created_at": 1798806813,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 79,
+      "refresh_before": 79,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": []
+      },
+      "status": "completed",
+      "submitted_at": 1798806814,
+      "task_id": "kWU8CJnynr48LhGjsYN9Py",
+      "title": "Independent engagement re-review 3 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:14d98db2ee33bed980712902:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 90,
+      "balance_before": 94,
+      "completed_at": 1798806560,
+      "created_at": 1798806486,
+      "credit_usage": 4,
+      "profile": "lite",
+      "refresh_after": 90,
+      "refresh_before": 94,
+      "rejection_history": [],
+      "result": {
+        "narration": "Pendulum opens with Patrick and Abigail waiting for their child to arrive. A single, unbroken shot follows the home birth, with Bob Dylan playing in the background. For a moment, the scene feels intimate and hopeful. Then their infant daughter dies. The film’s central question begins there: what happens to a couple when grief sends them in different directions, and the people offering help also want them to surrender control?\n\nPatrick, played by Joseph Gordon-Levitt, is a veterinarian. He meets the loss by holding tight to what he can test and explain. Abigail, played by Phoebe Dynevor, reaches for another kind of answer. Their friend Jimmy, played by Norman Reedus, brings them to a remote New Mexico retreat. It promises healing through spiritual practice and group connection. The couple arrives looking for comfort. They do not arrive with the same idea of what comfort should mean.\n\nThe retreat has the soft edges of a 1970s New Age commune: crystals, group sessions, and a desert landscape that leaves the visitors far from ordinary life. At its center is Ella-Rose, played by Jacki Weaver. She leads the community with calm authority. The group’s teachings draw on a fictional nineteenth-century guru, Darius Belhor. His claim that the body is only a vessel for the soul gives the retreat a ready-made language for loss. For Abigail, that promise can make the idea of death feel less final. For Patrick, it sounds like a belief he cannot accept simply because everyone around him does.\n\nThat difference starts to change the couple’s place in the group. Abigail becomes more open to its rituals and its account of life after death. Patrick stays doubtful, and that doubt leaves him increasingly alone. The retreat does not need to invent their disagreement. It can work with a fracture grief has already opened. As the two seek answers from different people, the group gains more room to shape what each of them hears.\n\nThe film makes the retreat’s influence personal through Joanna, played by Jena Malone. She is a cancer patient who has found a dark refuge in the community. Joanna does not share its earnest tone. Her cynical jokes expose the gap between the group’s polished talk and the messier lives inside it. She also brings Patrick closer to the compound’s less orderly side. In one encounter, the two share illicit substances. The moment gives him a view of the retreat that its guided sessions do not provide. Joanna is not simply another warning sign; her own illness and her uneasy place in the group show why someone might stay even while seeing its absurdities.\n\nPatrick’s relationship with Joanna shifts what he can observe. He is no longer only measuring the retreat against his skepticism. He is watching a person facing terminal illness take comfort where she can find it, while also seeing the cost of that comfort. The film does not turn her into a simple voice of reason. Her humor and desperation sit together. That makes the question harder for Patrick: if the retreat offers relief to people in pain, does that relief make its methods safe? The story lets the pressure build without making the answer easy.\n\nAround them, the film’s images grow less stable. Mirrored visions and nightmares interrupt the grounded story of bereavement. The desert heat, dust, and isolation give the couple’s disorientation a physical setting, while the camera keeps the audience close to it. The weighted pendulum in the title becomes one of the film’s recurring objects, set against the tug between Patrick’s skepticism and Abigail’s growing belief. These choices deepen the unease, though they do not always blend smoothly with the intimate drama.\n\nAs Abigail moves further into the retreat’s rituals, the couple’s separation becomes more than a disagreement about faith. Patrick is losing the shared life that brought them there. Abigail is following a path that promises to make her loss bearable. Ella-Rose’s authority and the group’s language give that path structure, while Patrick has no matching framework to offer. The film’s tension now rests on a practical question: can he reach Abigail without dismissing the very beliefs she is using to survive?\n\nThe retreat’s calm surface eventually gives way to more overt horror. One disturbing scene brings together a spaghetti dinner and the weaponized use of a large crystal. It signals a turn toward violence and bodily threat. The earlier promise of therapeutic connection now sits beside images that are deliberately grotesque. The shift is sharp, and it changes the kind of story the audience is watching.\n\nThat turn carries into the final act, where ritual imagery pushes the film toward a stranger register. Critics disagree about whether the buildup earns that destination. The Hollywood Reporter frames the concept as potent: a 1970s New Age compound already carries the possibility of a peaceable community turning dangerous. But the film’s execution can divide viewers. Some reviewers regard the climax as audacious and willing to follow its strange ideas. Others describe the ending as “pure hokum,” finding that the outlandish finish breaks from the emotional weight established earlier.\n\nThat split is also the film’s main creative risk. Heyman, making his directorial debut, works between a serious account of parental loss and a horror story built from visions, ritual, and escalating menace. Darren Aronofsky is among the film’s producers, and critics have noted an immersive style that can feel claustrophobic. But atmosphere cannot carry every transition. When the film stays with Patrick and Abigail, its conflict is specific: two grieving people are trying to live with the same death through incompatible beliefs. When the supernatural and ritual elements take over, the story asks the audience to accept a much wilder kind of payoff.\n\nPatrick’s skepticism protects him from accepting the retreat’s claims at face value. It also makes it harder for him to understand what Abigail is receiving from them. Joanna complicates that view. Her need for refuge is real, even as her humor lets Patrick glimpse the group’s contradictions. He can see more clearly that comfort and control may occupy the same space, but seeing that does not automatically tell him how to bring Abigail back toward him.\n\nThe film leaves its strongest question in that gap. Patrick and Abigail entered the retreat together after the loss of their daughter. Inside it, grief becomes a private experience each of them is asked to interpret through the group. Their different responses pull them apart before the horror makes that split visible. Whether the final act feels daring or excessive depends on how much strangeness a viewer will accept. The emotional stakes remain clearest in the couple’s struggle to reach each other, even as the retreat offers Abigail a language Patrick cannot share."
+      },
+      "status": "completed",
+      "submitted_at": 1798806488,
+      "task_id": "nEZS4RjDbRMAGPRq7tMU6X",
+      "title": "Manus targeted engagement revision 1 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schloc"
+    },
+    "astrotobby:14d98db2ee33bed980712902:engagement-revision:v3:2": {
+      "account": 1,
+      "balance_after": 84,
+      "balance_before": 89,
+      "completed_at": 1798806676,
+      "created_at": 1798806611,
+      "credit_usage": 5,
+      "profile": "lite",
+      "refresh_after": 84,
+      "refresh_before": 89,
+      "rejection_history": [],
+      "result": {
+        "narration": "Pendulum begins with a birth. Patrick and Abigail wait for their child, and the camera stays with them in one unbroken shot as Bob Dylan plays. The scene feels private, almost ordinary. Then their infant daughter dies. The film has made its first turn before the couple has even left home: the people who shared one moment of hope now have to decide how to live with the same loss.\n\nPatrick, played by Joseph Gordon-Levitt, is a veterinarian. He reaches for what can be tested and explained. Abigail, played by Phoebe Dynevor, is more willing to look beyond that. Their friend Jimmy, played by Norman Reedus, takes them to a remote retreat in New Mexico. They go together, but they are already looking for different things.\n\nThe compound offers a world apart from daily life. Its New Age practices include crystals and group sessions. At its center is Ella-Rose, played by Jacki Weaver, whose calm authority helps organize the community around a set of shared beliefs. Those beliefs draw on the fictional nineteenth-century guru Darius Belhor. His teaching that the body is only a vessel for the soul gives the retreat a direct answer to death. For Abigail, it makes the loss feel less final. Patrick cannot accept that answer just because the people around him do.\n\nThat difference changes how each of them moves through the compound. Abigail begins to take part in the rituals. Patrick remains an observer, and the more the group speaks in its own language, the less he has in common with the people Abigail is turning to. The retreat does not create the couple’s disagreement. It gives that disagreement a place to grow. Each of them can hear a different promise in the same teachings: Abigail hears a way to endure, while Patrick hears claims he cannot verify.\n\nBut the film complicates Patrick’s view through Joanna, played by Jena Malone. She is a cancer patient, and she has found a refuge in the community. Her dark jokes cut against the retreat’s earnest tone. They reveal someone who can see its absurdity without simply walking away from it. Joanna also brings Patrick into contact with a less orderly side of the compound. In one encounter, they share illicit substances. It gives him a view that the guided sessions do not.\n\nJoanna matters because she is not a neat counterargument. Her illness is real. So is the comfort she finds, even as her humor points to the distance between the group’s polished language and the lives of its members. Patrick can see that a person may need what the retreat offers and still recognize its contradictions. That makes his question sharper: relief may be genuine, but does that make the people providing it trustworthy? The film leaves him with the question rather than giving him a simple answer.\n\nAs Patrick and Abigail follow different paths through the retreat, the film begins to unsettle its own images. Mirrored visions and nightmares interrupt the grounded account of bereavement. Heat, dust, and the remote desert setting place their disorientation in a physical landscape. The camera keeps the audience close to that unease. The pendulum itself recurs as an image of opposing pulls, including the gap between Patrick’s skepticism and Abigail’s belief. These elements build atmosphere, though they do not always sit comfortably beside the intimate story of the couple.\n\nThe next change is not just that Abigail believes more and Patrick believes less. He is losing access to the person he came with. The retreat gives Abigail a structure for living with her loss, while Patrick has no shared language to answer it. That creates a difficult practical problem for him: how can he reach her without dismissing the beliefs that are helping her endure? The film’s emotional tension is strongest when it stays with that problem, because neither partner can simply return to the person they were before the loss.\n\nThen the compound’s calm surface gives way to overt horror. A disturbing scene joins a spaghetti dinner with the weaponized use of a large crystal. The image turns an object associated with the retreat’s healing culture into a tool of bodily threat. It is a sharp shift. The group’s promise of therapeutic connection now shares the screen with deliberate grotesquerie, and the film changes from a tense drama about belief into something more openly strange and violent.\n\nThat turn carries the story into a final act shaped by ritual imagery. Here, the response to Pendulum depends in part on how much tonal change a viewer will accept. The Hollywood Reporter sees power in the premise itself: a 1970s New Age compound can recall the possibility that a peaceable-seeming sect might become dangerous. Other critics are less persuaded by the destination. Some find the climax audacious; others call the ending “pure hokum,” arguing that its outlandishness breaks with the emotional weight built earlier. The split is not a side issue. It describes the film’s central gamble.\n\nDirector Heyman, making his feature directorial debut, is working between two modes. One is a close account of parents struggling after the death of their child. The other is a horror story driven by visions, ritual, and rising menace. Darren Aronofsky is among the producers, and critics have noted an immersive style that can feel claustrophobic. But atmosphere cannot smooth every transition. When the film stays with Patrick and Abigail, the conflict is legible and personal. When the visions and ritual take over, the film asks the audience to follow it into a much wilder payoff.\n\nThat does not make the earlier conflict disappear. Patrick’s skepticism keeps him from accepting the retreat’s claims at face value. It also leaves him struggling to understand what Abigail receives from them. Joanna has shown him why a person in pain might stay, even while seeing the group’s absurdities. That insight broadens his view, but it does not solve the distance between him and Abigail. Their problem is no longer simply whether the retreat is right. It is whether either of them can still reach the other while grief is being interpreted in such different ways.\n\nPendulum offers no easy comfort in that question. Its strongest material is the opening loss and the changing bond between two parents who cannot mourn in the same language. Its horror images give that private divide a grotesque outer form, but the move into the supernatural can feel abrupt, and the climax will not work for every viewer. The Hollywood Reporter and Variety both respond to the potential of the New Age setting, while the News-Herald emphasizes Gordon-Levitt’s grounding presence; TheWrap is far more dismissive of the film’s staying power.\n\nSo the film ultimately delivers a sincere grief drama wrapped in deliberately schlocky cult horror. Its emotional center is clearer than its final destination. Viewers drawn to intimate stories of bereavement, uneasy retreat settings, and strange genre turns may find the mix compelling. Those looking for a steady, realistic drama may be pushed away by the grotesque shift, while viewers wanting horror that fully earns its wildest ending may find the payoff excessive. What remains is not a shared answer to loss, but the painful sight of Patrick and Abigail reaching for separate ones."
+      },
+      "status": "completed",
+      "submitted_at": 1798806612,
+      "task_id": "KuGfX3EPG8ro2TrT4aGQSK",
+      "title": "Manus targeted engagement revision 2 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schloc"
+    },
+    "astrotobby:14d98db2ee33bed980712902:engagement-revision:v3:3": {
+      "account": 1,
+      "balance_after": 79,
+      "balance_before": 81,
+      "completed_at": 1798806812,
+      "created_at": 1798806764,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 79,
+      "refresh_before": 81,
+      "rejection_history": [],
+      "result": {
+        "narration": "Pendulum begins with a birth. Patrick and Abigail wait for their child in one unbroken shot, with Bob Dylan playing. The scene is quiet and close. Then their infant daughter dies. That loss sends the couple to a New Age retreat in New Mexico, but it does not send them there with the same needs. Patrick, played by Joseph Gordon-Levitt, is a veterinarian who looks for what can be tested. Abigail, played by Phoebe Dynevor, is more open to finding meaning beyond what can be measured. Their friend Jimmy, played by Norman Reedus, brings them to the compound. They arrive together, but the retreat quickly gives their differences a new setting. Its practices include crystals and group sessions, all organized around a shared spiritual outlook. Ella-Rose, played by Jacki Weaver, holds a calm authority at the center of the community. The group draws on the teachings of Darius Belhor, a fictional nineteenth-century guru who described the body as a vessel for the soul. For Abigail, that idea offers a way to think about death without seeing it as the end of everything. Patrick cannot accept the teaching simply because it brings comfort or because the community believes it. As Abigail joins the rituals, Patrick stays on the outside. The retreat is not the source of their disagreement; it makes the disagreement harder to ignore. The same promise that helps Abigail endure sounds to Patrick like a claim without proof. Their shared grief now has a new complication: they are trying to understand each other through different ideas about what death means. The film complicates Patrick’s position through Joanna, played by Jena Malone. She is a cancer patient who has found refuge at the retreat, but she does not speak about it with solemn certainty. Her dark jokes puncture the group’s earnest tone. They suggest that she can see the community’s absurdities and still value what it gives her. Joanna brings Patrick into contact with a less orderly side of the compound, including an encounter in which they share illicit substances. It offers him a different view from the retreat’s guided sessions. Joanna is not proof that the group is either trustworthy or fraudulent. Her illness is real, and so is the refuge she finds. Her humor makes room for both things at once. Patrick is left with a sharper question: comfort can be genuine, but does that mean the people offering it deserve his trust? The film does not hand him a simple answer. Meanwhile, the retreat begins to shape the film’s images as well as the couple’s days. Mirrored visions and nightmares interrupt the grounded account of bereavement. Heat, dust and the remote desert setting give their uncertainty a physical landscape. The pendulum recurs as an image of opposing pulls, including the distance between Patrick’s skepticism and Abigail’s belief. The atmosphere builds, though it does not always sit easily beside the intimate story that began at home. What draws the two strands together is Patrick’s changing relationship with Abigail. He is not only questioning the retreat; he is watching the person he came with turn toward a community whose language he cannot share. He has to find a way to reach her without dismissing what is helping her get through the day. The film is strongest when it stays close to that problem. Neither partner can simply return to the life they had before their child died. Then the retreat’s calm surface gives way to overt horror. In one disturbing scene, a spaghetti dinner is joined to the weaponized use of a large crystal. An object associated with healing becomes a bodily threat. The shift is startling, but it also makes the film’s change in tone concrete: the place where Abigail seeks comfort is now the setting for images of deliberate violence. From there, ritual and supernatural unease take a larger role, and the couple’s private divide is carried into a much wilder kind of horror. That turn is the film’s central gamble. The Hollywood Reporter sees power in the premise of a New Age compound that might become dangerous. Variety also responds to the setting’s cult unease. The News-Herald points to Gordon-Levitt’s grounding presence, while TheWrap is much more dismissive of the film’s staying power. Reactions diverge most sharply over the climax: some see audacity, while others find the ending excessive and at odds with the emotional weight that came before. The split reflects the challenge of combining a close grief drama with visions, ritual and grotesque horror. Heyman, making his feature directorial debut, directs a film whose immersive atmosphere has been described as claustrophobic. Darren Aronofsky is among its producers. But atmosphere cannot make every tonal shift feel seamless. The opening earns attention through the ordinary closeness of two parents facing an unbearable loss. Later, the film asks viewers to follow that same story into a far less realistic and more violent register. The shift will work for some and push others away. Joanna’s part in the story helps explain why the retreat cannot be reduced to a simple choice between belief and skepticism. Patrick sees its contradictions, but he also sees that a person in pain can find real refuge there. That insight broadens his view without closing the distance between him and Abigail. Pendulum’s most specific idea is not that one partner grieves spiritually and the other rationally. It is that comfort and credibility are separate questions: the retreat may help someone endure without settling whether its teachings are true. Patrick can recognize the first without accepting the second. But that distinction alone does not tell him how to be close to Abigail. The film’s horror gives that unresolved problem a grotesque outer shape, and its climax takes the story beyond the restrained drama of its opening. The result is sincere in its treatment of loss and deliberately schlocky in its cult horror. The emotional story has a clear starting point; the final destination is more divisive. Viewers who welcome intimate bereavement stories mixed with strange genre turns may find the combination compelling. Those who want the realism of the opening to hold may find the shift too abrupt, while viewers hoping the wild ending will feel fully earned may find it goes too far. What stays with the viewer is the uncomfortable gap between being able to understand why someone reaches for comfort and being able to follow them there."
+      },
+      "status": "completed",
+      "submitted_at": 1798806766,
+      "task_id": "gw7tXk8RKcx8VSuEipgSB7",
+      "title": "Manus targeted engagement revision 3 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schloc"
+    },
+    "astrotobby:14d98db2ee33bed980712902:engagement-revision:v3:4": {
+      "account": 1,
+      "balance_after": 76,
+      "balance_before": 78,
+      "completed_at": 1798806897,
+      "created_at": 1798806851,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 76,
+      "refresh_before": 78,
+      "rejection_history": [],
+      "result": {
+        "narration": "Pendulum opens with a birth. Patrick and Abigail wait for their child in one unbroken shot, with Bob Dylan playing. The scene stays close to the couple. Then their infant daughter dies. That loss sends them to a New Age retreat in New Mexico, where they arrive together but do not look for the same thing.\n\nPatrick, played by Joseph Gordon-Levitt, is a veterinarian who trusts what can be tested. Abigail, played by Phoebe Dynevor, is more open to meaning beyond what can be measured. Their friend Jimmy, played by Norman Reedus, brings them to the compound. There, crystals and group sessions sit within a shared spiritual outlook, and Ella-Rose, played by Jacki Weaver, holds a quiet authority over the community.\n\nThe group draws on the teachings of Darius Belhor, a fictional nineteenth-century guru. He described the body as a vessel for the soul. For Abigail, that idea offers a way to think about death without treating it as the end of everything. Patrick cannot accept a teaching simply because it comforts her or because the group believes it. Their grief has not created their differences. But at the retreat, those differences become part of nearly every conversation about what happened to their child and how to live with it.\n\nThe film complicates Patrick’s view through Joanna, played by Jena Malone. She is a cancer patient who has found refuge at the retreat, but she does not speak with solemn certainty. Her dark jokes puncture the group’s earnest tone. She notices the absurdities around her, and still values what the place gives her. Joanna brings Patrick into contact with a less orderly side of the compound, including an encounter in which they share illicit substances. It gives him a view beyond the retreat’s guided sessions, without making Joanna a simple witness for or against the group.\n\nHer presence changes the question Patrick is asking. He can see that someone in pain may find genuine refuge at the retreat. That does not prove the group’s teachings are true, or settle whether its leaders deserve his trust. The film leaves those questions open. Joanna’s illness and her humor are both part of what Patrick sees; neither cancels out the other. And none of it tells him how to reach Abigail, who is turning toward a community whose language he cannot share.\n\nThat distance begins to shape the film’s images. Mirrored visions and nightmares interrupt the grounded story of bereavement. Heat, dust and the remote desert give the couple’s uncertainty a physical setting. The pendulum recurs as an image of opposing pulls, but the story is not only about one partner believing and the other refusing. Patrick is watching Abigail move further into a world he cannot accept on its own terms. He has to find a way to stay close to her without dismissing what is helping her get through the day.\n\nThe retreat’s calm surface eventually gives way to overt horror. In one disturbing scene, a spaghetti dinner is joined to the weaponized use of a large crystal. An object associated with healing becomes a bodily threat. The turn is grotesque, but it also connects the film’s private grief to the danger gathering around the couple. The same place where Abigail seeks comfort becomes the setting for deliberate violence. Patrick’s fear is no longer only that the retreat’s claims are unsupported. The film now makes its rituals and community part of a far more immediate threat.\n\nFrom there, ritual and supernatural unease take a larger role. The film pushes beyond the intimate register of its opening and into stranger, more violent territory. That change is the story’s central gamble: the couple’s loss remains at its center, but the world around them becomes less realistic and more extreme. The shift may feel abrupt, yet it grows out of the question the retreat has placed between them. Abigail is reaching for meaning. Patrick is trying to protect the connection they still have while confronting a place he does not trust.\n\nThe critical response reflects that split. The Hollywood Reporter finds power in the premise of a New Age compound that might turn dangerous. Variety responds to its cult unease. The News-Herald points to Gordon-Levitt’s grounding presence, while TheWrap is far less convinced by the film’s staying power. Reviewers also diverge over the climax, with some seeing audacity and others finding the ending excessive beside the emotional weight of the opening. Those reactions track the film’s sharp move from a close account of grief to grotesque horror.\n\nThe film is directed by Heyman, making his feature directorial debut, and Darren Aronofsky is among its producers. Its atmosphere has been described as claustrophobic, and the desert setting helps make the retreat feel removed from ordinary life. But atmosphere cannot smooth every change in tone. The opening asks us to stay with two parents in the aftermath of an unbearable loss. Later, the film asks us to follow them into visions and violence. The emotional starting point is plain. The destination is far more extreme.\n\nThat contrast comes into focus in the crystal at dinner. At first, crystals belong to the retreat’s promise of healing. Then one becomes a weapon. The object has not changed; what changes is what Patrick can see around it. Pendulum leaves the couple’s grief unresolved, and it does not turn belief into a simple answer. It ends its journey from a quiet birth scene to an image of healing made dangerous."
+      },
+      "status": "completed",
+      "submitted_at": 1798806852,
+      "task_id": "ZtaH2ig8RR8xHrxzxWXK7V",
+      "title": "Manus targeted engagement revision 4 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schloc"
+    },
+    "astrotobby:14d98db2ee33bed980712902:engagement-revision:v3:4:length-repair:v1": {
+      "account": 1,
+      "balance_after": 75,
+      "balance_before": 76,
+      "completed_at": 1798806924,
+      "created_at": 1798806898,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 75,
+      "refresh_before": 76,
+      "rejection_history": [],
+      "result": {
+        "evidence_sufficient": false,
+        "narration": "",
+        "reason": "The supplied source excerpts are clipped and support only a few broad points about the New Age retreat and its unsettling premise. They do not substantiate enough distinct details to produce 1,000 useful words without relying on unsupported draft claims or inventing material."
+      },
+      "status": "completed",
+      "submitted_at": 1798806898,
+      "task_id": "4vZfsWy5JTPAnWyP5QSAeU",
+      "title": "Manus length repair 4 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New Age Horr"
     },
     "astrotobby:15504b96c5e70c4d9b2f15df:engagement-review:v1:0": {
       "account": 1,
@@ -13516,6 +13735,134 @@
       "submitted_at": 1798163867,
       "task_id": "jDoyhoSPWSUXSA2bQUidP4",
       "title": "Longform story outline | Brittany Snow On Why She Prefers Filming Intimate Scenes With Women: “You Feel Protected”"
+    },
+    "astrotobby:814f081c068891f75a51e336:source-audit:v6": {
+      "account": 1,
+      "balance_after": 101,
+      "balance_before": 102,
+      "completed_at": 1798806094,
+      "created_at": 1798806054,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 101,
+      "refresh_before": 102,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "1931: Irma Rombauer self-published The Joy of Cooking using her savings, according to WKU Public Radio. [S3]",
+          "2019: John Becker and Megan Scott co-authored the latest edition, according to NPR. [S1; S2]",
+          "January 1, 2027: The first edition was entering the public domain, according to the reports. The excerpts provide no more precise event time. [S1; S2; S3]",
+          "In connection with the 2027 entry: The Internet Archive had put the first edition online for free. The excerpt does not specify the upload date. [S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "No substantive disagreement is evident in the excerpts about the public-domain date or Becker and Scott's roles; differences in excerpt length are not demonstrated factual disputes. [S1; S2; S3]",
+          "S2 and S3 carry versions of the NPR story and are not clearly independent reporting; the bundle does not establish three independent publishers supporting the core account. [S1; S2; S3]",
+          "The headline mentions banter and Prohibition-era cocktails, but the article excerpts do not explain or substantiate those details. [S1; S2; S3]",
+          "The excerpts do not specify the legal scope or jurisdictional qualifications of the public-domain status, what uses followed, any specific actions Becker or Scott took, audience or reuse metrics, or a concrete next development. [S1; S2; S3]",
+          "The evidence supports fewer than six distinct core-story facts from three independent publishers, so the facts below are not padded to meet that threshold."
+        ],
+        "core_story_facts": [
+          "The first edition of The Joy of Cooking was entering the public domain on January 1, 2027. [S1; S2; S3]",
+          "The Internet Archive had put the first edition online for free in connection with its public-domain entry. [S3]",
+          "John Becker and Megan Scott were identified as the people responsible for Irma Rombauer's publications and legacy at the time of the report. [S1; S2]",
+          "Becker and Scott co-authored the latest edition of The Joy of Cooking in 2019. [S1; S2]",
+          "Becker and Scott said they were intrigued to see how people would engage with the first edition in the public domain; the reports give no specific planned action or prediction. [S1; S2]"
+        ],
+        "critical_context": [
+          "Treat January 1, 2027 as the event date stated in the reports, distinct from the outlets' publication timestamps. [S1; S2; S3]",
+          "S2 and S3 are radio outlets carrying versions of NPR coverage; repeated syndication should not be counted as independent corroboration. [S1; S2; S3]",
+          "WKU Public Radio reports Rombauer was a 54-year-old widow in St. Louis when she used her savings to self-publish the book in 1931. This is useful origin context, not a separate consequence of the 2027 event. [S3]",
+          "NPR also lists other works entering the public domain on January 1, 2027, including Virginia Woolf's The Waves, Minnie the Moocher, Dracula starring Bela Lugosi, and Frankenstein starring Boris Karloff; this is surrounding context, not evidence about the cookbook's particular consequences. [S1; S2; S3]"
+        ],
+        "supported_facts": [
+          "NPR's report says the first edition of The Joy of Cooking was entering the public domain on January 1, 2027. [S1; S2; S3]",
+          "WKU Public Radio says Irma Rombauer was a 54-year-old widow in St. Louis when she used her savings to self-publish the book in 1931. WLRN's excerpt contains only a fragment of this detail; the complete statement appears in S3. [S3]",
+          "NPR identifies Rombauer's great-grandson John Becker and his wife Megan Scott as the people then responsible for her publications and legacy; it says they co-authored the latest edition in 2019. [S1; S2]",
+          "NPR reports Becker and Scott said they were intrigued to see how people would engage with the first edition in the public domain. [S1; S2]",
+          "WKU Public Radio says the Internet Archive had put the first edition online for free in honor of its public-domain entry. [S3]",
+          "NPR lists The Waves, Minnie the Moocher, Dracula starring Bela Lugosi, and Frankenstein starring Boris Karloff among other works entering the public domain on January 1, 2027. [S1; S2; S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798806055,
+      "task_id": "9HekSNK6BnEXSsLhrAN6QY",
+      "title": "Longform source audit | 'The Joy of Cooking' enters the public domain — with banter and Prohibition-era cocktails"
+    },
+    "astrotobby:814f081c068891f75a51e336:source-audit:v6:fact-recovery": {
+      "account": 1,
+      "balance_after": 100,
+      "balance_before": 101,
+      "completed_at": 1798806162,
+      "created_at": 1798806115,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 100,
+      "refresh_before": 101,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Irma Rombauer self-published The Joy of Cooking in 1931. [S3]",
+          "The first edition entered the public domain on January 1, 2027. [S1; S2; S3]",
+          "The Internet Archive made the first edition available online for free in honor of its public-domain entry. [S1; S2]"
+        ],
+        "conflicts_or_unknowns": [
+          "The excerpts do not support six distinct core facts from three publishers with substantive, non-duplicative reporting. Much of the coverage repeats the same report; the supplied text gives little detail about the headline’s references to banter and Prohibition-era cocktails.",
+          "The excerpts do not provide examples of the author’s distinctive voice or details about the cocktails."
+        ],
+        "core_story_facts": [
+          "The first edition of The Joy of Cooking entered the public domain on January 1, 2027. [S1; S2; S3]",
+          "The Internet Archive posted the first edition online for free in honor of its public-domain entry. [S1; S2]",
+          "John Becker, Rombauer’s great-grandson, and his wife Megan Scott are responsible for her publications and legacy; they co-authored the 2019 edition. [S1; S2; S3]",
+          "Becker and Scott said they are intrigued to see how people engage with the first edition now that it is in the public domain. [S1; S2; S3]",
+          "Rombauer was a 54-year-old widow in St. Louis when she used her savings to self-publish the book in 1931. [S3]"
+        ],
+        "critical_context": [
+          "The reports describe the public-domain entry as coinciding with that of Virginia Woolf’s The Waves, the song “Minnie the Moocher,” Dracula starring Bela Lugosi, and the Boris Karloff Frankenstein. [S1; S2; S3]",
+          "WLRN’s excerpt mentions the author’s unique voice but supplies no examples. [S2]"
+        ],
+        "supported_facts": [
+          "The excerpts state that the book was self-published in 1931 by Irma Rombauer, then a 54-year-old widow in St. Louis. [S3]",
+          "The Internet Archive has made the first edition available online for free. [S1; S2]",
+          "John Becker and Megan Scott co-authored the 2019 edition and are responsible for Rombauer’s publications and legacy. [S1; S2; S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798806117,
+      "task_id": "njx9kL4gywQuCfC5AJwSso",
+      "title": "Longform source-audit recovery | 'The Joy of Cooking' enters the public domain — with banter and Prohibition-era cocktai"
+    },
+    "astrotobby:814f081c068891f75a51e336:story-outline:v7": {
+      "account": 1,
+      "balance_after": 101,
+      "balance_before": 101,
+      "completed_at": 1798806114,
+      "created_at": 1798806094,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 101,
+      "refresh_before": 101,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not restate the public-domain announcement in every movement; establish it once, then develop the book’s voice and cocktail angle.",
+          "Do not imply that all editions or later additions are covered; the source does not specify the edition or legal scope.",
+          "Do not invent banter excerpts, cocktail names, publication dates, or historical context absent from the source."
+        ],
+        "central_question": "What makes The Joy of Cooking’s public-domain arrival notable beyond the copyright milestone?",
+        "hook": "A cookbook enters the public domain with two unexpected ingredients in the spotlight: banter and Prohibition-era cocktails.",
+        "movements": [
+          "0:00–0:50 — Open on the contrast between a practical cookbook and the conversational, cocktail-related details highlighted in the source. Establish the public-domain announcement as the timely event.",
+          "0:50–2:00 — Explain the broad significance of public-domain status: reuse of the work is in play. Note that the source does not identify the edition or specify the legal boundaries.",
+          "2:00–3:25 — Focus on the book’s banter as a sign of personality beyond recipe instructions. No actual exchange is provided, so avoid describing its specific style or content.",
+          "3:25–5:00 — Explore the Prohibition-era cocktails as a historical angle on the book. The source provides no cocktail names, recipes, or dates, so keep the discussion at that level.",
+          "5:00–7:00 — Pay off the story by connecting the change in reuse prospects with the book’s distinctive details: it can be approached not only as a cookbook but also as a cultural artifact. Keep edition-specific opportunities and limits open because the source does not detail them."
+        ],
+        "payoff": "The public-domain announcement matters not only as a rights milestone but as a chance to revisit a work whose banter and Prohibition-era cocktails offer specific points of cultural interest; the source does not support claims about particular editions or uses."
+      },
+      "status": "completed",
+      "submitted_at": 1798806095,
+      "task_id": "TgBvZedduUBDDep3S9qAGp",
+      "title": "Longform story outline | 'The Joy of Cooking' enters the public domain — with banter and Prohibition-era cocktails"
     },
     "astrotobby:81f52851c7555e0b207459dd:source-audit:v6": {
       "account": 4,
@@ -25734,6 +26081,134 @@
       "task_id": "dyzENLjiB3xZiVJ5ETCjA5",
       "title": "Longform story outline | Elizabeth Debicki on Slapping Brad Pitt in ‘The Further Mis-Adventures of Cliff Booth,’ the NSF"
     },
+    "astrotobby:e2bf782e165b8f637e368a03:source-audit:v6": {
+      "account": 1,
+      "balance_after": 104,
+      "balance_before": 106,
+      "completed_at": 1798805956,
+      "created_at": 1798805910,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 104,
+      "refresh_before": 106,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "On Friday, Jan. 1, 2027, Pope Leo XIV delivered his New Year message in a homily during Mass at St. Peter’s Basilica, in connection with the World Day of Peace. [S2; S6]",
+          "During the homily, Leo spoke about salvation, power, technological progress, peace, freedom, and what is freely given and true. [S2]",
+          "The report says he recalled unspecified forgotten wars and expressed shock at a recent slaughter of Christians in Mozambique. It does not establish when those events occurred. [S2]"
+        ],
+        "conflicts_or_unknowns": [
+          "No substantive disagreement appears among the usable excerpts. They largely reproduce the same AP account, so repetition across outlets is not independent confirmation.",
+          "The supplied evidence does not identify the forgotten wars Leo recalled. [S2]",
+          "The excerpts do not specify the date, location, perpetrators, victim count, or circumstances of the reported slaughter of Christians in Mozambique. [S2]",
+          "The reports provide no documented responses from others, measurable outcome of the message, or concrete next step.",
+          "S1 has corrupted feed text and unrelated headlines; S3 has the AP lead followed by unrelated headlines. S4–S7 largely provide the AP lead and partial captions. S8 is truncated before a usable URL or report excerpt.",
+          "The source bundle does not support the requested threshold of six core facts from at least three independent publishers. S2 identifies AP as responsible for the content, and the other usable reports largely reproduce the same AP account. The facts listed below are distinct details in that account, not independent corroboration."
+        ],
+        "core_story_facts": [
+          "On Friday, Jan. 1, 2027, Pope Leo XIV delivered his New Year message in a homily during Mass at St. Peter’s Basilica, in connection with the World Day of Peace. [S2; S6]",
+          "Leo called for peace and salvation and characterized the world as dominated by the “worship of power.” [S2]",
+          "He said that the worship of power cannot guarantee the salvation people need. [S2]",
+          "He also said accelerated technological progress cannot guarantee that salvation. [S2]",
+          "Leo said that amid rapid change, the thirst for peace and freedom is growing. [S2]",
+          "He described a hunger for what is freely given and true, untainted by interests and calculations. [S2]",
+          "The report says he recalled forgotten wars, though it does not identify them. [S2]",
+          "The report says he expressed shock at a recent slaughter of Christians in Mozambique, without specifying when or where it occurred or how many people were killed. [S2]"
+        ],
+        "critical_context": [
+          "“Worship of power” and the claim that the world is dominated by it are Leo’s characterization, not an independently established finding in these excerpts. [S2; S4; S5; S6; S7]",
+          "S2 provides the substantive account of Leo’s homily. The other usable excerpts largely reproduce AP material and should not be presented as independent reporting or corroboration. [S2–S7]",
+          "S1 includes caption-like wording that describes the Mass as marking the 60th World Day of Peace and the Solemnity of Mary, Mother of God, but its excerpt is corrupted and does not provide substantive reporting for those details. [S1]",
+          "Some excerpts mention First Vespers and a traditional Te Deum of thanksgiving for the past year, but their date and precise relation to the Mass are truncated. [S4; S5; S6; S7]"
+        ],
+        "supported_facts": [
+          "Pope Leo XIV’s New Year message called for peace and salvation in a world he characterized as dominated by the “worship of power.” [S2; S4; S5; S6; S7]",
+          "The report places his remarks in a homily during Mass. S6’s caption identifies the Mass as taking place in St. Peter’s Basilica on Friday, Jan. 1, 2027, and connects it with the Catholic Church’s World Day of Peace. [S2; S6]",
+          "In the homily, Leo said neither the worship of power nor accelerated technological progress could guarantee the salvation people profoundly need. [S2]",
+          "He contrasted that with a growing thirst for peace and freedom, and hunger for what is freely given and true, “untainted by interests and calculations.” [S2]",
+          "The AP-derived report says Leo recalled forgotten wars and expressed shock at a recent slaughter of Christians in Mozambique. The excerpts do not identify the wars, the incident’s date or location, or the number of victims. [S2; S4; S5; S6; S7]",
+          "An excerpt in S1 describes the Mass as marking the 60th World Day of Peace and the Solemnity of Mary, Mother of God. Because S1’s excerpt is corrupted and does not provide substantive article text for these details, treat them as caption-level context rather than independently verified reporting. [S1]",
+          "Several excerpts refer to First Vespers and a traditional Te Deum of thanksgiving for the past year at St. Peter’s Square or the Vatican. The date and precise relation to the Mass are truncated in those excerpts. [S4; S5; S6; S7]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798805911,
+      "task_id": "9vz3RXU7whSh6YghYh4WKn",
+      "title": "Longform source audit | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
+    "astrotobby:e2bf782e165b8f637e368a03:source-audit:v6:fact-recovery": {
+      "account": 1,
+      "balance_after": 102,
+      "balance_before": 104,
+      "completed_at": 1798806010,
+      "created_at": 1798805977,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 102,
+      "refresh_before": 104,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "On Friday, January 1, 2027, Pope Leo XIV celebrated Mass at St. Peter’s Basilica for the World Day of Peace. [S1; S2]"
+        ],
+        "conflicts_or_unknowns": [
+          "S9 contains only a truncated headline, so it provides no usable reporting details.",
+          "Several excerpts carry the same AP report; repeated versions are not counted as distinct facts."
+        ],
+        "core_story_facts": [
+          "Pope Leo XIV opened the new year by calling for peace and salvation in a world he described as dominated by the “worship of power.” [S2; S3; S8]",
+          "He recalled forgotten wars and expressed shock at a recent slaughter of Christians in Mozambique. [S2; S3]",
+          "Leo said the world’s need for salvation could not be guaranteed by either the worship of power or the acceleration of technological progress. [S2; S8]",
+          "He said that amid rapid change, thirst for peace and freedom was growing, along with hunger for what is freely given and true, untainted by interests and calculations. [S2; S8]",
+          "The World Day of Peace message addressed artificial intelligence and called for “disarming technology.” [S8]",
+          "Leo urged an outright ban on lethal autonomous weapons and binding, verifiable international rules on AI. [S8]"
+        ],
+        "critical_context": [
+          "The Mass marked the Catholic Church’s World Day of Peace, identified in the excerpt as its 60th observance. [S1; S2]"
+        ],
+        "supported_facts": [
+          "The Mass was celebrated on the Solemnity of Mary, Mother of God, at St. Peter’s Basilica. [S1; S2]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798805978,
+      "task_id": "DdwGmxUih3uQtHotB76yYx",
+      "title": "Longform source-audit recovery | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
+    "astrotobby:e2bf782e165b8f637e368a03:story-outline:v7": {
+      "account": 1,
+      "balance_after": 104,
+      "balance_before": 104,
+      "completed_at": 1798805977,
+      "created_at": 1798805956,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 104,
+      "refresh_before": 104,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not restate the headline in every movement.",
+          "Do not invent the Pope’s identity, venue, occasion, audience, examples, reactions, or specific conflicts.",
+          "Do not claim the appeal produced an impact or response that the supplied text does not report."
+        ],
+        "central_question": "How does the Pope’s reported call for peace and salvation answer his description of a world dominated by the “worship of power”?",
+        "hook": "Open on the headline’s striking phrase, “worship of power,” paired with the reported appeal for peace and salvation. The full remarks and context are not supplied.",
+        "movements": [
+          "0:00–0:45 — Establish the two headline-level facts: the Pope urged peace and salvation, and described the world as dominated by a “worship of power.” His identity and the full wording are unknown.",
+          "0:45–1:40 — Distinguish the two appeals, peace and salvation. The source does not say what either means in this address, whom it targets, or what action is proposed.",
+          "1:40–2:45 — Examine “worship of power” as the central diagnosis. The source provides no examples and does not specify whether the phrase concerns political, military, economic, or other power.",
+          "2:45–4:00 — Set the diagnosis against the proposed answer: peace and salvation. The headline signals the contrast, but does not identify a specific crisis, occasion, or group involved.",
+          "4:00–5:00 — Close on the supported takeaway: the headline frames the Pope’s message as a moral challenge to a power-dominated world. His reasoning, the response, and any consequences remain unknown."
+        ],
+        "payoff": "The headline supports a contrast between the “worship of power” and the Pope’s appeal for peace and salvation; it does not establish the address’s detailed argument or its impact. A fuller 5–10-minute outline would require the missing report text."
+      },
+      "status": "completed",
+      "submitted_at": 1798805958,
+      "task_id": "mvxKaK2PtBXNCu9i99DDb7",
+      "title": "Longform story outline | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
     "astrotobby:e4b32feb4f66cc5d2659cbcf:source-audit:v6": {
       "account": 1,
       "balance_after": 82,
@@ -26089,6 +26564,177 @@
       "task_id": "8qbVFBt487sTDkMq2K7e8r",
       "title": "Longform story outline | Taylor Sheridan Refunded Jennifer Lawrence for an Acting Class as a Teen Because She Was Alread"
     },
+    "astrotobby:eabd0964071f53c461efc473:engagement-revision:v8:1": {
+      "account": 1,
+      "balance_before": 95,
+      "created_at": 1798806414,
+      "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+      "profile": "lite",
+      "refresh_before": 95,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New "
+    },
+    "astrotobby:eabd0964071f53c461efc473:final-review:v8": {
+      "account": 1,
+      "balance_after": 95,
+      "balance_before": 96,
+      "completed_at": 1798806414,
+      "created_at": 1798806385,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 95,
+      "refresh_before": 96,
+      "rejection_history": [],
+      "result": {
+        "clarity": 8.0,
+        "hook": 8.0,
+        "overall": 6.0,
+        "pacing": 5.0,
+        "payoff": 6.0,
+        "repeated_ideas": [
+          "The sincere-versus-schlocky tension is reiterated across the middle and closing sections; consolidate those passages.",
+          "The January release-date expectation is introduced early and revisited near the end without adding much."
+        ],
+        "retention": 6.0,
+        "specificity": 7.0,
+        "story_arc": 7.0,
+        "unsupported_claims": [
+          "“Intentionally lurid streak” attributes intent not established by the cited reviews; frame it as an observation about the film’s presentation instead."
+        ],
+        "weaknesses": [
+          "The conclusion reopens the premise as a question—whether sincerity holds the schlock together—instead of delivering a clear takeaway grounded in the reviews.",
+          "The opening asks whether the January release can produce a story that lingers, but the ending shifts to whether the couple can recognize danger. Resolve or trim the release-date setup.",
+          "Unsupported or overstated claim: “Intentionally lurid streak” attributes intent not established by the cited reviews; frame it as an observation about the film’s presentation instead.",
+          "Repeated idea: The sincere-versus-schlocky tension is reiterated across the middle and closing sections; consolidate those passages.",
+          "Repeated idea: The January release-date expectation is introduced early and revisited near the end without adding much."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798806388,
+      "task_id": "F56baq3URBmsSdfPoHSuqF",
+      "title": "Longform fact and retention review | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:eabd0964071f53c461efc473:script-draft:v9": {
+      "account": 1,
+      "balance_after": 96,
+      "balance_before": 98,
+      "completed_at": 1798806384,
+      "created_at": 1798806330,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 96,
+      "refresh_before": 98,
+      "rejection_history": [],
+      "result": {
+        "description": "Joseph Gordon-Levitt and Phoebe Dynevor lead Mark Heyman’s New Age horror film, which pairs a personal inspiration with an uneasy question: when does spiritual language become frightening?",
+        "narration": "At the start of Pendulum, a married couple dance at home to Bob Dylan’s “Forever Young.” It’s a specific, unexpectedly gentle image to begin a horror story with. The couple are Patrick and Abigail, played by Joseph Gordon-Levitt and Phoebe Dynevor. And the film’s central tension soon moves from domestic closeness to a New Age retreat where the people around them separate them. Abigail willingly embarks on what one review describes as a dramatic journey. That contrast—two people together at home, then pulled apart in a setting built around spiritual ideas—gives Pendulum its clearest hook.\n\nThe film arrives in theaters on January 1, a date that invites an easy dismissal. The News-Herald review acknowledges that temptation, describing Pendulum as the sort of horror release someone might write off as forgettable January fare. TheWrap reaches for a similar seasonal joke, calling the first horror movie of the year a familiar rite of passage and suggesting that such an opening release is often a bad one. Those are not neutral observations; they set up expectations the film has to push against. The question is whether Pendulum can turn a potentially disposable release slot into a story that lingers.\n\nIts pitch is familiar enough to be immediately legible: a New Age compound, a couple under pressure, and a growing suspicion that the language of spiritual growth may conceal something more threatening. Variety describes the movie as a sinister cult thriller, with “no pretenses” but a few nerves of touchy-feely cult creepiness. The Hollywood Reporter’s headline supplies the useful counterweight: sincere, if schlocky. Put those descriptions together and you have the film’s balancing act. It wants to be unsettling, but it also seems comfortable with the lurid, slightly over-the-top charge that comes with a cult-horror setup.\n\nThat combination matters because sincerity and schlock are not automatically enemies. A movie can take its characters’ fear seriously while leaning into an extravagant image or an outrageous turn. The danger is that one side cancels out the other: too much solemnity can make the premise feel stiff, while too much sensationalism can make the people inside it seem like props. The reviews’ contrasting language suggests that Pendulum sits near that dividing line. The headline does not promise a polished, restrained prestige thriller. It promises a film that takes its New Age premise seriously, even as it embraces a rougher, more sensational edge.\n\nThere is a personal source behind that premise, too. Director Mark Heyman has said the film grew out of his parents’ experiences around a New Age spiritual group in the late 1970s. That connection gives the subject a different texture than a horror story built only from a generic fear of unfamiliar beliefs. It does not make the film a factual account of his parents’ experiences, and it does not tell us what happened to them. But it does help explain why a story about spiritual community and the limits of trust might feel personal to its director. The material is not only a setup for a thriller; it touches a history Heyman says was close to his own family.\n\nThat distinction is worth keeping in view. Pendulum is a film, and the supplied reviews are critics’ responses to it, not reporting about a real-world group. The New Age setting is the movie’s chosen territory for horror; it is not evidence that spiritual practice itself is sinister. The more interesting tension is narrower: what happens to a relationship when one person enters a community and the other is left on the outside? In the plot summary, the New Agers separate Patrick from Abigail, while Abigail chooses to pursue a dramatic journey. That choice complicates a simple story of one person being rescued from another. The couple’s distance is central, but the available description does not reduce Abigail to someone with no agency.\n\nPatrick, meanwhile, is not presented as an uncomplicated guide to what is happening. TheWrap describes him as emotionally repressed and says the film maintains uncertainty over whether he is overreacting to the New Age language around him. That uncertainty is a useful horror engine. If Patrick’s alarm is justified, the language of healing and transformation can feel like a warning sign. If his fear is distorting his view, then the film’s suspense also depends on what he cannot reliably interpret. The result, at least in the way the review frames it, is not simply a question of whether the retreat is frightening. It is also a question of how much we should trust the person who is frightened by it.\n\nThe opening dance with “Forever Young” gains meaning against that setup without needing to be treated as a secret clue. It gives Patrick and Abigail a shared moment before the story’s separation becomes important. The title of the song can suggest a desire to hold on to possibility, but that is an interpretation, not a confirmed plot point. What the scene firmly establishes is more modest and more useful: these characters are a married couple seen together in their own home. The film’s later conflict then puts pressure on that starting picture. A retreat story becomes more than a tour through unsettling beliefs; it becomes a test of how a couple experiences change when they no longer appear to be moving in the same direction.\n\nThe reviews also give one sharp example of the film’s willingness to go big. Variety describes Patrick committing an act of violence with a large crystal. There is no need to invent the scene around that detail. Even by itself, it captures the odd collision at the heart of the premise: an object associated with the retreat’s spiritual world becomes part of a violent act. That image can be read as horror, absurdity, or both, which is precisely where “sincere if schlocky” becomes more than a catchy label. Pendulum’s imagery appears to let the spiritual setting and the genre’s more excessive impulses occupy the same space.\n\nAnd that is where the film’s appeal may be most specific. It is not being sold here as a subtle character drama that happens to contain horror, nor as a purely ironic send-up of New Age culture. The language of the reviews points instead toward an earnest story with an intentionally lurid streak: a couple, a retreat, a director drawing on family experience, and a central man whose judgment remains in question. Gordon-Levitt is singled out by the News-Herald headline as grounding the unnerving material. That is a performance judgment from the review, not a guarantee that every element around him is equally convincing. Still, it suggests a point of stability inside a premise that could easily tip into pure excess.\n\nSo the fairest takeaway is also the clearest one: Pendulum’s defining promise is its contradiction. It wants to make New Age horror feel personal and uneasy, while allowing the cult-thriller machinery to get strange and schlocky. Its January 1 release invites the usual shrug, and the reviews themselves acknowledge that expectation. But the film’s roots in Heyman’s family experience, its separation of Patrick and Abigail, and its uncertainty about Patrick’s reaction give the premise more to work with than a simple warning about a retreat. What happens next is for viewers to decide: whether the sincerity holds the sensationalism together, or whether the schlock becomes the point. Either way, the most memorable question Pendulum leaves behind is not whether a crystal can be frightening. It is whether a couple can recognize danger when they no longer agree on what they are seeing.",
+        "tags": [
+          "Pendulum",
+          "Joseph Gordon-Levitt",
+          "Phoebe Dynevor",
+          "Mark Heyman",
+          "Horror",
+          "New Age",
+          "Film Review",
+          "Cult Thriller",
+          "Entertainment News",
+          "Bob Dylan",
+          "January Releases",
+          "2027 Movies"
+        ],
+        "title": "‘Pendulum’: Sincere New Age Horror With a Schlocky Edge"
+      },
+      "status": "completed",
+      "submitted_at": 1798806331,
+      "task_id": "QLDwqSqQN6wmg8fKb8jSuc",
+      "title": "Longform narration draft | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New Age H"
+    },
+    "astrotobby:eabd0964071f53c461efc473:source-audit:v6": {
+      "account": 1,
+      "balance_after": 98,
+      "balance_before": 100,
+      "completed_at": 1798806308,
+      "created_at": 1798806261,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 98,
+      "refresh_before": 100,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Late 1970s: Director Mark Heyman says the film grew out of his parents’ experiences around a New Age spiritual group and a tragedy they experienced; the excerpt does not date or describe the tragedy. [S2]",
+          "December 30, 2026: Variety, News-Herald, and TheWrap reports are dated this day. These are publication dates, not dates of events in the film or its release. [S1; S2; S3]",
+          "January 1, 2027: The Hollywood Reporter item is dated this day, but the supplied excerpt is a headline plus unrelated page-feed material, not substantive review text. [S4]"
+        ],
+        "conflicts_or_unknowns": [
+          "No direct factual disagreement is evident. The reviews emphasize different aspects: Variety stresses cult creepiness and moral ambiguity; News-Herald foregrounds the couple’s separation and Abigail’s journey; TheWrap emphasizes uncertainty over Patrick’s interpretation. These are differences in critical framing, not contradictory reporting. [S1; S2; S3]",
+          "The Hollywood Reporter headline calls the film “sincere” and “schlocky,” but the excerpt provides no substantive review text to assess or compare that judgment. [S4]",
+          "The supplied material does not establish the film’s exact release date, distribution details, production history, or audience or box-office outcomes.",
+          "The excerpts do not identify the New Age group, detail the tragedy Heyman referenced, or establish that the film’s plot reproduces real events. Treat the parents’ experiences only as Heyman’s stated inspiration, not as independently verified history. [S2]",
+          "Variety mentions crystal violence without specifying its target, consequences, or surrounding events. [S1]",
+          "The excerpts do not explain precisely how the group separates Patrick and Abigail, what Abigail’s journey entails, or how the story resolves. [S2]",
+          "Do not present reviewers’ descriptions such as “cult,” “vulnerable,” or whether Patrick is overreacting as settled facts about a real group or real people; they are review language about a fictional film. [S1; S3]"
+        ],
+        "core_story_facts": [
+          "Patrick and Abigail, played by Joseph Gordon-Levitt and Phoebe Dynevor, are the film’s central couple. [S2; S3]",
+          "News-Herald identifies Patrick and Abigail as married and describes an opening scene at their home in which they dance to Bob Dylan’s “Forever Young.” [S2]",
+          "Director Mark Heyman says the film was inspired by his parents’ experiences around a New Age spiritual group in the late 1970s and by a tragedy they experienced. [S2]",
+          "In the plot as summarized by News-Herald, New Agers separate Patrick from Abigail, and Abigail willingly embarks on a dramatic journey. [S2]",
+          "Variety’s review describes Patrick using a large crystal to commit an act of violence. [S1]",
+          "TheWrap describes the film as maintaining uncertainty over whether Patrick is overreacting to New Age language, while still functioning as horror through the final shot. [S3]"
+        ],
+        "critical_context": [
+          "The reports are reviews of a film, not investigative reporting about a real-world group. Keep plot description, the director’s account of his inspiration, and reviewers’ interpretations distinct. [S1; S2; S3]",
+          "The source bundle provides six distinct core-story facts from three substantive publishers—Variety, News-Herald, and TheWrap—but only through excerpts. The Hollywood Reporter material does not provide substantive review detail. [S1; S2; S3; S4]"
+        ],
+        "supported_facts": [
+          "The film’s principal characters are Patrick and Abigail, played by Joseph Gordon-Levitt and Phoebe Dynevor; News-Herald describes them as married. [S2; S3]",
+          "News-Herald describes Patrick and Abigail at home dancing to Bob Dylan’s “Forever Young.” [S2]",
+          "Heyman calls the film deeply personal and says it grew out of his parents’ experiences around a New Age spiritual group in the late 1970s and a tragedy they experienced. The excerpt does not independently verify or detail that history. [S2]",
+          "News-Herald says the New Agers separate Patrick from Abigail, while Abigail willingly undertakes what the review calls a dramatic journey. [S2]",
+          "Variety’s excerpt describes Patrick committing an act of violence with a large crystal. [S1]",
+          "TheWrap characterizes Patrick as emotionally repressed and says the film sustains uncertainty over whether he is overreacting to ordinary New Age language, while continuing to play as horror through its final shot. These are the reviewer’s descriptions of the film. [S3]",
+          "Variety frames the film as involving vulnerable people preyed upon by New Agers and says it leaves uncertainty about who is right and wrong. This is critical interpretation, not evidence that the depicted group is real. [S1]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798806263,
+      "task_id": "nTMHJLbVcTofM5sHGnYfTj",
+      "title": "Longform source audit | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New Age Horr"
+    },
+    "astrotobby:eabd0964071f53c461efc473:story-outline:v7": {
+      "account": 1,
+      "balance_after": 98,
+      "balance_before": 98,
+      "completed_at": 1798806330,
+      "created_at": 1798806309,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 98,
+      "refresh_before": 98,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the headline’s ‘sincere if schlocky’ contrast in every movement; establish it in the hook, test it in the genre movement, and resolve it once in the payoff.",
+          "Do not invent plot details, character dynamics, specific scenes, scares, or performance judgments; they are absent from the visible source."
+        ],
+        "central_question": "Can Pendulum’s sincere New Age horror premise make its schlockiness part of the appeal?",
+        "hook": "The headline promises a horror film that is both sincere and schlocky—a tonal contradiction that could be the movie’s defining appeal.",
+        "movements": [
+          "Set up the central tension between sincerity and schlock, while noting that the visible material supplies no scene-level example.",
+          "Introduce Joseph Gordon-Levitt and Phoebe Dynevor as the named leads; avoid claims about their characters or performances because those details are unavailable.",
+          "Examine the stated combination of New Age subject matter and horror, asking whether earnestness supports the genre or tips toward camp; the source text provides no plot mechanics or scare examples.",
+          "Pay off the premise narrowly: the headline frames Pendulum as an earnest, rough-edged horror experience, but the missing review text prevents a firm judgment about how well the balance works."
+        ],
+        "payoff": "The supported takeaway is the film’s pitched contradiction: sincere New Age horror with a schlocky edge. Any stronger verdict would require the review details that are not visible here."
+      },
+      "status": "completed",
+      "submitted_at": 1798806310,
+      "task_id": "5FxQtDPrRECdG8J5CpC4b3",
+      "title": "Longform story outline | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New Age Hor"
+    },
     "astrotobby:eb203f27b682b196bb3fb649:source-audit:v6": {
       "account": 4,
       "balance_after": 285,
@@ -26387,6 +27033,126 @@
       "submitted_at": 1798326957,
       "task_id": "Tjh2QovWYeYzyyEKb6wyxe",
       "title": "Longform story outline | Millions ignore JK Rowling critics to stream new Harry Potter series"
+    },
+    "astrotobby:f139d02315c0281ecd0b7e92:source-audit:v6": {
+      "account": 1,
+      "balance_after": 72,
+      "balance_before": 73,
+      "completed_at": 1798807200,
+      "created_at": 1798807159,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 72,
+      "refresh_before": 73,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "2026-12-08: CinemaBlend published a 2027 TV premiere-date article; the supplied excerpt names shows but does not give their specific premiere dates. [S3]",
+          "2027-01-01 00:00 UTC: NPR published its January TV preview. A photo caption says The Pitt Season 3 “starts Jan,” without a specific day. [S1]",
+          "2027-01-01 10:00 UTC: ksfr.org published an NPR News item with the same headline and overlapping introductory text, plus a passage about Robby. This is a publication time, not a separate event date. [S2]"
+        ],
+        "conflicts_or_unknowns": [
+          "No direct factual disagreement appears in the supplied excerpts. NPR gives a month for The Pitt Season 3; the KSFR/NPR excerpt adds character context but no date. [S1; S2]",
+          "The exact premiere day for The Pitt Season 3 is not given; NPR’s caption only says “starts Jan.” [S1]",
+          "The supplied excerpts do not establish that the Baywatch reboot premieres in January. CinemaBlend names it in 2027 TV premiere coverage but gives no date in the provided text. [S3]",
+          "The excerpts do not provide a complete January lineup, episode details, or further information about Robby’s absence or return. [S1; S2]",
+          "The evidence does not support six distinct core-story facts from three independent publishers: S2 appears to republish NPR material, while S3’s excerpt lacks specific January-date evidence for the central programs. The supported core facts are reported without padding."
+        ],
+        "core_story_facts": [
+          "NPR’s caption places the start of The Pitt Season 3 in January, but does not specify a day. [S1]",
+          "The KSFR/NPR excerpt says Michael “Robby” Robinavitch returns after a long break. [S2]",
+          "The same excerpt says Robby is returning to a job that nearly pushed him over the edge the previous season. [S2]"
+        ],
+        "critical_context": [
+          "S2 appears to be an NPR-syndicated or republished item: its headline and opening substantially match S1. It should not be counted as independent corroboration. [S1; S2]",
+          "CinemaBlend is a separate publisher, but the supplied excerpt does not substantiate a January premiere date for Baywatch or the other named programs. [S3]",
+          "The report excerpts are incomplete: NPR’s article is described as a list, but most program-by-program details are absent from the supplied text. [S1]"
+        ],
+        "supported_facts": [
+          "NPR’s January 1 article frames itself as a preview of anticipated television programs coming in January. [S1]",
+          "An NPR photo caption identifies Noah Wyle in The Pitt’s third season and says it “starts Jan.” No specific day is given. [S1]",
+          "The KSFR/NPR excerpt says Michael “Robby” Robinavitch returns after a long break to a job that nearly pushed him over the edge the previous season. [S2]",
+          "CinemaBlend’s December 8, 2026 article names The Pitt Season 3, High Potential Season 3, and a Baywatch reboot among its 2027 TV premiere coverage. The supplied excerpt gives no premiere dates for those shows. [S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798807160,
+      "task_id": "7fgZWfb5KSJenndBHWWByV",
+      "title": "Longform source audit | A new Baywatch , Season 3 of The Pitt and more TV coming in January"
+    },
+    "astrotobby:f139d02315c0281ecd0b7e92:source-audit:v6:fact-recovery": {
+      "account": 1,
+      "balance_after": 71,
+      "balance_before": 72,
+      "completed_at": 1798807261,
+      "created_at": 1798807221,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 71,
+      "refresh_before": 72,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "The NPR roundup was published January 1, 2027; KSFR carried a version of the roundup the same day. [S1; S2]",
+          "CinemaBlend published its January 2027 TV schedule article on December 8, 2026. [S3]",
+          "The excerpts place Baywatch and The Pitt Season 3 among January TV arrivals, but do not supply a complete premiere day. [S1; S2; S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "The material supports fewer than six distinct core facts. S1 and S2 are duplicate versions of the NPR roundup, leaving only two distinct report streams, NPR/KSFR’s roundup and CinemaBlend’s schedule article.",
+          "The precise January premiere dates for Baywatch and The Pitt are missing or cut off in the excerpts. Whether the listed Baywatch special preview is its premiere is not established."
+        ],
+        "core_story_facts": [
+          "Baywatch is described as a reboot coming in January, and the roundup lists a January special preview for it on Fox; the exact day is unavailable. [S2; S3]",
+          "The Pitt Season 3 is identified as a January arrival; the supplied excerpts do not give a complete premiere date. [S1; S3]",
+          "CinemaBlend identifies High Potential Season 3 among the shows debuting in January. [S3]",
+          "The Pitt is described as depicting 15 hours at a Pittsburgh emergency room in real time each season, and as having received major Emmy recognition and substantial viewership. [S2]"
+        ],
+        "critical_context": [
+          "S1 and S2 are substantially overlapping versions of the same NPR roundup, so their repeated claims are not counted as separate facts.",
+          "The excerpted sources do not substantiate six distinct core facts from at least three independent publishers."
+        ],
+        "supported_facts": [
+          "The roundup characterizes January programming as a mix of prequels, reboots, new series and returning favorites. [S1; S2]",
+          "The Rockford Files is listed for a January special preview on NBC. [S2]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798807221,
+      "task_id": "hQjX8hXAG6FvdikGFQPYc5",
+      "title": "Longform source-audit recovery | A new Baywatch , Season 3 of The Pitt and more TV coming in January"
+    },
+    "astrotobby:f139d02315c0281ecd0b7e92:story-outline:v7": {
+      "account": 1,
+      "balance_after": 72,
+      "balance_before": 72,
+      "completed_at": 1798807220,
+      "created_at": 1798807200,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 72,
+      "refresh_before": 72,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the headline in every movement.",
+          "Do not characterize the new Baywatch as a reboot, revival, or specific format; the visible source does not say.",
+          "Do not invent release dates, platforms, cast, plot details, or other January titles."
+        ],
+        "central_question": "What can viewers reliably take away from January’s TV lineup when the available headline names a new Baywatch, The Pitt Season 3, and more, but provides no further details?",
+        "hook": "January’s TV headline pairs a new Baywatch with The Pitt Season 3—and promises more arrivals beyond those two.",
+        "movements": [
+          "1. The month’s headline (0:45–1:15): Establish the three supported elements: a new Baywatch, The Pitt reaching Season 3, and additional TV coming in January. Set up what the headline can—and cannot—tell viewers.",
+          "2. Baywatch is billed as new (1:00–1:30): Focus on the confirmed description of a new Baywatch. Note that the source does not identify its format, release date, platform, cast, or creative details.",
+          "3. The Pitt returns for a third season (1:00–1:30): Contrast a new entry with an existing series reaching Season 3. Stick to the season number; no plot, cast, or scheduling details are supplied.",
+          "4. The rest of the January slate (1:00–1:30): Follow the headline’s promise of more TV, while stating that the additional shows are not named in the visible source. Do not speculate about titles or rank them.",
+          "5. The useful takeaway (0:45–1:15): January’s two named anchors are a new Baywatch and The Pitt Season 3, with more TV promised. The broader lineup and practical viewing details remain unknown from the available text."
+        ],
+        "payoff": "The headline supports a concise watchlist, not a full January preview: it names a new Baywatch and The Pitt Season 3, but leaves the rest of the lineup and all scheduling details unspecified."
+      },
+      "status": "completed",
+      "submitted_at": 1798807201,
+      "task_id": "GxAWtRjpMaynqftcnNNZTC",
+      "title": "Longform story outline | A new Baywatch , Season 3 of The Pitt and more TV coming in January"
     },
     "astrotobby:f1549b93b9bfbb063d28ca2f:source-audit:v6": {
       "account": 1,
@@ -27180,6 +27946,115 @@
       "submitted_at": 1798024587,
       "task_id": "EJC9Vwb3E8miRVb5WuH3vV",
       "title": "Longform story outline | Clint Eastwood Remembered by Hollywood Following His Death at 96: “One of the Greatest Filmmake"
+    },
+    "astrotobby:f478071e13e820bf51907555:source-audit:v6": {
+      "account": 1,
+      "balance_after": 74,
+      "balance_before": 75,
+      "completed_at": 1798807040,
+      "created_at": 1798806988,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 74,
+      "refresh_before": 75,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "July 2025: Variety reports that Andy Cohen and Kevin Sobieski had been dating since this time. [S3]",
+          "Earlier on Dec. 31: Cohen announced his engagement to Sobieski. [S3]",
+          "During the Dec. 31 CNN New Year's Eve Live broadcast, Dave Chappelle asked Cohen about the engagement, made the “I thought you was a wife!” remark, and then joked about John Mayer being “crestfallen.” [S3]",
+          "Variety's report is timestamped Jan. 1, 2027, while it dates the broadcast to Dec. 31. These are the publication date and reported event date, respectively. [S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "No direct disagreement about the engagement exchange appears in the supplied excerpts; only Variety substantively reports it. [S3]",
+          "Variety's excerpt includes “What can I say?” but does not clearly identify the speaker. Do not attribute that line without fuller evidence. [S3]",
+          "The excerpt does not give the full context prompting Chappelle's question, Cohen's complete response, audience reaction, or subsequent consequences. [S3]",
+          "Variety's excerpt says Dec. 31 but does not state the year of the broadcast. Its Jan. 1, 2027 publication date and the surrounding New Year's coverage place it in the 2026–27 celebration, but the excerpt itself does not explicitly supply the event year. [S3]",
+          "The requested threshold of six distinct core facts from at least three independent publishers cannot be met: only Variety's substantive excerpt reports the engagement exchange and its surrounding details. Deadline and Decider cover other broadcast material or availability, not this story. [S1; S2; S3]"
+        ],
+        "core_story_facts": [
+          "On Dec. 31, Dave Chappelle appeared in an interview with Andy Cohen on CNN's New Year's Eve Live; Anderson Cooper was also present. [S3]",
+          "Chappelle asked Cohen about his recent engagement. [S3]",
+          "Chappelle said, “I thought you was a wife!” [S3]",
+          "Cohen had announced his engagement earlier that day. [S3]",
+          "Cohen's fiancé was Kevin Sobieski. [S3]",
+          "Variety reports Cohen and Sobieski had been dating since July 2025. [S3]",
+          "Chappelle also invoked John Mayer, saying Mayer would be “crestfallen” because Cohen had “fell for some other dude.” [S3]"
+        ],
+        "critical_context": [
+          "Variety's headline characterizes the engagement-related remark as a “homophobic joke”; the excerpt supplies the quoted remark but no further explanation of that characterization. [S3]",
+          "Decider identifies the program as CNN's New Year's Eve Live with Anderson Cooper and Andy Cohen and says the 2026 edition would not stream live on HBO Max; the excerpt says viewers with a valid cable login could watch on CNN. This is viewing context, not corroboration of the Chappelle exchange. [S2]",
+          "Deadline reports a separate moment on the same broadcast: Cohen and Cooper played “Agree or Disagree” with Bridget Everett, during which Cohen criticized talking to AI as though it were a close friend. It does not discuss the engagement exchange. [S1]"
+        ],
+        "supported_facts": [
+          "Variety reports Chappelle and Cohen were speaking during a Dec. 31 edition of CNN's New Year's Eve Live, with Anderson Cooper also present as an interviewer. [S3]",
+          "During the interview, Chappelle asked Cohen about his recent engagement and said, “I thought you was a wife!” [S3]",
+          "Variety reports Cohen announced his engagement to Kevin Sobieski earlier that day and that they had been dating since July 2025. [S3]",
+          "Chappelle also joked that John Mayer would be “crestfallen” because Cohen had “fell for some other dude.” [S3]",
+          "Variety's headline calls the engagement-related remark a “homophobic joke”; the supplied excerpt includes the quoted remark but no further explanation of the characterization. [S3]",
+          "Decider says the 2026 edition of CNN's New Year's Eve Live with Anderson Cooper and Andy Cohen would not be available to stream live on HBO Max and says viewers with a valid cable login could watch on CNN. [S2]",
+          "Deadline reports a separate AI-related exchange on the same broadcast, involving Cohen, Cooper, and guest Bridget Everett. [S1]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798806989,
+      "task_id": "95cCMJc3ewuetQmF2XZWb2",
+      "title": "Longform source audit | Dave Chappelle Makes Homophobic Joke About Andy Cohen’s Engagement During ‘New Year’s Eve Live’:"
+    },
+    "astrotobby:f478071e13e820bf51907555:source-audit:v6:fact-recovery": {
+      "account": 1,
+      "balance_after": 73,
+      "balance_before": 74,
+      "completed_at": 1798807089,
+      "created_at": 1798807062,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 73,
+      "refresh_before": 74,
+      "rejection_history": [],
+      "result": {
+        "chronology": [],
+        "conflicts_or_unknowns": [],
+        "core_story_facts": [],
+        "critical_context": [],
+        "supported_facts": []
+      },
+      "status": "completed",
+      "submitted_at": 1798807062,
+      "task_id": "foEE6LJ6gV9FMf9rshi8Av",
+      "title": "Longform source-audit recovery | Dave Chappelle Makes Homophobic Joke About Andy Cohen’s Engagement During ‘New Year’s E"
+    },
+    "astrotobby:f478071e13e820bf51907555:story-outline:v7": {
+      "account": 1,
+      "balance_after": 74,
+      "balance_before": 74,
+      "completed_at": 1798807061,
+      "created_at": 1798807041,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 74,
+      "refresh_before": 74,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the headline’s quote without adding context.",
+          "Do not invent the full exchange, reactions, Cohen’s response, audience response, or consequences.",
+          "Do not treat the headline’s characterization as independently verified beyond the headline itself."
+        ],
+        "central_question": "What can the reported joke and its headline framing establish—and what remains unknown without the full source reports?",
+        "hook": "Open with the reported punchline, “I thought you was a wife!”, and the headline’s claim that Dave Chappelle made it about Andy Cohen’s engagement during New Year’s Eve Live.",
+        "movements": [
+          "Establish the reported moment: Chappelle, Cohen, the engagement, and the New Year’s Eve Live setting, while distinguishing the quoted line from the headline’s interpretation.",
+          "Clarify what the visible headline actually provides: the joke’s wording, its subject, and the program context. Avoid adding details about the exchange or the engagement that are not supplied.",
+          "Raise the stakes through the evidence gap: context, on-air response, audience reaction, and subsequent consequences cannot be established from the headline alone.",
+          "Return to the quote and the headline’s description of it as homophobic. Close by separating what is reported from what would require the missing source material."
+        ],
+        "payoff": "The headline supports a narrowly framed account of the reported joke and its characterization; the full context and impact cannot be responsibly asserted from the visible material."
+      },
+      "status": "completed",
+      "submitted_at": 1798807042,
+      "task_id": "EV7mGwe4ytpTUuqojcU9Ed",
+      "title": "Longform story outline | Dave Chappelle Makes Homophobic Joke About Andy Cohen’s Engagement During ‘New Year’s Eve Live’"
     },
     "astrotobby:f6851c969411d632e61df92f:engagement-revision:v8:1": {
       "account": 4,
