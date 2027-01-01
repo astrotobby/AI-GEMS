@@ -900,7 +900,7 @@
     "astrotobby:2027-01-01:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2027-01-01T16:55:35.333984+00:00",
+      "last_attempt_at": "2027-01-01T17:40:21.469003+00:00",
       "recovery_attempts": 0,
       "marker": "AI-GEMS-SHORT:4086c75e7dce132e",
       "source_video_id": "5kEcDrm6POU",
@@ -957,7 +957,7 @@
       "edit_plan_file": "astrotobby-2027-01-01-first-edit-plan.json",
       "rendered_duration": 53.32,
       "uploaded_at": "2027-01-01T16:55:38.385810+00:00",
-      "verified_at": "2027-01-01T16:56:18.623530+00:00",
+      "verified_at": "2027-01-01T17:40:21.882136+00:00",
       "youtube_url": "https://youtu.be/PZdq3PIkits"
     },
     "digital_nomad:2027-01-01:first": {
