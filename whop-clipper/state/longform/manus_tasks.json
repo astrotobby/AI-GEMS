@@ -1,11 +1,11 @@
 {
   "accounts": {
     "account-1": {
-      "checked_at": 1798795253,
+      "checked_at": 1798801917,
       "max_refresh_credits": 300,
       "next_refresh_time": 1798837200,
-      "refresh_credits": 127,
-      "total_credits": 127
+      "refresh_credits": 124,
+      "total_credits": 124
     },
     "account-2": {
       "checked_at": 1798016710,
@@ -2356,12 +2356,17 @@
     },
     "astrotobby:1ae5dba9dfc8aadb5c35be6f:engagement-revision:v8:1": {
       "account": 1,
-      "balance_before": 132,
-      "created_at": 1798795053,
+      "balance_before": 127,
+      "created_at": 1798801807,
       "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
       "profile": "lite",
-      "refresh_before": 132,
-      "rejection_history": [],
+      "refresh_before": 127,
+      "rejection_history": [
+        {
+          "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+          "rejected_at": 1798801806
+        }
+      ],
       "safe_to_retry": true,
       "status": "rejected",
       "title": "Longform engagement rewrite 1 | Elon Musk Misses His Own Deadline to Release a Full-Length AI ‘Odyssey’ Movie"
@@ -33244,6 +33249,25 @@
       "task_id": "RKdCrkVpAiqAEuN3CUp6QD",
       "title": "Long-form provider fallback | gemini-unconfigured"
     },
+    "generic-fallback:gemini-unconfigured:5fb5ea23d206a397bea26cce27bcfcb0ab869e39": {
+      "account": 1,
+      "balance_after": 124,
+      "balance_before": 127,
+      "completed_at": 1798801868,
+      "created_at": 1798801816,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": 124,
+      "refresh_before": 127,
+      "rejection_history": [],
+      "result": {
+        "text": "# Astro Tobby — YouTube Explainer Script\n\n## **Elon Musk Missed His Own Deadline for an AI *Odyssey* Movie**\n\n**[OPEN — HOST ON CAMERA]**\n\nA full-length AI movie based on Homer’s *The Odyssey* was supposed to arrive before the end of 2026. That was the promise Elon Musk made for Grok Imagine.\n\nBut the year ended without the full-length film being released. What appeared instead was a seven-minute first chapter—and its release was described as the start of an ongoing series, not a completed movie.\n\nSo what happened to the bigger promise? The supplied reports establish the missed deadline and the short episode. They don’t explain why the feature-length version didn’t arrive. And that distinction matters: a missed deadline is a real outcome, but it doesn’t, by itself, tell us whether the project is abandoned, delayed, or still in progress.\n\nI’m Astro Tobby. Let’s look at what was promised, what was released, and what the available reporting can—and can’t—tell us.\n\n**[ON SCREEN: “THE PROMISE” / “THE RELEASE” / “WHAT WE DON’T KNOW”]**\n\n**[NARRATION]**\n\nThe clearest version of the promise comes from *The Hollywood Reporter*. In July 2026, Musk posted on X: **“Before this year ends, Grok Imagine will make a full-length movie of The Odyssey.”**\n\nThat statement set a straightforward expectation: not just an experiment, a trailer, or a short installment, but a full-length movie, delivered by the end of the year.\n\nAnother report, from FlipItMoney, says Musk had also described the adaptation as **“historically accurate and true to the art of Homer.”** That gives us a sense of the ambition he was presenting. But the reporting here doesn’t offer a finished script, production plan, or detailed creative brief, so we shouldn’t assume what that description would mean in practice.\n\n**[ON SCREEN: TIMELINE]**\n\n- **July 2026:** Musk announces a full-length *Odyssey* movie by year’s end.  \n- **Late October 2026:** A seven-minute clip appears on X.  \n- **January 1, 2027:** Reports say the full-length movie had not arrived by the deadline.\n\n**[NARRATION]**\n\nThe key development came in late October, when Grok Imagine released a seven-minute video on X. According to FlipItMoney, the post described it as the first episode of an ongoing series—not as a completed film.\n\nThat is a significant difference. A first episode can be a meaningful release. It can show the direction of a project and give viewers something to react to. But it isn’t the same thing as delivering the feature-length movie promised for the end of the year.\n\nBy January 1, *The Hollywood Reporter* reported that the promised full-length version had not been fulfilled. The Chenab Times likewise reported that the deadline had been missed and that only a short episode had been delivered.\n\n**[ON SCREEN: “7-MINUTE FIRST CHAPTER ≠ FULL-LENGTH MOVIE”]**\n\n**[HOST ON CAMERA]**\n\nAnd that’s the story’s central point. The question isn’t whether a piece of *Odyssey*-related AI video appeared. It did. The question is whether the release matched the promise. Based on these reports, it didn’t.\n\n**[NARRATION]**\n\nThere are some clues about how the project was put together, but they don’t answer why the deadline was missed. FlipItMoney describes it as a collaboration involving Grok Imagine, AI film studio Wonder Studios, and director Dev Walker. The report says the production team’s posts described a small group of three to five creatives working “in public.”\n\nThat account suggests a project being developed visibly and with a small team, according to the reporting. But we shouldn’t turn that into a cause. The supplied sources do not say that the team’s size, the use of AI, or the public development process caused the missed deadline.\n\nAnd they don’t provide a detailed explanation from Musk or the project team for why the feature-length version wasn’t released on time. So any confident claim about the reason—technical problems, creative disagreements, production delays, or a change in plans—would go beyond the evidence available here.\n\n**[ON SCREEN: “THE REPORTS DO NOT EXPLAIN THE DELAY”]**\n\n**[NARRATION]**\n\nThere’s also a question of reception. *The Hollywood Reporter* characterized the October release as receiving “heavy praise,” but the excerpt it supplied also points to sharply negative reactions. It quotes a *Telegraph* critic calling the video **“so unsettling you can feel your eyeballs twitch at its sloppy gruesomeness,”** and an X user describing it as **“soulless slop with no thought or anything.”**\n\nThose are two critical responses, not a complete picture of what audiences thought. The excerpts don’t give us enough to measure overall public reaction. What they do show is that at least some of the visible commentary was far from universally enthusiastic.\n\n**[HOST ON CAMERA]**\n\nSo this isn’t a story where we can responsibly say, “The movie failed because audiences rejected it,” or, “The technology couldn’t make it.” The sources don’t establish either claim. What they do establish is more limited—and more solid: Musk publicly set a year-end target for a full-length AI *Odyssey*, a seven-minute first episode appeared in October, and reports on January 1 said the full-length movie had missed that target.\n\n**[NARRATION]**\n\nThat leaves us with an important difference between a demonstration and a deliverable.\n\nA short episode can show that a team has produced something. It can introduce a visual approach and create interest in what might come next. But when the original commitment is a full-length film by a specific deadline, a short installment doesn’t satisfy that commitment—not unless the promise changes, and the supplied sources don’t report that it did.\n\nAt the same time, the missed deadline doesn’t prove that the project is cancelled. The excerpts don’t establish that work stopped, that no further episodes will appear, or that a full-length version will never be made. They simply leave the project’s next steps unresolved.\n\n**[ON SCREEN: “MISSED DEADLINE: REPORTED” / “CANCELLATION: NOT ESTABLISHED”]**\n\n**[HOST ON CAMERA — CLOSE]**\n\nFor now, the scorecard is simple: the year-end promise was for a full-length AI movie; the release reported in October was a seven-minute first chapter; and the deadline passed without the movie arriving, according to the January 1 coverage.\n\nThat’s a miss. It’s also not the same as a final verdict on the project. Until there’s a new release or a clear update from the people behind it, the most accurate conclusion is that the promised film was not delivered on schedule—and the reason remains unclear from the reporting available here.\n\nWhat do you make of the gap between the promise and the seven-minute first chapter? Share your take in the comments. For Astro Tobby, I’m keeping the distinction clear: what was promised, what was released, and what we still don’t know.\n\n**[END CARD]**\n\n### Source note\n\nScript based only on the supplied excerpts from *The Hollywood Reporter* (January 1, 2027), The Chenab Times (January 1, 2027), and FlipItMoney (December 30, 2026). The Chenab Times excerpt provided in the bundle is cut off mid-sentence; this script does not infer details from the missing text."
+      },
+      "status": "completed",
+      "submitted_at": 1798801817,
+      "task_id": "NTNAge74kSPz5ZqEjQE95Y",
+      "title": "Long-form provider fallback | gemini-unconfigured"
+    },
     "generic-fallback:gemini-unconfigured:6da314d165b6345ae2f394dff53261eeec798cdf": {
       "account": 1,
       "balance_after": 211,
@@ -33432,6 +33456,25 @@
       "status": "completed",
       "submitted_at": 1798788912,
       "task_id": "4ryjEhMALxggpTN8msCwrm",
+      "title": "Long-form provider fallback | independent-editorial-stage"
+    },
+    "generic-fallback:independent-editorial-stage:651da84e587a39ee57652e58b4a14f47a50d8f99": {
+      "account": 1,
+      "balance_after": 124,
+      "balance_before": 124,
+      "completed_at": 1798801917,
+      "created_at": 1798801903,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 124,
+      "refresh_before": 124,
+      "rejection_history": [],
+      "result": {
+        "text": "{\"hook\":null,\"story_arc\":null,\"retention\":null,\"pacing\":null,\"specificity\":null,\"payoff\":null,\"clarity\":null,\"overall\":null,\"weaknesses\":[\"The voiceover text is not included in the visible message, so I can’t assess its audience engagement.\"]}"
+      },
+      "status": "completed",
+      "submitted_at": 1798801904,
+      "task_id": "TNVYQJSdiqgRYKFGRjGocj",
       "title": "Long-form provider fallback | independent-editorial-stage"
     },
     "generic-fallback:independent-editorial-stage:8ad0bf4c2b4d0c9cd0e614bc42ee3499376b1000": {
