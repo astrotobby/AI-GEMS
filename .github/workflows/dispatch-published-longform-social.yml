@@ -18,10 +18,10 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Checkout AI-GEMS
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Checkout astro-blog long-form helpers
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: astrotobby/astro-blog
           ref: main
@@ -29,7 +29,7 @@ jobs:
           persist-credentials: false
 
       - name: Restore channel-specific YouTube OAuth cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             whop-clipper/work
@@ -39,7 +39,7 @@ jobs:
             clipper-auth-
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip

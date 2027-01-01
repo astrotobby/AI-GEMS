@@ -48,15 +48,15 @@ jobs:
   tests:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Checkout astro-blog renderer for cross-repository wiring checks
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: astrotobby/astro-blog
           ref: main
           path: astro-blog
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install workflow parser for concurrency regression tests

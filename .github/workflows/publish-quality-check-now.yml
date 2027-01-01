@@ -21,10 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout AI-GEMS
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Restore current verified YouTube OAuth token cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: whop-clipper/work
           key: clipper-auth-restore

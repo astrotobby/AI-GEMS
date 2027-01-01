@@ -62,12 +62,12 @@ jobs:
 
     steps:
       - name: Checkout AI-GEMS
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Restore channel-specific YouTube OAuth credentials
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             whop-clipper/work
@@ -77,7 +77,7 @@ jobs:
             clipper-auth-
 
       - name: Checkout astro-blog production renderer
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: astrotobby/astro-blog
           ref: main
@@ -85,7 +85,7 @@ jobs:
           persist-credentials: false
 
       - name: Restore cross-channel visual asset history
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             astro-blog/.pipeline/state/footage_history.json
@@ -107,7 +107,7 @@ jobs:
         run: python scripts/seed_footage_history.py --ledger ../whop-clipper/state/longform/ledger.json
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -142,7 +142,7 @@ jobs:
 
       - name: Cache F5-TTS runtime and weights
         if: steps.f5_tts_check.outputs.enabled == 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             astro-blog/.venv-f5tts
@@ -220,7 +220,7 @@ jobs:
 
       - name: Persist updated cross-channel visual history
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             astro-blog/.pipeline/state/footage_history.json
@@ -234,7 +234,7 @@ jobs:
 
       - name: Save repair artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: repaired-longform-visuals-${{ github.run_id }}
           path: |

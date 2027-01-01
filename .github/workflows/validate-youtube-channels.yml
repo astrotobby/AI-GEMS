@@ -16,13 +16,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout AI-GEMS (credential owner)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # The YouTube auth workflow persists each channel's issuing OAuth client
       # beside its refresh token. Restore that cache so refreshes use the exact
       # client that minted the token instead of guessing across current client IDs.
       - name: Restore YouTube OAuth token/client cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             whop-clipper/work
@@ -39,7 +39,7 @@ jobs:
           YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
         run: python .github/scripts/youtube_oauth_secret_storage.py --restore
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 

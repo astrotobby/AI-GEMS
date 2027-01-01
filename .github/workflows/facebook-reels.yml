@@ -70,13 +70,13 @@ jobs:
       VOICE_CLONE_REF_B64_8: ${{ secrets.VOICE_CLONE_REF_B64_8 || secrets.VOICE_CLONE_REF_B64_ASTROTOBBY_8 }}
     steps:
       - name: Checkout AI-GEMS orchestration
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
 
       - name: Checkout Reel renderer and Chatterbox implementation
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: astrotobby/astro-blog
           ref: main
@@ -84,7 +84,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -117,7 +117,7 @@ jobs:
 
       - name: Cache Chatterbox runtime and weights
         if: steps.preflight.outputs.ready == 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             astro-blog/.venv-chatterbox
@@ -265,7 +265,7 @@ jobs:
 
       - name: Upload QC artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: facebook-reel-qc-${{ steps.job.outputs.reel_id || github.run_id }}
           path: |

@@ -24,7 +24,7 @@ jobs:
       KLING_API_KEYS: ${{ secrets.KLING_API_KEYS }}
       PYTHONUNBUFFERED: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           persist-credentials: false
