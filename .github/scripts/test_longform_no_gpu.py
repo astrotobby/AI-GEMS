@@ -93,8 +93,11 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         self.assertNotIn("secrets.GROQ_API_KEY", workflow)
         self.assertNotIn("secrets.GROQ_API", workflow)
         self.assertNotIn("secrets.GROQ_KEY", workflow)
-        self.assertGreaterEqual(workflow.count("GROQ_API_KEY: ''"), 2)
-        self.assertGreaterEqual(workflow.count("ALLOW_GROQ_API: 'false'"), 2)
+        self.assertNotIn("secrets.GROQ_API_KEY", workflow)
+        self.assertNotIn("secrets.GROQ_API", workflow)
+        self.assertNotIn("secrets.GROQ_KEY", workflow)
+        self.assertGreaterEqual(workflow.count("GROQ_API_KEY: ''"), 3)
+        self.assertGreaterEqual(workflow.count("ALLOW_GROQ_API: 'false'"), 3)
         self.assertGreaterEqual(workflow.count("GROQ_MAX_RUN_USD: '0'"), 2)
 
     def test_groq_paid_fallback_is_disabled_and_cannot_pass_readiness(self):
