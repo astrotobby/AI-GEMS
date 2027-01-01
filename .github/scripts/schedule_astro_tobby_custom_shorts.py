@@ -15,8 +15,16 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
+from zoneinfo import ZoneInfo
 
 SCRIPTS = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_LEDGER = ROOT / "whop-clipper" / "state" / "shorts" / "ledger.json"
+EAT = ZoneInfo("Africa/Nairobi")
+SLOT_BY_EAT_TIME = {
+    (11, 30): "first",
+    (16, 30): "second",
+}
 
 ASTRO_TOBBY_CHANNEL_ID = "UCxndvpcFaVhN1bJxgWIjG_A"
 ASTRO_TOBBY_TITLE = "Astro Tobby"
@@ -236,6 +244,92 @@ def save_state(path: Path, state: dict[str, Any]) -> None:
     temp.replace(path)
 
 
+def kenya_slot_for_publish_at(publish_at_utc: str) -> tuple[str, str] | None:
+    instant = parse_publish_at_utc(publish_at_utc, now=datetime(1970, 1, 1, tzinfo=timezone.utc))
+    local = instant.astimezone(EAT)
+    slot = SLOT_BY_EAT_TIME.get((local.hour, local.minute))
+    if not slot or local.second:
+        return None
+    return local.date().isoformat(), slot
+
+
+def load_shorts_ledger(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        return {"slots": {}}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ScheduleError(f"Shorts ledger is not valid JSON: {path}") from exc
+    if not isinstance(payload, dict) or not isinstance(payload.get("slots"), dict):
+        raise ScheduleError("Shorts ledger is missing its slots map")
+    return payload
+
+
+def save_shorts_ledger(path: Path, ledger: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    backup = path.with_suffix(path.suffix + ".bak")
+    try:
+        if path.exists():
+            backup.write_bytes(path.read_bytes())
+    except OSError:
+        pass
+    tmp.replace(path)
+
+
+def custom_short_occupies_slot(entry: dict[str, Any] | None) -> bool:
+    if not isinstance(entry, dict):
+        return False
+    video_id = str(entry.get("short_video_id") or "").strip()
+    status = str(entry.get("status") or "").strip()
+    marked = entry.get("custom_cloned_voice") is True or entry.get("source_kind") == "custom_cloned_voice"
+    return bool(video_id) and status == "scheduled" and marked
+
+
+def slot_already_taken(entry: dict[str, Any] | None) -> bool:
+    if not isinstance(entry, dict):
+        return False
+    if entry.get("verified_public") is True:
+        return True
+    if str(entry.get("short_video_id") or "").strip():
+        return True
+    return custom_short_occupies_slot(entry)
+
+
+def record_scheduled_slot(
+    ledger_path: Path,
+    *,
+    kenya_date: str,
+    slot: str,
+    video_id: str,
+    publish_at_utc: str,
+    publish_at_eat: str,
+) -> None:
+    ledger = load_shorts_ledger(ledger_path)
+    key = f"astrotobby:{kenya_date}:{slot}"
+    existing = ledger["slots"].get(key) or {}
+    existing_id = str(existing.get("short_video_id") or "").strip()
+    if existing_id and existing_id != video_id:
+        raise ScheduleError(
+            f"Astro Tobby slot {key} is already occupied by {existing_id}; refusing to overwrite it"
+        )
+    ledger["slots"][key] = {
+        **existing,
+        "status": "scheduled",
+        "short_video_id": video_id,
+        "verified_public": False,
+        "custom_cloned_voice": True,
+        "source_kind": "custom_cloned_voice",
+        "publish_at_utc": publish_at_utc,
+        "publish_at_eat": publish_at_eat,
+        "youtube_url": SHORTS_URL.format(video_id=video_id),
+        "scheduled_at": datetime.now(timezone.utc).isoformat(),
+    }
+    save_shorts_ledger(ledger_path, ledger)
+    print(f"SHORTS_LEDGER_SLOT_RECORDED {key} video_id={video_id}")
+
+
 def validate_item(
     item: dict[str, Any],
     media_dir: Path,
@@ -370,6 +464,7 @@ def schedule_batch(
     inspector: Callable[[Path], dict[str, Any]] = inspect_media,
     uploader: Callable[[Any, Path, dict[str, Any]], str] = upload_short,
     youtube_loader: Callable[[], Any] = load_astro_tobby_youtube,
+    ledger_path: Path | None = None,
 ) -> dict[str, Any]:
     if max_uploads < 1:
         raise ScheduleError("--max-uploads must be a positive integer")
@@ -386,6 +481,25 @@ def schedule_batch(
 
     selected = validated[:max_uploads]
     deferred = validated[max_uploads:]
+
+    mapped_slots: dict[tuple[str, str], str] = {}
+    for item in selected:
+        mapped = kenya_slot_for_publish_at(item["publish_at_utc"])
+        if not mapped:
+            continue
+        if mapped in mapped_slots:
+            raise ScheduleError(
+                f"two custom Shorts map to the same Astro Tobby slot {mapped[0]} {mapped[1]}"
+            )
+        mapped_slots[mapped] = item["id"]
+        if live and ledger_path is not None:
+            existing = (load_shorts_ledger(ledger_path).get("slots") or {}).get(
+                f"astrotobby:{mapped[0]}:{mapped[1]}"
+            ) or {}
+            if slot_already_taken(existing):
+                raise ScheduleError(
+                    f"Astro Tobby slot astrotobby:{mapped[0]}:{mapped[1]} is already fulfilled"
+                )
 
     client = youtube
     if live and selected:
@@ -430,6 +544,16 @@ def schedule_batch(
         state["items"].append(record)
         if state_path is not None:
             save_state(state_path, state)
+        mapped = kenya_slot_for_publish_at(item["publish_at_utc"])
+        if ledger_path is not None and mapped:
+            record_scheduled_slot(
+                ledger_path,
+                kenya_date=mapped[0],
+                slot=mapped[1],
+                video_id=video_id,
+                publish_at_utc=item["publish_at_utc"],
+                publish_at_eat=item.get("publish_at_eat") or "",
+            )
         uploaded += 1
         summary_rows.append({
             "id": item["id"],
@@ -472,6 +596,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--state-file", type=Path, default=Path("state.json"))
     parser.add_argument("--max-uploads", type=int, default=DEFAULT_MAX_UPLOADS)
     parser.add_argument(
+        "--ledger-file",
+        type=Path,
+        default=DEFAULT_LEDGER,
+        help="Shorts ledger updated only after a successful live schedule.",
+    )
+    parser.add_argument(
         "--live",
         action="store_true",
         help="Call YouTube videos.insert. Omit this flag to dry-run.",
@@ -488,6 +618,7 @@ def main(argv: list[str] | None = None) -> int:
             state_path=args.state_file,
             max_uploads=args.max_uploads,
             live=args.live,
+            ledger_path=args.ledger_file,
         )
     except ScheduleError as exc:
         print("ASTRO_TOBBY_CUSTOM_SHORTS_ERROR: " + str(exc), file=sys.stderr)

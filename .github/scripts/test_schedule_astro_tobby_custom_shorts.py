@@ -420,8 +420,99 @@ class ScheduleAstroTobbyCustomShortsTests(unittest.TestCase):
         self.assertIn("YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}", workflow)
         self.assertIn("YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}", workflow)
         self.assertIn("schedule_astro_tobby_custom_shorts.py", workflow)
+        self.assertIn("--ledger-file whop-clipper/state/shorts/ledger.json", workflow)
+        self.assertIn("Persist Shorts ledger after live custom schedules", workflow)
+        self.assertIn("contents: write", workflow)
         self.assertNotIn("digital_nomad", workflow)
         self.assertNotIn("UCE_cklDludc6nkU1_4K6JzA", workflow)
+
+    def test_kenya_slot_mapping_matches_daily_astro_tobby_times(self):
+        self.assertEqual(module.kenya_slot_for_publish_at("2027-01-14T08:30:00Z"), ("2027-01-14", "first"))
+        self.assertEqual(module.kenya_slot_for_publish_at("2027-01-14T13:30:00Z"), ("2027-01-14", "second"))
+        self.assertIsNone(module.kenya_slot_for_publish_at("2027-01-14T09:00:00Z"))
+
+    def test_live_schedule_records_astro_tobby_ledger_slot(self):
+        with tempfile.TemporaryDirectory() as raw:
+            directory = Path(raw)
+            write_placeholder_mp4(directory, "short-1.mp4")
+            manifest = write_manifest(directory, [sample_item()])
+            ledger_path = directory / "ledger.json"
+            ledger_path.write_text(json.dumps({"slots": {
+                "digital_nomad:2027-01-14:first": {"status": "verified_public", "verified_public": True},
+            }}), encoding="utf-8")
+            youtube = FakeYouTube([channel_item(ASTRO_ID, "Astro Tobby")])
+
+            with redirect_stdout(io.StringIO()):
+                result = module.schedule_batch(
+                    manifest_path=manifest,
+                    media_dir=directory,
+                    state_path=directory / "state.json",
+                    ledger_path=ledger_path,
+                    max_uploads=4,
+                    live=True,
+                    youtube=youtube,
+                    now=NOW,
+                    inspector=always_valid_media,
+                    uploader=lambda *_args, **_kwargs: "custom-first",
+                )
+            self.assertEqual(result["uploaded"], 1)
+            ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+            entry = ledger["slots"]["astrotobby:2027-01-14:first"]
+            self.assertEqual(entry["short_video_id"], "custom-first")
+            self.assertEqual(entry["status"], "scheduled")
+            self.assertTrue(entry["custom_cloned_voice"])
+            self.assertEqual(
+                ledger["slots"]["digital_nomad:2027-01-14:first"]["status"],
+                "verified_public",
+            )
+
+    def test_dry_run_does_not_mark_ledger_slot_fulfilled(self):
+        with tempfile.TemporaryDirectory() as raw:
+            directory = Path(raw)
+            write_placeholder_mp4(directory, "short-1.mp4")
+            manifest = write_manifest(directory, [sample_item()])
+            ledger_path = directory / "ledger.json"
+            original = {"slots": {}}
+            ledger_path.write_text(json.dumps(original), encoding="utf-8")
+            with redirect_stdout(io.StringIO()):
+                module.schedule_batch(
+                    manifest_path=manifest,
+                    media_dir=directory,
+                    state_path=directory / "state.json",
+                    ledger_path=ledger_path,
+                    max_uploads=4,
+                    live=False,
+                    now=NOW,
+                    inspector=always_valid_media,
+                )
+            self.assertEqual(json.loads(ledger_path.read_text(encoding="utf-8")), original)
+
+    def test_failed_live_upload_does_not_mark_ledger_slot_fulfilled(self):
+        with tempfile.TemporaryDirectory() as raw:
+            directory = Path(raw)
+            write_placeholder_mp4(directory, "short-1.mp4")
+            manifest = write_manifest(directory, [sample_item()])
+            ledger_path = directory / "ledger.json"
+            ledger_path.write_text(json.dumps({"slots": {}}), encoding="utf-8")
+            youtube = FakeYouTube([channel_item(ASTRO_ID, "Astro Tobby")])
+
+            def boom(*_args, **_kwargs):
+                raise RuntimeError("upload failed")
+
+            with self.assertRaises(RuntimeError):
+                module.schedule_batch(
+                    manifest_path=manifest,
+                    media_dir=directory,
+                    state_path=directory / "state.json",
+                    ledger_path=ledger_path,
+                    max_uploads=4,
+                    live=True,
+                    youtube=youtube,
+                    now=NOW,
+                    inspector=always_valid_media,
+                    uploader=boom,
+                )
+            self.assertEqual(json.loads(ledger_path.read_text(encoding="utf-8")), {"slots": {}})
 
     def test_build_insert_body_never_sets_immediate_public(self):
         body = module.build_insert_body({

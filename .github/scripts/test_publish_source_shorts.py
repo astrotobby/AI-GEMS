@@ -1202,6 +1202,91 @@ class SourceShortsTests(unittest.TestCase):
         self.assertEqual(module.RECOVERY_START_DATE.isoformat(), "2026-12-31")
         self.assertEqual(len(module.SHORTS_SCHEDULE), 4)
 
+    def _custom_scheduled_entry(self, video_id="custom123"):
+        return {
+            "status": "scheduled",
+            "short_video_id": video_id,
+            "verified_public": False,
+            "custom_cloned_voice": True,
+            "source_kind": "custom_cloned_voice",
+        }
+
+    def test_custom_scheduled_astro_tobby_slot_counts_toward_daily_cap(self):
+        ledger = {"slots": {
+            "astrotobby:2027-01-14:first": self._custom_scheduled_entry("aaa"),
+            "astrotobby:2027-01-14:second": self._custom_scheduled_entry("bbb"),
+        }}
+        self.assertEqual(module.channel_date_short_uploads(ledger, "astrotobby", "2027-01-14"), 2)
+        self.assertTrue(module.custom_short_occupies_slot(ledger["slots"]["astrotobby:2027-01-14:first"]))
+
+    def test_daily_retry_and_catch_up_skip_live_custom_astro_tobby_slots(self):
+        import argparse
+        from datetime import datetime
+        from unittest.mock import patch
+        from zoneinfo import ZoneInfo
+
+        ledger = {"slots": {
+            "astrotobby:2027-01-14:first": self._custom_scheduled_entry("custom-first"),
+            "astrotobby:2027-01-14:second": self._custom_scheduled_entry("custom-second"),
+        }}
+        now = datetime(2027, 1, 14, 22, 0, tzinfo=ZoneInfo("Africa/Nairobi"))
+        due = module.due_overdue_slots(now=now, ledger=ledger)
+        self.assertFalse(any(
+            item["channel"] == "astrotobby" and item["date"] == "2027-01-14" for item in due
+        ))
+        args = argparse.Namespace(
+            channel="astrotobby", date="2027-01-14", slot="first", dry_run=False,
+            source_file="__latest_retained__", source_video_id=None, recovery=True,
+        )
+        with patch.object(module, "load_ledger", return_value=ledger), \
+             patch.object(module, "save_ledger") as save_ledger, \
+             patch.object(module, "load_credentials") as load_credentials:
+            self.assertEqual(module.publish_slot(args), 0)
+            load_credentials.assert_not_called()
+            save_ledger.assert_not_called()
+
+    def test_dry_run_or_failed_custom_upload_leaves_astro_tobby_slot_open(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+
+        ledger = {"slots": {
+            "astrotobby:2027-01-14:first": {
+                "status": "retry_pending",
+                "short_video_id": None,
+                "verified_public": False,
+            }
+        }}
+        self.assertFalse(module.custom_short_occupies_slot(ledger["slots"]["astrotobby:2027-01-14:first"]))
+        now = datetime(2027, 1, 14, 22, 0, tzinfo=ZoneInfo("Africa/Nairobi"))
+        due = module.due_overdue_slots(now=now, ledger=ledger)
+        keys = [item["slot_key"] for item in due]
+        self.assertIn("astrotobby:2027-01-14:first", keys)
+
+    def test_custom_slot_skip_does_not_affect_dijitol_nomad_or_other_dates(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+
+        ledger = {"slots": {
+            "astrotobby:2027-01-14:first": self._custom_scheduled_entry("custom-first"),
+            "digital_nomad:2027-01-14:first": {
+                "status": "scheduled",
+                "short_video_id": "nomad-should-not-skip",
+                "custom_cloned_voice": True,
+                "source_kind": "custom_cloned_voice",
+            },
+        }}
+        now = datetime(2027, 1, 15, 22, 0, tzinfo=ZoneInfo("Africa/Nairobi"))
+        due = module.due_overdue_slots(now=now, ledger=ledger)
+        keys = [item["slot_key"] for item in due]
+        self.assertNotIn("astrotobby:2027-01-14:first", keys)
+        self.assertIn("astrotobby:2027-01-14:second", keys)
+        self.assertIn("astrotobby:2027-01-15:first", keys)
+        self.assertIn("digital_nomad:2027-01-14:first", keys)
+        self.assertEqual(
+            module.channel_date_short_uploads(ledger, "digital_nomad", "2027-01-14"),
+            1,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

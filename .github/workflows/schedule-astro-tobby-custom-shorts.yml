@@ -26,7 +26,7 @@ on:
         default: "4"
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 concurrency:
@@ -40,6 +40,8 @@ jobs:
     steps:
       - name: Checkout AI-GEMS
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -153,12 +155,55 @@ jobs:
             --manifest "$MANIFEST"
             --media-dir "$MEDIA_DIR"
             --state-file state/state.json
+            --ledger-file whop-clipper/state/shorts/ledger.json
             --max-uploads "$MAX_UPLOADS"
           )
           if [ "$LIVE" = "true" ]; then
             ARGS+=(--live)
           fi
           python .github/scripts/schedule_astro_tobby_custom_shorts.py "${ARGS[@]}"
+
+      - name: Persist Shorts ledger after live custom schedules
+        if: ${{ always() && inputs.live }}
+        run: |
+          set -euo pipefail
+          LEDGER="whop-clipper/state/shorts/ledger.json"
+          if [ ! -f "$LEDGER" ]; then
+            echo "No Shorts ledger is present."
+            exit 0
+          fi
+          if git diff --quiet -- "$LEDGER"; then
+            echo "No new custom Shorts slots were recorded."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "$LEDGER" /tmp/custom-shorts-ledger.json
+          if [ -f "${LEDGER}.bak" ]; then
+            cp "${LEDGER}.bak" /tmp/custom-shorts-ledger.json.bak
+          fi
+          git fetch origin main
+          git checkout -B persist-custom-shorts-ledger origin/main
+          cp /tmp/custom-shorts-ledger.json "$LEDGER"
+          if [ -f /tmp/custom-shorts-ledger.json.bak ]; then
+            cp /tmp/custom-shorts-ledger.json.bak "${LEDGER}.bak"
+          fi
+          git add "$LEDGER"
+          if git diff --cached --quiet; then
+            echo "Main already has the recorded custom Shorts slots."
+            exit 0
+          fi
+          git commit -m "shorts: record scheduled Astro Tobby custom Shorts slots [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "Custom Shorts ledger persisted."
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main
+          done
+          echo "Could not persist the Shorts ledger after three attempts." >&2
+          exit 1
 
       - name: Print scheduled video summary
         if: always()
