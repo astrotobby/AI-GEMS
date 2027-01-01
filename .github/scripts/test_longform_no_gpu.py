@@ -83,63 +83,37 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         generation_step = workflow[start:end]
         self.assertNotIn("GEMINI_API_KEY:", generation_step)
 
-    def test_groq_and_contentstudio_support_alternate_script_provider_secrets(self):
+    def test_groq_is_disabled_for_zero_cost_production_and_contentstudio_aliases_remain(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        groq_expression = "GROQ_API_KEY: " + chr(36) + "{{ secrets.GROQ_API_KEY || secrets.GROQ_API || secrets.GROQ_KEY }}"
         contentstudio_expression = (
             "CONTENTSTUDIO_API_KEY: " + chr(36)
             + "{{ secrets.CONTENTSTUDIO_API_KEY || secrets.CONTENTSTUDIO_MCP_API_KEY }}"
         )
-        self.assertGreaterEqual(workflow.count(groq_expression), 3)
         self.assertGreaterEqual(workflow.count(contentstudio_expression), 4)
-        self.assertIn("ALLOW_GROQ_API: " + chr(36) + "{{ vars.ALLOW_GROQ_API || 'true' }}", workflow)
+        self.assertNotIn("secrets.GROQ_API_KEY", workflow)
+        self.assertNotIn("secrets.GROQ_API", workflow)
+        self.assertNotIn("secrets.GROQ_KEY", workflow)
+        self.assertGreaterEqual(workflow.count("GROQ_API_KEY: ''"), 2)
+        self.assertGreaterEqual(workflow.count("ALLOW_GROQ_API: 'false'"), 2)
+        self.assertGreaterEqual(workflow.count("GROQ_MAX_RUN_USD: '0'"), 2)
+
+    def test_groq_paid_fallback_is_disabled_and_cannot_pass_readiness(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("GROQ_API_KEY: ''", workflow)
+        self.assertIn("ALLOW_GROQ_API: 'false'", workflow)
+        self.assertIn("GROQ_MAX_RUN_USD: '0'", workflow)
         self.assertIn(
-            "GROQ_API_KEY: " + chr(36)
-            + "{{ steps.groq_preflight.outputs.ready == 'true' && (secrets.GROQ_API_KEY || secrets.GROQ_API || secrets.GROQ_KEY) || '' }}",
+            "GROQ_READY: " + chr(36) + "{{ env.ALLOW_GROQ_API == 'true' && steps.groq_preflight.outputs.ready == 'true' && 'true' || 'false' }}",
             workflow,
         )
 
-    def test_groq_is_available_as_a_budget_capped_script_fallback_when_configured(self):
+    def test_anthropic_api_is_disabled_but_claude_subscription_route_remains(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn(
-            "GROQ_API_KEY: " + chr(36)
-            + "{{ secrets.GROQ_API_KEY || secrets.GROQ_API || secrets.GROQ_KEY }}",
-            workflow,
-        )
-        self.assertIn(
-            "ALLOW_GROQ_API: " + chr(36) + "{{ vars.ALLOW_GROQ_API || 'true' }}",
-            workflow,
-        )
-        self.assertIn(
-            "GROQ_MAX_RUN_USD: " + chr(36) + "{{ vars.GROQ_MAX_RUN_USD || '0.25' }}",
-            workflow,
-        )
-        self.assertIn("GROQ_READY: " + chr(36) + "{{ steps.groq_preflight.outputs.ready == 'true' && 'true' || 'false' }}", workflow)
-
-    def test_anthropic_and_claude_script_routes_are_enabled_with_budgets(self):
-        workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("ANTHROPIC_API_KEY: " + chr(36) + "{{ secrets.ANTHROPIC_API_KEY }}", workflow)
+        self.assertIn("ANTHROPIC_API_KEY: ''", workflow)
+        self.assertIn("ALLOW_PAID_ANTHROPIC_FALLBACK: 'false'", workflow)
+        self.assertIn("ANTHROPIC_MAX_RUN_USD: '0'", workflow)
         self.assertIn(
             "ANTHROPIC_FALLBACK_MODEL: " + chr(36) + "{{ vars.ANTHROPIC_FALLBACK_MODEL || 'claude-sonnet-5-6' }}",
-            workflow,
-        )
-        self.assertIn(
-            "ANTHROPIC_MAX_RUN_USD: " + chr(36) + "{{ vars.ANTHROPIC_MAX_RUN_USD || '0.50' }}",
-            workflow,
-        )
-        self.assertIn(
-            "ANTHROPIC_INPUT_PRICE_PER_MILLION_USD: "
-            + chr(36) + "{{ vars.ANTHROPIC_INPUT_PRICE_PER_MILLION_USD || '2.0' }}",
-            workflow,
-        )
-        self.assertIn(
-            "ANTHROPIC_OUTPUT_PRICE_PER_MILLION_USD: "
-            + chr(36) + "{{ vars.ANTHROPIC_OUTPUT_PRICE_PER_MILLION_USD || '10.0' }}",
-            workflow,
-        )
-        self.assertIn(
-            "ALLOW_PAID_ANTHROPIC_FALLBACK: "
-            + chr(36) + "{{ vars.ALLOW_PAID_ANTHROPIC_FALLBACK || 'true' }}",
             workflow,
         )
         self.assertIn(
@@ -238,7 +212,8 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
         self.assertIn("steps.manus_preflight.outputs.ready == 'true'", step)
         self.assertIn("steps.openrouter_preflight.outputs.ready == 'true'", step)
         self.assertIn("steps.opencode_preflight.outputs.ready == 'true'", step)
-        self.assertIn("steps.groq_preflight.outputs.ready == 'true'", step)
+        self.assertIn("ALLOW_GROQ_API: 'false'", step)
+        self.assertNotIn("steps.groq_preflight.outputs.ready == 'true' && secrets.GROQ", step)
         self.assertNotIn("steps.gemini_preflight.outcome == 'success' && secrets.MANUS_API_KEY_1", step)
         self.assertNotIn("steps.gemini_preflight.outcome == 'success' && secrets.OPENCODE_API_KEY", step)
 
