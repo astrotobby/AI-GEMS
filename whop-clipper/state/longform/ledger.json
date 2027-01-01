@@ -162036,10 +162036,10 @@
           ]
         }
       },
-      "status": "scripted",
+      "status": "failed",
       "attempt_count": 5,
       "created_at": "2026-12-31T09:22:44.963300+00:00",
-      "updated_at": "2027-01-01T17:17:05.233454+00:00",
+      "updated_at": "2027-01-01T18:35:21.827635+00:00",
       "scripted_at": "2026-12-31T09:52:50.903955+00:00",
       "attempt_history": [
         {
@@ -162074,7 +162074,15 @@
           "retry_after": null,
           "attempt_count": 4
         }
-      ]
+      ],
+      "failure": {
+        "stage": "scripted",
+        "type": "RuntimeError",
+        "message": "All configured Gemini visual-verification models failed to return a valid verdict: HTTPError: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+        "failed_at": "2027-01-01T18:35:20.769472+00:00",
+        "retry_after": null,
+        "attempt_count": 5
+      }
     },
     "20270101_astrotobby_1500": {
       "job_id": "20270101_astrotobby_1500",
