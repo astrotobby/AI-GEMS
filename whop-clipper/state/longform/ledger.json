@@ -181300,18 +181300,18 @@
       "owner_account": "chanzera3@gmail.com",
       "slot": "18:00",
       "publish_at": "2027-01-01T15:00:00+00:00",
-      "workflow_run_id": "53130418721",
+      "workflow_run_id": "53157028975",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-digital_nomad-53130418721",
+      "artifact_name": "longform-digital_nomad-53157028975",
       "title": "",
       "topic_title": "",
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "failed",
-      "attempt_count": 3,
+      "status": "researching",
+      "attempt_count": 4,
       "created_at": "2027-01-01T06:55:20.575781+00:00",
-      "updated_at": "2027-01-01T11:24:42.323310+00:00",
+      "updated_at": "2027-01-01T15:17:58.794723+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -181328,16 +181328,16 @@
           "failed_at": "2027-01-01T08:31:34.882882+00:00",
           "retry_after": "2027-01-01T09:01:34.882882+00:00",
           "attempt_count": 2
+        },
+        {
+          "stage": "researching",
+          "type": "RuntimeError",
+          "message": "Primary and broadened discovery both failed to find a fresh, independently corroborated story. Primary scan: Could not find a fresh story with a substantive full-text lead, at least three independent, topic-matched full-text reports and 6,000 source-evidence characters. Headline-only leads and tangential corroboration are skipped so the script generator never has to invent detail or purchase web-search access. Search scope: primary scan of up to 24 candidates. Last checks: Prediction markets in ",
+          "failed_at": "2027-01-01T11:24:41.248946+00:00",
+          "retry_after": "2027-01-01T11:54:41.248946+00:00",
+          "attempt_count": 3
         }
-      ],
-      "failure": {
-        "stage": "researching",
-        "type": "RuntimeError",
-        "message": "Primary and broadened discovery both failed to find a fresh, independently corroborated story. Primary scan: Could not find a fresh story with a substantive full-text lead, at least three independent, topic-matched full-text reports and 6,000 source-evidence characters. Headline-only leads and tangential corroboration are skipped so the script generator never has to invent detail or purchase web-search access. Search scope: primary scan of up to 24 candidates. Last checks: Prediction markets in ",
-        "failed_at": "2027-01-01T11:24:41.248946+00:00",
-        "retry_after": "2027-01-01T11:54:41.248946+00:00",
-        "attempt_count": 3
-      }
+      ]
     },
     "20270101_astrotobby_2000": {
       "job_id": "20270101_astrotobby_2000",
