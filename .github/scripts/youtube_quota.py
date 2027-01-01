@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -53,10 +54,54 @@ def per_channel_daily_upload_units() -> dict[str, int]:
     return {channel: upload_units(cap) for channel, cap in PER_CHANNEL_UPLOAD_CAP.items()}
 
 
+def _google_project_number_from_oauth_json(raw: str | None) -> str:
+    """Extract the Google Cloud project number from a standard OAuth client ID.
+
+    Google OAuth client IDs use the form <project-number>-<client-id>.apps.googleusercontent.com.
+    The numeric project number (not the client secret, refresh token, or full client ID) is
+    the quota boundary we need to distinguish.
+    """
+    if not raw:
+        return ""
+    try:
+        payload = json.loads(raw)
+    except (TypeError, json.JSONDecodeError):
+        return ""
+    if not isinstance(payload, dict):
+        return ""
+    client_id = str(payload.get("client_id") or "").strip()
+    match = re.match(r"^(\d+)-[^\s]+\.apps\.googleusercontent\.com$", client_id)
+    return match.group(1) if match else ""
+
+
 def quota_mode(environ: dict[str, str] | None = None) -> str:
+    """Choose per-channel quotas only when OAuth credentials prove distinct GCP projects.
+
+    An explicit repository variable remains authoritative. When unset, compare the
+    project-number prefixes of the two channel OAuth client IDs. Distinct client IDs
+    in the same GCP project still share one quota pool and therefore remain in shared
+    mode. Missing or unparseable identities also fail safely to shared mode.
+    """
     source = os.environ if environ is None else environ
     mode = str(source.get("YOUTUBE_QUOTA_MODE") or "").strip().casefold()
-    return mode or "shared"
+    astro_project = _google_project_number_from_oauth_json(
+        source.get("YOUTUBE_OAUTH_ASTRO_TOBBY_JSON")
+    )
+    nomad_project = _google_project_number_from_oauth_json(
+        source.get("YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON")
+    )
+    projects_are_separate = bool(
+        astro_project and nomad_project and astro_project != nomad_project
+    )
+    if mode == "shared":
+        return "shared"
+    if mode == "per_channel":
+        # Never honour a per-channel override unless the OAuth clients prove
+        # they belong to distinct Google Cloud projects.
+        return "per_channel" if projects_are_separate else "shared"
+    if mode:
+        return "shared"
+    return "per_channel" if projects_are_separate else "shared"
 
 
 def priority_list(environ: dict[str, str] | None = None) -> tuple[str, ...]:
