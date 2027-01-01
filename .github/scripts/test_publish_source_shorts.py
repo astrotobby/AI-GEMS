@@ -175,7 +175,10 @@ class SourceShortsTests(unittest.TestCase):
         page_calls = []
         video_calls = []
         first_page_ids = [f"recent-{index:02d}" for index in range(50)]
-        second_page_ids = ["older-retained", "private-video", "short-video"]
+        second_page_ids = [
+            "older-retained", "private-video", "short-video",
+            "three-minute-upload", "four-fifty-nine-upload", "five-minute-upload",
+        ]
         page_by_token = {
             None: {
                 "items": [{"contentDetails": {"videoId": item}} for item in first_page_ids],
@@ -227,6 +230,36 @@ class SourceShortsTests(unittest.TestCase):
             "contentDetails": {"duration": "PT59S"},
             "status": {"privacyStatus": "public"},
         }
+        published["three-minute-upload"] = {
+            "id": "three-minute-upload",
+            "snippet": {
+                "channelId": channel_id,
+                "title": "Three-minute upload",
+                "publishedAt": "2026-12-05T07:00:00Z",
+            },
+            "contentDetails": {"duration": "PT3M"},
+            "status": {"privacyStatus": "public"},
+        }
+        published["four-fifty-nine-upload"] = {
+            "id": "four-fifty-nine-upload",
+            "snippet": {
+                "channelId": channel_id,
+                "title": "Four minutes fifty-nine seconds",
+                "publishedAt": "2026-12-05T06:00:00Z",
+            },
+            "contentDetails": {"duration": "PT4M59S"},
+            "status": {"privacyStatus": "public"},
+        }
+        published["five-minute-upload"] = {
+            "id": "five-minute-upload",
+            "snippet": {
+                "channelId": channel_id,
+                "title": "Exactly five minutes",
+                "publishedAt": "2026-12-05T05:00:00Z",
+            },
+            "contentDetails": {"duration": "PT5M"},
+            "status": {"privacyStatus": "public"},
+        }
 
         class Request:
             def __init__(self, payload):
@@ -270,11 +303,16 @@ class SourceShortsTests(unittest.TestCase):
         sources = module.public_longform_sources(FakeYouTube(), "astrotobby")
         self.assertEqual([call.get("pageToken") for call in page_calls], [None, "page-2"])
         self.assertTrue(all(call["maxResults"] == 50 for call in page_calls))
-        self.assertEqual([len(batch) for batch in video_calls], [50, 3])
+        self.assertEqual([len(batch) for batch in video_calls], [50, 6])
         self.assertIn("older-retained", [source["id"] for source in sources])
         self.assertNotIn("private-video", [source["id"] for source in sources])
-        self.assertNotIn("short-video", [source["id"] for source in sources])
+        source_ids = [source["id"] for source in sources]
+        self.assertNotIn("short-video", source_ids)
+        self.assertNotIn("three-minute-upload", source_ids)
+        self.assertNotIn("four-fifty-nine-upload", source_ids)
+        self.assertIn("five-minute-upload", source_ids)
         self.assertEqual(sources[0]["id"], "recent-23")
+        self.assertEqual(module.MIN_LONGFORM_SOURCE_SECONDS, 300)
         self.assertEqual(module.SHORTS_SOURCE_CANDIDATE_LIMIT, 100)
 
     def test_existing_archive_is_preferred_for_latest_public_source(self):

@@ -105,6 +105,8 @@ def parse_duration(value: str) -> int:
 UPLOAD_PLAYLIST_PAGE_SIZE = 50
 UPLOAD_PLAYLIST_MAX_PAGES = 6
 SHORTS_SOURCE_CANDIDATE_LIMIT = 100
+# Only real long-form uploads (at least five minutes) may seed a source-derived Short.
+MIN_LONGFORM_SOURCE_SECONDS = 300
 
 
 def public_longform_sources(yt, channel: str) -> list[dict]:
@@ -161,7 +163,7 @@ def public_longform_sources(yt, channel: str) -> list[dict]:
         except (TypeError, ValueError):
             continue
         if (snippet.get("channelId") == channel_id and status.get("privacyStatus") == "public"
-                and duration >= 180):
+                and duration >= MIN_LONGFORM_SOURCE_SECONDS):
             eligible.append({
                 "id": row["id"],
                 "title": snippet.get("title", ""),
