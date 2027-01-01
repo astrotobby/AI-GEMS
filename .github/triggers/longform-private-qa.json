@@ -2,10 +2,12 @@
   "purpose": "One-video private and unscheduled YouTube quality-check upload; never public",
   "channel": "astrotobby",
   "slot": "10:00",
-  "target_date": "2026-12-27",
+  "target_date": "2027-01-02",
   "dry_run": false,
   "publish_now": false,
   "quality_check_only": true,
   "created": "2026-12-26",
-  "retry": 5
+  "retry": 6,
+  "last_validation_requested": "2027-01-01T11:00:00+03:00",
+  "last_validation_purpose": "private-unscheduled-longform-end-to-end-qa"
 }
