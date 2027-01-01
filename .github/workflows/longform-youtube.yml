@@ -1254,7 +1254,7 @@ jobs:
           OPENCODE_READY: ${{ steps.opencode_preflight.outputs.ready == 'true' && 'true' || 'false' }}
           FREELLMAPI_READY: ${{ steps.freellmapi_preflight.outputs.ready == 'true' && 'true' || 'false' }}
           CONTENTSTUDIO_READY: ${{ steps.contentstudio_script_preflight.outputs.ready == 'true' && 'true' || 'false' }}
-          GROQ_READY: ${{ steps.groq_preflight.outputs.ready == 'true' && 'true' || 'false' }}
+          GROQ_READY: ${{ env.ALLOW_GROQ_API == 'true' && steps.groq_preflight.outputs.ready == 'true' && 'true' || 'false' }}
           ANTHROPIC_READY: ${{ env.ALLOW_PAID_ANTHROPIC_FALLBACK == 'true' && env.ANTHROPIC_API_KEY != '' && 'true' || 'false' }}
           CLAUDE_OAUTH_READY: ${{ env.ALLOW_CLAUDE_SUBSCRIPTION_FALLBACK == 'true' && env.CLAUDE_CODE_OAUTH_TOKEN != '' && 'true' || 'false' }}
         run: |
