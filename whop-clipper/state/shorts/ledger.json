@@ -1021,6 +1021,65 @@
       "uploaded_at": "2027-01-01T18:29:32.821578+00:00",
       "verified_at": "2027-01-01T18:29:52.992244+00:00",
       "youtube_url": "https://youtu.be/adRyXjTrq1w"
+    },
+    "astrotobby:2027-01-02:first": {
+      "attempt": 1,
+      "attempt_history": [],
+      "last_attempt_at": "2027-01-01T18:57:18.579523+00:00",
+      "recovery_attempts": 0,
+      "marker": "AI-GEMS-SHORT:52d0a5e982140e6f",
+      "source_video_id": "5kEcDrm6POU",
+      "source_title": "Seyi Vibez Surrenders After Fatal Lagos Concert Riot",
+      "status": "rendered",
+      "short_video_id": null,
+      "verified_public": false,
+      "clip_start": 179.0,
+      "clip_end": 217.0,
+      "clip_text": "35 -year -old identified as the concert promoter was arrested. Police took him into custody as investigations continued. Then came the surrender. On Wednesday evening, Saiyevaybiz walked into a police station. He turned himself in voluntarily. This move validated his earlier promise to cooperate fully with investigators. He was taken into custody. No longer just a suspect named in headlines, he was now part of the official inquiry. CP Tijani Fateh, the commissioner of police for the Lava State Command, extended commisorations to the grieving families. He reached the five injured victims a swift recovery. But he also issued warnings.",
+      "clip_analysis": {
+        "score": 10.0,
+        "standalone": true,
+        "hook": "35 -year -old identified as the concert promoter was arrested.",
+        "development": "Police took him into custody as investigations continued. Then came the surrender. On Wednesday evening, Saiyevaybiz walked into a police station. He turned himself in voluntarily. This move validated his earlier promise to cooperate fully with investigators. He was taken into custody. No longer just a suspect named in headlines, he was now part of the official inquiry. CP Tijani Fateh, the commissioner of police for the Lava State Command, extended commisorations to the grieving families. He reached the five injur",
+        "payoff": "But he also issued warnings.",
+        "hook_signals": [],
+        "development_signals": [
+          "but",
+          "then"
+        ],
+        "payoff_signals": [],
+        "word_count": 100,
+        "words_per_second": 2.632,
+        "sentence_count": 11,
+        "context_unit_ids": [
+          "context-0014",
+          "context-0015",
+          "context-0016",
+          "context-0017",
+          "context-0018"
+        ],
+        "topic_terms": [
+          "argument",
+          "simple",
+          "musical",
+          "show",
+          "worth",
+          "human",
+          "police",
+          "concert",
+          "promoter",
+          "arrested",
+          "took",
+          "him"
+        ],
+        "penalties": {
+          "context_dependent_opening": 0,
+          "trailing_fragment": 0
+        },
+        "semantic_similarity_to_previous": 0.1852
+      },
+      "edit_plan_file": "astrotobby-2027-01-02-first-edit-plan.json",
+      "rendered_duration": 38.0
     }
   }
 }
