@@ -1,11 +1,11 @@
 {
   "accounts": {
     "account-1": {
-      "checked_at": 1798811043,
+      "checked_at": 1798812743,
       "max_refresh_credits": 300,
       "next_refresh_time": 1798837200,
-      "refresh_credits": 33,
-      "total_credits": 33
+      "refresh_credits": 7,
+      "total_credits": 7
     },
     "account-2": {
       "checked_at": 1798016710,
@@ -31420,6 +31420,95 @@
       "task_id": "o9qaujscrcYTTuNCi8Vdc4",
       "title": "Longform story outline | Musk's SpaceX says it restricted Starlink in Ukraine over drone use"
     },
+    "digital_nomad:2f18b1a28bbcf04b4eaaf298:source-audit:v6": {
+      "account": 1,
+      "balance_after": 31,
+      "balance_before": 33,
+      "completed_at": 1798812252,
+      "created_at": 1798812189,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 31,
+      "refresh_before": 33,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "1931: The reports identify Dracula and Frankenstein as Universal's 1931 films. [S2; S7]",
+          "January 1, 2027: The reported date that the films enter the U.S. public domain. [S1; S6]",
+          "December 11–29, 2026: Advance coverage appeared, including AP-style reports carried by multiple outlets and Smithsonian’s December 29 article. [S1; S2; S3; S4; S5; S7]",
+          "January 1, 2027, 14:00 UTC: The Verge published a headline saying the films were now in the public domain. [S6]"
+        ],
+        "conflicts_or_unknowns": [
+          "No substantive disagreement on the event or effective date is evident; earlier headlines say the films will enter, while The Verge’s January 1 headline says they are now in the public domain. [S1; S2; S6; S7]",
+          "S2–S5 contain substantially overlapping AP-style text, and S5 explicitly credits the Associated Press. Treat these as one reporting lineage, not four independent confirmations. [S2; S3; S4; S5]",
+          "The sources describe U.S. public-domain status; they do not establish the status in other countries, the treatment of every later version or restoration, or the effect of trademarks or other rights. [S1; S2; S6; S7]",
+          "The excerpts do not detail which particular scenes, designs, dialogue, performances, or other elements are covered, or explain the full legal calculation behind the 95-year term. [S1; S2; S5; S6]",
+          "No supplied excerpt documents a specific new adaptation, commercial reuse, response from Universal, or measurable post-entry outcome. [S1–S8]",
+          "Several excerpts are visibly truncated; omitted portions cannot support details absent from the supplied text. [S1; S3; S6; S8]"
+        ],
+        "core_story_facts": [
+          "The works at issue are Universal’s 1931 film Dracula, starring Bela Lugosi, and Universal’s 1931 film Frankenstein, starring Boris Karloff. [S2; S7]",
+          "The reported effective date is January 1, 2027; Smithsonian says the copyrights expire that day, and The Verge’s same-day headline says the films are now in the public domain. [S1; S6]",
+          "The AP-style report says the films reached the 95-year limit of U.S. copyright; the supplied excerpt does not provide a fuller legal explanation. [S2]",
+          "The change concerns film depictions, not the underlying novels: The Verge says Stoker’s Dracula and Shelley’s Frankenstein were already public domain. [S6]",
+          "The Verge says the film versions provide additional material to work with beyond the already-public-domain source texts. [S6]",
+          "PinkNews says Lugosi’s and Karloff’s portrayals became default images of Dracula and Frankenstein for many people, giving the newly public-domain film depictions cultural significance. [S7]"
+        ],
+        "critical_context": [
+          "The reports frame the change as U.S. public-domain status; avoid narrating it as a worldwide rights change. [S1; S2; S6; S7]",
+          "The source novels were already public domain, while the 1931 films add distinct film depictions and material. Do not conflate the novels with the newly public-domain films. [S6]",
+          "The 95-year explanation comes from the AP-style reporting lineage; repeated copies across outlets are not independent corroboration. [S2; S3; S4; S5]",
+          "The excerpts establish the date and general scope but provide no specific examples of subsequent reuse or commercial outcomes. [S1; S6]"
+        ],
+        "supported_facts": [
+          "The reports identify Universal’s 1931 Dracula, starring Bela (Béla) Lugosi, and Frankenstein, starring Boris Karloff. [S2; S7]",
+          "The AP-style reports say the films reached the 95-year limit of U.S. copyright. [S2; S3; S4; S5]",
+          "Smithsonian says copyrights expire on January 1, 2027, for films and other works from 1931; The Verge’s January 1 headline describes the films as now public domain. [S1; S6]",
+          "The Verge says Bram Stoker’s 1897 novel Dracula, Mary Shelley’s 1818 novel Frankenstein; or, The Modern Prometheus, and Robert Louis Stevenson’s 1886 Strange Case of Dr Jekyll and Mr Hyde were already public domain. [S6]",
+          "The Verge says the films provide additional material to work with beyond the source texts. [S6]",
+          "PinkNews says the Lugosi and Karloff portrayals became default images of the characters for many people. [S7]",
+          "Smithsonian says sound recordings from 1926 also enter the public domain in 2027. AP-style excerpts name The Mummy (1932), The Invisible Man (1933), and Bride of Frankenstein (1935) as monsters expected to follow within a few years. [S1; S2; S3; S4]",
+          "The Boston Herald excerpt identifies Jennifer Jenkins as a Duke law professor and director of Duke’s Center for the Study of the Public Domain, which releases an annual list of works entering the public domain. [S5]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798812189,
+      "task_id": "SypAGDnp7rqNw2jojhrU7r",
+      "title": "Longform source audit | Bela Lugosi’s Dracula and Boris Karloff’s Frankenstein are now in the public domain"
+    },
+    "digital_nomad:2f18b1a28bbcf04b4eaaf298:story-outline:v7": {
+      "account": 1,
+      "balance_after": 30,
+      "balance_before": 31,
+      "completed_at": 1798812278,
+      "created_at": 1798812252,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 30,
+      "refresh_before": 31,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeatedly explain what public domain means; establish the practical effect once, then move to creative and workflow implications.",
+          "Do not imply that every later version, design, or related asset is also public domain.",
+          "Do not present speculative AI uses as reported examples or claim that public-domain status guarantees a good or publishable result."
+        ],
+        "central_question": "What changes for creators when the Bela Lugosi Dracula and Boris Karloff Frankenstein films enter the public domain—and what barriers remain?",
+        "hook": "A small game developer asks an AI coding tool to prototype a Dracula game. The starting point has changed: the Bela Lugosi Dracula and Boris Karloff Frankenstein films are now in the public domain. What does that actually let creators do?",
+        "movements": [
+          "1. The newly open starting point (0:00–1:00): Introduce the hypothetical developer and the lead claim. Establish the story’s central question: what new creative work can begin when these films become available for reuse?",
+          "2. The boundary of the change (1:00–2:15): Explain that the claim concerns these specific films, not automatically every later adaptation, design, or associated asset. The opportunity is significant, but “public domain” should not be treated as “everything connected to these characters is free.”",
+          "3. From source material to prototype (2:15–3:45): Explore how creators might use the films as a basis for a game prototype, short film, video essay, or other project, with AI tools helping accelerate drafting and iteration. Keep the distinction clear: access to source material can remove a permission barrier; it does not guarantee quality or originality.",
+          "4. The bottleneck shifts to execution (3:45–5:30): Once creators can draw on the same material, the challenge is to make work that feels intentional rather than merely imitative. For AI-assisted workflows, raise practical questions about what source material was used, what was changed, and whether the resulting project is ready to publish.",
+          "5. Return to the developer (5:30–7:00): The hypothetical developer now has a newly available starting point, but still must choose what to build, check that the project relies on the intended film material, and add original creative judgment. Close on the distinction between a newly open starting line and a finished idea."
+        ],
+        "payoff": "The public-domain status of these two films widens the creative starting line for developers and other creators. It does not make every related version available, guarantee a successful project, or replace the work of making something original. The visible source text includes the lead claim but not the underlying reports, so the technology scenarios are framed as analysis rather than reported examples."
+      },
+      "status": "completed",
+      "submitted_at": 1798812253,
+      "task_id": "nyQL8Y2v6HMPT9XPtWztnR",
+      "title": "Longform story outline | Bela Lugosi’s Dracula and Boris Karloff’s Frankenstein are now in the public domain"
+    },
     "digital_nomad:32466f979706a247ad49bfab:engagement-review:v1:0": {
       "account": 1,
       "balance_after": 11,
@@ -31869,6 +31958,117 @@
       "submitted_at": 1798003942,
       "task_id": "3WSPvz3q2CVX9Kw4SyFnsL",
       "title": "Longform story outline | Xbox service is ‘back to normal’ after this morning’s outage"
+    },
+    "digital_nomad:39ba608dc70c63bddb2f2e1d:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 24,
+      "balance_before": 24,
+      "completed_at": 1798812437,
+      "created_at": 1798812418,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 24,
+      "refresh_before": 24,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and source excerpts are not visible in the provided message, so I cannot assess the revision or verify its claims."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798812419,
+      "task_id": "GLrtg8bmGAqgExs8zEdWKu",
+      "title": "Independent engagement re-review 0 | Bela Lugosi’s Dracula and Boris Karloff’s Frankenstein are now in the public domain"
+    },
+    "digital_nomad:39ba608dc70c63bddb2f2e1d:engagement-review:v1:1": {
+      "account": 1,
+      "balance_after": 7,
+      "balance_before": 9,
+      "completed_at": 1798812743,
+      "created_at": 1798812698,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 7,
+      "refresh_before": 9,
+      "rejection_history": [],
+      "result": {
+        "clarity": 7.5,
+        "hook": 7.5,
+        "overall": 6.5,
+        "pacing": 5.5,
+        "payoff": 6,
+        "repeated_ideas": [
+          "The public-domain change applies to the specific 1931 films, not every later version or the source novels.",
+          "Creators can reuse and adapt the films’ own material.",
+          "A new work should not imply Universal made or endorsed it.",
+          "The films’ dialogue and performances are cinematic additions distinct from Shelley’s and Stoker’s novels.",
+          "The narration announces the January 1, 2027 change at both the beginning and the end."
+        ],
+        "retention": 6,
+        "specificity": 7.5,
+        "story_arc": 6.5,
+        "unsupported_claims": [
+          "That the 1931 Dracula specifically gave audiences Lugosi’s “measured voice and silk-caped image.”",
+          "That sound films were looking to the stage for performers who could speak, and that this context explains Dracula’s transition to the screen.",
+          "That Karloff’s performance helped make Frankenstein an even bigger sensation; the causal wording is stronger than the support shown in the excerpts.",
+          "The proposed creator workflow and trailer scenario are illustrative, not source-established events; keep them clearly framed as hypotheticals."
+        ],
+        "weaknesses": [
+          "The opening takes several sentences to reach the central news; get to the January 1, 2027 change sooner.",
+          "The creator-workflow example is repeated in several forms and delays the historical story; keep one brief illustration or cut it.",
+          "The narration loses momentum in its detours through trademarks, Dr. Jekyll and Mr. Hyde, the wider 2027 batch, and copyright-term history. Prioritize the films and trim context that does not advance the story.",
+          "The ending largely restates the opening’s public-domain point rather than delivering a fresh conclusion or sharper payoff.",
+          "The legal explanation is presented confidently; clarify that it describes the general US copyright/trademark distinction, not an assessment of a particular project.",
+          "Several interpretive and causal statements are stated as fact without clear support in the supplied excerpts; attribute them or qualify them."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798812699,
+      "task_id": "5od3i9Pvurqum3Erz4Lu5G",
+      "title": "Independent engagement re-review 1 | Bela Lugosi’s Dracula and Boris Karloff’s Frankenstein are now in the public domain"
+    },
+    "digital_nomad:39ba608dc70c63bddb2f2e1d:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 11,
+      "balance_before": 23,
+      "completed_at": 1798812622,
+      "created_at": 1798812461,
+      "credit_usage": 12,
+      "profile": "lite",
+      "refresh_after": 11,
+      "refresh_before": 23,
+      "rejection_history": [],
+      "result": {
+        "narration": "The moment is small, but it carries a century of movie history. In the 1931 film Frankenstein, a doctor watches his creation move and cries, “It’s alive!” That line came from the movie, not from Mary Shelley’s novel. On January 1, 2027, the film that gave the line its familiar home entered the public domain in the United States.\n\nThe same change applies to Universal’s 1931 Dracula, with Bela Lugosi as the vampire. The film gave audiences his measured voice and silk-caped image. The two movies are now free to reuse and adapt in the United States. That creates a practical opening for anyone making something from the films themselves. But the opening is specific: it is these 1931 screen versions, not every later version of the characters.\n\nA creator starting with Frankenstein can now build a short piece around the movie’s own material. First comes the source: the 1931 film, directed by James Whale and starring Boris Karloff. The creator can choose a moment such as “It’s alive!” and shape a new scene or trailer around it. The line, the image of Karloff’s monster, and the surrounding film sequence belong to this particular movie. They are no longer under US copyright protection.\n\nNext comes the edit. The creator can arrange selected parts of the film into a new order, set a different pace, or place the moment in a new context. That is the point of public-domain access: people can reuse and repurpose the work. A new cut can make the old scene serve a new story. It does not need to pretend that the original novel contained the line, or that Shelley wrote this version of the monster. One possible result is a short trailer built around that line. It opens on the moment from Whale’s film, then cuts to a title card naming the 1931 source. The creator supplies the new order and framing.\n\nThat distinction matters because the film did not come straight from the novel. Frankenstein and Dracula were adaptations of more recent stage plays, as well as works with famous nineteenth-century literary sources. The source novels were already in the public domain. The films added their own material. In Frankenstein, that includes “It’s alive!” In Dracula, it includes Lugosi’s “I never drink … wine,” with its long pause. The change in 2027 is about those cinematic additions.\n\nOnce the new edit is assembled, the creator can present it as an unofficial work based on the 1931 film. There is one clear boundary to keep in view. Universal still owns trademarks associated with Dracula and Frankenstein. Copyright attorney Aaron Moss, as quoted by The Verge, says those trademarks cannot be used simply to stop people copying or adapting public-domain works. They can be used to prevent a product from misleading people about who made or endorsed it. So the film material is open for reuse, while a creator should not imply that Universal approved the new piece.\n\nDracula and Frankenstein are not the only screen monsters in this year’s group. Paramount’s Dr. Jekyll and Mr. Hyde, a prestige monster picture with Fredric March in the dual title role, also enters the public domain. March won the best actor Oscar in a tie for that performance and The Champ. Its inclusion adds another screen interpretation to the year’s group of newly available films.\n\nThe release also changes how viewers can encounter the movie’s history. The 1931 Dracula was directed by Tod Browning. Lugosi had played the vampire on Broadway before taking the film role. The movie brought a theatrical sensation to the screen at a time when sound films were looking to the stage for performers who could speak. It ran for 74 minutes and became a hit. Universal then moved to Frankenstein. Lugosi was offered the monster’s role but turned it down, in part because the role had little dialogue. Karloff’s performance helped make that film an even bigger sensation.\n\nThese details show why the two films matter beyond a pair of familiar costumes. Jennifer Jenkins, who directs Duke Law School’s Center for the Study of the Public Domain, told ABC that when people think of Dracula, they often picture Lugosi’s 1931 performance. She said the same is true of Karloff’s Frankenstein. Film scholar Karina Longworth described the movies as a reinvention of horror for the sound era, not the invention of horror itself.\n\nThe change is part of a larger calendar. Copyrights expired on works from 1931, including films, books, songs, and artworks, along with sound recordings from 1926. The batch includes Charlie Chaplin’s City Lights, Pearl S. Buck’s The Good Earth, and the music and lyrics of “Minnie the Moocher.” Louis Armstrong and His Hot Five’s recording of “Heebie Jeebies” is also among the sound recordings entering the public domain. Those works show the range of material arriving at once, but they do not need to be mixed into a Frankenstein project. Each is its own source, with its own history.\n\nThere is a reason this release took so long. Copyright once lasted up to 56 years from publication: an initial 28 years, with another 28 available if renewed. The 1976 Copyright Act extended protection for older works to as many as 75 years. Then, as works from 1923 approached the end of protection in 1998, the Sonny Bono Copyright Term Extension Act added 20 years. A two-decade pause followed. Published works began entering the public domain again in 2019. The 1931 films reached the US limit of 95 years in 2027.\n\nThe literary starting points came decades before the movies. Frankenstein came from Mary Shelley’s 1818 novel. Dracula came from Bram Stoker’s 1897 novel. Those dates help separate the source stories from the performances and dialogue introduced by the 1931 films.\n\nFor a creator, the practical starting point is the 1931 film itself. Use that source clearly, and do not imply the studio made or endorsed the new work. As of January 1, 2027, those specific screen versions can be adapted in the United States."
+      },
+      "status": "completed",
+      "submitted_at": 1798812461,
+      "task_id": "aPdnNGVD3ViX9wB8pu2rmp",
+      "title": "Manus targeted engagement revision 1 | Bela Lugosi’s Dracula and Boris Karloff’s Frankenstein are now in the public doma"
+    },
+    "digital_nomad:39ba608dc70c63bddb2f2e1d:engagement-revision:v3:2": {
+      "account": 1,
+      "balance_before": 7,
+      "created_at": 1798812744,
+      "last_checked_at": 1798812889,
+      "last_error": "account-1: Manus task entered error state",
+      "profile": "lite",
+      "refresh_before": 7,
+      "rejection_history": [],
+      "status": "submitted",
+      "submitted_at": 1798812746,
+      "task_id": "45HndYkBgNqoGTw4rWbsnu",
+      "title": "Manus targeted engagement revision 2 | Bela Lugosi’s Dracula and Boris Karloff’s Frankenstein are now in the public doma"
     },
     "digital_nomad:42b2fe43f7868fe02553c438:engagement-expansion:1:1": {
       "account": 2,
