@@ -829,7 +829,7 @@
     "astrotobby:2027-01-01:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2027-01-01T20:59:10.774994+00:00",
+      "last_attempt_at": "2027-01-01T21:27:13.342865+00:00",
       "recovery_attempts": 0,
       "status": "verified_public",
       "verified_public": true,
@@ -885,7 +885,7 @@
       "edit_plan_file": "astrotobby-2027-01-01-second-edit-plan.json",
       "rendered_duration": 31.08,
       "uploaded_at": "2027-01-01T20:59:13.873833+00:00",
-      "verified_at": "2027-01-01T21:00:34.277693+00:00",
+      "verified_at": "2027-01-01T21:27:13.871688+00:00",
       "youtube_url": "https://youtu.be/VORMsVD8edY"
     },
     "digital_nomad:2027-01-01:second": {
