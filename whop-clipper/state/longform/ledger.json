@@ -181508,26 +181508,28 @@
       "owner_account": "chanzera3@gmail.com",
       "slot": "12:00",
       "publish_at": "2027-01-02T09:00:00+00:00",
-      "workflow_run_id": "53148401883",
+      "workflow_run_id": "53164320485",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-digital_nomad-53148401883",
+      "artifact_name": "longform-digital_nomad-53164320485",
       "title": "",
       "topic_title": "",
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "failed",
-      "attempt_count": 1,
+      "status": "researching",
+      "attempt_count": 2,
       "created_at": "2027-01-01T14:02:44.596741+00:00",
-      "updated_at": "2027-01-01T14:18:52.488841+00:00",
-      "failure": {
-        "stage": "researching",
-        "type": "RuntimeError",
-        "message": "All configured long-form script-generation providers were exhausted under the zero-cost policy; every candidate either failed or violated the current stage's output contract. Gemini status: no Gemini route was live. Provider chain: Manus:unavailable, xKiro:invalid (xKiro returned text, but it failed this stage's output contract (JSON parse error at line 1 column 1: Expecting value; output length 8394 chars)), Experiential Labs:unavailable, FreeLLMAPI:invalid (FreeLLMAPI returned text, but it fai",
-        "failed_at": "2027-01-01T14:18:50.884066+00:00",
-        "retry_after": "2027-01-01T14:48:50.884066+00:00",
-        "attempt_count": 1
-      }
+      "updated_at": "2027-01-01T16:18:44.065221+00:00",
+      "attempt_history": [
+        {
+          "stage": "researching",
+          "type": "RuntimeError",
+          "message": "All configured long-form script-generation providers were exhausted under the zero-cost policy; every candidate either failed or violated the current stage's output contract. Gemini status: no Gemini route was live. Provider chain: Manus:unavailable, xKiro:invalid (xKiro returned text, but it failed this stage's output contract (JSON parse error at line 1 column 1: Expecting value; output length 8394 chars)), Experiential Labs:unavailable, FreeLLMAPI:invalid (FreeLLMAPI returned text, but it fai",
+          "failed_at": "2027-01-01T14:18:50.884066+00:00",
+          "retry_after": "2027-01-01T14:48:50.884066+00:00",
+          "attempt_count": 1
+        }
+      ]
     }
   },
   "recent_topics": [
