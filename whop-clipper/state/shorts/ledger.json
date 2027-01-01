@@ -829,12 +829,64 @@
     "astrotobby:2027-01-01:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-31T21:00:49.845576+00:00",
+      "last_attempt_at": "2027-01-01T20:59:10.774994+00:00",
       "recovery_attempts": 0,
-      "status": "retry_pending",
-      "verified_public": false,
+      "status": "verified_public",
+      "verified_public": true,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-31T21:00:52.239788+00:00"
+      "last_failure_at": "2026-12-31T21:00:52.239788+00:00",
+      "marker": "AI-GEMS-SHORT:ce611daa9c3c3352",
+      "source_video_id": "5kEcDrm6POU",
+      "source_title": "Seyi Vibez Surrenders After Fatal Lagos Concert Riot",
+      "short_video_id": "VORMsVD8edY",
+      "clip_start": 228.64,
+      "clip_end": 259.7,
+      "clip_text": "Emergency lines were opened for anyone with useful details. Authorities pledged to bring those found responsible to strict justice. To understand why this incident carries such weight, you have to look at the timing. This tragedy didn't happen in isolation. It occurred during what Nigerians call, Dedy December, a festive period marked by high energy, social gatherings and significant economic strain. People spent heavily on entertainment despite ongoing hardships. But the anxiety was already boiling over before the lights went down at",
+      "clip_analysis": {
+        "score": 8.0,
+        "standalone": true,
+        "hook": "Emergency lines were opened for anyone with useful details.",
+        "development": "Authorities pledged to bring those found responsible to strict justice. To understand why this incident carries such weight, you have to look at the timing. This tragedy didn't happen in isolation. It occurred during what Nigerians call, Dedy December, a festive period marked by high energy, social gatherings and significant economic strain. People spent heavily on entertainment despite ongoing hardships.",
+        "payoff": "But the anxiety was already boiling over before the lights went down at",
+        "hook_signals": [],
+        "development_signals": [
+          "but",
+          "before"
+        ],
+        "payoff_signals": [],
+        "word_count": 82,
+        "words_per_second": 2.64,
+        "sentence_count": 6,
+        "context_unit_ids": [
+          "context-0019",
+          "context-0020",
+          "context-0021"
+        ],
+        "topic_terms": [
+          "emergency",
+          "lines",
+          "opened",
+          "anyone",
+          "useful",
+          "details",
+          "timing",
+          "tragedy",
+          "didn't",
+          "happen",
+          "isolation",
+          "occurred"
+        ],
+        "penalties": {
+          "context_dependent_opening": 0,
+          "trailing_fragment": 0
+        },
+        "semantic_similarity_to_previous": 0.2555
+      },
+      "edit_plan_file": "astrotobby-2027-01-01-second-edit-plan.json",
+      "rendered_duration": 31.08,
+      "uploaded_at": "2027-01-01T20:59:13.873833+00:00",
+      "verified_at": "2027-01-01T21:00:34.277693+00:00",
+      "youtube_url": "https://youtu.be/VORMsVD8edY"
     },
     "digital_nomad:2027-01-01:second": {
       "attempt": 1,
