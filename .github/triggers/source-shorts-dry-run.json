@@ -1,1 +1,8 @@
-{"purpose":"Astro Tobby Shorts production dry-run; no YouTube upload","created":"2026-12-24","retry":11,"last_validation":"2026-12-25T08:32:00+03:00"}
+{
+  "purpose": "Astro Tobby Shorts production dry-run; no YouTube upload",
+  "created": "2026-12-24",
+  "retry": 12,
+  "last_validation": "2026-12-25T08:32:00+03:00",
+  "last_validation_requested": "2027-01-01T10:17:00+03:00",
+  "validation_commit": "source-shorts-recovery-883b4b4"
+}
