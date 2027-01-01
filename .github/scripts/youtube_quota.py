@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""YouTube Data API quota budget for daily long-form and Shorts uploads.
+"""YouTube Data API upload-budget policy for daily long-form and Shorts.
 
-Default project quota is 10,000 units/day. videos.insert costs 1,600 units,
-so one shared project can fit 6 uploads (9,600 units). Shared mode is the
-default and keeps publishing the highest-priority slots that still fit.
-per_channel mode unlocks the full 5 long-form + 4 Shorts target.
+YouTube's current quota model gives videos.insert a dedicated upload bucket:
+100 uploads/day and 100 uploads/minute per Google Cloud project by default,
+with one unit charged per insert. search.list also has its own separate
+100-calls/day bucket. The general 10,000-unit/day budget applies to other
+Data API methods; it must not be used to cap videos.insert calls.
+
+This pipeline schedules nine uploads/day (five long-form plus four Shorts),
+so one shared OAuth project can support the entire target comfortably.
 """
 from __future__ import annotations
 
@@ -19,9 +23,13 @@ LONGFORM_LEDGER = ROOT / "whop-clipper" / "state" / "longform" / "ledger.json"
 SHORTS_LEDGER = ROOT / "whop-clipper" / "state" / "shorts" / "ledger.json"
 QUOTA_LEDGER = ROOT / "whop-clipper" / "state" / "youtube" / "quota-ledger.json"
 
-DAILY_QUOTA_UNITS = 10_000
-VIDEOS_INSERT_UNITS = 1_600
-SHARED_UPLOAD_CAP = DAILY_QUOTA_UNITS // VIDEOS_INSERT_UNITS  # 6
+# Separate daily buckets documented by the YouTube Data API quota guide.
+DAILY_QUOTA_UNITS = 10_000  # General API methods; not videos.insert.
+VIDEOS_INSERT_UNITS = 1  # Dedicated Video Uploads quota bucket.
+VIDEO_UPLOADS_PER_PROJECT_PER_DAY = 100
+VIDEO_UPLOADS_PER_PROJECT_PER_MINUTE = 100
+SEARCH_LIST_CALLS_PER_PROJECT_PER_DAY = 100  # Separate bucket; not spent by videos.insert.
+SHARED_UPLOAD_CAP = VIDEO_UPLOADS_PER_PROJECT_PER_DAY
 QUOTA_TZ = ZoneInfo("America/Los_Angeles")  # YouTube quota resets at Pacific midnight
 
 DEFAULT_PRIORITY = (
@@ -167,10 +175,13 @@ def uploads_today_count(
     shorts: dict | None = None,
     now: datetime | None = None,
 ) -> int:
+    """Count distinct video IDs inserted during the current Pacific quota day."""
     rows = uploaded_slots_today(longform, shorts, now)
     if channel:
         rows = [row for row in rows if row["channel"] == channel]
-    return len(rows)
+    # A ledger can contain more than one slot reference to an existing video.
+    # One distinct YouTube video ID represents one videos.insert upload.
+    return len({row["id"] for row in rows if row.get("id")})
 
 
 def remaining_upload_slots(
@@ -264,19 +275,21 @@ def defer_until_iso(now: datetime | None = None) -> str:
 
 
 def live_upload_budget_allows_dispatch(environ: dict[str, str] | None = None) -> tuple[bool, str]:
-    """Shared mode stays open; callers must still check the specific slot."""
+    """Check the dedicated videos.insert bucket; callers still check each slot."""
     mode = quota_mode(environ)
     if mode == "per_channel":
-        return True, "per-channel quota mode unlocks 5 long-form + 4 Shorts"
+        return True, "per-channel scheduling is enabled; videos.insert has a separate 100/day project bucket"
     remaining = remaining_upload_slots(None, environ)
     if remaining <= 0:
         return False, (
-            f"shared quota mode has no upload budget left today "
-            f"({SHARED_UPLOAD_CAP} uploads / {upload_units(SHARED_UPLOAD_CAP)} units)"
+            "shared YouTube project has reached the dedicated videos.insert limit "
+            f"({VIDEO_UPLOADS_PER_PROJECT_PER_DAY} uploads/day)"
         )
     return True, (
-        f"shared quota mode keeps publishing within {SHARED_UPLOAD_CAP} uploads/day; "
-        f"{remaining} upload slot(s) remain"
+        "shared YouTube project uses the dedicated videos.insert bucket "
+        f"({VIDEO_UPLOADS_PER_PROJECT_PER_DAY} uploads/day, "
+        f"{VIDEO_UPLOADS_PER_PROJECT_PER_MINUTE} uploads/minute); "
+        f"{remaining} daily upload(s) remain"
     )
 
 
