@@ -141,6 +141,9 @@ jobs:
             DRY_RUN="${{ github.event.inputs.dry_run }}"
           fi
           DATE="${{ github.event.inputs.target_date }}"
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ -z "$DATE" ]; then
+            DATE="$(python .github/scripts/publish_source_shorts.py --scheduled-slot-date "$SCHEDULE")"
+          fi
           DATE="${DATE:-$(TZ=Africa/Nairobi date +%F)}"
           echo "event=$GITHUB_EVENT_NAME channel=$CHANNEL slot=$SLOT date=$DATE dry_run=$DRY_RUN"
           echo "channel=$CHANNEL" >> "$GITHUB_OUTPUT"

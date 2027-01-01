@@ -972,6 +972,236 @@ class SourceShortsTests(unittest.TestCase):
                     module.publish_slot(args)
                 upload.assert_not_called()
 
+    def test_scheduled_slot_date_keeps_kenya_day_when_run_starts_after_midnight(self):
+        from datetime import datetime, timezone
+        # 08:30 UTC is the 11:30 EAT Astro Tobby first slot. A run delayed until
+        # 21:30 UTC is already 00:30 EAT the next Kenya morning.
+        delayed = datetime(2027, 1, 1, 21, 30, tzinfo=timezone.utc)
+        self.assertEqual(module.scheduled_slot_date("30 8 * * *", now=delayed), "2027-01-01")
+        on_time = datetime(2027, 1, 1, 8, 45, tzinfo=timezone.utc)
+        self.assertEqual(module.scheduled_slot_date("30 8 * * *", now=on_time), "2027-01-01")
+        retry = datetime(2027, 1, 1, 22, 10, tzinfo=timezone.utc)
+        self.assertEqual(module.scheduled_slot_date("30 9 * * *", now=retry), "2027-01-01")
+        digital_second = datetime(2027, 1, 1, 21, 5, tzinfo=timezone.utc)
+        self.assertEqual(module.scheduled_slot_date("30 16 * * *", now=digital_second), "2027-01-01")
+
+    def test_shorts_workflow_uses_scheduled_slot_date_for_blank_schedule_runs(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn('publish_source_shorts.py --scheduled-slot-date "$SCHEDULE"', workflow)
+        self.assertIn("REQUIRE_CLONED_VOICE: 'true'", workflow)
+        self.assertEqual(workflow.count("REQUIRE_CLONED_VOICE: 'true'"), 2)
+
+    def test_find_existing_marker_paginates_past_the_first_fifty_uploads(self):
+        marker_value = "AI-GEMS-SHORT:paginatedmarker"
+        first_page_ids = [f"recent-{index:02d}" for index in range(50)]
+        page_calls = []
+
+        class Request:
+            def __init__(self, payload):
+                self.payload = payload
+
+            def execute(self):
+                return self.payload
+
+        class Endpoint:
+            def __init__(self, handler):
+                self.handler = handler
+
+            def list(self, **kwargs):
+                return Request(self.handler(kwargs))
+
+        class FakeYouTube:
+            def channels(self):
+                return Endpoint(lambda kwargs: {
+                    "items": [{"contentDetails": {"relatedPlaylists": {"uploads": "uploads-playlist"}}}]
+                })
+
+            def playlistItems(self):
+                def handle(kwargs):
+                    page_calls.append(kwargs.get("pageToken"))
+                    if kwargs.get("pageToken") == "page-2":
+                        return {"items": [{"contentDetails": {"videoId": "older-short"}}]}
+                    return {
+                        "items": [{"contentDetails": {"videoId": item}} for item in first_page_ids],
+                        "nextPageToken": "page-2",
+                    }
+                return Endpoint(handle)
+
+            def videos(self):
+                def handle(kwargs):
+                    rows = []
+                    for video_id in kwargs["id"].split(","):
+                        snippet = {"tags": [], "description": ""}
+                        if video_id == "older-short":
+                            snippet = {"tags": [marker_value], "description": marker_value}
+                        rows.append({"id": video_id, "snippet": snippet, "status": {}, "processingDetails": {}})
+                    return {"items": rows}
+                return Endpoint(handle)
+
+        found = module.find_existing_marker(FakeYouTube(), "astrotobby", marker_value)
+        self.assertEqual(page_calls, [None, "page-2"])
+        self.assertEqual(found["id"], "older-short")
+
+    def test_permanent_release_failure_falls_back_to_legacy_artifact_then_social(self):
+        import os
+        from unittest.mock import patch
+
+        payload = b"x" * 1_100_000
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            ledger_path = root / "longform-ledger.json"
+            ledger_path.write_text(json.dumps({
+                "jobs": {
+                    "job-1": {
+                        "job_id": "job-1",
+                        "channel": "astrotobby",
+                        "video_id": "vid-1",
+                        "workflow_run_id": "123",
+                        "artifact_name": "longform-astrotobby-123",
+                        "voice_provider": "chatterbox",
+                        "voice_clone": {
+                            "provider": "chatterbox",
+                            "channel": "astrotobby",
+                            "model": "standard",
+                            "reference_fingerprint": "sha256:0123456789abcdefabcd",
+                        },
+                    }
+                }
+            }), encoding="utf-8")
+
+            def fake_gh_artifact(args, **kwargs):
+                if args[:3] == ["gh", "release", "view"] and args[3] == "longform-source-job-1":
+                    return subprocess.CompletedProcess(args, 0, "", "")
+                if args[:3] == ["gh", "release", "download"] and args[3] == "longform-source-job-1":
+                    return subprocess.CompletedProcess(args, 1, "", "permanent missing assets")
+                if args[:3] == ["gh", "run", "download"]:
+                    destination = Path(args[args.index("--dir") + 1])
+                    destination.mkdir(parents=True, exist_ok=True)
+                    (destination / "video_16x9.mp4").write_bytes(payload)
+                    (destination / "ledger.json").write_text(json.dumps({
+                        "jobs": {
+                            "job-1": {
+                                "video_id": "vid-1",
+                                "channel": "astrotobby",
+                                "workflow_run_id": "123",
+                                "artifact_name": "longform-astrotobby-123",
+                            }
+                        }
+                    }), encoding="utf-8")
+                    return subprocess.CompletedProcess(args, 0, "", "")
+                return subprocess.CompletedProcess(args, 1, "", "missing")
+
+            with patch.object(module, "LONGFORM_LEDGER", ledger_path), \
+                 patch.object(module.subprocess, "run", side_effect=fake_gh_artifact), \
+                 patch.dict(os.environ, {"REQUIRE_CLONED_VOICE": "true"}):
+                restored = module.resolve_saved_longform_source(
+                    "astrotobby", {"id": "vid-1"}, root / "work-artifact"
+                )
+            self.assertTrue(restored.is_file())
+            self.assertGreater(restored.stat().st_size, 1_000_000)
+
+            def fake_gh_social(args, **kwargs):
+                if args[:3] == ["gh", "release", "view"] and args[3] == "longform-source-job-1":
+                    return subprocess.CompletedProcess(args, 1, "", "missing")
+                if args[:3] == ["gh", "run", "download"]:
+                    return subprocess.CompletedProcess(args, 1, "", "artifact expired")
+                if args[:3] == ["gh", "release", "view"] and args[3] == "social-handoff-job-1":
+                    return subprocess.CompletedProcess(args, 0, "", "")
+                if args[:3] == ["gh", "release", "download"] and args[3] == "social-handoff-job-1":
+                    destination = Path(args[args.index("--dir") + 1])
+                    destination.mkdir(parents=True, exist_ok=True)
+                    (destination / "video_16x9.mp4").write_bytes(payload)
+                    (destination / "manifest.json").write_text(json.dumps({
+                        "job_id": "job-1",
+                        "channel": "astrotobby",
+                        "video_id": "vid-1",
+                    }), encoding="utf-8")
+                    return subprocess.CompletedProcess(args, 0, "", "")
+                return subprocess.CompletedProcess(args, 1, "", "missing")
+
+            with patch.object(module, "LONGFORM_LEDGER", ledger_path), \
+                 patch.object(module.subprocess, "run", side_effect=fake_gh_social), \
+                 patch.dict(os.environ, {"REQUIRE_CLONED_VOICE": "true"}):
+                restored = module.resolve_saved_longform_source(
+                    "astrotobby", {"id": "vid-1"}, root / "work-social"
+                )
+            self.assertTrue(restored.is_file())
+
+            def fake_gh_none(args, **kwargs):
+                return subprocess.CompletedProcess(args, 1, "", "missing")
+
+            with patch.object(module, "LONGFORM_LEDGER", ledger_path), \
+                 patch.object(module.subprocess, "run", side_effect=fake_gh_none), \
+                 patch.dict(os.environ, {"REQUIRE_CLONED_VOICE": "true"}):
+                self.assertIsNone(
+                    module.resolve_saved_longform_source(
+                        "astrotobby", {"id": "vid-1"}, root / "work-none"
+                    )
+                )
+
+    def test_overdue_recovery_does_not_count_quota_deferred_slots_as_recovered(self):
+        from unittest.mock import patch
+        calls = []
+        ledger = {"slots": {}}
+
+        def fake_execute(args):
+            calls.append((args.channel, args.date, args.slot))
+            key = f"{args.channel}:{args.date}:{args.slot}"
+            if args.channel == "astrotobby":
+                ledger["slots"][key] = {"status": "quota_deferred", "quota_deferred": True}
+                return 0
+            ledger["slots"][key] = {"status": "verified_public", "verified_public": True}
+            return 0
+
+        candidates = [
+            {"channel": "astrotobby", "date": "2026-12-31", "slot": "first",
+             "slot_key": "astrotobby:2026-12-31:first"},
+            {"channel": "digital_nomad", "date": "2026-12-31", "slot": "first",
+             "slot_key": "digital_nomad:2026-12-31:first"},
+        ]
+        with patch.object(module, "load_ledger", side_effect=lambda: ledger), \
+             patch.object(module, "due_overdue_slots", return_value=candidates), \
+             patch.object(module, "execute_slot", side_effect=fake_execute), \
+             patch.object(module.sys, "argv", ["publish_source_shorts.py", "--recover-overdue"]):
+            self.assertEqual(module.main(), 0)
+        self.assertEqual(calls, [
+            ("astrotobby", "2026-12-31", "first"),
+            ("digital_nomad", "2026-12-31", "first"),
+        ])
+
+    def test_two_shorts_per_channel_per_day_cap_is_enforced(self):
+        self.assertEqual(module.SHORTS_PER_CHANNEL_PER_DAY, 2)
+        ledger = {"slots": {
+            "astrotobby:2026-12-31:first": {"short_video_id": "aaa", "verified_public": True},
+            "astrotobby:2026-12-31:second": {"short_video_id": "bbb", "verified_public": True},
+        }}
+        self.assertEqual(
+            module.channel_date_short_uploads(ledger, "astrotobby", "2026-12-31"),
+            2,
+        )
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        now = datetime(2026, 12, 31, 22, 0, tzinfo=ZoneInfo("Africa/Nairobi"))
+        due = module.due_overdue_slots(now=now, ledger=ledger)
+        self.assertFalse(any(item["channel"] == "astrotobby" and item["date"] == "2026-12-31" for item in due))
+
+    def test_stored_markers_include_attempt_history(self):
+        entry = {
+            "marker": "AI-GEMS-SHORT:current",
+            "attempt_history": [
+                {"marker": "AI-GEMS-SHORT:previous"},
+                {"marker": "AI-GEMS-SHORT:current"},
+            ],
+        }
+        self.assertEqual(
+            module.stored_slot_markers(entry),
+            ["AI-GEMS-SHORT:current", "AI-GEMS-SHORT:previous"],
+        )
+
+    def test_recovery_start_date_remains_campaign_start(self):
+        self.assertEqual(module.RECOVERY_START_DATE.isoformat(), "2026-12-31")
+        self.assertEqual(len(module.SHORTS_SCHEDULE), 4)
+
 
 if __name__ == "__main__":
     unittest.main()

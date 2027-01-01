@@ -38,12 +38,25 @@ SEMANTIC_DUPLICATE_THRESHOLD = 0.62
 RECOVERY_START_DATE = date(2026, 12, 31)
 RECOVERY_RETRY_COOLDOWN = timedelta(minutes=50)
 TERMINAL_UPLOAD_STATES = {"failed", "rejected", "deleted"}
+SHORTS_PER_CHANNEL_PER_DAY = 2
 SHORTS_SCHEDULE = (
     ("astrotobby", "first", local_time(11, 30)),
     ("digital_nomad", "first", local_time(13, 30)),
     ("astrotobby", "second", local_time(16, 30)),
     ("digital_nomad", "second", local_time(19, 30)),
 )
+# GitHub cron is UTC. Kenya is UTC+3, so these map onto SHORTS_SCHEDULE.
+SCHEDULE_UTC_FIRE = {
+    "30 8 * * *": (8, 30),    # astrotobby first 11:30 EAT
+    "30 9 * * *": (9, 30),    # astrotobby first retry
+    "30 10 * * *": (10, 30),  # digital_nomad first 13:30 EAT
+    "30 11 * * *": (11, 30),  # digital_nomad first retry
+    "30 13 * * *": (13, 30),  # astrotobby second 16:30 EAT
+    "30 14 * * *": (14, 30),  # astrotobby second retry
+    "30 16 * * *": (16, 30),  # digital_nomad second 19:30 EAT
+    "30 17 * * *": (17, 30),  # digital_nomad second retry
+    "0 * * * *": None,        # hourly overdue catch-up
+}
 
 
 def run(args: list[str], **kwargs):
@@ -204,6 +217,123 @@ def owner_clone_source_is_eligible(channel: str, source_video_id: str) -> bool:
     )
 
 
+def _valid_retained_mp4(path: Path | None) -> bool:
+    return bool(path and path.is_file() and path.stat().st_size > 1_000_000)
+
+
+def _restore_permanent_source_release(
+    repo: str, job_id: str, channel: str, source_id: str, work: Path
+) -> Path | None:
+    """Download and checksum-verify the permanent long-form source release."""
+    from resolve_longform_source_media import resolve_source_media
+
+    tag = f"longform-source-{job_id}"
+    view = subprocess.run(
+        ["gh", "release", "view", tag, "--repo", repo],
+        capture_output=True, text=True, check=False,
+    )
+    if view.returncode != 0:
+        return None
+    release_dir = work / f"permanent-{job_id}"
+    release_dir.mkdir(parents=True, exist_ok=True)
+    download = subprocess.run(
+        ["gh", "release", "download", tag, "--repo", repo, "--dir", str(release_dir)],
+        capture_output=True, text=True, check=False,
+    )
+    if download.returncode != 0:
+        print(
+            f"PERMANENT_SOURCE_MEDIA_UNAVAILABLE job={job_id} tag={tag}: "
+            f"{(download.stderr or download.stdout)[-400:]}"
+        )
+        return None
+    output = release_dir / "video_16x9.mp4"
+    try:
+        result = resolve_source_media(
+            release_dir / "source_manifest.json", release_dir,
+            job_id, channel, source_id, output,
+        )
+    except Exception as exc:
+        print(
+            f"PERMANENT_SOURCE_MEDIA_INVALID job={job_id} channel={channel} "
+            f"video={source_id} error={type(exc).__name__}"
+        )
+        return None
+    if not output.is_file():
+        return None
+    print(
+        f"PERMANENT_SOURCE_MEDIA_RESTORED job={job_id} channel={channel} "
+        f"video={source_id} bytes={result['size_bytes']}"
+    )
+    return output
+
+
+def _restore_legacy_artifact_source(
+    repo: str, job_id: str, job: dict, channel: str, source_id: str, work: Path
+) -> Path | None:
+    run_id = str(job.get("workflow_run_id") or "")
+    artifact_name = str(job.get("artifact_name") or "")
+    if not (run_id and artifact_name and run_id != "null"):
+        return None
+    artifact_dir = work / f"artifact-{run_id}"
+    artifact_dir.mkdir(parents=True, exist_ok=True)
+    download = subprocess.run(
+        ["gh", "run", "download", run_id, "--repo", repo, "--name", artifact_name, "--dir", str(artifact_dir)],
+        capture_output=True, text=True, check=False,
+    )
+    if download.returncode != 0:
+        return None
+    artifact_ledger = next(artifact_dir.rglob("ledger.json"), None)
+    artifact_video = next(artifact_dir.rglob("video_16x9.mp4"), None)
+    if not (artifact_ledger and artifact_video):
+        return None
+    artifact_data = json.loads(artifact_ledger.read_text(encoding="utf-8"))
+    rows = artifact_data.get("jobs") or {}
+    if any(
+        item.get("video_id") == source_id
+        and item.get("channel") == channel
+        and item.get("workflow_run_id") == run_id
+        and item.get("artifact_name") == artifact_name
+        for item in rows.values() if isinstance(item, dict)
+    ) and _valid_retained_mp4(artifact_video):
+        print(f"LEGACY_SOURCE_ARTIFACT_RESTORED job={job_id} run={run_id}")
+        return artifact_video
+    return None
+
+
+def _restore_legacy_social_source(
+    repo: str, job_id: str, channel: str, source_id: str, work: Path
+) -> Path | None:
+    social_tag = f"social-handoff-{job_id}"
+    social_view = subprocess.run(
+        ["gh", "release", "view", social_tag, "--repo", repo],
+        capture_output=True, text=True, check=False,
+    )
+    if social_view.returncode != 0:
+        return None
+    social_dir = work / f"social-{job_id}"
+    social_dir.mkdir(parents=True, exist_ok=True)
+    download = subprocess.run(
+        ["gh", "release", "download", social_tag, "--repo", repo, "--dir", str(social_dir)],
+        capture_output=True, text=True, check=False,
+    )
+    if download.returncode != 0:
+        return None
+    manifest_path = social_dir / "manifest.json"
+    video_path = social_dir / "video_16x9.mp4"
+    if not (manifest_path.is_file() and video_path.is_file()):
+        return None
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if (
+        manifest.get("job_id") == job_id
+        and manifest.get("channel") == channel
+        and manifest.get("video_id") == source_id
+        and _valid_retained_mp4(video_path)
+    ):
+        print(f"LEGACY_SOCIAL_SOURCE_RESTORED job={job_id}")
+        return video_path
+    return None
+
+
 def resolve_saved_longform_source(channel: str, source: dict, work: Path) -> Path | None:
     """Restore the original MP4 from durable release, then legacy artifact/social release."""
     if not LONGFORM_LEDGER.is_file():
@@ -233,87 +363,28 @@ def resolve_saved_longform_source(channel: str, source: dict, work: Path) -> Pat
         reverse=True,
     )
     job_id, job = matches[0]
+    if owner_clone_required() and not job_has_owner_clone_voice(job, channel):
+        print(
+            f"SHORTS_SOURCE_REJECTED_NON_CLONED_NARRATION channel={channel} "
+            f"video={source.get('id')}; owner Chatterbox voice provenance is required"
+        )
+        return None
     repo = os.environ.get("GITHUB_REPOSITORY", "astrotobby/AI-GEMS")
     work.mkdir(parents=True, exist_ok=True)
-    from resolve_longform_source_media import resolve_source_media
 
-    tag = f"longform-source-{job_id}"
-    view = subprocess.run(
-        ["gh", "release", "view", tag, "--repo", repo],
-        capture_output=True, text=True, check=False,
+    restored = _restore_permanent_source_release(repo, job_id, channel, source["id"], work)
+    if restored:
+        return restored
+    restored = _restore_legacy_artifact_source(repo, job_id, job, channel, source["id"], work)
+    if restored:
+        return restored
+    restored = _restore_legacy_social_source(repo, job_id, channel, source["id"], work)
+    if restored:
+        return restored
+    print(
+        f"NO_RETAINED_ORIGINAL_MP4 job={job_id} channel={channel} video={source.get('id')}; "
+        "refusing YouTube scrape or unrelated fallback media"
     )
-    if view.returncode == 0:
-        release_dir = work / f"permanent-{job_id}"
-        release_dir.mkdir(parents=True, exist_ok=True)
-        download = subprocess.run(
-            ["gh", "release", "download", tag, "--repo", repo, "--dir", str(release_dir)],
-            capture_output=True, text=True, check=False,
-        )
-        if download.returncode != 0:
-            raise RuntimeError(f"Permanent source release download failed for {tag}: {(download.stderr or download.stdout)[-400:]}")
-        output = release_dir / "video_16x9.mp4"
-        result = resolve_source_media(
-            release_dir / "source_manifest.json", release_dir,
-            job_id, channel, source["id"], output,
-        )
-        print(
-            f"PERMANENT_SOURCE_MEDIA_RESTORED job={job_id} channel={channel} "
-            f"video={source['id']} bytes={result['size_bytes']}"
-        )
-        return output
-
-    # Compatibility with jobs created before permanent source releases were deployed.
-    run_id = str(job.get("workflow_run_id") or "")
-    artifact_name = str(job.get("artifact_name") or "")
-    if run_id and artifact_name and run_id != "null":
-        artifact_dir = work / f"artifact-{run_id}"
-        artifact_dir.mkdir(parents=True, exist_ok=True)
-        download = subprocess.run(
-            ["gh", "run", "download", run_id, "--repo", repo, "--name", artifact_name, "--dir", str(artifact_dir)],
-            capture_output=True, text=True, check=False,
-        )
-        if download.returncode == 0:
-            artifact_ledger = next(artifact_dir.rglob("ledger.json"), None)
-            artifact_video = next(artifact_dir.rglob("video_16x9.mp4"), None)
-            if artifact_ledger and artifact_video:
-                artifact_data = json.loads(artifact_ledger.read_text(encoding="utf-8"))
-                rows = artifact_data.get("jobs") or {}
-                if any(
-                    item.get("video_id") == source["id"]
-                    and item.get("channel") == channel
-                    and item.get("workflow_run_id") == run_id
-                    and item.get("artifact_name") == artifact_name
-                    for item in rows.values() if isinstance(item, dict)
-                ):
-                    if artifact_video.stat().st_size > 1_000_000:
-                        print(f"LEGACY_SOURCE_ARTIFACT_RESTORED job={job_id} run={run_id}")
-                        return artifact_video
-
-    social_tag = f"social-handoff-{job_id}"
-    social_view = subprocess.run(
-        ["gh", "release", "view", social_tag, "--repo", repo],
-        capture_output=True, text=True, check=False,
-    )
-    if social_view.returncode == 0:
-        social_dir = work / f"social-{job_id}"
-        social_dir.mkdir(parents=True, exist_ok=True)
-        download = subprocess.run(
-            ["gh", "release", "download", social_tag, "--repo", repo, "--dir", str(social_dir)],
-            capture_output=True, text=True, check=False,
-        )
-        if download.returncode == 0:
-            manifest_path = social_dir / "manifest.json"
-            video_path = social_dir / "video_16x9.mp4"
-            if manifest_path.is_file() and video_path.is_file():
-                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-                if (
-                    manifest.get("job_id") == job_id
-                    and manifest.get("channel") == channel
-                    and manifest.get("video_id") == source["id"]
-                    and video_path.stat().st_size > 1_000_000
-                ):
-                    print(f"LEGACY_SOCIAL_SOURCE_RESTORED job={job_id}")
-                    return video_path
     return None
 
 
@@ -440,17 +511,134 @@ def marker(channel: str, date: str, slot: str, source_id: str, attempt: int = 1)
     return f"AI-GEMS-SHORT:{digest}"
 
 
+def list_channel_upload_ids(yt, channel: str) -> list[str]:
+    """Return recent upload IDs, walking past the first playlist page."""
+    uploads = yt.channels().list(
+        part="contentDetails", id=CHANNELS[channel]["id"]
+    ).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids: list[str] = []
+    page_token = None
+    for _ in range(UPLOAD_PLAYLIST_MAX_PAGES):
+        params = {
+            "part": "contentDetails",
+            "playlistId": uploads,
+            "maxResults": UPLOAD_PLAYLIST_PAGE_SIZE,
+        }
+        if page_token:
+            params["pageToken"] = page_token
+        page = yt.playlistItems().list(**params).execute()
+        ids.extend(
+            video_id
+            for item in page.get("items", [])
+            if (video_id := item.get("contentDetails", {}).get("videoId"))
+        )
+        page_token = page.get("nextPageToken")
+        if not page_token:
+            break
+    return list(dict.fromkeys(ids))
+
+
 def find_existing_marker(yt, channel: str, marker_value: str):
-    uploads = yt.channels().list(part="contentDetails", id=CHANNELS[channel]["id"]).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
-    page = yt.playlistItems().list(part="contentDetails", playlistId=uploads, maxResults=50).execute()
-    ids = [x["contentDetails"]["videoId"] for x in page.get("items", []) if x.get("contentDetails", {}).get("videoId")]
+    ids = list_channel_upload_ids(yt, channel)
     for start in range(0, len(ids), 50):
-        rows = yt.videos().list(part="snippet,status,processingDetails", id=",".join(ids[start:start+50])).execute().get("items", [])
+        rows = yt.videos().list(
+            part="snippet,status,processingDetails", id=",".join(ids[start:start + 50])
+        ).execute().get("items", [])
         for row in rows:
             snippet = row.get("snippet", {})
             if marker_value in (snippet.get("tags") or []) or marker_value in (snippet.get("description") or ""):
                 return row
     return None
+
+
+def stored_slot_markers(entry: dict) -> list[str]:
+    """Collect every idempotency marker previously written for this slot."""
+    markers: list[str] = []
+    current = str(entry.get("marker") or "").strip()
+    if current:
+        markers.append(current)
+    for item in entry.get("attempt_history") or []:
+        if not isinstance(item, dict):
+            continue
+        value = str(item.get("marker") or "").strip()
+        if value and value not in markers:
+            markers.append(value)
+    return markers
+
+
+def recover_stored_marker_upload(yt, channel: str, entry: dict, ledger, slot_key: str) -> int | None:
+    """Resume a stored marker hit before any new source selection or upload."""
+    stored_source = {
+        "id": entry.get("source_video_id") or "",
+        "title": entry.get("source_title") or "",
+    }
+    for marker_value in stored_slot_markers(entry):
+        existing = find_existing_marker(yt, channel, marker_value)
+        if not existing:
+            continue
+        if is_verified_public(existing):
+            record_verified(ledger, slot_key, stored_source, existing, marker_value)
+            print("RECOVERED_EXISTING_PUBLIC_SHORT", existing["id"])
+            return 0
+        if not is_terminal_failure(existing):
+            entry.update({
+                "short_video_id": existing["id"],
+                "status": "processing",
+                "marker": marker_value,
+            })
+            save_ledger(ledger)
+            verified_row = verify_public(yt, existing["id"])
+            record_verified(ledger, slot_key, stored_source, verified_row, marker_value)
+            print("RECOVERED_EXISTING_PROCESSING_SHORT", existing["id"])
+            return 0
+        append_attempt_history(entry, "stored idempotency marker belongs to a terminally failed upload")
+        entry.update({
+            "attempt": max(1, int(entry.get("attempt", 1))) + 1,
+            "short_video_id": None,
+            "status": "retry_pending",
+        })
+        save_ledger(ledger)
+    return None
+
+
+def channel_date_short_uploads(ledger: dict, channel: str, day: str, exclude_slot: str | None = None) -> int:
+    """Count Shorts already accepted for this channel and Kenya slot date."""
+    count = 0
+    for slot_name in ("first", "second"):
+        if exclude_slot and slot_name == exclude_slot:
+            continue
+        entry = (ledger.get("slots") or {}).get(f"{channel}:{day}:{slot_name}") or {}
+        if entry.get("short_video_id") or entry.get("verified_public") is True:
+            count += 1
+    return count
+
+
+def scheduled_slot_date(schedule: str, now: datetime | None = None) -> str:
+    """Resolve the Kenya calendar date for a GitHub schedule, even if the run starts after midnight.
+
+    GitHub cron is UTC. A delayed 08:30 UTC Shorts slot that actually starts at
+    00:30 EAT the next Kenya morning still belongs to the previous Kenya date.
+    """
+    tz = ZoneInfo("Africa/Nairobi")
+    current = now or datetime.now(timezone.utc)
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=timezone.utc)
+    else:
+        current = current.astimezone(timezone.utc)
+    cron = " ".join(str(schedule or "").split())
+    if cron not in SCHEDULE_UTC_FIRE:
+        raise ValueError(f"Unknown Shorts schedule: {schedule}")
+    fire = SCHEDULE_UTC_FIRE[cron]
+    if fire is None:
+        candidate = current.replace(minute=0, second=0, microsecond=0)
+        if candidate > current:
+            candidate -= timedelta(hours=1)
+        return candidate.astimezone(tz).date().isoformat()
+    hour, minute = fire
+    candidate = current.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    if candidate > current:
+        candidate -= timedelta(days=1)
+    return candidate.astimezone(tz).date().isoformat()
 
 
 def transcribe(video: Path):
@@ -940,34 +1128,13 @@ def publish_slot(args) -> int:
         })
         save_ledger(ledger)
 
-    # If YouTube accepted an upload just before a runner crashed, the stored marker
-    # can recover it even when a newer long-form video has since become the latest.
-    prior_marker = entry.get("marker")
-    if prior_marker and not entry.get("short_video_id"):
-        prior_existing = find_existing_marker(yt, args.channel, prior_marker)
-        if prior_existing:
-            stored_source = {
-                "id": entry.get("source_video_id") or "",
-                "title": entry.get("source_title") or "",
-            }
-            if is_verified_public(prior_existing):
-                record_verified(ledger, slot_key, stored_source, prior_existing, prior_marker)
-                print("RECOVERED_EXISTING_PUBLIC_SHORT", prior_existing["id"])
-                return 0
-            if not is_terminal_failure(prior_existing):
-                entry.update({
-                    "short_video_id": prior_existing["id"],
-                    "status": "processing",
-                })
-                save_ledger(ledger)
-                verified_row = verify_public(yt, prior_existing["id"])
-                record_verified(ledger, slot_key, stored_source, verified_row, prior_marker)
-                print("RECOVERED_EXISTING_PROCESSING_SHORT", prior_existing["id"])
-                return 0
-            append_attempt_history(entry, "stored idempotency marker belongs to a terminally failed upload")
-            attempt += 1
-            entry.update({"attempt": attempt, "short_video_id": None, "status": "retry_pending"})
-            save_ledger(ledger)
+    # If YouTube accepted an upload just before a runner crashed, stored markers
+    # (current slot marker plus attempt history) recover it before any re-upload,
+    # even when a newer long-form video has since become the latest source.
+    recovered = recover_stored_marker_upload(yt, args.channel, entry, ledger, slot_key)
+    if recovered is not None:
+        return recovered
+    attempt = max(1, int(entry.get("attempt", 1)))
 
     work = ROOT / ".shorts-work"
     work.mkdir(exist_ok=True)
@@ -1123,6 +1290,19 @@ def publish_slot(args) -> int:
             "voice provenance; refusing to upload."
         )
 
+    already = channel_date_short_uploads(ledger, args.channel, args.date, exclude_slot=args.slot)
+    if already >= SHORTS_PER_CHANNEL_PER_DAY:
+        raise RuntimeError(
+            f"{args.channel} already has {already} Shorts for {args.date}; "
+            f"the {SHORTS_PER_CHANNEL_PER_DAY}-per-channel-per-day cap blocks another upload"
+        )
+
+    # Re-check stored markers immediately before insert so a concurrent recovery
+    # cannot publish the same slot twice after rendering finished.
+    recovered = recover_stored_marker_upload(yt, args.channel, entry, ledger, slot_key)
+    if recovered is not None:
+        return recovered
+
     entry["status"] = "uploading"
     save_ledger(ledger)
     try:
@@ -1180,6 +1360,8 @@ def due_overdue_slots(now=None, ledger=None):
             entry = ledger["slots"].get(key, {})
             if entry.get("verified_public") is True:
                 continue
+            if channel_date_short_uploads(ledger, channel, day.isoformat()) >= SHORTS_PER_CHANNEL_PER_DAY:
+                continue
             if entry.get("status") == "quota_deferred":
                 defer_until = entry.get("quota_defer_until")
                 try:
@@ -1221,11 +1403,20 @@ def main():
     ap.add_argument("--source-file", default="__latest_retained__", help="retained original render MP4 path; omitted means restore the newest archived public source")
     ap.add_argument("--source-video-id", default="", help="exact authenticated YouTube source ID when the workflow resolves an archived MP4")
     ap.add_argument("--recover-overdue", action="store_true", help="process the oldest due but unverified daily slot")
+    ap.add_argument(
+        "--scheduled-slot-date",
+        metavar="CRON",
+        help="print the Kenya slot date for a GitHub schedule, including runs delayed past midnight",
+    )
     args = ap.parse_args()
 
     # Every production entry point, including hourly overdue recovery, uses only
     # source video narrated by the owner's cloned voice.
     os.environ["REQUIRE_CLONED_VOICE"] = "true"
+
+    if args.scheduled_slot_date:
+        print(scheduled_slot_date(args.scheduled_slot_date))
+        return 0
 
     if args.recover_overdue:
         ledger = load_ledger()
@@ -1234,6 +1425,7 @@ def main():
             print("NO_OVERDUE_SHORTS_SLOTS")
             return 0
         failures = []
+        deferred = []
         for slot in candidates:
             print(
                 f"RECOVERING_OVERDUE_SHORT channel={slot['channel']} "
@@ -1250,6 +1442,16 @@ def main():
             )
             try:
                 execute_slot(recovery_args)
+                refreshed = load_ledger()
+                slot_key = slot.get("slot_key") or f"{slot['channel']}:{slot['date']}:{slot['slot']}"
+                entry = (refreshed.get("slots") or {}).get(slot_key, {})
+                if entry.get("status") == "quota_deferred" or entry.get("quota_deferred"):
+                    deferred.append(slot["slot_key"])
+                    print(
+                        f"OVERDUE_SHORT_SLOT_QUOTA_DEFERRED channel={slot['channel']} "
+                        f"date={slot['date']} slot={slot['slot']}"
+                    )
+                    continue
                 print(
                     f"RECOVERED_OVERDUE_SHORT channel={slot['channel']} "
                     f"date={slot['date']} slot={slot['slot']}"
@@ -1265,6 +1467,9 @@ def main():
                     f"date={slot['date']} slot={slot['slot']} "
                     f"error={type(exc).__name__}"
                 )
+        if deferred and not failures:
+            print("NO_OVERDUE_SHORTS_SLOTS_RECOVERED quota_deferred=" + ",".join(deferred))
+            return 0
         raise RuntimeError(
             "Every due Shorts slot failed recovery: " + " | ".join(failures[:6])
         )
