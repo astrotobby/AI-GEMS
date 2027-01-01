@@ -637,12 +637,67 @@
     "astrotobby:2026-12-31:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2027-01-01T00:03:53.312124+00:00",
-      "recovery_attempts": 2,
-      "status": "retry_pending",
-      "verified_public": false,
+      "last_attempt_at": "2027-01-01T07:57:21.063222+00:00",
+      "recovery_attempts": 3,
+      "status": "verified_public",
+      "verified_public": true,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2027-01-01T00:03:56.790897+00:00"
+      "last_failure_at": "2027-01-01T00:03:56.790897+00:00",
+      "marker": "AI-GEMS-SHORT:af074b7ac8fe5c70",
+      "source_video_id": "UW_KwK8Av_E",
+      "source_title": "Netflix Smashes Records With 36 Million Viewers in Bills-Broncos NFL Christmas Thriller",
+      "short_video_id": "GDF2nrZOC9Y",
+      "clip_start": 284.0,
+      "clip_end": 339.0,
+      "clip_text": "second season renewal after spending six weeks in Netflix's global top 10 with 29 .3 million views. From past 8 billion minutes in its first six weeks, according to Nielsen. Those results show that Netflix was not relying on football alone. Its library of films, reality programming and returning series continued to create large viewing totals. The NFL broadcasts, though, answered a most strategic question, could live programming turn temporary attention into a regular part of Netflix's identity. The answer on Christmas Day was clearly yes, at least at the scale of the audience, but Netflix was not operating in a quiet media market. Amazon delivered its own major holiday sports result on Christmas Eve. Its Texans Eagles game averaged 16 .44 million viewers. Neither team was in the play of race, yet the broadcast became the most watch sporting event and prime time telecasts of any kind on Christmas Eve since",
+      "clip_analysis": {
+        "score": 10.0,
+        "standalone": true,
+        "hook": "second season renewal after spending six weeks in Netflix's global top 10 with 29 .3 million views.",
+        "development": "From past 8 billion minutes in its first six weeks, according to Nielsen. Those results show that Netflix was not relying on football alone. Its library of films, reality programming and returning series continued to create large viewing totals. The NFL broadcasts, though, answered a most strategic question, could live programming turn temporary attention into a regular part of Netflix's identity. The answer on Christmas Day was clearly yes, at least at the scale of the audience, but Netflix was not operating in a ",
+        "payoff": "Neither team was in the play of race, yet the broadcast became the most watch sporting event and prime time telecasts of any kind on Christmas Eve since",
+        "hook_signals": [],
+        "development_signals": [
+          "but",
+          "first"
+        ],
+        "payoff_signals": [],
+        "word_count": 152,
+        "words_per_second": 2.764,
+        "sentence_count": 8,
+        "context_unit_ids": [
+          "context-0023",
+          "context-0024",
+          "context-0025",
+          "context-0026",
+          "context-0027",
+          "context-0028"
+        ],
+        "topic_terms": [
+          "biggest",
+          "new",
+          "reality",
+          "show",
+          "2026",
+          "cementing",
+          "global",
+          "top",
+          "million",
+          "views",
+          "past",
+          "billion"
+        ],
+        "penalties": {
+          "context_dependent_opening": 0,
+          "trailing_fragment": 0
+        },
+        "semantic_similarity_to_previous": 0.2538
+      },
+      "edit_plan_file": "astrotobby-2026-12-31-first-edit-plan.json",
+      "rendered_duration": 55.0,
+      "uploaded_at": "2027-01-01T07:57:23.735160+00:00",
+      "verified_at": "2027-01-01T07:58:04.010115+00:00",
+      "youtube_url": "https://youtu.be/GDF2nrZOC9Y"
     },
     "digital_nomad:2026-12-31:first": {
       "attempt": 1,
