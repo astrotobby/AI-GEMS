@@ -20,6 +20,7 @@ permissions:
 concurrency:
   group: longform-global-visual-history
   cancel-in-progress: false
+  queue: max
 
 jobs:
   repair:
