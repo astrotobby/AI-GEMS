@@ -28,6 +28,7 @@ SLOTS = (
     ("astrotobby", "20:00"),
 )
 SHORT_SLOTS = ("first", "second")
+SHORTS_PER_CHANNEL_PER_DAY = 2
 CHANNELS = {
     "astrotobby": {"title": "Astro Tobby", "channel_id": "UCxndvpcFaVhN1bJxgWIjG_A"},
     "digital_nomad": {"title": "DIJITOL NOMAD", "channel_id": "UCE_cklDludc6nkU1_4K6JzA"},
@@ -96,6 +97,33 @@ def youtube_lookup(video_ids: list[str]) -> dict[str, dict]:
     return found
 
 
+def classify_short(
+    entry: dict,
+    api_row: dict | None,
+    expected_channel_id: str,
+    *,
+    require_api: bool = False,
+) -> str:
+    """Classify one Shorts slot using ledger state plus the YouTube Data API."""
+    if str(entry.get("status") or "") == "quota_deferred" or entry.get("quota_deferred"):
+        return "skipped_quota"
+    video_id = str(entry.get("short_video_id") or "")
+    if api_row and video_id:
+        if api_row.get("channel_id") and api_row.get("channel_id") != expected_channel_id:
+            return "wrong_channel"
+        if api_row.get("privacy") == "public":
+            return "published"
+        return "uploaded_unverified"
+    if video_id and entry.get("verified_public"):
+        return "uploaded_unverified" if require_api else "published"
+    status = str(entry.get("status") or "missing")
+    if status in {"failed", "retry_pending"}:
+        return "failed" if status == "failed" else "retry_pending"
+    if status in {"rendering", "rendered", "uploading", "processing"}:
+        return "in_progress"
+    return status or "missing"
+
+
 def classify_longform(job: dict, api_row: dict | None) -> str:
     video_id = str(job.get("video_id") or "")
     if api_row and api_row.get("privacy") == "public" and video_id:
@@ -113,6 +141,7 @@ def classify_longform(job: dict, api_row: dict | None) -> str:
 def build_log(day: str, api_rows: dict[str, dict] | None = None) -> dict:
     longform = load_json(LONGFORM_LEDGER).get("jobs") or {}
     shorts = load_json(SHORTS_LEDGER).get("slots") or {}
+    require_api = bool(api_rows)
     api_rows = api_rows or {}
     slots = []
     for channel, slot in SLOTS:
@@ -129,8 +158,13 @@ def build_log(day: str, api_rows: dict[str, dict] | None = None) -> dict:
         short_ids = []
         for short_slot in SHORT_SLOTS:
             short = shorts.get(f"{channel}:{day}:{short_slot}") or {}
-            if short.get("verified_public") and short.get("short_video_id"):
-                short_ids.append(short["short_video_id"])
+            short_id = str(short.get("short_video_id") or "")
+            api_short = api_rows.get(short_id) if short_id else None
+            expected_channel_id = CHANNELS[channel]["channel_id"]
+            if classify_short(
+                short, api_short, expected_channel_id, require_api=require_api
+            ) == "published":
+                short_ids.append(short_id)
         publication_state = classify_longform(job, api_row)
         if str(job.get("status") or "") == "quota_deferred" or job.get("quota_deferred"):
             publication_state = "skipped_quota"
@@ -148,13 +182,50 @@ def build_log(day: str, api_rows: dict[str, dict] | None = None) -> dict:
             "quota_reason": job.get("quota_reason"),
             "scheduler_recovery_is_not_publication": True,
         })
+    shorts_rows = []
+    shorts_per_channel = {}
+    for channel in CHANNELS:
+        published = 0
+        for short_slot in SHORT_SLOTS:
+            key = f"{channel}:{day}:{short_slot}"
+            entry = shorts.get(key) or {}
+            video_id = str(entry.get("short_video_id") or "") or None
+            api_row = api_rows.get(video_id) if video_id else None
+            expected_channel_id = CHANNELS[channel]["channel_id"]
+            publication_state = classify_short(
+                entry, api_row, expected_channel_id, require_api=require_api
+            )
+            if publication_state == "published":
+                published += 1
+            shorts_rows.append({
+                "slot_key": key,
+                "channel": channel,
+                "slot": short_slot,
+                "ledger_status": entry.get("status"),
+                "video_id": video_id,
+                "visibility": (api_row or {}).get("privacy"),
+                "channel_id": (api_row or {}).get("channel_id"),
+                "expected_channel_id": expected_channel_id,
+                "publication_state": publication_state,
+                "published": publication_state == "published",
+                "quota_reason": entry.get("quota_reason"),
+                "marker": entry.get("marker"),
+            })
+        shorts_per_channel[channel] = {
+            "published": published,
+            "cap": SHORTS_PER_CHANNEL_PER_DAY,
+            "within_cap": published <= SHORTS_PER_CHANNEL_PER_DAY,
+        }
     return {
         "schema": 1,
         "date": day,
         "timezone": "Africa/Nairobi",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "published_requires_youtube_data_api_public": True,
+        "shorts_per_channel_per_day": SHORTS_PER_CHANNEL_PER_DAY,
         "slots": slots,
+        "shorts": shorts_rows,
+        "shorts_per_channel": shorts_per_channel,
     }
 
 
@@ -178,6 +249,24 @@ def write_outputs(payload: dict, output_dir: Path = OUTPUT_DIR) -> tuple[Path, P
             f"{row['duration_seconds'] if row['duration_seconds'] is not None else '—'} | "
             f"{row['visibility'] or '—'} | {row['publication_state']} | "
             f"{', '.join(row['shorts_ids']) or '—'} |"
+        )
+    lines.extend([
+        "",
+        f"Shorts are tracked separately at {payload.get('shorts_per_channel_per_day', 2)} per channel per Kenya day.",
+        "A Short counts as published only when the YouTube Data API reports the ledger video ID as public on the matching channel.",
+        "",
+        "| Channel | Slot | Video ID | Visibility | State |",
+        "|---|---|---|---|---|",
+    ])
+    for row in payload.get("shorts") or []:
+        lines.append(
+            f"| {row['channel']} | {row['slot']} | {row['video_id'] or '—'} | "
+            f"{row['visibility'] or '—'} | {row['publication_state']} |"
+        )
+    for channel, summary in (payload.get("shorts_per_channel") or {}).items():
+        lines.append(
+            f"{channel}: {summary['published']}/{summary['cap']} published Shorts"
+            + ("" if summary.get("within_cap") else " (over daily cap)")
         )
     md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return json_path, md_path
