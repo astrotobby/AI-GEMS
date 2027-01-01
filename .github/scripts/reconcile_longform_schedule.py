@@ -44,6 +44,13 @@ POST_FIX_RETRY_MARKERS = (
 # Bump the timestamp in this file whenever a renderer/scheduler fix lands.
 RENDERER_FIX_EPOCH = datetime.fromisoformat("2026-12-31T16:00:43+00:00")
 RENDERER_FIX_EPOCH_NOT_BEFORE = datetime.fromisoformat("2026-12-29T00:00:00+00:00")
+# astro-blog Gemini visual-verifier schema/fallback fix. Only failed pre-upload
+# jobs carrying the exact verifier error get one bounded retry after this fix.
+VISUAL_VERIFIER_FIX_EPOCH = datetime.fromisoformat("2027-01-01T17:00:00+00:00")
+VISUAL_VERIFIER_FAILURE_MARKERS = (
+    "gemini visual verifier returned an invalid result object",
+    "all configured gemini visual-verification models failed to return a valid verdict",
+)
 SLOTS = (
     ("astrotobby", "10:00"),
     ("digital_nomad", "12:00"),
@@ -96,7 +103,7 @@ def failure_matches_post_fix_retry(job: dict) -> bool:
 
 
 def failure_matches_renderer_fix_epoch(job: dict) -> bool:
-    """Held pre-upload failures from before the current fix epoch get one retry."""
+    """Held pre-upload failures from before the current general renderer fix get one retry."""
     failure = job.get("failure") or {}
     failed_at = parse_timestamp(failure.get("failed_at") or job.get("updated_at"))
     if failed_at is None:
@@ -106,6 +113,16 @@ def failure_matches_renderer_fix_epoch(job: dict) -> bool:
         <= failed_at
         < RENDERER_FIX_EPOCH.astimezone(EAT)
     )
+
+
+def failure_matches_visual_verifier_fix(job: dict) -> bool:
+    """Retry only known pre-upload Gemini visual-verifier failures after its fix."""
+    failure = job.get("failure") or {}
+    failed_at = parse_timestamp(failure.get("failed_at") or job.get("updated_at"))
+    if failed_at is None or failed_at >= VISUAL_VERIFIER_FIX_EPOCH.astimezone(EAT):
+        return False
+    message = str(failure.get("message") or "").casefold()
+    return any(marker in message for marker in VISUAL_VERIFIER_FAILURE_MARKERS)
 
 
 def slot_publish_at(target_date: date, slot: str) -> datetime:
@@ -197,6 +214,7 @@ def select_next_slot(
                 and (
                     failure_matches_post_fix_retry(job)
                     or failure_matches_renderer_fix_epoch(job)
+                    or failure_matches_visual_verifier_fix(job)
                 )
             )
             if attempts >= MAX_AUTOMATIC_ATTEMPTS and not post_fix_retry:
