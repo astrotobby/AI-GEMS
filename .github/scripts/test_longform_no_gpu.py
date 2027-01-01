@@ -66,8 +66,14 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
             ("GOOGLE_AI_API_KEY", "GEMINI_API_KEY_GOOGLE_AI"),
         ):
             self.assertIn(f"{env_name}: " + chr(36) + "{{ secrets." + secret_name + " }}", workflow)
-        self.assertIn('stream.write("GEMINI_API_KEY=" + key + "\\n")', workflow)
-        self.assertIn('print("::add-mask::" + key)', workflow)
+        helper = (ROOT / ".github" / "scripts" / "gemini_free_tier_preflight.py").read_text(encoding="utf-8")
+        self.assertIn("python .github/scripts/gemini_free_tier_preflight.py", workflow)
+        self.assertIn("GEMINI_API_KEYS: " + chr(36) + "{{ secrets.GEMINI_API_KEYS }}", workflow)
+        self.assertIn('stream.write("GEMINI_API_KEY=" + healthy[0] + "\\n")', helper)
+        self.assertIn('stream.write("GEMINI_API_KEYS=" + ",".join(healthy) + "\\n")', helper)
+        self.assertIn('print("::add-mask::" + key)', helper)
+        self.assertIn("MAX_OUTPUT_TOKENS = 32", helper)
+        self.assertNotIn("maxOutputTokens\": 8", workflow)
         self.assertNotIn(
             "GEMINI_API_KEY: " + chr(36) + "{{ steps.gemini_preflight.outcome == 'success' && secrets.GEMINI_API_KEY || '' }}",
             workflow,
@@ -221,6 +227,20 @@ class LongformNoGpuPolicyTests(unittest.TestCase):
             self.assertIn(f"steps.{provider}.outputs.ready == 'true'", step)
             self.assertIn(credential + ":", step)
         self.assertIn("steps.xkiro_preflight.outputs.ready == 'true'", step)
+        self.assertIn("ALLOW_GEMINI_API:", step)
+        self.assertNotIn("ALLOW_GEMINI_API: 'false'", step)
+
+    def test_gemini_outage_does_not_disable_other_script_providers(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        start = workflow.index("      - name: Run end-to-end long-form pipeline")
+        end = workflow.index("      - name: Repair existing video", start)
+        step = workflow[start:end]
+        self.assertIn("steps.manus_preflight.outputs.ready == 'true'", step)
+        self.assertIn("steps.openrouter_preflight.outputs.ready == 'true'", step)
+        self.assertIn("steps.opencode_preflight.outputs.ready == 'true'", step)
+        self.assertIn("steps.groq_preflight.outputs.ready == 'true'", step)
+        self.assertNotIn("steps.gemini_preflight.outcome == 'success' && secrets.MANUS_API_KEY_1", step)
+        self.assertNotIn("steps.gemini_preflight.outcome == 'success' && secrets.OPENCODE_API_KEY", step)
 
     def test_private_qa_push_trigger_is_path_scoped_and_never_publishes(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")

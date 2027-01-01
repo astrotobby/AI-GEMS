@@ -33,7 +33,8 @@ stored in the repository: the Worker reads `env` first (see
 | `MANUS_API_KEY_1..4` | one of the text providers | Four-account Manus Lite ensemble for source audit, outline, draft, review. |
 | `OPENROUTER_API_KEY` (alias `OPENROUTER_API`) | one of the text providers | Free routes only; paid routes require `ALLOW_PAID_OPENROUTER_FALLBACK`. |
 | `OPENCODE_API_KEY` | one of the text providers | Zero-cost fallback CLI. |
-| `GEMINI_API_KEY` | optional | Passed to generation only after `gemini-api-preflight` succeeds. |
+| `GEMINI_API_KEYS` | optional | Comma- or newline-separated Gemini key pool. Long-form preflight validates every entry and exports the healthy subset for rotation. |
+| `GEMINI_API_KEY` (aliases `GEMINI_API`, `GOOGLE_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`, `GOOGLE_AI_API_KEY`) | optional | Additional Gemini aliases probed after the pool. Generation receives keys only after long-form preflight succeeds. |
 | `EXPLABS_API_KEY` / `EXPERIENTIAL_API(_KEY)`, `XKIRO_API(_KEY)` | optional | Extra free gateways; verified by `provider-gateway-smoke.yml`. |
 | `COVERR_API_KEY` (+ `_2`/`2` alias), `PEXELS_API_KEY` (alias `PEXELS_API`), `PIXABAY_API_KEY` (alias `PIXABAY_API`) | optional | Stock footage/image sources. |
 | `FIRECRAWL_API_KEY` | optional | Research adapter; inert unless `FIRECRAWL_ENABLED=true`. |
