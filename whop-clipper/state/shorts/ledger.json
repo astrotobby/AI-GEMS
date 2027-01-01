@@ -637,12 +637,12 @@
     "astrotobby:2026-12-31:first": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-31T18:29:46.177774+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2027-01-01T00:03:53.312124+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-31T18:29:48.343300+00:00"
+      "last_failure_at": "2027-01-01T00:03:56.790897+00:00"
     },
     "digital_nomad:2026-12-31:first": {
       "attempt": 1,
@@ -710,12 +710,12 @@
     "astrotobby:2026-12-31:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2026-12-31T20:38:32.131424+00:00",
-      "recovery_attempts": 1,
+      "last_attempt_at": "2027-01-01T00:03:56.881518+00:00",
+      "recovery_attempts": 2,
       "status": "retry_pending",
       "verified_public": false,
       "last_failure_type": "RuntimeError",
-      "last_failure_at": "2026-12-31T20:38:35.131315+00:00"
+      "last_failure_at": "2027-01-01T00:03:59.274983+00:00"
     },
     "astrotobby:2027-01-01:second": {
       "attempt": 1,
