@@ -161950,9 +161950,9 @@
       "owner_account": "chanzera3@gmail.com",
       "slot": "12:00",
       "publish_at": "2027-01-01T09:00:00+00:00",
-      "workflow_run_id": "53119486245",
+      "workflow_run_id": "53135189464",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-digital_nomad-53119486245",
+      "artifact_name": "longform-digital_nomad-53135189464",
       "title": "What Happens When a Cyber Attack Forces 14 Million Records Offline",
       "topic_title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
       "lead": {
@@ -162036,10 +162036,10 @@
           ]
         }
       },
-      "status": "failed",
-      "attempt_count": 2,
+      "status": "scripted",
+      "attempt_count": 3,
       "created_at": "2026-12-31T09:22:44.963300+00:00",
-      "updated_at": "2027-01-01T11:04:42.475713+00:00",
+      "updated_at": "2027-01-01T12:01:20.930839+00:00",
       "scripted_at": "2026-12-31T09:52:50.903955+00:00",
       "attempt_history": [
         {
@@ -162049,16 +162049,16 @@
           "failed_at": "2026-12-31T10:49:02.239318+00:00",
           "retry_after": "2026-12-31T11:19:02.239318+00:00",
           "attempt_count": 1
+        },
+        {
+          "stage": "scripted",
+          "type": "RuntimeError",
+          "message": "Gemini visual verifier returned an invalid result object.",
+          "failed_at": "2027-01-01T11:04:40.892611+00:00",
+          "retry_after": "2027-01-01T11:34:40.892611+00:00",
+          "attempt_count": 2
         }
-      ],
-      "failure": {
-        "stage": "scripted",
-        "type": "RuntimeError",
-        "message": "Gemini visual verifier returned an invalid result object.",
-        "failed_at": "2027-01-01T11:04:40.892611+00:00",
-        "retry_after": "2027-01-01T11:34:40.892611+00:00",
-        "attempt_count": 2
-      }
+      ]
     },
     "20270101_astrotobby_1500": {
       "job_id": "20270101_astrotobby_1500",
