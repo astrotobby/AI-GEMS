@@ -24,8 +24,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: longform-global-visual-history
+  # Read-only inspection must not occupy or cancel the long-form writer queue.
+  group: youtube-longform-inspect-existing
   cancel-in-progress: false
+  queue: max
 
 jobs:
   inspect:
