@@ -686,6 +686,83 @@ class SourceShortsTests(unittest.TestCase):
         self.assertNotIn("#", hashed)
         self.assertLess(len(hashed), 70)
 
+        validated = module.validated_short_title(
+            "Why did the cooling system stop during the overnight render?",
+            {"title": source_title},
+            {"hook": "Why did the cooling system stop during the overnight render?"},
+        )
+        self.assertNotIn("#", validated)
+        self.assertLess(len(validated), 70)
+        self.assertTrue(validated)
+
+    def test_clip_cannot_drop_leading_article_before_age_fragment(self):
+        words = []
+        cursor = 0.0
+        sentences = [
+            "The overnight briefing opened with a routine security update.",
+            "A 35-year-old identified as the concert promoter was arrested.",
+            "Investigators later confirmed the arrest happened after the show.",
+            "That is why the venue tightened bag checks before the next date.",
+            "Why did the promoter try to leave through the side entrance?",
+            "Because cameras already covered every public exit from the hall.",
+        ]
+        for sentence in sentences:
+            tokens = sentence.replace("35-year-old", "35 -year -old").split()
+            for index, token in enumerate(tokens):
+                words.append({"start": round(cursor, 3), "end": round(cursor + 0.28, 3), "text": token})
+                # Reproduce the dry-run split: a pause after the leading article "A".
+                cursor += 0.70 if token == "A" else 0.34
+            cursor += 0.28
+        while cursor < 90:
+            for sentence in sentences:
+                tokens = sentence.replace("35-year-old", "35 -year -old").split()
+                for token in tokens:
+                    words.append({"start": round(cursor, 3), "end": round(cursor + 0.28, 3), "text": token})
+                    cursor += 0.34
+                cursor += 0.28
+
+        age_index = next(index for index, word in enumerate(words) if word["text"] == "35")
+        article_index = age_index - 1
+        self.assertEqual(words[article_index]["text"], "A")
+        self.assertFalse(module.is_valid_clip_start(words, age_index, mixed_case=True))
+        self.assertTrue(module.is_valid_clip_start(words, article_index, mixed_case=True))
+
+        aligned = module.align_clip_sentence_boundaries(
+            words, words[age_index]["start"], words[age_index]["start"] + 38
+        )
+        self.assertIsNotNone(aligned)
+        start, end = aligned
+        opening = next(word["text"] for word in words if word["start"] >= start)
+        self.assertNotEqual(opening, "35")
+        selected = [word for word in words if word["start"] >= start and word["end"] <= end]
+        selected_text = " ".join(word["text"] for word in selected)
+        self.assertFalse(selected_text.startswith("35 "))
+        self.assertFalse(selected_text.startswith("-year"))
+        for span_start, _span_end in module.complete_sentence_spans(words):
+            span_opening = next(word["text"] for word in words if word["start"] >= span_start)
+            self.assertNotEqual(span_opening, "35")
+            self.assertNotEqual(span_opening, "-year")
+            self.assertNotEqual(span_opening, "-old")
+
+        text, clip_start, clip_end, selected_words, analysis = module.select_clip_with_analysis(words, 90)
+        self.assertNotEqual(selected_words[0]["text"], "35")
+        self.assertFalse(text.startswith("35 "))
+        self.assertFalse(text.startswith("-year"))
+        if "35 -year -old" in text:
+            self.assertIn("A 35 -year -old identified as the concert promoter was arrested.", text)
+        title = module.validated_short_title(text, {"title": "Concert promoter arrest explained"}, analysis)
+        self.assertNotIn("#", title)
+        self.assertLess(len(title), 70)
+        self.assertGreaterEqual(clip_end - clip_start, module.CLIP_MIN_SECONDS)
+
+    def test_dry_run_logs_validated_short_title_before_ok(self):
+        source = SCRIPT.read_text(encoding="utf-8")
+        dry_run_block = source[source.index("    if args.dry_run:"):source.index("    from youtube_quota import")]
+        self.assertIn("validated_short_title", dry_run_block)
+        self.assertIn("SHORT_TITLE", dry_run_block)
+        self.assertLess(dry_run_block.index("SHORT_TITLE"), dry_run_block.index("SHORT_DRY_RUN_OK"))
+        self.assertIn("title={title}", dry_run_block)
+
     def test_shorts_workflow_uses_base_whisper_model(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertNotIn("SHORTS_WHISPER_MODEL: tiny", workflow)

@@ -15,6 +15,7 @@ import gemini_free_tier_preflight as preflight
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github" / "workflows" / "longform-youtube.yml"
+STANDALONE_WORKFLOW = ROOT / ".github" / "workflows" / "gemini-api-preflight.yml"
 SECRET_PRIMARY = "primary-gemini-secret-value"
 SECRET_LEGACY = "legacy-gemini-secret-value"
 SECRET_POOL_A = "pool-gemini-secret-aaa"
@@ -284,6 +285,56 @@ class GeminiFreeTierPreflightTests(unittest.TestCase):
             "ALLOW_GEMINI_API: " + chr(36) + "{{ steps.gemini_preflight.outcome == 'success' && 'true' || 'false' }}",
             workflow,
         )
+
+    def test_standalone_workflow_tests_gemini_api_keys_pool_with_safe_helper(self):
+        workflow = STANDALONE_WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("GEMINI_API_KEYS: " + chr(36) + "{{ secrets.GEMINI_API_KEYS }}", workflow)
+        self.assertIn("python .github/scripts/gemini_free_tier_preflight.py", workflow)
+        self.assertIn("GEMINI_PREFLIGHT_REQUIRE_PASSED: \"true\"", workflow)
+        self.assertIn("GEMINI_API_KEY_GEMINI_API: " + chr(36) + "{{ secrets.GEMINI_API }}", workflow)
+        self.assertIn("GEMINI_API_KEY_PRIMARY: " + chr(36) + "{{ secrets.GEMINI_API_KEY }}", workflow)
+        self.assertNotIn("print(key)", workflow)
+        self.assertNotIn("print(secret", workflow)
+
+    def test_pool_http_200_succeeds_when_legacy_aliases_fail(self):
+        def post(url, headers=None, json=None, timeout=None):
+            key = headers["x-goog-api-key"]
+            if key == SECRET_POOL_A:
+                return FakeResponse(200, ready_payload())
+            if key == SECRET_PRIMARY:
+                return FakeResponse(429, {"error": {"message": "rate limited"}})
+            return FakeResponse(401, {"error": {"message": "invalid"}})
+
+        environ = {
+            "GEMINI_MODEL": "gemini-3.5-flash-lite",
+            "GEMINI_API_KEYS": SECRET_POOL_A,
+            "GEMINI_API_KEY_GEMINI_API": SECRET_PRIMARY,
+            "GEMINI_API_KEY_PRIMARY": SECRET_LEGACY,
+            "GEMINI_PREFLIGHT_REQUIRE_PASSED": "true",
+        }
+        stdout = io.StringIO()
+        with patch("sys.stdout", stdout):
+            code = preflight.run_preflight(environ=environ, post=post, sleeper=lambda _: None)
+        output = diagnostic_output(stdout.getvalue())
+        self.assertEqual(code, 0)
+        self.assertIn("GEMINI_API_KEYS[1]: attempt 1/3 HTTP 200", output)
+        self.assertIn("passed using GEMINI_API_KEYS[1]", output)
+        for secret in (SECRET_POOL_A, SECRET_PRIMARY, SECRET_LEGACY):
+            self.assertNotIn(secret, output)
+
+    def test_standalone_require_passed_fails_when_no_key_returns_http_200(self):
+        def post(*_args, **_kwargs):
+            return FakeResponse(429, {"error": {"message": "quota"}})
+
+        environ = env_for("GEMINI_API")
+        environ["GEMINI_PREFLIGHT_REQUIRE_PASSED"] = "true"
+        stdout = io.StringIO()
+        with patch("sys.stdout", stdout):
+            code = preflight.run_preflight(environ=environ, post=post, sleeper=lambda _: None)
+        output = diagnostic_output(stdout.getvalue())
+        self.assertEqual(code, 1)
+        self.assertIn("requires at least one live key to return HTTP 200", output)
+        self.assertNotIn(SECRET_PRIMARY, output)
 
 
 if __name__ == "__main__":
