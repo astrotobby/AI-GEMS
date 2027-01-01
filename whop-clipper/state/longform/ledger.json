@@ -181346,18 +181346,18 @@
       "owner_account": "goodlucktobby@gmail.com",
       "slot": "20:00",
       "publish_at": "2027-01-01T17:00:00+00:00",
-      "workflow_run_id": "53132037161",
+      "workflow_run_id": "53141694673",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-astrotobby-53132037161",
+      "artifact_name": "longform-astrotobby-53141694673",
       "title": "",
       "topic_title": "",
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "failed",
-      "attempt_count": 3,
+      "status": "researching",
+      "attempt_count": 4,
       "created_at": "2027-01-01T07:16:43.862627+00:00",
-      "updated_at": "2027-01-01T11:49:29.249611+00:00",
+      "updated_at": "2027-01-01T13:02:03.948932+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -181374,16 +181374,16 @@
           "failed_at": "2027-01-01T09:24:59.375403+00:00",
           "retry_after": "2027-01-01T09:54:59.375403+00:00",
           "attempt_count": 2
+        },
+        {
+          "stage": "researching",
+          "type": "NarrativeQualityGateError",
+          "message": "No candidate story cleared narration QA after 5 topic attempts. Rejected topics: Dave Chappelle Makes Homophobic Joke About Andy Cohen’s Engagement During ‘New Year’s Eve Live’: ‘I Thought You Was a Wife!’; ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New Age Horror Flick; A new Baywatch , Season 3 of The Pitt and more TV coming in January; Sri Ramakrishna Two-Part Biopic in the Works From ‘Avijatrik’ Director Subhrajit Mitra (EXCLUSIVE); Poker player, pilo",
+          "failed_at": "2027-01-01T11:49:28.366515+00:00",
+          "retry_after": "2027-01-01T12:19:28.366515+00:00",
+          "attempt_count": 3
         }
-      ],
-      "failure": {
-        "stage": "researching",
-        "type": "NarrativeQualityGateError",
-        "message": "No candidate story cleared narration QA after 5 topic attempts. Rejected topics: Dave Chappelle Makes Homophobic Joke About Andy Cohen’s Engagement During ‘New Year’s Eve Live’: ‘I Thought You Was a Wife!’; ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New Age Horror Flick; A new Baywatch , Season 3 of The Pitt and more TV coming in January; Sri Ramakrishna Two-Part Biopic in the Works From ‘Avijatrik’ Director Subhrajit Mitra (EXCLUSIVE); Poker player, pilo",
-        "failed_at": "2027-01-01T11:49:28.366515+00:00",
-        "retry_after": "2027-01-01T12:19:28.366515+00:00",
-        "attempt_count": 3
-      }
+      ]
     },
     "qa_53109176390_20270102_astrotobby_1000": {
       "job_id": "qa_53109176390_20270102_astrotobby_1000",
