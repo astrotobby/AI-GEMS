@@ -1,11 +1,11 @@
 {
   "accounts": {
     "account-1": {
-      "checked_at": 1798789444,
+      "checked_at": 1798791758,
       "max_refresh_credits": 300,
       "next_refresh_time": 1798837200,
-      "refresh_credits": 243,
-      "total_credits": 243
+      "refresh_credits": 194,
+      "total_credits": 194
     },
     "account-2": {
       "checked_at": 1798016710,
@@ -1179,6 +1179,179 @@
       "task_id": "FR2YeJm8UgF8kmDb6fe9Rf",
       "title": "Longform story outline | Daniel Lillford, ‘Trailer Park Boys’ Actor, Dies"
     },
+    "astrotobby:0f63e1b5c6151f9f5a341387:engagement-revision:v8:1": {
+      "account": 1,
+      "balance_before": 202,
+      "created_at": 1798791365,
+      "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+      "profile": "lite",
+      "refresh_before": 202,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | Alicia Keys to Return as Host of the 2027 Grammys"
+    },
+    "astrotobby:0f63e1b5c6151f9f5a341387:final-review:v8": {
+      "account": 1,
+      "balance_after": 202,
+      "balance_before": 203,
+      "completed_at": 1798791365,
+      "created_at": 1798791330,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 202,
+      "refresh_before": 203,
+      "rejection_history": [],
+      "result": {
+        "clarity": 8.0,
+        "hook": 6.0,
+        "overall": 4.0,
+        "pacing": 3.0,
+        "payoff": 5.0,
+        "repeated_ideas": [
+          "The draft repeatedly restates Keys’ third hosting stint after 2019 and 2020, and repeatedly emphasizes that show details remain unknown."
+        ],
+        "retention": 3.0,
+        "specificity": 6.0,
+        "story_arc": 4.0,
+        "unsupported_claims": [
+          "The draft says Trevor Noah hosted “from 2021 onward” and attributes that timeline to S3, but the supplied S3 excerpt is truncated and does not establish the full span. Verify the dates or state only the supported years."
+        ],
+        "weaknesses": [
+          "The narration spends too much time qualifying what the reporting does not reveal. Cut repeated caveats and peripheral detail to keep the focus on the hosting milestone, announcement context, and essential ceremony information.",
+          "The conclusion repeats the opening rather than adding a distinct final payoff. End on the significance of the confirmed hosting milestone without recapping the same facts again.",
+          "Unsupported or overstated claim: The draft says Trevor Noah hosted “from 2021 onward” and attributes that timeline to S3, but the supplied S3 excerpt is truncated and does not establish the full span. Verify the dates or state only the supported years.",
+          "Repeated idea: The draft repeatedly restates Keys’ third hosting stint after 2019 and 2020, and repeatedly emphasizes that show details remain unknown."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798791331,
+      "task_id": "h4pimR6YB8VTHuEmqfKCkK",
+      "title": "Longform fact and retention review | Alicia Keys to Return as Host of the 2027 Grammys"
+    },
+    "astrotobby:0f63e1b5c6151f9f5a341387:script-draft:v9": {
+      "account": 1,
+      "balance_after": 203,
+      "balance_before": 204,
+      "completed_at": 1798791329,
+      "created_at": 1798791276,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 203,
+      "refresh_before": 204,
+      "rejection_history": [],
+      "result": {
+        "description": "Alicia Keys is set for a third turn as Grammys host, following her 2019 and 2020 appearances. Here’s what the announcement confirms—and what the available details leave open.",
+        "narration": "Alicia Keys is set to host the 2027 Grammy Awards, returning to a role she held in 2019 and 2020. The announcement makes this her third time hosting the ceremony—and, according to Billboard, would make her the first woman to host Music’s Biggest Night three times. That is the clearest headline here: a past host is coming back, and the return gives the upcoming ceremony a familiar emcee before many of its other details are known.\n\nThe supplied reporting also offers a useful distinction between Keys’ different connections to the Grammys. MyNewsLA identifies her as a 17-time Grammy winner and says she has performed on the show nine times. Those are separate from hosting: the new announcement concerns her third time emceeing the ceremony, following the two earlier hosting years. Taken together, the facts establish a substantial history with the awards, while keeping the central news precise. The story is not simply that she has appeared on the broadcast before; she is returning to lead it as host.\n\nThere is a useful distinction between what this confirms and what it does not. The announcement names Keys as host; it does not, by itself, tell us how the ceremony will unfold, who will appear alongside her, or what the broadcast will look like. The supplied reporting identifies her previous hosting years, but offers no account of what her approach will be this time. So the significance is specific, not speculative: this is a third hosting assignment for Keys, after two earlier ceremonies, rather than a claim about the tone or content of the 2027 show.\n\nThe three-hosting milestone has its own meaning within the limits of the available information. Billboard calls Keys the first woman to host the Grammys three times. That is a historical distinction reported alongside the return, not a prediction about what will happen onstage. It gives the announcement a second point of interest beyond the familiar name: the next ceremony would add another hosting credit for Keys and mark a first for women hosting the show three times. The source material does not provide a broader comparison of Grammy hosts, so there is no need to stretch that fact into a ranking or a claim about the show’s history beyond what Billboard states.\n\nThe timing and presentation of the news offer a little more context. MyNewsLA connects the announcement to Dick Clark’s New Year’s Rockin’ Eve with Ryan Seacrest, while The Hollywood Reporter describes a video announcement featuring Keys and Swizz Beatz. In that video, the pair refer to themselves as “the Deans”—a reference to Swizz Beatz’s given name, according to the audit. These details help locate how the hosting news was shared, but they do not add information about what audiences can expect from the Grammy ceremony itself. The sources differ in how they describe the announcement’s timing, so the safest account is simply that it was associated with the New Year’s broadcast. That distinction also matters because the announcement and the ceremony are separate events; the New Year’s connection describes how the news was delivered, not when the Grammys will take place.\n\nKeys’ return also sits alongside a change in the ceremony’s broadcast home. The 2027 Grammys are returning to ABC. Deadline specifies that this will be the first return to the network since 1972, while Variety describes the return as the first in decades. Those descriptions point in the same direction, though the more precise historical claim belongs to Deadline. The Hollywood Reporter says the ceremony will air live on ABC, Disney+, and Hulu; MyNewsLA names ABC alone. With those reports not fully aligned on platforms, it is best to attribute the broader list rather than present it as universally stated. What is clear across the supplied coverage is ABC’s return as the broadcast network.\n\nThat network detail sits beside the host announcement, but the reports do not say that one caused the other or explain how the change might affect the program. It is simply another confirmed element of the 2027 ceremony. Keeping those pieces separate avoids turning two pieces of news—the return to ABC and Keys’ return as host—into a larger explanation that the available reporting does not provide. For viewers, the broadcast information is useful, but it is not a substitute for the still-unreported details about the show’s lineup or production.\n\nMyNewsLA reports the ceremony is scheduled for February 7 at Crypto.com Arena in Los Angeles. That gives the announcement a practical frame: there is a reported date and venue attached to the host news, as well as the network return. But the supplied excerpts do not provide a nominee list, a full performer lineup, or names of other presenters. They also do not establish what segments Keys will lead or whether the ceremony’s format will differ from previous years. Those are open points, not details to fill in by assumption.\n\nThe return follows a stretch in which Trevor Noah hosted after Keys’ two earlier turns. The Hollywood Reporter says Noah emceed the awards show from 2021 onward after Keys hosted in 2019 and 2020. That makes the sequence of hosts clear: Keys, then Noah, and now Keys is set to take the role again in 2027. Beyond that chronology, the available material does not explain why the decision was made or what either host’s involvement might mean for the show’s creative direction. The news is about the handoff back to a familiar host, not a preview of the ceremony’s content.\n\nThe sources also report responses from the people involved. Grammys CEO Harvey Mason Jr. welcomed Keys’ return. Keys said the Grammys had been part of her story since she was 21. That personal connection is part of the announcement’s framing, but the excerpts do not give enough detail to expand it into a broader account of her career or her plans for the night. Staying with what was actually said keeps the story grounded: there is a welcome from the organization’s CEO and a statement from Keys about the awards’ place in her life.\n\nSo the meaningful takeaway is both firm and limited. Alicia Keys is set to host the 2027 Grammys for a third time, following her turns in 2019 and 2020. The ceremony is reported for February 7 at Crypto.com Arena, and ABC is returning as its network. The available reporting also identifies her as a 17-time Grammy winner and notes nine performances on the show, but those career details do not tell us what she will do as host this time. The nominees, performances, additional participants and shape of the broadcast remain to be filled in by future announcements. For now, the next chapter begins with one confirmed name at the center of the stage: Alicia Keys is coming back to host.",
+        "tags": [
+          "Alicia Keys",
+          "Grammys",
+          "2027 Grammys",
+          "Grammy Awards",
+          "music news",
+          "awards shows",
+          "television",
+          "ABC",
+          "New Year's Rockin' Eve",
+          "Swizz Beatz",
+          "Harvey Mason Jr."
+        ],
+        "title": "Alicia Keys Is Returning to Host the 2027 Grammys"
+      },
+      "status": "completed",
+      "submitted_at": 1798791278,
+      "task_id": "JA3KsFcdPi3D7Q7otVY9wf",
+      "title": "Longform narration draft | Alicia Keys to Return as Host of the 2027 Grammys"
+    },
+    "astrotobby:0f63e1b5c6151f9f5a341387:source-audit:v6": {
+      "account": 1,
+      "balance_after": 204,
+      "balance_before": 207,
+      "completed_at": 1798791261,
+      "created_at": 1798791201,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": 204,
+      "refresh_before": 207,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "The hosting announcement was associated with Dick Clark’s New Year’s Rockin’ Eve with Ryan Seacrest. MyNewsLA says it was made during the telecast just after midnight in New York; Showbiz411 also places it on the broadcast. [S5; S6]",
+          "The supplied publication timestamps for Billboard, Variety, The Hollywood Reporter, and Deadline are on January 1, 2027 UTC; Showbiz411 and MyNewsLA are timestamped later that day UTC. These are publication times, not necessarily the event time. [S1–S6]",
+          "MyNewsLA reports the ceremony is scheduled for February 7 at Crypto.com Arena in Los Angeles. The Hollywood Reporter identifies the venue and a Sunday in February, but its excerpt cuts off before the day number. [S3; S6]"
+        ],
+        "conflicts_or_unknowns": [
+          "MyNewsLA describes the announcement as occurring both “Thursday evening” and just after midnight in New York. The excerpt does not resolve the precise local date and time. [S6]",
+          "Variety describes the return to ABC as the first in decades; Deadline specifies since 1972. The wording is compatible, but the exact year is provided by Deadline in this bundle. [S2; S4]",
+          "The Hollywood Reporter names ABC, Disney+, and Hulu for the live broadcast; MyNewsLA names ABC only. The shorter list does not establish that the other services are excluded. [S3; S6]",
+          "The supplied material does not identify the Grammys’ immediately preceding broadcast network or explain the terms of the return to ABC. [S2; S3; S4; S6]",
+          "The material does not provide ratings, audience projections, production or budget details, measurable outcomes, or further ceremony programming and hosting details.",
+          "The Hollywood Reporter excerpt is truncated after “Sunday, Feb.”, so MyNewsLA is the source here for the specific February 7 date. [S3; S6]"
+        ],
+        "core_story_facts": [
+          "Alicia Keys is returning to host the 2027 Grammys, making this her third hosting stint. [S2; S5; S6]",
+          "Keys previously hosted the ceremony in 2019 and 2020. [S2; S6]",
+          "The announcement was made in connection with Dick Clark’s New Year’s Rockin’ Eve; MyNewsLA places it during the telecast just after midnight in New York. [S5; S6]",
+          "The Hollywood Reporter describes Keys and Swizz Beatz announcing the hosting news in a video, where they refer to themselves as “the Deans.” [S3]",
+          "The 2027 Grammys are returning to ABC; Deadline specifies that this will be the first return to ABC since 1972. [S2; S4]",
+          "MyNewsLA reports the ceremony is scheduled for February 7 at Crypto.com Arena in Los Angeles. [S6]",
+          "The Hollywood Reporter reports the live broadcast will be available on ABC, Disney+, and Hulu. [S3]",
+          "Grammys CEO Harvey Mason jr. welcomed Keys’ return, and Disney Entertainment Television chairman Debra O’Connell praised her as host for the new broadcast chapter. [S1; S3]"
+        ],
+        "critical_context": [
+          "Keep the announcement and ceremony dates distinct: the announcement was tied to New Year’s Rockin’ Eve, while the ceremony is scheduled for February. [S3; S5; S6]",
+          "Attribute the exact “since 1972” detail to Deadline; other descriptions of the ABC return are less specific. [S2; S4]",
+          "Showbiz411’s “mostly female Grammy Awards” framing refers in its excerpt to seven of eight Album of the Year nominees, not the whole ceremony. Its “snubbed Noah Kahan” wording is an editorial characterization, not established fact in the excerpts. [S5]",
+          "Keys’ Grammy count and age are background, not evidence for why she was selected or for expected audience response. Deadline and MyNewsLA call her a 17-time Grammy winner; Billboard says she is 45. [S1; S4; S6]"
+        ],
+        "supported_facts": [
+          "Alicia Keys is slated to return as host of the 2027 Grammy Awards; reports describe this as her third time hosting. [S1; S2; S4; S5; S6]",
+          "Her previous Grammy hosting appearances were in 2019 and 2020. [S2; S6]",
+          "The Hollywood Reporter describes a video announcement featuring Keys and Swizz Beatz; “the Deans” refers to Swizz Beatz’s given name, Kasseem Daoud Dean. [S3]",
+          "The 2027 ceremony is returning to ABC. Deadline says the return is the first since 1972; Variety describes it as the first in decades. [S2; S4]",
+          "The Hollywood Reporter says the ceremony will air live on ABC, Disney+, and Hulu; MyNewsLA names ABC as the broadcast network. [S3; S6]",
+          "Grammys CEO Harvey Mason jr. welcomed Keys’ return. Keys said the Grammys had been part of her story since she was 21 and that she feels something special when she walks onto the stage. [S1; S6]",
+          "Debra O’Connell, identified by Billboard as chairman of Disney Entertainment Television, praised Keys and described the broadcast as a new chapter for Disney in partnership with the Recording Academy. [S1; S3]",
+          "Deadline and MyNewsLA describe Keys as a 17-time Grammy winner. Billboard’s excerpt says she is 45. [S1; S4; S6]",
+          "Showbiz411 says seven of the eight Album of the Year nominees are women; the excerpt does not include the nominees or supporting detail for the count. [S5]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798791202,
+      "task_id": "JGsKDruSuekk9jsANUpfjv",
+      "title": "Longform source audit | Alicia Keys to Return as Host of the 2027 Grammys"
+    },
+    "astrotobby:0f63e1b5c6151f9f5a341387:story-outline:v7": {
+      "account": 1,
+      "balance_after": 204,
+      "balance_before": 204,
+      "completed_at": 1798791276,
+      "created_at": 1798791261,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 204,
+      "refresh_before": 204,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeatedly restate that Alicia Keys is returning as host.",
+          "Do not imply details about the 2027 ceremony that are absent from the supplied material."
+        ],
+        "central_question": "What does Alicia Keys’ return as 2027 Grammys host establish—and what remains unknown?",
+        "hook": "Alicia Keys is set to return as host of the 2027 Grammys, but the supplied material offers no further details about the ceremony.",
+        "movements": [
+          "Open with the confirmed headline: Keys is returning as host. Note that the supplied text does not identify the announcement source or date.",
+          "Explain the narrow significance of “return”: the headline describes Keys as having hosted before. The source gives no specifics about prior appearances or reception.",
+          "Widen to the 2027 ceremony, listing the date, venue, broadcast plans, nominees, and other participants as unanswered—not confirmed—details.",
+          "Pay off with the supported takeaway: Keys is the announced host, while the available material does not establish the ceremony’s wider lineup, format, or plans."
+        ],
+        "payoff": "The source supports one clear conclusion: Alicia Keys is returning as host of the 2027 Grammys. The ceremony’s other details remain unknown from the supplied text."
+      },
+      "status": "completed",
+      "submitted_at": 1798791262,
+      "task_id": "2YPPY6DgPtrQ3xRSFYfCD6",
+      "title": "Longform story outline | Alicia Keys to Return as Host of the 2027 Grammys"
+    },
     "astrotobby:1006014aa6a477c42e2de735:engagement-revision:v8:1": {
       "account": 1,
       "balance_before": 250,
@@ -2180,6 +2353,178 @@
       "submitted_at": 1797981357,
       "task_id": "PwjfVqXViNAtLjGv3EogYP",
       "title": "Longform story outline | Arizona appeals court rules film tax credits could violate Gift Clause - KJZZ"
+    },
+    "astrotobby:1f2d0ec8982b6d918a4c6f2f:engagement-revision:v8:1": {
+      "account": 1,
+      "balance_before": 237,
+      "created_at": 1798790406,
+      "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+      "profile": "lite",
+      "refresh_before": 237,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New "
+    },
+    "astrotobby:1f2d0ec8982b6d918a4c6f2f:final-review:v8": {
+      "account": 1,
+      "balance_after": 237,
+      "balance_before": 238,
+      "completed_at": 1798790405,
+      "created_at": 1798790371,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 237,
+      "refresh_before": 238,
+      "rejection_history": [],
+      "result": {
+        "clarity": 8.0,
+        "hook": 8.0,
+        "overall": 6.0,
+        "pacing": 5.0,
+        "payoff": 6.0,
+        "repeated_ideas": [
+          "The moans-to-Dylan-song contrast and its meaning—unease alongside domestic warmth—are revisited in the opening, middle, and conclusion. Establish the image once, then let later sections advance the argument.",
+          "The coexistence of sincerity and schlock, plus the distinction between personal origins and credibility on screen, is restated repeatedly. Consolidate these points rather than circling back to them."
+        ],
+        "retention": 5.0,
+        "specificity": 7.0,
+        "story_arc": 6.0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The 1,109-word narration is unlikely to fit the stated six-minute structure at a natural delivery pace; either shorten it or allow more time.",
+          "The payoff mostly restates the review’s “sincere if schlocky” framing. The opening promises an examination of that tension, but the narration offers limited evidence for how it plays out in the film. Narrow the promise to what the cited reviews establish, or develop the supported evidence before concluding.",
+          "Repeated idea: The moans-to-Dylan-song contrast and its meaning—unease alongside domestic warmth—are revisited in the opening, middle, and conclusion. Establish the image once, then let later sections advance the argument.",
+          "Repeated idea: The coexistence of sincerity and schlock, plus the distinction between personal origins and credibility on screen, is restated repeatedly. Consolidate these points rather than circling back to them."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798790372,
+      "task_id": "PhTb5HhXvyNakQYWq3hHMr",
+      "title": "Longform fact and retention review | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:1f2d0ec8982b6d918a4c6f2f:script-draft:v9": {
+      "account": 1,
+      "balance_after": 238,
+      "balance_before": 239,
+      "completed_at": 1798790370,
+      "created_at": 1798790310,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 238,
+      "refresh_before": 239,
+      "rejection_history": [],
+      "result": {
+        "description": "Joseph Gordon-Levitt and Phoebe Dynevor star in a New Age horror film whose reviews point to an uneasy mix of personal origins, cult creepiness and doubtful credibility.",
+        "narration": "Before the home scene turns idyllic, there are moans. Then Patrick and Abigail dance to Bob Dylan’s “Forever Young.” That small shift—from a sound of unease to an image of domestic warmth—offers a specific entry point into Pendulum, a New Age horror film starring Joseph Gordon-Levitt and Phoebe Dynevor. The headline calls it “sincere if schlocky,” and that description sets up the movie’s central tension before we know much about its story: can a film be earnest about the material it explores while also leaning into the lurid pleasures suggested by schlock? The available reviews do not settle that question with a simple verdict. They give us a handful of details, and those details are most revealing when kept in proportion. This is a film about a couple drawn into a New Age environment, and it is framed as horror. But the strongest way into its mood may be that brief contrast at home: a warning sound, a familiar song, and the appearance of a life that seems, for a moment, settled. The tension is there before the retreat has fully taken over the conversation.\n\nThe couple at the center are Patrick and Abigail, played by Gordon-Levitt and Dynevor. They are married, and the domestic dance gives the audience a glimpse of their relationship before the story moves further into the New Age world. The reviews offer different points of emphasis around Patrick. The News-Herald says Gordon-Levitt grounds the unnerving horror, while TheWrap describes Patrick as emotionally repressed, pointing to details including his beard and his having stopped wearing cable-knit sweaters. Those are character observations, not a complete explanation of him. They suggest a person whose outward presentation and emotional reserve are part of the setup, but they do not tell us everything about the marriage or what each character wants. Abigail, meanwhile, is described as willing to undertake a dramatic journey. The account also says the New Agers later separate Patrick from Abigail. That separation is a concrete shift in the couple’s circumstances: the film’s central relationship is no longer only a private matter, shared in a room at home. It is affected by the group around them. The details give the horror a personal hinge. Yet they leave the precise nature of Abigail’s journey and the reasons behind it open. Rather than filling in those gaps, the contrast between the couple’s quiet dance and their later separation is enough to establish what is at stake: Patrick and Abigail are together at the start, and the retreat’s influence puts distance between them.\n\nThere is another story behind the film, but it should not be confused with the fictional events. Director Mark Heyman described Pendulum as deeply personal, drawing on his parents’ experiences around a New Age spiritual group in the late 1970s and a tragedy. That background helps explain why the premise is not merely a decorative choice, though it does not tell us exactly what happened to Heyman’s parents, identify the group, or establish that the movie reproduces their experiences. The distinction matters. A personal starting point can give a film emotional weight, but it is not a guarantee that every moment will feel convincing on screen. The Hollywood Reporter describes the New Age premise as rarely credible, even as it recognizes the power of the concept: a spiritual compound in the 1970s that can turn toward horror. The review invokes the contrast between apparently peace-loving beginnings and catastrophic endings associated with the Manson Family and Jonestown. That comparison is part of the critical context, not proof that Pendulum depicts either group or tells their stories. It points to the kind of unease the premise can summon: the unsettling possibility that a promise of peace and a threat of harm might occupy the same setting. The film’s reported personal roots and its critical doubts can both be true. One describes where the idea came from; the other describes a reviewer’s reaction to how credibly it plays on screen.\n\nThat gap between a potent idea and its execution helps explain why the reviews do not all sound alike. Variety’s headline presents Pendulum as a sinister cult thriller, and its excerpt says the film has no pretensions but hits a few nerves of touchy-feely cult creepiness. The News-Herald calls it unnerving and emphasizes Gordon-Levitt’s grounding presence. The Hollywood Reporter finds the premise powerful but says it rarely feels credible. TheWrap, meanwhile, places the release inside a familiar early-year horror ritual: its opening frames the first movie of the year as almost always horror and almost always bad, a rite the new year must get past on its way to better films. That is a broader, knowingly skeptical frame, not a scene-by-scene assessment of Pendulum. Taken together, these perspectives make the film’s promise more complicated than either “serious personal horror” or “forgettable January fare.” It may have a sincere point of origin and still be judged as schlocky, or as not entirely convincing. And the Variety description suggests it can produce flashes of specifically social discomfort without claiming that every part of the film lands. That is a modest but useful distinction: an effective nerve can be touched even when the larger premise does not persuade everyone.\n\nSo what does the title’s “sincere if schlocky” really tell us? Not that the film is a triumph, and not that its earnestness excuses every weakness. It tells us how the review frames a coexistence. Pendulum’s personal roots sit beside a horror setup built around a New Age retreat, a married couple, and an expanding separation. Its reviews register both unease and skepticism. The moans before the Dylan song make a compact opening image for that mixture: something is troubling the scene, but the scene still has warmth. The domestic moment does not erase the warning sound, just as a personal origin does not automatically make the on-screen premise credible. And the doubts about credibility do not cancel the details reviewers found unnerving or creepy. The clearest takeaway is that Pendulum is being presented as a film whose sincerity and schlockiness belong in the same conversation. What happens next, beyond the setup, is not something these excerpts establish; they do not explain the tragedy behind Heyman’s family connection or resolve Abigail’s journey. So the fair question for viewers is not whether the movie’s premise sounds unsettling—it does—but whether that unease holds together as the story moves from a couple’s home to the retreat. On the evidence available, Pendulum arrives with a personal foundation, a deliberately eerie contrast, and a divided critical response. The tension is the point: a film can mean what it says and still make you wonder whether you believe it.",
+        "tags": [
+          "Pendulum",
+          "Joseph Gordon-Levitt",
+          "Phoebe Dynevor",
+          "Horror",
+          "New Age",
+          "Cult Thriller",
+          "Film Review",
+          "Mark Heyman",
+          "Bob Dylan",
+          "1970s",
+          "Movie Release",
+          "Entertainment"
+        ],
+        "title": "‘Pendulum’: Sincerity, Schlock and the Unease Before the Song"
+      },
+      "status": "completed",
+      "submitted_at": 1798790312,
+      "task_id": "ipSqNSxRf843bKDjbXGysR",
+      "title": "Longform narration draft | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New Age H"
+    },
+    "astrotobby:1f2d0ec8982b6d918a4c6f2f:source-audit:v6": {
+      "account": 1,
+      "balance_after": 239,
+      "balance_before": 241,
+      "completed_at": 1798790289,
+      "created_at": 1798790244,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 239,
+      "refresh_before": 241,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Heyman’s parents’ experiences around a New Age spiritual group occurred in the late 1970s, according to the director’s statement quoted by News-Herald; the excerpt also mentions a tragedy but gives no date for it. [S2]",
+          "In the film sequence described by News-Herald, Patrick and Abigail’s domestic scene and dance to Bob Dylan’s “Forever Young” establish the opening; moans are heard before the song. Later, the New Agers separate Patrick from Abigail, and Abigail undertakes a journey. [S2]",
+          "The reviews were published on December 30, 2026 (Variety, News-Herald, TheWrap) and January 1, 2027 (The Hollywood Reporter). These are publication dates, not dates of events in the film or Heyman’s family history. [S1; S2; S3; S4]"
+        ],
+        "conflicts_or_unknowns": [
+          "The reviews offer differing critical assessments, not a clear factual contradiction: News-Herald describes the couple’s separation and Abigail’s journey; TheWrap says the film sustains horror through its final shot while prolonging uncertainty over Patrick’s reaction; THR says the premise rarely feels credible. [S2; S3; S4]",
+          "The excerpts do not identify the New Age group connected to Heyman’s parents, explain the tragedy, or establish that the film depicts those real events directly. [S2; S3]",
+          "The excerpts do not detail Abigail’s journey, explain her reasons for undertaking it, or reveal what occurs in the final shot. [S2; S4]",
+          "TheWrap calls Abigail’s behavior “off” but the excerpt does not explain that characterization; it should not be expanded into a specific motive or condition. [S4]",
+          "Variety’s supplied excerpt does not provide substantive review text beyond headline and brief summary-like material, so it cannot support more detailed claims about that review. [S1]",
+          "The bundle does not establish overall audience response or a consensus among critics."
+        ],
+        "core_story_facts": [
+          "Heyman’s stated personal starting point for Pendulum was his parents’ experiences around a New Age spiritual group in the late 1970s and a tragedy they experienced; THR also connects the script to his upbringing in a New Age community. The excerpts do not establish that the film directly depicts those events. [S2; S3]",
+          "The central couple is Patrick, played by Joseph Gordon-Levitt, and Abigail, played by Phoebe Dynevor; News-Herald identifies them as married. [S2]",
+          "The domestic opening presents Patrick and Abigail dancing to Bob Dylan’s “Forever Young,” a scene News-Herald describes as idyllic. [S2]",
+          "News-Herald says moans precede the song, introducing unease before the apparently idyllic home scene. [S2]",
+          "As the story progresses, the New Agers separate Patrick from Abigail, while Abigail is described as willing to undertake a dramatic journey; the excerpt does not give her reasons or the journey’s details. [S2]",
+          "TheWrap frames Patrick’s emotional repression as part of the character setup, pointing to his beard and his having stopped wearing cable-knit sweaters; these are the reviewer’s interpretive cues. [S4]",
+          "TheWrap says the film lingers on whether Patrick is overreacting to banal New Age buzzwords, yet continues to play as horror through the final shot. [S4]",
+          "THR’s central critical reservation in the excerpt is that the New Age premise, despite its connection to Heyman’s upbringing, rarely feels credible on screen. [S3]"
+        ],
+        "critical_context": [
+          "The excerpts support distinguishing the film’s fictional plot from the director’s reported personal inspiration; they do not establish it as a factual retelling. [S2; S3]",
+          "TheWrap’s characterization of Patrick and Abigail and the other reviewers’ assessments are critical interpretations, not independently verified facts about real people or events. [S3; S4]",
+          "Variety’s headline calls the film a sinister cult thriller, but its excerpt is too limited to substantiate a fuller account of Variety’s review. [S1]"
+        ],
+        "supported_facts": [
+          "The film is Pendulum, starring Joseph Gordon-Levitt and Phoebe Dynevor. [S1; S2; S3; S4]",
+          "News-Herald reports that director Mark Heyman described the film as deeply personal, drawing on his parents’ experiences around a New Age spiritual group in the late 1970s and a tragedy they experienced. THR separately says the script was inspired by Heyman’s upbringing in a New Age community. [S2; S3]",
+          "News-Herald identifies Gordon-Levitt’s Patrick and Dynevor’s Abigail as a married couple and describes them dancing at home to Bob Dylan’s “Forever Young.” [S2]",
+          "News-Herald says moans are heard before the Dylan song and that the New Agers later separate Patrick from Abigail while Abigail willingly embarks on a dramatic journey. [S2]",
+          "TheWrap describes Patrick as emotionally repressed, citing his beard and having stopped wearing cable-knit sweaters; it says the film prolongs the question of whether he overreacts to New Age buzzwords but remains a horror movie through the final shot. [S4]",
+          "THR says the New Age premise rarely feels credible on screen. [S3]",
+          "The supplied publication timestamps are December 30, 2026 for S1, S2, and S4, and January 1, 2027 for S3. [S1; S2; S3; S4]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798790244,
+      "task_id": "epgYhQmrSMJf3MdetjzoLD",
+      "title": "Longform source audit | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New Age Horr"
+    },
+    "astrotobby:1f2d0ec8982b6d918a4c6f2f:story-outline:v7": {
+      "account": 1,
+      "balance_after": 239,
+      "balance_before": 239,
+      "completed_at": 1798790309,
+      "created_at": 1798790289,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 239,
+      "refresh_before": 239,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the headline’s sincere-versus-schlocky contrast in every movement; establish it up front and return to it only for the payoff.",
+          "Do not invent plot details, scenes, character roles, New Age practices, supernatural elements, or performance assessments.",
+          "Do not go beyond the headline’s characterization to claim whether the film succeeds overall or merits a recommendation."
+        ],
+        "central_question": "Can a horror film’s sincerity coexist with the qualities implied by calling it schlocky?",
+        "hook": "The headline puts Joseph Gordon-Levitt and Phoebe Dynevor in a New Age horror film described as “sincere if schlocky”—a tension that raises the story’s central question without requiring an invented scene.",
+        "movements": [
+          "0:00–0:50 — Establish the headline’s contrast and identify the film as New Age horror starring Joseph Gordon-Levitt and Phoebe Dynevor. Note that no scene-level hook is available in the supplied material.",
+          "0:50–1:50 — Introduce the two named leads and the genre frame. Do not infer their roles, performances, or screen time.",
+          "1:50–3:00 — Examine what the New Age horror label establishes: the film’s stated genre identity. Make clear that the supplied text gives no plot or examples of how the film uses that frame.",
+          "3:00–4:40 — Center the review’s qualified description, “sincere if schlocky.” Treat the terms as the headline’s tension, not as judgments supported by examples that are absent here.",
+          "4:40–6:00 — Pay off the central question narrowly: the headline presents sincerity and schlockiness as coexisting qualities. The review’s supporting argument and any broader verdict are unavailable in the supplied text."
+        ],
+        "payoff": "The supported takeaway is that the headline frames Pendulum as both sincere and schlocky. The supplied material does not establish which quality dominates, why the reviewer uses those terms, or whether the film succeeds overall."
+      },
+      "status": "completed",
+      "submitted_at": 1798790290,
+      "task_id": "dMoRAMVmCJENtj5GzkqTBN",
+      "title": "Longform story outline | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New Age Hor"
     },
     "astrotobby:227325cd918bf1c08e3ea24a:engagement-revision:v8:1": {
       "account": 4,
@@ -10040,6 +10385,106 @@
       "submitted_at": 1798001231,
       "task_id": "KBvxuDSp6g66qQZDsy8Yr7",
       "title": "Longform story outline | Last call for 2026 Black Friday streaming deals! Here’s a list"
+    },
+    "astrotobby:7bf989d5e8b1a7d1fe9d3774:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 202,
+      "balance_before": 202,
+      "completed_at": 1798791460,
+      "created_at": 1798791446,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 202,
+      "refresh_before": 202,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and full source excerpts are not available in the message text, so I cannot assess the revision or provide meaningful scores."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798791447,
+      "task_id": "S3HoWMsqiXxr22svBBwgjD",
+      "title": "Independent engagement re-review 0 | Alicia Keys to Return as Host of the 2027 Grammys"
+    },
+    "astrotobby:7bf989d5e8b1a7d1fe9d3774:engagement-review:v1:1": {
+      "account": 1,
+      "balance_after": 198,
+      "balance_before": 198,
+      "completed_at": 1798791627,
+      "created_at": 1798791612,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 198,
+      "refresh_before": 198,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and complete source excerpts are not visible in the provided message, so a reliable review and score aren’t possible."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798791614,
+      "task_id": "6vgxDTZBjz3EFN3KyswK3T",
+      "title": "Independent engagement re-review 1 | Alicia Keys to Return as Host of the 2027 Grammys"
+    },
+    "astrotobby:7bf989d5e8b1a7d1fe9d3774:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 198,
+      "balance_before": 201,
+      "completed_at": 1798791550,
+      "created_at": 1798791491,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": 198,
+      "refresh_before": 201,
+      "rejection_history": [],
+      "result": {
+        "narration": "Alicia Keys is returning to host the Grammys for the first time since 2020. The reason that matters is bigger than a familiar face stepping back onto a familiar stage. The show is changing networks, and Keys will be the first woman to host it three times. So the question is simple: what does her return bring to a ceremony beginning a new chapter, and what will it have to prove?\n\nThe announcement arrived just after midnight on New Year’s Eve, during ABC’s broadcast of Dick Clark’s New Year’s Rockin’ Eve. In a prerecorded video, Keys shared the news with her husband, producer and artist Swizz Beatz. “I didn’t know I was going to do this again,” she said. “But I’m going to host the 2027 Grammys, baby.” The surprise was not that Keys had never hosted before. She had. It was that, after six years with Trevor Noah at the helm, the Grammys were turning back to a host whose own history with the awards reaches well beyond the job.\n\nKeys first hosted in 2019, then returned in 2020. That second ceremony became difficult to navigate before it began. Kobe Bryant died just hours before the show, which was held at what was then called the Staples Center. Keys had to lead a live awards night in the immediate aftermath of a tragedy. Variety later described the ceremony as almost entirely free of jokes, and said her earnest tone fit the solemnity of the moment. That is one concrete chapter in her hosting history. It does not tell us what the 2027 show will be like. But it helps explain why the return carries a particular memory for viewers.\n\nHer connection to the Grammys began long before she became host. Keys has won 17 Grammy Awards. At 21, she won five in a single night, following her debut album. She has performed on the Grammy stage nine times. The return therefore brings together two roles she has held in very different ways: recipient and performer, then the person guiding the ceremony. This time, she will do it for a third occasion. Billboard reports that she will be the first woman to host the telecast three times.\n\nThe years between her last turn and this one also give the announcement its shape. Trevor Noah hosted from 2021 through 2026. Before Keys’ two-year run, James Corden hosted in 2017 and 2018, and LL Cool J hosted from 2012 through 2016. There was no single host from 2006 to 2011. Keys’ return is not simply the next name in an uninterrupted line. It follows a six-year stretch with one host, and returns the ceremony to someone who has already stood at its center.\n\nBut the host is only part of what changes in 2027. The Grammys will air on ABC, with the live ceremony also available on Disney+ and Hulu. It will come from Crypto.com Arena in Los Angeles on February 7. The show last aired on ABC in 1972, then spent more than five decades on CBS, through 2026. That is a substantial change in where audiences will find the ceremony. Disney Entertainment Television chairman Debra OConnell called Keys the right host to open this new chapter. That is the network’s view of the choice. The broadcast itself will show how the transition works for viewers.\n\nThe timing adds another layer. On February 5, two days before the Grammys, Keys and Swizz Beatz are scheduled to release Lovers Rose, their first collaborative album. Keys described the timing as “incredibly full circle,” connecting the album and her return to the stage. The couple referred to themselves as “the Deans” in the announcement video, a reference to Swizz Beatz’s given name, Kasseem Daoud Dean. Then, one week after the Grammys, Keys is scheduled to perform at the opening ceremony of Super Bowl LXI, on Valentine’s Day. Swizz Beatz is set to make a special appearance there as well. The Super Bowl will also air on ABC, along with ESPN and Disney+.\n\nThose dates make for a packed stretch: a joint album release, the Grammy telecast, then a Super Bowl performance. The events are close together, but the available details do not establish that they are one coordinated campaign. What they do show is that Keys will appear in several major music moments within ten days. The Grammys will fall right between the album and the Super Bowl. That places her return inside a busy public week, rather than making it a stand-alone announcement.\n\nThe nominees offer another piece of the picture. The Hollywood Reporter describes the 2027 general field as women-dominated. British singer Raye leads with 11 nominations. Spanish musician Rosalía has nine. Olivia Rodrigo, Ella Langley and Phoebe Bridgers each have seven. Those are the reported figures; they do not predict who will win or what the broadcast will emphasize. They do give the ceremony a clear group of artists and performances for its host to introduce. Grammy CEO Harvey Mason Jr. praised Keys’ ability to bring people from around the world together, and said the Academy looked forward to having her on the stage again.\n\nThe ceremony’s format is still an open question. A musician can bring a direct connection to the performances and the artists, but hosting a live awards show is its own task. Keys has done it twice before; the first of those shows followed her arrival as a celebrated Grammy winner, and the second unfolded on a night marked by sudden loss. The 2027 broadcast will be different again: a new network home, a return after six years away, and a host who now has 17 wins behind her. The sources do not say what the show’s jokes, tributes or running order will be. Nor can they say yet how viewers will respond.\n\nSo what does Keys’ return bring to this new chapter? It brings a host who has already led the ceremony twice, a history with the awards that began when she was 21, and a distinction no woman has held before: hosting the Grammys three times. Those facts make the choice significant. They do not settle whether the ABC-era ceremony will succeed. That answer will come on February 7, when the broadcast begins. Until then, the clearest payoff is the reunion itself: the Grammys are returning to ABC, and Alicia Keys is returning to the stage that has been part of her story since the start."
+      },
+      "status": "completed",
+      "submitted_at": 1798791492,
+      "task_id": "2Hsd9GU6drtpa74jskTqzM",
+      "title": "Manus targeted engagement revision 1 | Alicia Keys to Return as Host of the 2027 Grammys"
+    },
+    "astrotobby:7bf989d5e8b1a7d1fe9d3774:engagement-revision:v3:2": {
+      "account": 1,
+      "balance_after": 196,
+      "balance_before": 197,
+      "completed_at": 1798791709,
+      "created_at": 1798791651,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 196,
+      "refresh_before": 197,
+      "rejection_history": [],
+      "result": {
+        "narration": "The Grammys are changing networks—and the person chosen to lead that first ABC broadcast is someone who has hosted the show before. Alicia Keys is returning for 2027, six years after her last turn. She’ll be the first woman to host the telecast three times. The choice links a new broadcast home to a familiar face, but the ceremony itself will have to make that transition in front of viewers.\n\nKeys announced her return in a prerecorded video during ABC’s New Year’s Rockin’ Eve broadcast. Her husband, producer and artist Swizz Beatz, joined her. “I didn’t know I was going to do this again,” she said. “But I’m going to host the 2027 Grammys, baby.” The announcement came just after midnight on New Year’s Eve. It was a return, not a debut: Keys hosted in 2019 and 2020.\n\nThose two ceremonies give viewers a point of reference, but they weren’t alike. In 2020, Kobe Bryant died just hours before the show, which took place at what was then called the Staples Center. Keys had to lead a live awards night in the immediate aftermath. Variety later described the ceremony as almost entirely free of jokes, and said her earnest tone fit the solemnity of the moment.\n\nThat episode matters because it shows what hosting can demand when the evening changes before it begins. It doesn’t tell us what Keys will do in 2027, or what tone the show will take. It does give her return a specific memory: she has already guided the ceremony through a night when celebration had to share the stage with grief.\n\nHer connection to the Grammys goes back further than her hosting years. Keys has won 17 Grammy Awards. At 21, she won five in a single night, after the release of her debut album. She has also performed on the Grammy stage nine times. In 2027, she returns not only as someone who knows how to present the show, but as an artist with a long history inside it. Her award wins and performances establish a personal connection to the ceremony; the hosting role asks her to guide the whole evening.\n\nThe path back to the host’s chair has included a long stretch with one person at the center. Trevor Noah hosted from 2021 through 2026, following Keys’ two years. Before her, James Corden hosted in 2017 and 2018, and LL Cool J hosted from 2012 through 2016. The telecast has also had periods without a single host. Keys’ return follows six consecutive years with Noah, the longest single-host stretch among the runs described here. It brings back someone who has already led the ceremony twice, rather than introducing a new host to the role.\n\nBut the Grammys in 2027 won’t simply be the old show with a returning host. The ceremony is moving to ABC after more than five decades on CBS. The Grammys last aired on ABC in 1972. The next telecast is scheduled for February 7 at Crypto.com Arena in Los Angeles. Viewers will also be able to watch live on Disney+ and Hulu.\n\nThat change affects where audiences can find the show. ABC is the broadcast network, while Disney+ and Hulu are also listed as live viewing options. The available details identify the date, venue and platforms, but do not describe a new format. Disney Entertainment Television chairman Debra O’Connell called Keys the right host to open this new chapter. That is the network’s assessment of the choice. The practical test will be whether the ceremony reaches its audience and feels at home in its new broadcast setting.\n\nThere’s another reason this return lands in a busy moment for Keys. On February 5, two days before the Grammys, Keys and Swizz Beatz are scheduled to release Lovers Rose, their first collaborative album. Keys described the timing as “incredibly full circle,” connecting the album with her return to the Grammy stage. In the announcement video, the couple referred to themselves as “the Deans,” using Swizz Beatz’s given name, Kasseem Daoud Dean.\n\nThen, on Valentine’s Day, a week after the Grammys, Keys is scheduled to perform at the opening ceremony of Super Bowl LXI. Swizz Beatz is set to make a special appearance there as well. The Super Bowl will air on ABC, ESPN and Disney+. The sequence is clear: a joint album release, the Grammys, then a major televised performance. The available details don’t establish that these events are part of one coordinated campaign, but they place Keys in several high-profile music moments close together. The Grammys sit between the album release and the Super Bowl performance, giving the hosting return a distinct place in that packed schedule.\n\nThe nominees give the ceremony its own center of gravity. The Hollywood Reporter describes the 2027 general field as women-dominated. British singer Raye leads with 11 nominations. Spanish musician Rosalía has nine. Olivia Rodrigo, Ella Langley and Phoebe Bridgers each have seven. That puts the leading nominee and the next four artists in view, with three performers tied on seven. The list gives a sense of who will shape the awards conversation, but it doesn’t predict the winners or tell us which performances the broadcast will feature.\n\nGrammy CEO Harvey Mason Jr. praised Keys’ ability to bring people from around the world together, and said the Academy looked forward to having her onstage again. That praise speaks to the reason the choice can feel natural: she is a Grammy winner and performer returning to a show she has hosted. But familiarity is not the same as certainty. A live awards ceremony still has to balance the artists, the honors and the pace of the night.\n\nKeys has faced that job twice, under very different circumstances. The 2020 ceremony showed how quickly a host may need to respond when the night becomes more solemn than planned. In 2027, the challenge will be different: leading a return to ABC, after six years away from the host’s chair, while the nominees and performances take focus. The sources don’t say what the jokes, tributes or running order will be, and they can’t tell us yet how viewers will respond.\n\nWhat they do establish is the shape of the choice. The Grammys are bringing back an experienced host whose own career is closely tied to the award, at the same time the ceremony begins a new broadcast era. That makes Keys’ return more than a familiar name on the program. It gives the show a connection to its past as it changes where and how it meets its audience. The measure of that decision won’t be the announcement. It will be whether the ceremony can make the transition feel like a night for the artists—and not just a change of address."
+      },
+      "status": "completed",
+      "submitted_at": 1798791652,
+      "task_id": "VgzJanGVmb2v5Cois5zkWv",
+      "title": "Manus targeted engagement revision 2 | Alicia Keys to Return as Host of the 2027 Grammys"
     },
     "astrotobby:7c2a7ecc47cda49a077a190e:final-review:v8": {
       "account": 1,
@@ -20267,6 +20712,123 @@
       "task_id": "du3W4wcvT6aWabXSJePqHm",
       "title": "Longform story outline | Sony Music Entertainment Japan Pulls Down AI Fan-Made ‘Demon Slayer’ Pic; Creator Cops To Borro"
     },
+    "astrotobby:bf391d50fb6f2d6c4e2e8535:source-audit:v6": {
+      "account": 1,
+      "balance_after": 242,
+      "balance_before": 243,
+      "completed_at": 1798790113,
+      "created_at": 1798790073,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 242,
+      "refresh_before": 243,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Dec. 31: Variety says Dave Chappelle was being interviewed by Andy Cohen and Anderson Cooper during CNN’s “New Year’s Eve Live” and asked Cohen whether his recent engagement was true. [S2]",
+          "Jan. 1, 2027: Variety published its report at 2027-01-01T05:55:27+00:00. Decider and Deadline also published reports on Jan. 1; The Hollywood Reporter’s Times Square report is timestamped 2026-12-31T20:19:07+00:00. These are publication times, not the event time. [S1; S2; S3; S4]"
+        ],
+        "conflicts_or_unknowns": [
+          "No substantive disagreement about the exchange appears in the supplied excerpts; only Variety addresses it. Variety’s headline calls it a homophobic joke and quotes “I Thought You Was a Wife!”, but the supplied article excerpt does not include that line or the surrounding exchange. This is an evidentiary gap, not a demonstrated contradiction. [S2]",
+          "The excerpt does not provide the full joke or its context, Cohen’s or Cooper’s response, audience reaction, or any subsequent clarification or apology. [S2]",
+          "The excerpt describes Cohen as recently engaged but provides no further details about the engagement or its announcement. [S2]",
+          "The bundle does not contain substantive reporting from another publisher that verifies the headline’s quoted line or characterization. [S1; S2; S3; S4]",
+          "The evidence does not meet the requested threshold of six distinct core-story facts from at least three independent publishers. Only Variety’s supplied substantive excerpt covers the lead event; the other excerpts concern separate topics. [S1; S2; S3; S4]"
+        ],
+        "core_story_facts": [
+          "On Dec. 31, Dave Chappelle appeared as an interview guest with Andy Cohen and Anderson Cooper during CNN’s “New Year’s Eve Live.” [S2]",
+          "During that interview, Chappelle asked Cohen whether his recent engagement was true; the supplied excerpt gives the question as “Is that true, Andy?” and then cuts off. [S2]"
+        ],
+        "critical_context": [
+          "Variety’s headline characterizes the exchange as a homophobic joke and quotes “I Thought You Was a Wife!”; the supplied substantive excerpt does not show that line or enough dialogue to establish its wording and context. Attribute this wording and characterization to the headline rather than presenting them as independently verified by the excerpt. [S2]",
+          "Decider identifies the program as CNN’s “New Year’s Eve Live with Anderson Cooper and Andy Cohen,” describing its 2026 edition as coverage welcoming 2027; it says the edition would not be available to stream live on HBO Max. This is program context, not corroboration of the Chappelle exchange. [S1]",
+          "Deadline’s excerpt covers a separate moment in which Cohen and Anderson Cooper played “Agree or Disagree” with Bridget Everett and Cohen objected to treating AI as a friend. It does not substantiate the Chappelle exchange. [S4]",
+          "The Hollywood Reporter excerpt concerns the Times Square ball drop and Ryan Seacrest’s broadcast, not the lead event. [S3]",
+          "Do not infer the full joke, reactions, or consequences from the truncated Variety excerpt. [S2]"
+        ],
+        "supported_facts": [
+          "Variety reports that Chappelle was interviewed by Cohen and Cooper during the Dec. 31 broadcast and asked Cohen about his recent engagement. [S2]",
+          "The supplied Variety excerpt reproduces Chappelle asking, “Is that true, Andy?” [S2]",
+          "Variety’s headline—not the supplied substantive excerpt—uses the quoted line “I Thought You Was a Wife!” and characterizes the joke as homophobic. [S2]",
+          "Decider says CNN’s 2026 edition of “New Year’s Eve Live with Anderson Cooper and Andy Cohen” would not be available to stream live on HBO Max. [S1]",
+          "Deadline reports Cohen made separate remarks about AI during the broadcast in a game with guest Bridget Everett. [S4]",
+          "The Hollywood Reporter excerpt describes the Times Square ball drop and Ryan Seacrest’s broadcast, rather than the Chappelle-Cohen exchange. [S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798790074,
+      "task_id": "RijUcJja5M5Yv7KZEtNr3t",
+      "title": "Longform source audit | Dave Chappelle Makes Homophobic Joke About Andy Cohen’s Engagement During ‘New Year’s Eve Live’:"
+    },
+    "astrotobby:bf391d50fb6f2d6c4e2e8535:source-audit:v6:fact-recovery": {
+      "account": 1,
+      "balance_after": 241,
+      "balance_before": 242,
+      "completed_at": 1798790161,
+      "created_at": 1798790134,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 241,
+      "refresh_before": 242,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "On Dec. 31, during CNN’s New Year’s Eve Live, Andy Cohen and Anderson Cooper interviewed Dave Chappelle. [S2]",
+          "During the interview, Chappelle asked Cohen about his recent engagement and made the remarks reported in the excerpt. [S2]"
+        ],
+        "conflicts_or_unknowns": [
+          "The supplied excerpts do not establish six distinct core-story facts across three publishers. Only Variety’s excerpt reports the Chappelle-Cohen exchange; the other sources do not corroborate or develop it."
+        ],
+        "core_story_facts": [
+          "Chappelle asked Cohen, “Is that true, Andy?” in reference to Cohen’s recent engagement, then said, “I thought you was a wife.” [S2]",
+          "Chappelle added that John Mayer was “crestfallen” because Cohen had “fell for some other dude.” [S2]"
+        ],
+        "critical_context": [
+          "The exchange took place on CNN’s New Year’s Eve Live during an interview with Chappelle. [S2]",
+          "The Variety excerpt characterizes Chappelle’s remark as a homophobic joke. [S2]"
+        ],
+        "supported_facts": [
+          "Decider reported that New Year’s Eve Live with Anderson Cooper and Andy Cohen was available on CNN with a valid cable login and was not available to stream live on HBO Max. [S1]",
+          "During the same broadcast, Cohen and Anderson Cooper played “Agree or Disagree” with guest Bridget Everett, and Cohen criticized AI. [S4]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798790135,
+      "task_id": "UZSP5y8cXjxPXujL5wVanE",
+      "title": "Longform source-audit recovery | Dave Chappelle Makes Homophobic Joke About Andy Cohen’s Engagement During ‘New Year’s E"
+    },
+    "astrotobby:bf391d50fb6f2d6c4e2e8535:story-outline:v7": {
+      "account": 1,
+      "balance_after": 242,
+      "balance_before": 242,
+      "completed_at": 1798790133,
+      "created_at": 1798790113,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 242,
+      "refresh_before": 242,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not restate the headline and quote in every movement.",
+          "Do not treat the headline’s characterization as independently established fact.",
+          "Do not invent the surrounding exchange, audience response, intent, or aftermath."
+        ],
+        "central_question": "What does the reported joke about Andy Cohen’s engagement show—and what can we responsibly conclude from the limited details available?",
+        "hook": "Dave Chappelle reportedly joked about Andy Cohen’s engagement during New Year’s Eve Live, ending with: “I thought you was a wife!”",
+        "movements": [
+          "Hook and setup (about 1 minute): Establish the reported setting, the engagement, and the quoted punchline. The headline characterizes the joke as homophobic; make clear that this is the headline’s framing.",
+          "What is known (about 1–2 minutes): Identify the reported people and occasion. Note that the visible source gives no surrounding exchange, full clip, or response. A fuller transcript or video would be needed to establish context.",
+          "Why the framing matters (about 2 minutes): Focus on the headline’s stated issue: a joke about a gay man’s engagement using gendered wording. Distinguish the headline’s characterization from conclusions the available text cannot substantiate; avoid claims about intent or audience reaction.",
+          "Supported payoff (about 1 minute): Return to the specific reported quote and setting. Conclude that the headline presents the moment as controversial, while the limited source text does not establish the full context, reception, or consequences."
+        ],
+        "payoff": "The strongest supported conclusion is narrow: the headline reports a joke about Cohen’s engagement on New Year’s Eve Live and frames it as homophobic. The visible source text does not provide enough evidence to assess the full exchange or its reception."
+      },
+      "status": "completed",
+      "submitted_at": 1798790114,
+      "task_id": "WkGrm5gUNRQHFfXJ8VBgHD",
+      "title": "Longform story outline | Dave Chappelle Makes Homophobic Joke About Andy Cohen’s Engagement During ‘New Year’s Eve Live’"
+    },
     "astrotobby:bf777ec8c2c9a67cb9cd7175:engagement-revision:v8:1": {
       "account": 4,
       "balance_before": 120,
@@ -22634,6 +23196,305 @@
       "submitted_at": 1798015854,
       "task_id": "W4CCjEkc9Vkfyf2mzX7GgQ",
       "title": "Longform story outline | Clint Eastwood Appreciation: Why His Final Film Was One Of His Best"
+    },
+    "astrotobby:d68e784770399814b85098cf:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 235,
+      "balance_before": 237,
+      "completed_at": 1798790456,
+      "created_at": 1798790422,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 235,
+      "refresh_before": 237,
+      "rejection_history": [],
+      "result": {
+        "clarity": 5,
+        "hook": 6,
+        "overall": 4.5,
+        "pacing": 3,
+        "payoff": 4,
+        "repeated_ideas": [
+          "Abigail accepts the commune’s belief that Maya remains spiritually present, while Patrick remains skeptical.",
+          "Joanna is a terminal cancer patient who jokes with Patrick, offers him a hallucinogenic joint, and contributes to his final-act descent.",
+          "The film’s mirror visions, nightmares, and spaghetti-related shock are described twice.",
+          "The review’s verdict—strong performances and grief material undermined by hokey horror—is repeated several times.",
+          "Mark Heyman’s New Age background and personal inspiration are repeated."
+        ],
+        "retention": 3,
+        "specificity": 7,
+        "story_arc": 5,
+        "unsupported_claims": [
+          "The late-sixties-and-early-seventies framing is more specific than the visible source excerpts, which establish a 1970s setting.",
+          "Jacki Weaver’s stated age of 79 is not substantiated by the visible excerpts.",
+          "The 109-minute runtime and detailed production credits are not substantiated by the visible excerpts.",
+          "The prediction that the film will find a better reception on streaming than in theaters is not substantiated by the visible excerpts.",
+          "Calling Manson Family and Jonestown “two peace-loving sects” omits the source’s qualification that they were initially peace-loving.",
+          "The claims that the cult uses “a form of fascism” and systematically drives a wedge between the couple are not established by the visible excerpts."
+        ],
+        "weaknesses": [
+          "Repeated plot and critical points substantially inflate the narration; consolidate the duplicated material.",
+          "The long producer and crew roll call interrupts the review and does not support its central argument; cut or sharply reduce it.",
+          "The broad opening delays the grieving couple and retreat, weakening the hook and early momentum.",
+          "Plot summary overwhelms the critical arc; focus the examples around the contrast between grief drama and hokey horror.",
+          "Loaded terms such as “total psychological warfare” and “fascism” blur interpretation with fact; qualify or substantiate them.",
+          "The supplied narration cuts off mid-sentence at “st…”, leaving its conclusion and payoff incomplete."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798790424,
+      "task_id": "DfowXoAdMmxJQxgYpUzkka",
+      "title": "Independent engagement re-review 0 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:d68e784770399814b85098cf:engagement-review:v1:1": {
+      "account": 1,
+      "balance_after": 233,
+      "balance_before": 233,
+      "completed_at": 1798790527,
+      "created_at": 1798790505,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 233,
+      "refresh_before": 233,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and complete source excerpts are not visible in the provided text, so I can’t assess or score the revision."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798790508,
+      "task_id": "RqBj4pxYVS2RgsWNLTg4Je",
+      "title": "Independent engagement re-review 1 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:d68e784770399814b85098cf:engagement-review:v1:2": {
+      "account": 1,
+      "balance_after": 228,
+      "balance_before": 228,
+      "completed_at": 1798790672,
+      "created_at": 1798790650,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 228,
+      "refresh_before": 228,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and complete source excerpts are not visible in the message. I can’t assess the script or verify its claims without access to their contents."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798790652,
+      "task_id": "mtDj3HxoV8FaSqbojPyVgD",
+      "title": "Independent engagement re-review 2 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:d68e784770399814b85098cf:engagement-review:v1:3": {
+      "account": 1,
+      "balance_after": 223,
+      "balance_before": 223,
+      "completed_at": 1798790832,
+      "created_at": 1798790811,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 223,
+      "refresh_before": 223,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and full source excerpts are not visible in the provided text, so a grounded review and score cannot be completed."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798790813,
+      "task_id": "Ah8y2KgvwPBjunbEu6rXvT",
+      "title": "Independent engagement re-review 3 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:d68e784770399814b85098cf:engagement-review:v1:4": {
+      "account": 1,
+      "balance_after": 212,
+      "balance_before": 212,
+      "completed_at": 1798790974,
+      "created_at": 1798790960,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 212,
+      "refresh_before": 212,
+      "rejection_history": [],
+      "result": {
+        "clarity": 1,
+        "hook": 1,
+        "overall": 1,
+        "pacing": 1,
+        "payoff": 1,
+        "repeated_ideas": [],
+        "retention": 1,
+        "specificity": 1,
+        "story_arc": 1,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and full source excerpts are not available in the visible message, so these scores are placeholders rather than an evidence-based review."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798790961,
+      "task_id": "ARSmaLP6JTA5h8FBuKicVs",
+      "title": "Independent engagement re-review 4 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:d68e784770399814b85098cf:engagement-review:v1:5": {
+      "account": 1,
+      "balance_after": 208,
+      "balance_before": 208,
+      "completed_at": 1798791095,
+      "created_at": 1798791075,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 208,
+      "refresh_before": 208,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and full source excerpts are not visible here, so I can’t assess or score the revision."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798791076,
+      "task_id": "F5N9AMho3or9UYjpY9trG5",
+      "title": "Independent engagement re-review 5 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky"
+    },
+    "astrotobby:d68e784770399814b85098cf:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 233,
+      "balance_before": 235,
+      "completed_at": 1798790504,
+      "created_at": 1798790458,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 233,
+      "refresh_before": 235,
+      "rejection_history": [],
+      "result": {
+        "narration": "Patrick and Abigail arrive at a New Mexico retreat after losing their baby daughter. They are looking for a way through grief. The people who run the retreat promise healing. But the longer the couple stays, the harder it becomes to tell comfort from control. That tension gives *Pendulum* its strongest idea: a sincere story about loss, caught inside a horror movie that often reaches for cheap shocks.\n\nThe film opens with Patrick and Abigail at home during a birth. The scene plays in one unbroken shot, in their adobe house, by candlelight. Bob Dylan’s Forever Young plays in the background. Abigail is in labor, and the moment seems poised to become a family memory. Then the birth ends in tragedy. The film later reveals that their daughter, Maya, died during the process.\n\nThat opening gives the film a real emotional center. Patrick, a veterinarian played by Joseph Gordon-Levitt, and Abigail, a social worker played by Phoebe Dynevor, are not entering the retreat out of idle curiosity. They are trying to live with an unbearable loss. Their pain shapes the decisions that follow, even when those decisions seem hard to believe.\n\nThey travel to the remote compound at the invitation of Jimmy, a colleague of Abigail’s. Norman Reedus plays him as a grungy, easygoing hippie who believes spiritual practice can help her heal. Patrick is wary from the start. Abigail, though, is willing to give the place a chance. That difference becomes the fault line the retreat can press on.\n\nThe compound is led by Ella-Rose, played by Jacki Weaver. She claims to channel a nineteenth-century spiritual teacher called the Shining One. His teachings describe the body as a vessel for the soul. The idea gives the group’s rituals a framework, while Ella-Rose’s trances give those beliefs a human face. It is an unsettling setup, though the film sometimes pushes the character toward a familiar, over-the-top image of a creepy spiritual leader.\n\nThe retreat’s other practices are just as strange. Participants gather for group sessions led by Cora, played by Anna Deavere Smith. They use crystals said to have healing powers. Weighted pendulums swing over people’s heads to detect negative energy. Some members dance naked around a fire. Patrick watches these rituals with suspicion, while Abigail becomes more open to what the group offers.\n\nThe most troubling promise concerns Maya. The women in the community suggest that the baby remains present in spirit. They tell Abigail that she must acknowledge this presence and then separate from it if she is to move forward. For a grieving parent, that idea could feel comforting, frightening, or both. The film’s better scenes let the uncertainty sit between those possibilities. The retreat’s language offers Abigail a way to understand her loss, but it also gives the group influence over how she experiences it.\n\nPatrick does not accept the community’s explanations. His skepticism keeps him outside the group, and that isolation makes him more vulnerable to a different kind of influence. He grows closer to Joanna, a terminal cancer patient played by Jena Malone. She treats the workshop as a last hope. During a group exercise, she shares a risqué joke with him. Later, she offers him a joint laced with hallucinogens, despite the compound’s rules against drugs.\n\nThat choice sends Patrick into a chaotic stretch of the film. His experience blurs what he sees and what may be real. The movie turns to mirror visions and nightmares, then to a grisly surprise involving Jimmy’s spaghetti and meat sauce. Patrick eventually wields a large crystal as a weapon. These moments push the story firmly into horror, but they also show the film’s central imbalance. It has built its tension from grief and manipulation, then interrupts that tension with familiar shocks that do not always land.\n\nMark Heyman wrote and directed the film. He has said the script draws on his own upbringing in a New Age community during the late 1970s. The story focuses on a movement that can offer belonging and emotional support. It also shows how that language can become a tool for pressure when a group claims authority over a person’s grief.\n\nThe film evokes real histories of groups that began with peaceable aims and ended in violence, including the Manson Family and Jonestown. Those references make the retreat’s premise feel ominous, but they also set a high bar. *Pendulum* is more focused on a couple’s private crisis than on tracing a group’s path to mass violence. Its suspense works best when it stays close to Patrick and Abigail, rather than leaning on broad comparisons or treating every eccentric member as proof of danger.\n\nThat focus also explains why the performances matter. Gordon-Levitt and Dynevor play the couple’s confusion and pain without turning their grief into a simple argument about who is right. Patrick’s rational defenses do not make him immune to manipulation. Abigail’s openness does not mean she has stopped thinking for herself. Their responses are different, and the retreat seems to deepen that difference.\n\nThe film hints that the community is exploiting the couple’s division. Abigail is encouraged to trust the group’s spiritual account of Maya. Patrick grows more isolated and turns toward Joanna. When each person is offered a separate explanation and a separate source of comfort, the marriage becomes easier to pull apart. But the film does not always develop that pressure with the same care it gives the couple’s grief. At times, the followers in the background appear so dazed or intoxicated that the compound feels less like a persuasive community than a collection of horror-movie oddballs.\n\nThe style adds to that unevenness. The camera stays close to the characters and moves through the retreat with a disorienting, enclosed feel. The look recalls the unsettled atmosphere of Darren Aronofsky’s *Mother!*, which Heyman co-wrote. But atmosphere alone cannot make every scare effective. Some images are unsettling; others feel like standard genre machinery arriving on cue.\n\nThat is why the movie’s final stretch is such a mixed payoff. The story has earned unease through the couple’s loss and their growing mistrust. Then it leans harder into hallucinatory chaos and schlock. For viewers drawn to horror, the scares may feel too familiar or too heavy-handed. For viewers drawn to the couple’s story, the genre turns can pull attention away from the emotional stakes.\n\n*Pendulum* does not present itself as a prestige study of cult life on the level of *Martha Marcy May Marlene* or *Midsommar*. It is an R-rated, atmospheric thriller with a sincere dramatic core and a taste for lurid horror. That combination gives it a clear identity, even when the parts do not fully fit together. The strongest thread remains Patrick and Abigail’s effort to survive a loss that has made them desperate for answers. The retreat offers answers, but the film leaves us uneasy about what those answers cost.\n\nThe movie was released theatrically by Vertical on January 1. Critics who find its horror too hokey may be more receptive to it on streaming, where its mix of grief drama and New Age scares can be taken at the viewer’s own pace."
+      },
+      "status": "completed",
+      "submitted_at": 1798790459,
+      "task_id": "Pba5oX6jzuKJaeJzukm5W7",
+      "title": "Manus targeted engagement revision 1 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schloc"
+    },
+    "astrotobby:d68e784770399814b85098cf:engagement-revision:v3:2": {
+      "account": 1,
+      "balance_after": 228,
+      "balance_before": 232,
+      "completed_at": 1798790648,
+      "created_at": 1798790560,
+      "credit_usage": 4,
+      "profile": "lite",
+      "refresh_after": 228,
+      "refresh_before": 232,
+      "rejection_history": [],
+      "result": {
+        "narration": "The first thing Pendulum gives us is a birth, not an explanation. Patrick and Abigail are at home in an adobe house, lit by candles. The camera holds the moment in one unbroken shot. Bob Dylan’s “Forever Young” plays as Abigail goes into labor. For a few minutes, the scene has the shape of a family memory. Then the birth ends in tragedy.\n\nOnly later do we learn what that loss means for the couple: their daughter, Maya, died during the birth. Patrick and Abigail are left trying to live with a grief neither can put aside. He is a veterinarian, played by Joseph Gordon-Levitt. She is a social worker, played by Phoebe Dynevor. Their professions do not give them a way through this. When Abigail’s colleague Jimmy invites them to a remote New Mexico retreat, they go because they need help.\n\nJimmy, played by Norman Reedus, is a grungy, easygoing hippie who believes the place can do good. Patrick is wary. Abigail is willing to try. That difference matters as soon as they reach the compound. The retreat offers a ready-made language for pain, and Abigail is more open than Patrick to hearing it.\n\nThe group is led by Ella-Rose, played by Jacki Weaver. She says she can channel the Shining One, a spiritual teacher from the nineteenth century. His teachings describe the body as a vessel for the soul. Ella-Rose’s trances turn that idea into a spectacle the visitors can watch. The setup is strange enough to unsettle Patrick, though the film sometimes makes Ella-Rose look like a familiar, exaggerated horror-movie mystic.\n\nThe visitors are also asked to take part in sessions led by Cora, played by Anna Deavere Smith. They use crystals said to have healing powers. Weighted pendulums swing above people to detect negative energy. Some members dance naked around a fire. For Patrick, each ritual is another reason to keep his distance. Abigail stays with the exercises, looking for something she can use.\n\nThen the group brings Maya into the conversation. Women at the retreat suggest that the baby is still present in spirit. They tell Abigail that she must acknowledge that presence, then separate from it to move forward. The suggestion reaches directly into the couple’s loss. It might offer comfort. It might also frighten her. The film is most effective when it lets those possibilities remain tangled, rather than deciding too quickly what Abigail should believe.\n\nThat advice also changes the balance between the couple. The retreat is no longer simply asking them to try unfamiliar rituals. It is offering Abigail an account of her daughter’s death, and a way to act on it. Patrick does not accept the group’s explanation. His skepticism leaves him apart from the people around him, while Abigail is drawn further into their care. Their different responses become a source of pressure inside the marriage.\n\nPatrick’s own turning point comes through Joanna, a terminal cancer patient played by Jena Malone. She has come to the workshop as a last hope. During a group exercise, she shares a risqué joke with Patrick. Later, despite the compound’s ban on drugs, she offers him a joint laced with hallucinogens. He accepts, and the film’s unease shifts into a more openly disorienting kind of horror.\n\nPatrick’s experience becomes hard to separate from what may be real. Mirror visions and nightmares interrupt the retreat’s routines. Then comes a grisly surprise involving Jimmy’s spaghetti and meat sauce. Later, Patrick uses a large crystal as a weapon. The scares give the film jolts of energy, but they also expose its unevenness. The story has spent time grounding the fear in a real bereavement and in the retreat’s influence over Abigail. Some of the later shocks feel like familiar genre devices arriving from a different, less focused movie.\n\nMark Heyman wrote and directed Pendulum. He has said that the script draws on his own upbringing in a New Age community during the late 1970s. That background helps explain the film’s interest in a group that can offer belonging and emotional support. The same language can become a means of pressure when its leaders claim authority over someone’s grief. The film also evokes the histories of the Manson Family and Jonestown, groups that began with peaceable aims and ended in violence. Those comparisons make the compound feel ominous, but the film’s story stays closer to one couple than to a movement’s path toward mass violence.\n\nThat narrower focus is where the performances help. Gordon-Levitt and Dynevor do not turn Patrick and Abigail into a simple contest between reason and faith. His suspicion does not protect him from manipulation. Her openness does not mean she has stopped thinking for herself. They are both trying to find a way to endure the loss, but the retreat gives them separate forms of comfort. Abigail is encouraged to trust its spiritual account of Maya. Patrick turns toward Joanna and grows more isolated from the group. As their sources of support pull in different directions, the marriage becomes easier to strain.\n\nThe film does not always make that strain feel as persuasive as the grief behind it. Some followers in the background seem so dazed or intoxicated that the compound can look less like a community with real appeal and more like a lineup of horror-movie oddballs. That weakens the tension the story has built around Abigail’s need for help and Patrick’s growing distance.\n\nHeyman keeps the camera close to the characters and moves it through the retreat with an enclosed, disorienting feel. The style recalls Mother!, which he co-wrote with Darren Aronofsky. It can make a room or ritual feel unsafe before anything overtly frightening happens. But atmosphere cannot make every scare land. Some images unsettle; others feel expected. In the final stretch, the film leans harder into hallucination and schlock, just as the couple’s story has given us a more intimate reason to worry.\n\nThat leaves Pendulum in an awkward but clear place. It is an R-rated, atmospheric thriller with a sincere dramatic core and a taste for lurid horror. It is not aiming for the same kind of cult-life study as Martha Marcy May Marlene or Midsommar. Its best material is the conflict between two people whose grief has made them hungry for answers, and whose different answers begin to separate them. The horror is less consistent than that emotional thread, and the film’s broadest shocks sometimes pull attention away from it.\n\nPendulum opened in theaters through Vertical on January 1. If the couple’s story and the New Age unease appeal more than the film’s heavy-handed scares, it is a better streaming pick than a must-see theatrical event. Watch it for Gordon-Levitt and Dynevor trying to stay connected inside a retreat that gives each of them a different way to cope. The schlock is part of the bargain, but it is not the reason the story works."
+      },
+      "status": "completed",
+      "submitted_at": 1798790564,
+      "task_id": "MNoFgoxpmuFWvWnJ9K2rGX",
+      "title": "Manus targeted engagement revision 2 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schloc"
+    },
+    "astrotobby:d68e784770399814b85098cf:engagement-revision:v3:3": {
+      "account": 1,
+      "balance_after": 223,
+      "balance_before": 227,
+      "completed_at": 1798790809,
+      "created_at": 1798790725,
+      "credit_usage": 4,
+      "profile": "lite",
+      "refresh_after": 223,
+      "refresh_before": 227,
+      "rejection_history": [],
+      "result": {
+        "narration": "Pendulum opens with a birth, and gives us no explanation for what goes wrong. Patrick and Abigail are at home in an adobe house, lit by candles. The camera stays with them in one unbroken shot as Bob Dylan’s “Forever Young” plays. Abigail goes into labor. Then the birth ends in tragedy. Only later do we learn that their daughter, Maya, died during childbirth.\n\nPatrick, played by Joseph Gordon-Levitt, is a veterinarian. Abigail, played by Phoebe Dynevor, is a social worker. Their jobs do not tell them how to live with this grief. When Abigail’s colleague Jimmy invites them to a remote New Mexico retreat, they accept because they need help. Jimmy, played by Norman Reedus, is an easygoing hippie who believes the place can do good. Patrick arrives wary. Abigail is ready to listen.\n\nThat difference gives the story its central question: will the retreat help Abigail face Maya’s death, or draw her toward answers Patrick cannot accept? At first, the compound offers a set of practices and a community. Its spiritual leader, Ella-Rose, played by Jacki Weaver, says she can channel the Shining One, a nineteenth-century spiritual teacher. His teachings describe the body as a vessel for the soul. In Ella-Rose’s trances, that belief becomes a performance for the visitors. Patrick watches from the edge, unsure what to make of it.\n\nThe retreat’s sessions are led by Cora, played by Anna Deavere Smith. Visitors handle crystals said to have healing powers. Weighted pendulums swing above them to detect negative energy. Some members dance naked around a fire. The film makes Patrick’s distance easy to understand: these rituals ask him to accept a world he cannot verify. Abigail stays involved, looking for something that might help.\n\nThen the group brings Maya into the room. Women at the retreat tell Abigail that the baby is still present in spirit. They say she must acknowledge that presence, then separate from it to move forward. The group is now offering Abigail an explanation for her loss, along with instructions for what to do next. The idea could comfort her. It could also unsettle her. The film is strongest when it leaves both possibilities open.\n\nPatrick rejects the group’s account, while Abigail continues to engage with it. They have come to the same place carrying the same loss, but they do not experience the retreat in the same way. Its rituals bring Abigail further into the group, while Patrick remains outside it. That leaves them with less shared ground than when they arrived.\n\nPatrick’s own experience shifts after he meets Joanna, a terminal cancer patient played by Jena Malone. She has come to the workshop as a last hope. During a group exercise, she shares a risqué joke with Patrick. Later, despite the compound’s ban on drugs, she offers him a joint laced with hallucinogens. Patrick accepts. From there, the retreat’s unease becomes harder to separate from what he may be seeing.\n\nMirror visions and nightmares interrupt the group’s routines. Then comes a grisly surprise involving Jimmy’s spaghetti and meat sauce. Later, Patrick uses a large crystal as a weapon. The visions make the retreat’s rules feel less reliable, but the later shocks also pull the story toward a more familiar kind of horror. Its most personal tension remains the couple’s grief, even as the film grows louder and more lurid.\n\nMark Heyman wrote and directed Pendulum. He has said the script draws on his own upbringing in a New Age community during the late 1970s. That background helps explain the film’s interest in how a group can offer belonging and emotional support. The same spiritual language can become pressure when its leaders claim authority over what someone’s loss means. The retreat feels most unsettling when its beliefs reach Abigail through her grief.\n\nThe film also evokes the histories of the Manson Family and Jonestown. Both groups began with peaceable aims and ended in violence. Those comparisons make the compound feel ominous, but Pendulum stays focused on one couple rather than tracing a community’s path to mass violence. Its danger is closer to home: the retreat’s influence changes how Patrick and Abigail understand what they are going through.\n\nGordon-Levitt and Dynevor keep their characters from becoming a simple contest between reason and faith. Patrick’s suspicion does not keep him safe from influence. Abigail’s openness does not mean she has stopped thinking for herself. Each performance keeps the grief specific, even as the film shifts into hallucination and shock.\n\nThe strain is not always as convincing as the loss behind it. Some followers look so dazed or intoxicated that the compound can feel like a collection of horror-movie oddballs, rather than a community someone might want to join. That weakens the force of Abigail’s choice. If the retreat seems only absurd, it is harder to feel why its promises matter to her.\n\nHeyman keeps the camera close to the characters and moves it through the retreat in a way that makes rooms feel enclosed and disorienting. The style recalls Mother!, which he co-wrote with Darren Aronofsky. An ordinary space or ritual can feel unsafe before anything openly frightening happens. But atmosphere has limits. Some images unsettle; others feel familiar. In the final stretch, the film leans further into hallucination and schlock.\n\nPendulum is an atmospheric thriller with a sincere dramatic core and a taste for lurid horror. It is not trying to be the same kind of cult-life study as Martha Marcy May Marlene or Midsommar. Its most affecting idea is that grief can make an answer feel like comfort, even when it leaves the person you love unable to share it. Patrick and Abigail arrive together, but the retreat cannot give them a common way to live with Maya’s absence.\n\nPendulum opened in theaters through Vertical on January 1. Gordon-Levitt and Dynevor’s performances, along with the New Age unease, give it more to hold onto than its broadest scares. If that human conflict interests you more than the schlock, it is a better streaming choice than a must-see theatrical event."
+      },
+      "status": "completed",
+      "submitted_at": 1798790726,
+      "task_id": "AUy55zVJcRRJ7FUzPaHgFW",
+      "title": "Manus targeted engagement revision 3 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schloc"
+    },
+    "astrotobby:d68e784770399814b85098cf:engagement-revision:v3:4": {
+      "account": 1,
+      "balance_after": 212,
+      "balance_before": 222,
+      "completed_at": 1798790959,
+      "created_at": 1798790856,
+      "credit_usage": 10,
+      "profile": "lite",
+      "refresh_after": 212,
+      "refresh_before": 222,
+      "rejection_history": [],
+      "result": {
+        "narration": "Pendulum opens with a birth and gives us no warning about what will go wrong. Patrick and Abigail are at home in their adobe house, surrounded by candlelight. Bob Dylan’s “Forever Young” plays as the camera stays with them in one unbroken shot. Abigail goes into labor. The moment seems intimate and hopeful. Then it turns tragic. Their daughter, Maya, dies during childbirth.\n\nPatrick, played by Joseph Gordon-Levitt, is a veterinarian. Abigail, played by Phoebe Dynevor, is a social worker. Neither job gives them a way through this loss. So when Abigail’s colleague Jimmy, played by Norman Reedus, invites them to a remote New Mexico retreat, they go looking for help. Jimmy believes the place can do good. Patrick comes with doubts, but he comes because Abigail needs support. Their grief is shared. What they hope to find there is not.\n\nThe retreat offers a community and a set of spiritual practices. Its leader, Ella-Rose, played by Jacki Weaver, says she can channel the Shining One, a nineteenth-century teacher whose words describe the body as a vessel for the soul. In Ella-Rose’s trances, that belief becomes a performance for the visitors. The group’s sessions are led by Cora, played by Anna Deavere Smith. Visitors handle crystals said to have healing powers. A weighted pendulum swings above them to detect negative energy. Some members dance naked around a fire.\n\nFor Patrick, these rituals demand trust without proof. He watches from the edge. Abigail takes part, hoping the retreat might offer something she can use. That difference matters when the group begins to speak about Maya. Women there tell Abigail that her daughter is still present in spirit. They say Abigail must acknowledge that presence, then separate from it if she wants to move forward. The retreat is no longer offering comfort in the abstract. It is giving Abigail a story about her loss and a course of action.\n\nThat idea might ease her pain. It might also draw her further into the group. The film does not settle the question right away. Patrick rejects the group’s account, while Abigail is willing to consider it. In the film’s strongest stretch, their disagreement is not a debate about who is sensible. It is two people facing the same death and reaching for different ways to live with it. The retreat’s influence begins to leave them with less common ground.\n\nThen Patrick’s own experience changes. He meets Joanna, a terminal cancer patient played by Jena Malone. She has come to the workshop as a last hope. During a group exercise, she shares a risqué joke with him. Later, despite the retreat’s ban on drugs, she offers him a joint laced with hallucinogens. Patrick accepts. His skepticism has not kept him outside the retreat’s reach; now he, too, is pulled into an experience he cannot easily explain.\n\nMirror visions and nightmares begin to interrupt the group’s routines. Then Jimmy’s spaghetti and meat sauce become the center of a grotesque dinner scene. Later, Patrick uses a large crystal as a weapon. The story moves from spiritual uncertainty toward outright shock. Patrick is no longer just watching the retreat’s beliefs from a distance. He is trying to work out what he has seen and what the drugs may have done to his perception.\n\nThe horror grows louder, but the grief remains the film’s most personal thread. The retreat’s promise is powerful because it meets Abigail at the point of her loss. It gives her language for Maya’s absence and asks her to make choices around that explanation. At the same time, Patrick cannot share that understanding. Their relationship becomes the place where the retreat’s influence is felt most clearly.\n\nWriter and director Mark Heyman has said the script draws on his upbringing in a New Age community during the late 1970s. That personal background helps explain the film’s interest in what such a group can offer: belonging, emotional support, and a way to make sense of pain. But the same spiritual language can become pressure when leaders claim authority over what another person’s loss means. The retreat is most unsettling when its ideas reach Abigail through her grief.\n\nThe film nods to the histories of the Manson Family and Jonestown, but keeps the danger close to Patrick and Abigail. The retreat changes how they understand their loss, and that change threatens how they understand each other.\n\nGordon-Levitt and Dynevor keep the couple from becoming a simple contest between reason and faith. Patrick’s suspicion does not make him immune to influence. Abigail’s openness does not erase her judgment. Their performances give the grief a human center even as the story moves into hallucination and shock. The strain between them is not always as convincing as the loss behind it, but the actors keep the relationship in view.\n\nThe retreat itself is less persuasive. Some followers seem so dazed or intoxicated that they feel like horror-movie oddballs, not members of a community someone might choose to join. That weakens the pull of Abigail’s decision. If the group looks only absurd, its promises are harder to understand. The film wants us to see why a grieving person might listen, but its portrait of the followers can work against that idea.\n\nHeyman keeps the camera close to the characters and moves it through enclosed rooms, making ordinary spaces feel disorienting. That atmosphere helps the rituals turn uneasy before anything openly frightening happens. Still, the style cannot carry every scare. Some images unsettle; others feel familiar. By the final stretch, the film leans harder into hallucination and schlock, and the relationship at its center has to compete with the effects around it.\n\nPendulum is an atmospheric thriller with a sincere dramatic core and a taste for lurid horror. What stays with you is smaller and more painful: grief can make an answer feel like comfort, even when that answer leaves the person you love unable to share it. Patrick and Abigail arrive at the retreat together, but it offers no common way to live with Maya’s absence.\n\nPendulum opened in theaters through Vertical on January 1. Gordon-Levitt and Dynevor’s performances, along with the uneasy New Age setting, give it more to hold onto than its broadest scares. If the couple’s grief interests you more than the schlock, it is a better streaming choice than a must-see theatrical event."
+      },
+      "status": "completed",
+      "submitted_at": 1798790857,
+      "task_id": "YkRUzqVaaJeevB28yrcLQk",
+      "title": "Manus targeted engagement revision 4 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schloc"
+    },
+    "astrotobby:d68e784770399814b85098cf:engagement-revision:v3:5": {
+      "account": 1,
+      "balance_after": 208,
+      "balance_before": 212,
+      "completed_at": 1798791035,
+      "created_at": 1798790976,
+      "credit_usage": 4,
+      "profile": "lite",
+      "refresh_after": 208,
+      "refresh_before": 212,
+      "rejection_history": [],
+      "result": {
+        "narration": "A home birth begins in candlelight, with Bob Dylan’s “Forever Young” playing as the camera moves through Patrick and Abigail’s adobe house. The scene feels private and hopeful. Then the couple’s daughter dies during childbirth. The film gives that loss no distance or mystery. Patrick and Abigail are left to face it together, but they do not know how to do that. He is a veterinarian. She is a social worker. Neither role offers a way around their grief.\n\nAbigail’s colleague Jimmy invites them to a New Mexico retreat. The setting seems to be the 1970s, though the film does not firmly place it there. Patrick goes because Abigail is struggling and he wants to support her. He does not trust the people waiting for them. Abigail is more willing to listen. That difference starts to shape the weekend before either of them understands what the group will ask of them.\n\nThe retreat follows the teachings of Darius Belhor, a nineteenth-century spiritual figure known to the group as the Shining One. Its leader, Ella-Rose, says she can channel him. Cora leads the group sessions. The visitors handle crystals said to have healing powers, and a weighted pendulum is swung above them to detect negative energy. Some members dance naked around a fire. These rituals ask Patrick to accept claims he cannot verify. He watches with suspicion, while Abigail takes part in the hope that the retreat might help.\n\nThe group’s most personal claim concerns Maya. The women tell Abigail that her daughter is still alive in spirit. They say Abigail must acknowledge that presence, then separate from it if she hopes to move forward. The retreat is no longer offering general comfort. It is giving Abigail an explanation for her loss and telling her what to do with it. The idea could give her a way to understand what happened. It also places the group between her and Patrick, who does not accept its account.\n\nThe tension works because the film does not reduce their disagreement to a test of intelligence. Patrick is guarded and skeptical. Abigail is open to the retreat’s ideas, but that does not make her judgment disappear. They have suffered the same loss and are reaching for different ways to live with it. The group’s influence becomes a problem inside their marriage, not just an unsettling feature of the compound.\n\nPatrick’s distance from the retreat does not protect him from it. He meets Joanna, a cancer patient who has come to the workshop as a last hope. During a group exercise, she makes a risqué joke. Later, despite the retreat’s general ban on drugs, she offers him a joint laced with hallucinogens. He accepts. The choice pulls him into an experience he cannot easily explain, and it blurs the line between what he sees and what may be happening around him.\n\nThen the film turns that uncertainty into grotesque spectacle. Mirror visions and nightmares interrupt the group’s routines. A dinner built around Jimmy’s spaghetti and meat sauce becomes one of the film’s most disturbing scenes. Patrick later uses a large crystal as a weapon. The scares grow louder, but they do not settle the question of what the retreat’s beliefs mean. Patrick is left trying to understand whether he witnessed something real or saw it through a drugged, frightened mind.\n\nThat uncertainty reaches beyond Patrick’s experience. The film toys with the possibility that the group’s spiritual claims might be true, even as it presents the retreat as a source of danger. If the beliefs are true, the group’s promises of connection and spiritual life could sound comforting. If they are not, the same promises may be a way to draw vulnerable people further in. The film wants both possibilities to remain in play. That makes its ideas more interesting, but it also leaves the horror somewhat murky.\n\nThe shift is part of the film’s appeal and its weakness. Director Mark Heyman keeps the camera close to the characters and moves it through enclosed rooms. The retreat can feel disorienting before anything openly frightening happens. But the images do not all land with the same force. Some are unsettling; others feel familiar. The film follows a well-worn path: a couple arrives at a strange group, watches its rituals, and gradually faces danger. Its small detours do not always make that journey feel less predictable. In the final stretch, hallucination and shock take up more room, and the couple’s grief has to compete with the film’s appetite for lurid horror.\n\nHeyman has said the film grew out of his parents’ experiences around a New Age spiritual group in the late 1970s and a tragedy they experienced. That background fits the story’s interest in what a group like this can offer: a sense of belonging and a way to make meaning from pain. Yet the followers on screen often seem dazed or stoned, which makes the retreat harder to believe as a community people would choose. The film wants us to understand why Abigail might listen, but its portrait of the group can make its appeal seem thin.\n\nJoseph Gordon-Levitt gives Patrick’s skepticism a human center. Phoebe Dynevor conveys Abigail’s distress as the group draws her in, though the role gives her a narrower emotional range, moving mainly between anguish and euphoria. Norman Reedus brings a familiar roughness to Jimmy, while Jacki Weaver makes an impression in limited screen time as Ella-Rose. The performances keep the marriage in view even when the horror becomes broad. The strain between Patrick and Abigail is less convincing at times than the grief that begins the story, but the difference in how they respond to Maya’s death remains clear.\n\n“Pendulum” works best when the retreat’s promise reaches Abigail through that loss and Patrick cannot share the belief behind it. The film has flashes of effective unease, though its most extravagant scares are not as affecting as the relationship they threaten. It opens in theaters on January 1, but the grief at its center may hold more appeal on streaming than the schlock around it."
+      },
+      "status": "completed",
+      "submitted_at": 1798790977,
+      "task_id": "3pH6Er76jqqMuEtSuy5GZe",
+      "title": "Manus targeted engagement revision 5 | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schloc"
     },
     "astrotobby:d6e934642d21aeea8e51dae0:source-audit:v6": {
       "account": 1,
@@ -31582,6 +32443,25 @@
       "task_id": "4ryjEhMALxggpTN8msCwrm",
       "title": "Long-form provider fallback | independent-editorial-stage"
     },
+    "generic-fallback:independent-editorial-stage:8ad0bf4c2b4d0c9cd0e614bc42ee3499376b1000": {
+      "account": 1,
+      "balance_after": 194,
+      "balance_before": 196,
+      "completed_at": 1798791758,
+      "created_at": 1798791711,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 194,
+      "refresh_before": 196,
+      "rejection_history": [],
+      "result": {
+        "text": "The Grammys are changing networks—and the person chosen to lead that first ABC broadcast is someone who has hosted the show before. Alicia Keys is returning for 2027, six years after her last turn. She’ll be the first woman to host the telecast three times. The choice links a new broadcast home to a familiar face, but the ceremony itself will have to make that transition in front of viewers. Keys announced her return in a prerecorded video during ABC’s New Year’s Rockin’ Eve broadcast. Her husband, producer and artist Swizz Beatz, joined her. “I didn’t know I was going to do this again,” she said. “But I’m going to host the 2027 Grammys, baby.” The announcement came just after midnight on New Year’s Eve. It was a return, not a debut: Keys had hosted the Grammys in both 2019 and 2020. Those two ceremonies give viewers a point of reference, but they weren’t alike. In 2020, Kobe Bryant died just hours before the show, which took place at what was then called the Staples Center. Keys had to lead a live awards night in the immediate aftermath. Variety later described the ceremony as almost entirely free of jokes, and said her earnest tone fit the solemnity of the moment. That episode matters because it shows what hosting can demand when the evening changes before it begins. It doesn’t tell us what Keys will do in 2027, or what tone the show will take. It does give her return a specific memory: she has already guided the ceremony through a night when celebration had to share the stage with grief. Her connection to the Grammys goes back further than her hosting years. Keys has won 17 Grammy Awards. At 21, she won five in a single night, after the release of her debut album. She has also performed on the Grammy stage nine times. In 2027, she returns not only as someone who knows how to present the show, but as an artist with a long history inside it. Her award wins and performances establish a personal connection to the ceremony; the hosting role asks her to guide the whole evening. The path back to the host’s chair has included a long stretch with one person at the center. Trevor Noah hosted from 2021 through 2026, following Keys’ two years. Before her, James Corden hosted in 2017 and 2018, and LL Cool J hosted from 2012 through 2016. The telecast has also had periods without a single host. Keys’ return follows six consecutive years with Noah, the longest single-host stretch among the runs described here. It brings back someone who has already led the ceremony twice, rather than introducing a new host to the role. But the Grammys in 2027 won’t simply be the old show with a returning host. The ceremony is moving to ABC after more than five decades on CBS. The Grammys last aired on ABC in 1972. The next telecast is scheduled for February 7 at Crypto.com Arena in Los Angeles. Viewers will also be able to watch live on Disney+ and Hulu. That change affects where audiences can find the show. ABC is the broadcast network, while Disney+ and Hulu are also listed as live viewing options. The available details identify the date, venue and platforms, but do not describe a new format. Disney Entertainment Television chairman Debra O’Connell called Keys the right host to open this new chapter. That is the network’s assessment of the choice. The practical test will be whether the ceremony reaches its audience and feels at home in its new broadcast setting. There’s another reason this return lands in a busy moment for Keys. On February 5, two days before the Grammys, Keys and Swizz Beatz are scheduled to release Lovers Rose, their first collaborative album. Keys described the timing as “incredibly full circle,” connecting the album with her return to the Grammy stage. In the announcement video, the couple referred to themselves as “the Deans,” using Swizz Beatz’s given name, Kasseem Daoud Dean. Then, on Valentine’s Day, a week after the Grammys, Keys is scheduled to perform at the opening ceremony of Super Bowl LXI. Swizz Beatz is set to make a special appearance there as well. The Super Bowl will air on ABC, ESPN and Disney+. The sequence is clear: a joint album release, the Grammys, then a major televised performance. The available details don’t establish that these events are part of one coordinated campaign, but they place Keys in several high-profile music moments close together. The Grammys sit between the album release and the Super Bowl performance, giving the hosting return a distinct place in that packed schedule. The nominees give the ceremony its own center of gravity. The Hollywood Reporter describes the 2027 general field as women-dominated. British singer Raye leads with 11 nominations. Spanish musician Rosalía has nine. Olivia Rodrigo, Ella Langley and Phoebe Bridgers each have seven. That puts the leading nominee and the next four artists in view, with three performers tied on seven. The list gives a sense of who will shape the awards conversation, but it doesn’t predict the winners or tell us which performances the broadcast will feature. Grammy CEO Harvey Mason Jr. praised Keys’ ability to bring people from around the world together, and said the Academy looked forward to having her onstage again. That praise speaks to the reason the choice can feel natural: she is a Grammy winner and performer returning to a show she has hosted. But familiarity is not the same as certainty. A live awards ceremony still has to balance the artists, the honors and the pace of the night. Keys has faced that job twice, under very different circumstances. The 2020 ceremony showed how quickly a host may need to respond when the night becomes more solemn than planned. In 2027, the challenge will be different: leading a return to ABC, after six years away from the host’s chair, while the nominees and performances take focus. The sources don’t say what the jokes, tributes or running order will be, and they can’t tell us yet how viewers will respond. What they do establish is the shape of the choice. The Grammys are bringing back an experienced host whose own career is closely tied to the award, at the same time the ceremony begins a new broadcast era. That makes Keys’ return more than a familiar name on the program. It gives the show a connection to its past as it changes where and how it meets its audience. The measure of that decision won’t be the announcement. It will be whether the ceremony can make the transition feel like a night for the artists—and not just a change of address."
+      },
+      "status": "completed",
+      "submitted_at": 1798791712,
+      "task_id": "ABeLcTo4yp2YNr2zR5xjkz",
+      "title": "Long-form provider fallback | independent-editorial-stage"
+    },
     "generic-fallback:independent-editorial-stage:d2e97258365a155e6de170951337fd422d5a0a66": {
       "account": 1,
       "balance_after": 288,
@@ -31599,6 +32479,25 @@
       "status": "completed",
       "submitted_at": 1798786962,
       "task_id": "DPKAL7BYBPmbzoaZEbHiQa",
+      "title": "Long-form provider fallback | independent-editorial-stage"
+    },
+    "generic-fallback:independent-editorial-stage:de4cf1ee84a80ed57888692211453bfe0834a0f5": {
+      "account": 1,
+      "balance_after": 207,
+      "balance_before": 208,
+      "completed_at": 1798791124,
+      "created_at": 1798791097,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 207,
+      "refresh_before": 208,
+      "rejection_history": [],
+      "result": {
+        "text": "{\"hook\":7,\"story_arc\":7,\"retention\":6,\"pacing\":5,\"specificity\":8,\"payoff\":7,\"clarity\":8,\"overall\":6.8,\"weaknesses\":[\"Compress the opening setup: reach the daughter’s death sooner, then establish the couple and retreat in fewer beats.\",\"Break up the long middle stretch; the rituals, marriage tension, hallucinations, and horror critique arrive in a dense run with few clean transitions.\",\"Trim repeated explanations of the film’s central ambiguity and the contrast between Patrick’s skepticism and Abigail’s openness.\",\"Add sharper forward momentum between sections so each new detail changes the stakes, rather than reading as a sequence of plot and review observations.\",\"Make the final takeaway more decisive: clarify what the film achieves emotionally and why its horror elements fall short.\"]}"
+      },
+      "status": "completed",
+      "submitted_at": 1798791098,
+      "task_id": "jiKhQyhe6b8EMwipbQL2iR",
       "title": "Long-form provider fallback | independent-editorial-stage"
     }
   }
