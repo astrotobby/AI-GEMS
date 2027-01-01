@@ -527,7 +527,7 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
 
     def test_exhausted_gemini_visual_verifier_failure_gets_one_retry_after_verifier_fix(self):
         target = date(2027, 1, 2)
-        now = datetime(2027, 1, 2, 11, 0, tzinfo=EAT)
+        now = datetime(2027, 1, 2, 9, 0, tzinfo=EAT)
         key = job_id(target, "digital_nomad", "12:00")
         completed = {
             job_id(target, channel, slot): {"status": "scheduled"}
