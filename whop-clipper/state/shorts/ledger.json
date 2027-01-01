@@ -892,7 +892,7 @@
     "digital_nomad:2027-01-01:second": {
       "attempt": 1,
       "attempt_history": [],
-      "last_attempt_at": "2027-01-01T22:26:38.069200+00:00",
+      "last_attempt_at": "2027-01-01T22:51:44.298751+00:00",
       "recovery_attempts": 0,
       "marker": "AI-GEMS-SHORT:472cb428eb969b73",
       "source_video_id": "vRIUTTxl1IQ",
@@ -949,7 +949,7 @@
       "quota_defer_until": "2027-01-01T08:00:00+00:00",
       "quota_reason": "shorts:digital_nomad:second skipped for quota: higher-priority slots fill today's remaining budget (longform:astrotobby:10:00, longform:digital_nomad:12:00, longform:digital_nomad:18:00, shorts:astrotobby:first)",
       "uploaded_at": "2027-01-01T22:26:40.876885+00:00",
-      "verified_at": "2027-01-01T22:27:21.073866+00:00",
+      "verified_at": "2027-01-01T22:51:44.704547+00:00",
       "youtube_url": "https://youtu.be/B9EirGbCq90"
     },
     "astrotobby:2027-01-01:first": {
