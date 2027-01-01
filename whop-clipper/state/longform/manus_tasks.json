@@ -1,11 +1,11 @@
 {
   "accounts": {
     "account-1": {
-      "checked_at": 1798327924,
+      "checked_at": 1798786994,
       "max_refresh_credits": 300,
-      "next_refresh_time": 1798405200,
-      "refresh_credits": 2,
-      "total_credits": 2
+      "next_refresh_time": 1798837200,
+      "refresh_credits": 288,
+      "total_credits": 288
     },
     "account-2": {
       "checked_at": 1798016710,
@@ -26712,6 +26712,137 @@
       "task_id": "BG5rfBCu6urfy6D4gvdmSz",
       "title": "Longform story outline | Steam’s Winter Sale is a great chance to grab some of our favorite games of 2026"
     },
+    "digital_nomad:4b2245f7d59beaa1fef711d8:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 295,
+      "balance_before": 295,
+      "completed_at": 1798786744,
+      "created_at": 1798786730,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 295,
+      "refresh_before": 295,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and full source excerpts are not visible in the provided message, so I can’t assess or score the revision without inventing findings."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798786731,
+      "task_id": "66xFP4pXdUn6P6wG4AaDe9",
+      "title": "Independent engagement re-review 0 | Amazon's “indigenous breads,” thought to be a fungus, were actually bread"
+    },
+    "digital_nomad:4b2245f7d59beaa1fef711d8:engagement-review:v1:1": {
+      "account": 1,
+      "balance_after": 292,
+      "balance_before": 292,
+      "completed_at": 1798786842,
+      "created_at": 1798786829,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 292,
+      "refresh_before": 292,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and complete source excerpts are not visible in the provided message, so I can’t assess or score the revision."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798786829,
+      "task_id": "dg4rHxGDoqfaHecNYH3fKG",
+      "title": "Independent engagement re-review 1 | Amazon's “indigenous breads,” thought to be a fungus, were actually bread"
+    },
+    "digital_nomad:4b2245f7d59beaa1fef711d8:engagement-review:v1:2": {
+      "account": 1,
+      "balance_after": 289,
+      "balance_before": 289,
+      "completed_at": 1798786958,
+      "created_at": 1798786938,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 289,
+      "refresh_before": 289,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "Unable to assess: the narration and complete source excerpts are not visible in the provided text."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798786939,
+      "task_id": "EV35epshNAWWDospNYP5Na",
+      "title": "Independent engagement re-review 2 | Amazon's “indigenous breads,” thought to be a fungus, were actually bread"
+    },
+    "digital_nomad:4b2245f7d59beaa1fef711d8:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 292,
+      "balance_before": 294,
+      "completed_at": 1798786827,
+      "created_at": 1798786775,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 292,
+      "refresh_before": 294,
+      "rejection_history": [],
+      "result": {
+        "narration": "For decades, scientists thought the strange lumps dug up in the Amazon were fungus. People nearby called them pães-de-índio—“indigenous breads”—and some knew they could be sliced and fried. Now, a study of 44 examples has confirmed what that name suggested: the lumps are bread, deliberately buried in the ground. Some are centuries old.\n\nThe identification changes what archaeologists can say about food in the ancient Amazon. Organic remains are hard to preserve in tropical soil, where microbes break them down. Before this study, researchers had found no ancient Amazonian bread. They knew people used ceramic griddles to make beiju, a flatbread still eaten today. But they had no bread itself to examine.\n\nThe buried loaves had been found over many years, but they were often overlooked or treated as something other than human-made food. At one point, researchers at Brazil’s National Institute of Amazonian Research put three samples in a box with soil and left it in a dark room. Fungus grew from the organic material. The samples were then classified as the mycelium of an edible fungus, sometimes compared to an Amazonian truffle.\n\nThat interpretation began to change through the work of Indigenous archaeologist Carlos Augusto da Silva, a co-author of the study, and archaeologist Laura Pereira Furquim of the University of São Paulo. Da Silva worked to have the objects recognized as cultural artifacts. In 2019, Furquim examined them under a microscope. She saw abundant starch grains. Fungi do not contain plant starch, so that finding challenged the old classification.\n\nThe team faced another problem: there were few samples left to study. Earlier researchers had thrown some away. Others had been kept as household decorations. One laboratory at the Federal University of Amazonas still had breads excavated in the 1990s, before a gas pipeline project. Together with the other examples, they gave the researchers material to test.\n\nDating the loaves placed the food tradition across a long stretch of time. The oldest confirmed bread dates to between the thirteenth and fifteenth centuries. Other samples come from the colonial period. The practice may have continued into the twentieth century, though the dates do not establish exactly when it ended.\n\nWith the objects identified and dated, the team could investigate how they were made. Starch grains can point to particular plants. Their microscopic marks can also preserve clues about processing, including grinding, heating, or chewing.\n\nThe loaves contained a range of ingredients. The researchers identified manioc, maize, chili peppers, palm fruit, and yams. They also found possible sweet potato and mairá, a wild tuber that must be washed repeatedly to remove dangerous toxins before it can be eaten. Isotope analysis indicated that maize made up only a small part of the mixtures.\n\nFurquim suspects sweet potato may have helped the dough ferment because its starch ferments more easily than starch from palm fruit or peppers. That is a possibility, not a recipe the team can confirm from the loaves alone.\n\nThe researchers also found differences in the dough itself. One type was dense and fibrous. It contained charcoal and quartz grains that may have come from ground ovens used in preparation. Another type was lighter and porous, with a gummy starch, likely tapioca, within it. Neither type had the air pockets trapped by gluten in modern wheat bread.\n\nSeveral samples contained traces of amylase, an enzyme that breaks down starch. The finding supports the idea that some ingredients were chewed and spat out to start fermentation. Similar techniques are still practiced in different forms in the Amazon basin. Many loaves also had a distinct outer crust, which may have formed during slow baking or smoking. Some appear to have been coated in clay before burial.\n\nThe loaves were buried while still soft, so they often took the shape of the pits around them. Some may have been protected by clay. The researchers cannot say how long each loaf was meant to stay underground, because the breads found by archaeologists never made it to the moment when someone would dig them up and eat them. Furquim suggests they could remain preserved for a very long time.\n\nThere are still related food-storage practices in the region. Along the Rio Negro, the Baniwa and other Indigenous groups store fruit pulp in pits lined with palm leaves and sometimes clay. They may leave it underground for a year before using it in porridges, drinks, and ceremonial dishes. That practice does not prove the ancient loaves were stored in exactly the same way. It does show that underground storage remains part of Amazonian food knowledge.\n\nOral histories offer another connection. People remember their great-grandmothers storing similar breads in villages, along forest trails, and in Brazil nut groves. Those locations could make food available to people traveling through the forest. Many loaves have been found in modern Brazil nut groves, though researchers could not confirm whether Brazil nuts were an ingredient: the fats in the breads had degraded too much.\n\nFurquim has tasted a small, unprepared piece from a freshly dug loaf. She described a faint taste of Brazil nuts and fermented dough, and said it was not very tasty on its own. The sample was not a finished meal. It was a remnant of food that had been made to serve a purpose after burial.\n\nThat purpose may have included practical storage, but researchers caution against viewing the breads only as emergency rations. The loaves contain varied ingredients and evidence of deliberate preparation. Furquim sees them as part of a cultural practice, not simply a response to hunger.\n\nThe oldest breads date to a period marked by migration and regional conflict in the Amazon. Later examples belong to the colonial era, when communities faced violence and enslavement. The breads do not, by themselves, explain why people buried food. But they place the practice within a history of upheaval and changing access to food.\n\nFurquim argues that colonial power also worked through hunger. In her account, disrupting Indigenous food networks made communities more vulnerable. Colonists banned some traditional foods, including fermented drinks. Manioc flour, which could be stored and used in the colonial economy, was promoted instead. Foods that were harder to standardize or sell were pushed aside.\n\nMairá offers one example of what can disappear from written records without disappearing from local life. The tuber can grow to enormous size, with tubers weighing as much as 200 kilograms. Nineteenth-century naturalists, including Richard Spruce, documented it, and specimens reached botanical gardens. Later, it largely vanished from mainstream historical accounts. Researchers realized it was still known and eaten in Indigenous communities after study co-author Daniel Cangussu noticed people consuming it. The plant had not vanished from the region. Researchers had not been asking the people who knew it.\n\nStigma also shaped which foods were discussed openly. Colonial accounts often described fermented foods as unhygienic, especially when preparation involved chewing and spitting. Researchers now interpret those techniques as ways to preserve food before refrigeration. The old dismissal of the breads as fungus was another reason their role in the archaeological record remained hidden.\n\nFurquim’s team is excavating sites that may offer more clues. One underground bakery, found in a Brazil nut grove, contained five buried breads. The researchers hope to recreate the recipes with Indigenous chefs. To imitate the historical process, test loaves may need to remain underground for years."
+      },
+      "status": "completed",
+      "submitted_at": 1798786776,
+      "task_id": "VARscquhQNDrN5w8DAVBb3",
+      "title": "Manus targeted engagement revision 1 | Amazon's “indigenous breads,” thought to be a fungus, were actually bread"
+    },
+    "digital_nomad:4b2245f7d59beaa1fef711d8:engagement-revision:v3:2": {
+      "account": 1,
+      "balance_after": 289,
+      "balance_before": 291,
+      "completed_at": 1798786937,
+      "created_at": 1798786879,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 289,
+      "refresh_before": 291,
+      "rejection_history": [],
+      "result": {
+        "narration": "For decades, scientists thought the strange lumps found in the Amazon were fungus. People who lived nearby had another name for them: pães-de-índio, or “Indigenous breads.” Some knew they could be sliced and fried. Now, a study of 44 examples confirms they were bread, buried in the ground. Some are centuries old.\n\nThat raises a question the old fungus label left unanswered: why bury bread, and how long was it meant to stay there? The loaves cannot tell us the answer on their own. But their ingredients, the places they were found, and memories of similar practices offer clues.\n\nThe discovery also fills a gap in the archaeological record. In the Amazon’s tropical soil, microbes quickly break down organic remains. Before this study, researchers had found no ancient Amazonian bread to examine. They knew people used ceramic griddles to make beiju, a flatbread still eaten today. But the loaves themselves had remained unidentified.\n\nPeople had been finding the dark lumps with pale interiors for years. Some were dug up while planting gardens or walking forest trails. Yet scientists often overlooked them or classified them as something other than food. At one point, researchers at Brazil’s National Institute of Amazonian Research placed three samples in a box with soil and left them in a dark room. Fungus grew from the organic material. The samples were then classified as the mycelium of an edible fungus, sometimes compared to an Amazonian truffle.\n\nThat explanation began to weaken through the work of Indigenous archaeologist Carlos Augusto da Silva, a co-author of the study, and archaeologist Laura Pereira Furquim of the University of São Paulo. Da Silva worked to have the objects recognized as cultural artifacts. Then, in 2019, Furquim examined them under a microscope. She found abundant starch grains. Fungi do not contain plant starch, so the finding challenged the old classification.\n\nThere was another obstacle: few samples remained. Earlier researchers had thrown some away. Others had ended up as household decorations. But a laboratory at the Federal University of Amazonas still held breads excavated in the 1990s, before a gas pipeline project. Those samples, combined with others, gave the team enough material to investigate.\n\nDating the loaves placed the practice across a long stretch of time. The oldest confirmed bread dates to between the thirteenth and fifteenth centuries. Other samples come from the colonial period. The practice may have continued into the twentieth century, although the dates do not pinpoint when it ended.\n\nWith the objects identified and dated, the researchers could ask what went into them. Starch grains can point to particular plants. Their microscopic marks can also preserve signs of processing, such as grinding, heating, or chewing. The loaves contained several ingredients, including manioc, maize, chili peppers, palm fruit, and yams. The researchers also found possible sweet potato and mairá, a wild tuber that must be washed repeatedly to remove dangerous toxins.\n\nIsotope analysis showed that maize made up only a small part of the mixtures. Furquim suspects sweet potato may have helped the dough ferment. Its starch ferments more easily than starch from palm fruit or peppers. That remains a possibility, not a recipe the loaves can confirm by themselves.\n\nThe dough also came in different forms. One type was dense and fibrous. It contained charcoal and quartz grains that may have come from ground ovens used in preparation. Another was lighter and porous, with a gummy starch, likely tapioca, inside. Neither type had the air pockets that gluten traps in modern wheat bread.\n\nSeveral loaves contained traces of amylase, an enzyme that breaks down starch. That supports the idea that some ingredients were chewed and spat out to start fermentation. Similar techniques are still practiced in different forms in the Amazon basin. Many loaves also had a distinct outer crust, which may have formed during slow baking or smoking. Some appear to have been coated in clay before burial.\n\nThe loaves went into the ground while still soft. As a result, they often took the shape of the pits around them. Clay may have helped protect some of them. But how long were they supposed to remain underground? The archaeologists cannot tell from the recovered loaves. These samples were found before anyone could dig them up and eat them. Furquim suggests the bread could remain preserved for a very long time.\n\nThere are storage practices in the region that offer a comparison, though not proof of an identical method. Along the Rio Negro, the Baniwa and other Indigenous groups store fruit pulp in pits lined with palm leaves and sometimes clay. They may leave it underground for a year, then use it in porridges, drinks, and ceremonial dishes. The practice shows that underground storage remains part of Amazonian food knowledge. It does not establish how long the ancient breads were meant to stay buried.\n\nOral histories provide another clue. People remember their great-grandmothers storing similar breads in villages, along forest trails, and in Brazil nut groves. Those locations could make food available to people traveling through the forest. Many of the ancient loaves have been found in modern Brazil nut groves, but the researchers could not confirm that Brazil nuts were an ingredient. The fats in the breads had degraded too much.\n\nFurquim has tasted a small, unprepared piece from a freshly dug loaf. She described a faint taste of Brazil nuts and fermented dough, and said it was not very tasty on its own. That was only a remnant, not a finished meal. Its importance may have come from what it could provide after storage, rather than how it tasted fresh from the ground.\n\nStill, the researchers caution against seeing the breads only as emergency rations. Their varied ingredients and signs of deliberate preparation point to a cultural practice. That matters because the oldest loaves date to a period marked by migration and regional conflict in the Amazon. Later examples belong to the colonial era, when Indigenous communities faced violence and enslavement. The breads do not explain exactly why people buried food. They do place the practice within a history of upheaval and changing access to food.\n\nFurquim argues that colonial power also worked through hunger. In her account, disrupting Indigenous food networks made communities more vulnerable. Colonists banned some traditional foods, including fermented drinks. Manioc flour, which could be stored and used in the colonial economy, was promoted instead. That history gives the buried loaves a wider context: they preserve evidence of food practices that colonial records could dismiss or leave out.\n\nMairá shows how that loss can happen. The tuber can grow to enormous size, with tubers weighing as much as 200 kilograms. Nineteenth-century naturalists, including Richard Spruce, documented it, and specimens reached botanical gardens. Later, mairá largely disappeared from mainstream historical accounts. Researchers realized it was still known and eaten in Indigenous communities after study co-author Daniel Cangussu noticed people consuming it. The plant had not vanished from the region. Researchers had not been asking the people who knew it.\n\nStigma also shaped which foods were discussed openly. Colonial accounts often described fermented foods as unhygienic, especially when preparation involved chewing and spitting. Researchers now interpret those techniques as ways to preserve food before refrigeration. The breads’ misclassification as fungus reflects another cost of that dismissal: their place in the archaeological record stayed hidden.\n\nFurquim’s team is excavating sites for more clues. One underground bakery, found in a Brazil nut grove, contained five buried breads. The researchers hope to recreate the recipes with Indigenous chefs. To imitate the historical process, test loaves may need to stay underground for years.\n\nThe loaves are now evidence of Indigenous food-making: material proof of a practice that scientific labels obscured while community knowledge kept it in view."
+      },
+      "status": "completed",
+      "submitted_at": 1798786880,
+      "task_id": "MuLAiwQwKuVgapcRCkfR6M",
+      "title": "Manus targeted engagement revision 2 | Amazon's “indigenous breads,” thought to be a fungus, were actually bread"
+    },
     "digital_nomad:57ac4adcc3cf41bc1f53f449:engagement-revision:v8:1": {
       "account": 1,
       "balance_before": 199,
@@ -28504,6 +28635,177 @@
       "task_id": "5fTognuXqToCRirnPBBgX6",
       "title": "Longform story outline | Steam’s Winter Sale is a great chance to grab some of our favorite games of 2026"
     },
+    "digital_nomad:c7c6741beea3d6c23272aa6c:engagement-revision:v8:1": {
+      "account": 1,
+      "balance_before": 295,
+      "created_at": 1798786714,
+      "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+      "profile": "lite",
+      "refresh_before": 295,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | Amazon's “indigenous breads,” thought to be a fungus, were actually bread"
+    },
+    "digital_nomad:c7c6741beea3d6c23272aa6c:final-review:v8": {
+      "account": 1,
+      "balance_after": 295,
+      "balance_before": 296,
+      "completed_at": 1798786714,
+      "created_at": 1798786686,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 295,
+      "refresh_before": 296,
+      "rejection_history": [],
+      "result": {
+        "clarity": 8.0,
+        "hook": 7.0,
+        "overall": 6.0,
+        "pacing": 5.0,
+        "payoff": 8.0,
+        "repeated_ideas": [
+          "The identification of the objects as bread rather than fungus is stated in the opening, revisited in the middle, and repeated in the conclusion.",
+          "Evidence limits recur in several passes: the unspecified analysis methods and historical clues, the unverified 750-year figure, missing study details, and the scope of the fungal classification.",
+          "The ending reiterates that the objects are bread while their exact age, recipe, and broader history remain unresolved."
+        ],
+        "retention": 6.0,
+        "specificity": 6.0,
+        "story_arc": 7.0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "Condense the repeated evidence caveats so the identification and its historical significance remain central.",
+          "Repeated idea: The identification of the objects as bread rather than fungus is stated in the opening, revisited in the middle, and repeated in the conclusion.",
+          "Repeated idea: Evidence limits recur in several passes: the unspecified analysis methods and historical clues, the unverified 750-year figure, missing study details, and the scope of the fungal classification.",
+          "Repeated idea: The ending reiterates that the objects are bread while their exact age, recipe, and broader history remain unresolved."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798786687,
+      "task_id": "REvRUJHWWR2JDavWUDbMdK",
+      "title": "Longform fact and retention review | Amazon's “indigenous breads,” thought to be a fungus, were actually bread"
+    },
+    "digital_nomad:c7c6741beea3d6c23272aa6c:script-draft:v9": {
+      "account": 1,
+      "balance_after": 296,
+      "balance_before": 297,
+      "completed_at": 1798786685,
+      "created_at": 1798786637,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 296,
+      "refresh_before": 297,
+      "rejection_history": [],
+      "result": {
+        "description": "Dark, doughy lumps found in the Amazon were classified as fungi—even as local communities called them Indigenous breads. Researchers analyzed the objects and confirmed a different identity, while important questions remain open.",
+        "narration": "People in the Amazon sometimes uncover a strange lump while planting a garden or walking a forest trail. It has a dark outside, a pale inside, and a soft texture when it first comes out of the ground. For a long time, some specimens were classified in scientific literature as fungi. But local people had a different name for them: pães-de-índio, or “Indigenous breads.” Researchers analyzed the objects, and the reported answer was not fungus. It was bread.\n\nThat sounds like a simple correction: one label replaced by another. But the gap between those labels is the whole story. What were these objects, and how could things called bread by local communities end up classified as fungi? The answer begins with a detail that might seem small: these lumps were not just odd shapes in the soil. They were already part of a human story.\n\nThe objects are described as dark-crusted, pale inside, and doughy. People found them in everyday places—while working in gardens or moving along forest trails. And some people ate them, sliced and fried. Those details matter because they give the name “Indigenous breads” a practical context. It was not simply a label invented after scientists examined the objects. The supplied reports describe local people using that name, and some eating the lumps.\n\nStill, a name alone does not settle what an object is. A familiar word can point researchers toward a useful question, but the thing itself still needs to be examined. Here, that distinction is important. Local accounts suggested the objects had a different origin from fungi, while scientific literature had classified several specimens as fungi. Two ways of interpreting the same unusual material were sitting side by side—and they did not agree.\n\nThat is the first turn: the puzzle was not only buried in the ground. It was also in the gap between what people called the lumps and how some scientific accounts categorized them. If you picture a computer filing system, it is a little like finding an item stored under the wrong label. The label tells you where someone thought it belonged. It does not, by itself, prove what the item actually is. The analogy only goes so far, but it helps separate a classification from the object being classified.\n\nThe decisive change in the reported story came when researchers analyzed the objects. Their analysis confirmed that the objects were bread. That is the central finding, and it resolves the basic question: the material that had been thought to be fungus was identified as Indigenous bread.\n\nBut notice what that finding does—and does not—tell us. The reports support the identification. They do not, in the excerpts available here, describe the exact tests or steps researchers used to reach it. So there is no basis to invent a dramatic laboratory moment, a particular instrument, or a precise chain of analysis. The result is clear; the full procedure is not supplied. Keeping that distinction matters, because a good explanation should not fill an evidence gap with a scene that merely sounds convincing.\n\nThe identification also does more than rename a lump. Smithsonian’s account says the research uncovered clues about how Indigenous people made the bread over hundreds of years. That moves the story from “What is this thing?” to “What can it tell us about breadmaking?” The careful word is clues. The supplied account does not spell out the recipe, the techniques, the communities involved, or exactly what those clues showed. But it does connect the objects to a history of Indigenous breadmaking across a span of hundreds of years.\n\nThat connection changes the scale of the discovery. At first, the objects seem like a curious find: odd masses turning up in soil. Then the food name and reported use make them part of a living context. Finally, the researchers’ identification links them to a longer history of making bread. Each step adds a different kind of information. Shape describes what was found. Local naming and use describe how people understood or interacted with it. Analysis supports the identification. And the reported clues point toward a broader history—without giving us license to fill in every detail.\n\nThis is also where a tempting number needs careful handling. One supplied headline claims the breads are at least 750 years old. But the audit says that exact age is not substantiated by the substantive excerpt provided. So that figure cannot be treated here as an established result. The safer, supported statement is narrower: researchers uncovered clues about Indigenous breadmaking over hundreds of years. That is still meaningful. It is also not the same as claiming a precise age for the objects.\n\nThere are other open questions. The supplied material does not give the number of objects analyzed, their specific locations, the dating method, or the full study title and publication details. It also reports different descriptions of the earlier fungal classification, so we should not turn that into a claim about every specimen or every scientist. Some objects were classified as fungi; the excerpts do not establish that all were. A careful story keeps those boundaries visible instead of making the finding bigger than the evidence.\n\nEven an image can blur those boundaries. One source’s caption says its picture shows a casa de farinha, a building where cassava is processed into flour, and explicitly notes that the image is not from the study and does not show the breads. That matters because a picture of a related food-processing setting can look like visual proof of a discovery when it is not. Here, the caption itself tells us not to make that leap.\n\nSo the satisfying answer is also a bounded one. The dark, pale, soft lumps found in the Amazon and called pães-de-índio were analyzed and identified as bread, not fungus. The research offers clues about Indigenous breadmaking over hundreds of years. Beyond that, important specifics remain open in the accounts available here.\n\nThe memorable lesson is not that every local name automatically proves a scientific explanation. It is that a name, a practice, and an object can preserve clues worth investigating—and that a familiar classification can be wrong. The next step is not to pretend we already know the recipe or the exact age. It is to learn what further research can establish about the people, methods, and history behind these breads. The apparent fungus has a new identity. The deeper story of how it was made is still unfolding.",
+        "tags": [
+          "Amazon",
+          "Indigenous knowledge",
+          "Archaeology",
+          "Bread history",
+          "Scientific discovery",
+          "Misidentification",
+          "Research",
+          "Food history",
+          "Rainforest",
+          "Evidence",
+          "Classification",
+          "Technology explainer"
+        ],
+        "title": "The Amazon’s “Fungus” That Was Bread"
+      },
+      "status": "completed",
+      "submitted_at": 1798786639,
+      "task_id": "dJRVoGKxDcEP7fmEu2PmAu",
+      "title": "Longform narration draft | Amazon's “indigenous breads,” thought to be a fungus, were actually bread"
+    },
+    "digital_nomad:c7c6741beea3d6c23272aa6c:source-audit:v6": {
+      "account": 1,
+      "balance_after": 297,
+      "balance_before": 298,
+      "completed_at": 1798786616,
+      "created_at": 1798786574,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 297,
+      "refresh_before": 298,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Before the reported study, people found the lumps in the Amazon; locals called them pães-de-índio and some ate them, while scientists had classified specimens as fungi. The excerpts do not date these finds or the beginning of the classification. [S2; S3; S4]",
+          "Researchers analyzed the objects and identified them as bread. Ancient Origins names Laura Furquim of the University of São Paulo and says the findings were reported in Science; the excerpts give no study date, timeline, or detailed methods. [S1; S4]",
+          "The news reports were published December 11, 13, 14, and 31, 2026, by Ancient Origins, The Daily Galaxy, Smithsonian Magazine, and Ars Technica, respectively. These are publication dates, not dates of the discoveries or study. [S1; S3; S4; S2]"
+        ],
+        "conflicts_or_unknowns": [
+          "Age: Ancient Origins’ headline says “at least 750 years old,” while substantive excerpt text describes breadmaking evidence as spanning hundreds of years or centuries. The exact minimum age is not supported in the supplied article text. [S1 headline; S4]",
+          "Scope of the earlier classification: Ars says scientists thought the objects were underground fungus; The Daily Galaxy says scientific literature classified several specimens as fungi. The excerpts do not establish that all such objects were classified as fungi. [S2; S3]",
+          "Unknown: the study’s title and publication date; sample count and locations; dating method and results; ingredients and production method; what specific new clues researchers found; communities connected to the finds or study; and documented responses. [S1–S4]",
+          "The publishers are different, but the reports cover the same research finding. The excerpts do not establish independent verification by each outlet. [S1–S4]",
+          "The stated channel focus is AI, technology, software, coding, and automation, but the reports concern archaeology and Indigenous food history. The supplied evidence supports no AI or technology connection. [S1–S4]"
+        ],
+        "core_story_facts": [
+          "People in the Amazon find the lumps while planting gardens or walking forest trails. [S2]",
+          "The described lumps are dark outside, pale inside, and soft when first removed from the ground. [S2]",
+          "Locals call them pães-de-índio (“Indigenous breads”); the excerpt says some people eat them sliced and fried. [S2]",
+          "Scientific literature had classified several specimens as fungi despite local accounts suggesting a different origin; Ars says scientists held the fungus interpretation for decades. [S2; S3]",
+          "Researchers analyzed the objects and confirmed their identity as bread. [S4]",
+          "The analysis uncovered clues about how Indigenous people made the bread over hundreds of years, though the excerpt does not specify those clues or the production method. [S4]",
+          "Ancient Origins identifies the researchers as a team led by Laura Furquim of the University of São Paulo and says they reported the finding in Science. [S1]"
+        ],
+        "critical_context": [
+          "The supplied excerpts are brief and several end mid-sentence. They support the central identification but do not substantiate six distinct core facts across three independent publishers in substantive article text; do not pad the fact count with duplicate coverage or headline-only claims.",
+          "The Ancient Origins headline gives an age of at least 750 years, but the supplied substantive excerpt does not substantiate that exact figure. [S1]",
+          "The Ancient Origins image caption says its image shows a casa de farinha used to process cassava into flour, is not from the study, and shows none of the breads. Do not present it as an image of the objects or research site. [S1]",
+          "Do not imply that every lump called pães-de-índio or every specimen was proven to be bread. The excerpts describe analyzed objects or several specimens. [S2–S4]",
+          "Do not invent a specific method, site, quote, date, or community attribution; none is supplied in the excerpts. [S1–S4]"
+        ],
+        "supported_facts": [
+          "The objects are described as unusual masses with dark crusts and pale interiors; some were recovered in archaeological excavations and others found by Indigenous communities and forest residents. [S3]",
+          "Smithsonian describes doughy blobs found on the forest floor and says scientists had ignored or misidentified them. [S4]",
+          "Smithsonian says researchers uncovered clues about Indigenous breadmaking over hundreds of years. [S4]",
+          "The Ancient Origins headline claims the breads are at least 750 years old, but that exact age is not substantiated by its supplied article text. [S1]",
+          "The Ancient Origins image caption states its casa de farinha image is not from the study and shows none of the breads. [S1]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798786576,
+      "task_id": "5sFsh2kzQjSSvtsRM4bJyS",
+      "title": "Longform source audit | Amazon's “indigenous breads,” thought to be a fungus, were actually bread"
+    },
+    "digital_nomad:c7c6741beea3d6c23272aa6c:story-outline:v7": {
+      "account": 1,
+      "balance_after": 297,
+      "balance_before": 297,
+      "completed_at": 1798786636,
+      "created_at": 1798786616,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 297,
+      "refresh_before": 297,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the fungus-versus-bread reveal in every movement; state it in the hook, then develop its implications.",
+          "Do not invent the discovery method, researchers, precise location, date, community, recipe, or cultural significance.",
+          "Do not claim AI or technology played a role; the visible source text does not say that."
+        ],
+        "central_question": "How did material in the Amazon that was thought to be fungus come to be identified as indigenous bread?",
+        "hook": "Something in the Amazon looked like fungus. The reported answer was far more ordinary—and more surprising: it was bread.",
+        "movements": [
+          "1. The misidentification (0:45): Establish the contrast between the initial fungal interpretation and the reported identification as bread. Pose the central question without adding unsupported scene-setting.",
+          "2. What the label concealed (1:00): Introduce the phrase “indigenous breads” and explain that the story turns on how the material was classified. The visible source provides no further details about its form or use.",
+          "3. The interpretive turn (1:30): Center the change in identification: fungus was the mistaken interpretation; bread was the conclusion. Treat this as the evidentiary hinge, without inventing the test or who conducted it.",
+          "4. What the claim does—and does not—establish (1:30): State the supported conclusion, then distinguish it from unanswered questions about makers, date, precise location, preparation, and cultural significance. Those details are not present in the visible source text.",
+          "5. The bounded payoff (0:45): Return to the initial puzzle and resolve it at the level supported: the material described as indigenous bread had been thought to be fungus. Close on the importance of accurate identification, without expanding into unsupported historical claims."
+        ],
+        "payoff": "The apparent fungus was identified as bread. That resolves the central puzzle while leaving broader questions about its makers, context, and significance open because the visible source does not provide those details."
+      },
+      "status": "completed",
+      "submitted_at": 1798786617,
+      "task_id": "ffvA9yYNfZpAhrPecNhAri",
+      "title": "Longform story outline | Amazon's “indigenous breads,” thought to be a fungus, were actually bread"
+    },
     "digital_nomad:ca41df4e475c38f76580e16d:engagement-revision:v8:1": {
       "account": 1,
       "balance_before": 155,
@@ -30272,6 +30574,25 @@
       "submitted_at": 1798327065,
       "task_id": "2Uzd3QsZF9SncM7B2fR7QJ",
       "title": "Long-form provider fallback | gemini-unconfigured"
+    },
+    "generic-fallback:independent-editorial-stage:d2e97258365a155e6de170951337fd422d5a0a66": {
+      "account": 1,
+      "balance_after": 288,
+      "balance_before": 289,
+      "completed_at": 1798786994,
+      "created_at": 1798786960,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 288,
+      "refresh_before": 289,
+      "rejection_history": [],
+      "result": {
+        "text": "{\"hook\":8,\"story_arc\":8,\"retention\":8,\"pacing\":7,\"specificity\":9,\"payoff\":8,\"clarity\":8,\"overall\":8,\"weaknesses\":[\"Sharpen the opening around the buried-bread mystery; the first several sentences stack background before settling on the central question.\",\"Use the question of why the bread was buried as a recurring thread, with brief transitions that reconnect each new discovery to it.\",\"Break up the dense ingredients-and-processing section with a simple, concrete walkthrough of one loaf’s likely preparation.\",\"The colonial-history section introduces a broader interpretive frame late in the script; signal the transition and connect it more tightly to the physical evidence already described.\"]}"
+      },
+      "status": "completed",
+      "submitted_at": 1798786962,
+      "task_id": "DPKAL7BYBPmbzoaZEbHiQa",
+      "title": "Long-form provider fallback | independent-editorial-stage"
     }
   }
 }
