@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import unittest
 from datetime import datetime, timezone
+from unittest.mock import patch
 
 from youtube_quota import (
     DAILY_QUOTA_UNITS,
@@ -72,10 +73,12 @@ class YoutubeQuotaTests(unittest.TestCase):
 
     def test_unset_mode_defaults_to_shared_and_exposes_full_daily_upload_allowance(self):
         self.assertEqual(quota_mode({}), "shared")
-        allowed, reason = live_upload_budget_allows_dispatch({})
+        # Isolate the helper from the repository's live publication ledgers.
+        with patch("youtube_quota.remaining_upload_slots", return_value=100):
+            allowed, reason = live_upload_budget_allows_dispatch({})
         self.assertTrue(allowed)
         self.assertIn("100 uploads/day", reason)
-        self.assertIn("91 daily upload(s) remain", reason)
+        self.assertIn("100 daily upload(s) remain", reason)
 
     def test_shared_mode_plans_all_nine_daily_slots_in_priority_order(self):
         planned = planned_keys_for_today({}, {"jobs": {}}, {"slots": {}}, NOW)
