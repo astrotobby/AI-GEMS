@@ -157,13 +157,12 @@ jobs:
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
       EXPLABS_API_KEY: ${{ secrets.EXPLABS_API_KEY || secrets.EXPERIENTIAL_API_KEY || secrets.EXPERIENTIAL_API }}
       EXPLABS_FREE_MODELS: ${{ vars.EXPLABS_FREE_MODELS || 'deepseek-v4.1-flash-uncensored:free,deepseek-v4.1-flash-1214-uncensored:free,gpt-6-luna:free' }}
-      # Groq is available as a budget-capped fallback when a Groq secret is configured.
-      # The per-job spend ceiling remains $0.25 unless the owner overrides it.
-      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROQ_API || secrets.GROQ_KEY }}
+      # Zero-cost production mode: Groq's metered API is disabled by default.
+      GROQ_API_KEY: ''
       GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
-      ALLOW_GROQ_API: ${{ vars.ALLOW_GROQ_API || 'true' }}
+      ALLOW_GROQ_API: 'false'
       GROQ_MAX_OUTPUT_TOKENS: '12000'
-      GROQ_MAX_RUN_USD: ${{ vars.GROQ_MAX_RUN_USD || '0.25' }}
+      GROQ_MAX_RUN_USD: '0'
       GROQ_INPUT_PRICE_PER_MILLION_USD: ${{ vars.GROQ_INPUT_PRICE_PER_MILLION_USD || '0.33' }}
       GROQ_OUTPUT_PRICE_PER_MILLION_USD: ${{ vars.GROQ_OUTPUT_PRICE_PER_MILLION_USD || '0.71' }}
       # VEED Clean Audio is credit-metered and therefore opt-in.
@@ -185,12 +184,11 @@ jobs:
       OPENCODE_REQUEST_TIMEOUT: '240'
       OPENCODE_MAX_FREE_MODEL_ATTEMPTS: '10'
       OPENCODE_FALLBACK_MODELS: 'opencode/deepseek-v4.1-flash-free,opencode/hy4-flash-free,opencode/big-pickle,opencode/mimo-v2.6-flash-free,opencode/muse-ember-1.1-free,opencode/nemotron-3.5-lightning-free,opencode/nemotron-3.5-super-vl-free,opencode/subq-savant-1.4-free,opencode/iceman-free,opencode/flint-v1.1-free'
-      # Enable configured Claude writers with strict route-level controls:
-      # Anthropic API is capped at $0.50 per render; Claude Code uses the owner's OAuth subscription.
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      ALLOW_PAID_ANTHROPIC_FALLBACK: ${{ vars.ALLOW_PAID_ANTHROPIC_FALLBACK || 'true' }}
+      # The metered Anthropic API is disabled; Claude Code OAuth subscription remains enabled.
+      ANTHROPIC_API_KEY: ''
+      ALLOW_PAID_ANTHROPIC_FALLBACK: 'false'
       ANTHROPIC_FALLBACK_MODEL: ${{ vars.ANTHROPIC_FALLBACK_MODEL || 'claude-sonnet-5-6' }}
-      ANTHROPIC_MAX_RUN_USD: ${{ vars.ANTHROPIC_MAX_RUN_USD || '0.50' }}
+      ANTHROPIC_MAX_RUN_USD: '0'
       ANTHROPIC_INPUT_PRICE_PER_MILLION_USD: ${{ vars.ANTHROPIC_INPUT_PRICE_PER_MILLION_USD || '2.0' }}
       ANTHROPIC_OUTPUT_PRICE_PER_MILLION_USD: ${{ vars.ANTHROPIC_OUTPUT_PRICE_PER_MILLION_USD || '10.0' }}
       ANTHROPIC_MAX_OUTPUT_TOKENS: ${{ vars.ANTHROPIC_MAX_OUTPUT_TOKENS || '8500' }}
@@ -689,9 +687,9 @@ jobs:
           MANUS_API_KEY_2: ${{ secrets.MANUS_API_KEY_2 }}
           MANUS_API_KEY_3: ${{ secrets.MANUS_API_KEY_3 }}
           MANUS_API_KEY_4: ${{ secrets.MANUS_API_KEY_4 }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROQ_API || secrets.GROQ_KEY }}
-          ALLOW_GROQ_API: ${{ vars.ALLOW_GROQ_API || 'true' }}
-          GROQ_MAX_RUN_USD: ${{ vars.GROQ_MAX_RUN_USD || '0.25' }}
+          GROQ_API_KEY: ''
+          ALLOW_GROQ_API: 'false'
+          GROQ_MAX_RUN_USD: '0'
           FREELLMAPI_ENABLED: ${{ vars.FREELLMAPI_ENABLED || 'true' }}
           CONTENTSTUDIO_API_KEY: ${{ secrets.CONTENTSTUDIO_API_KEY || secrets.CONTENTSTUDIO_MCP_API_KEY }}
           CONTENTSTUDIO_AI_TEXT_ENABLED: ${{ vars.CONTENTSTUDIO_AI_TEXT_ENABLED || 'true' }}
@@ -1297,10 +1295,10 @@ jobs:
           MANUS_API_KEY_4: ${{ steps.manus_preflight.outputs.ready == 'true' && secrets.MANUS_API_KEY_4 || '' }}
           OPENROUTER_API_KEY: ${{ steps.openrouter_preflight.outputs.ready == 'true' && (secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_API) || '' }}
           OPENCODE_API_KEY: ${{ steps.opencode_preflight.outputs.ready == 'true' && secrets.OPENCODE_API_KEY || '' }}
-          GROQ_API_KEY: ${{ steps.groq_preflight.outputs.ready == 'true' && (secrets.GROQ_API_KEY || secrets.GROQ_API || secrets.GROQ_KEY) || '' }}
+          GROQ_API_KEY: ''
           GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
-          ALLOW_GROQ_API: ${{ steps.groq_preflight.outputs.ready == 'true' && (vars.ALLOW_GROQ_API || 'true') == 'true' && 'true' || 'false' }}
-          GROQ_MAX_RUN_USD: ${{ vars.GROQ_MAX_RUN_USD || '0.25' }}
+          ALLOW_GROQ_API: 'false'
+          GROQ_MAX_RUN_USD: '0'
           GROQ_INPUT_PRICE_PER_MILLION_USD: ${{ vars.GROQ_INPUT_PRICE_PER_MILLION_USD || '0.33' }}
           GROQ_OUTPUT_PRICE_PER_MILLION_USD: ${{ vars.GROQ_OUTPUT_PRICE_PER_MILLION_USD || '0.71' }}
           GROQ_MAX_OUTPUT_TOKENS: '12000'
