@@ -1,11 +1,11 @@
 {
   "accounts": {
     "account-1": {
-      "checked_at": 1798801917,
+      "checked_at": 1798804167,
       "max_refresh_credits": 300,
       "next_refresh_time": 1798837200,
-      "refresh_credits": 124,
-      "total_credits": 124
+      "refresh_credits": 106,
+      "total_credits": 106
     },
     "account-2": {
       "checked_at": 1798016710,
@@ -1533,6 +1533,134 @@
       "task_id": "krKGH27TASBU4PAVHjcsPD",
       "title": "Longform story outline | Brittany Snow On Why She Prefers Filming Intimate Scenes With Women: “You Feel Protected”"
     },
+    "astrotobby:10907cf6179108766e88c95d:source-audit:v6": {
+      "account": 1,
+      "balance_after": 121,
+      "balance_before": 122,
+      "completed_at": 1798803378,
+      "created_at": 1798803332,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 121,
+      "refresh_before": 122,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "S1, S2, and S3 are dated December 30, 2026; S4 is dated January 1, 2027. These are publication dates, not established film-release or story-event dates. [S1; S2; S3; S4]",
+          "S2 describes a broad story progression: Patrick and Abigail are at home, then New Agers separate Patrick from Abigail while Abigail undertakes a dramatic journey. The excerpt provides no dates or complete sequence. [S2]",
+          "S3 says uncertainty about Patrick’s reaction to New Age language persists through the film and that the film plays as horror through its final shot. [S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "The reviews differ in critical emphasis, not in documented events: S1 emphasizes cult creepiness, S3 emphasizes ambiguity over whether Patrick is overreacting, and S4’s headline calls the film sincere but schlocky. These are critical judgments, not factual contradictions. [S1; S3; S4]",
+          "The bundle contains substantive excerpts from only two publishers, S2 and S3. S1 provides brief critical characterization, while S4 provides a headline and unrelated feed items but no substantive review text. Thus the evidence does not meet the requested threshold of six core facts across at least three publishers.",
+          "The excerpts do not establish the film’s release date, distributor, production details, audience response, or box-office performance. [S1; S2; S3; S4]",
+          "S2 does not describe the tragedy in Heyman’s parents’ history or establish how closely the film reproduces it. [S2]",
+          "The supplied excerpts do not resolve whether the group’s threat is literal, supernatural, or filtered through Patrick’s perspective; S3 describes ambiguity about Patrick’s reaction. They also do not reveal the final shot’s content or the outcome of Abigail’s journey. [S2; S3]",
+          "S1’s excerpt ends with the incomplete phrase “Reviewed online, Dec.”; the exact review date is unknown. S4’s excerpt is not substantive enough to compare its review conclusions with the other sources. [S1; S4]"
+        ],
+        "core_story_facts": [
+          "Director Heyman says *Pendulum* grew out of his parents’ experiences around a New Age spiritual group in the late 1970s and a tragedy they experienced; the excerpt gives no further details about the tragedy. [S2]",
+          "Joseph Gordon-Levitt and Phoebe Dynevor play Patrick and Abigail, the married couple at the center of the film. [S2; S3]",
+          "The News-Herald review describes the couple opening the film at home, dancing to Bob Dylan’s “Forever Young,” with ominous moans heard beforehand. [S2]",
+          "The News-Herald review says New Agers separate Patrick from Abigail as the story progresses, while Abigail willingly embarks on a dramatic journey. [S2]",
+          "TheWrap review presents uncertainty over whether Patrick is overreacting to ordinary New Age language and says the film sustains that uncertainty for an extended period. [S3]",
+          "TheWrap review says the film nevertheless plays as a horror movie through its final shot. [S3]"
+        ],
+        "critical_context": [
+          "S2 attributes the film’s personal inspiration to Heyman’s director’s statement; this is reported as his account, not independently verified background.",
+          "S3 characterizes Patrick as emotionally repressed, citing his beard and lack of cable-knit sweaters as comic shorthand. This is the reviewer’s interpretation, not an independently established character fact. [S3]",
+          "S1 describes the film as having “no pretenses” while touching on “touchy-feely cult creepiness”; S4’s headline calls it “sincere if schlocky.” Treat these as review judgments, not objective descriptions of events. [S1; S4]"
+        ],
+        "supported_facts": [
+          "Heyman’s director’s statement calls *Pendulum* deeply personal and links it to his parents’ experiences around a New Age spiritual group in the late 1970s and a tragedy they experienced. [S2]",
+          "The film’s central couple is Patrick, played by Joseph Gordon-Levitt, and Abigail, played by Phoebe Dynevor. [S2; S3]",
+          "S2 describes the couple dancing at home to Bob Dylan’s “Forever Young,” with moans heard before the song, and a camera move from outside into the home. [S2]",
+          "S2 says New Agers separate Patrick from Abigail and describes Abigail as willing to take a dramatic journey. [S2]",
+          "S3 characterizes Patrick as emotionally repressed and says the film leaves open whether he is overreacting to banal New Age buzzwords. [S3]",
+          "S3 says the film plays as a horror movie through its final shot. [S3]",
+          "S1’s excerpt offers a brief critical assessment emphasizing touchy-feely cult creepiness. [S1]",
+          "S4 supplies a review headline characterizing the film as sincere but schlocky, but its excerpt contains no substantive review text. [S4]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798803333,
+      "task_id": "ayaRk2DFmggLX5FhPEmbfj",
+      "title": "Longform source audit | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New Age Horr"
+    },
+    "astrotobby:10907cf6179108766e88c95d:source-audit:v6:fact-recovery": {
+      "account": 1,
+      "balance_after": 120,
+      "balance_before": 121,
+      "completed_at": 1798803431,
+      "created_at": 1798803398,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 120,
+      "refresh_before": 121,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Variety, News-Herald, and TheWrap excerpts are dated December 30, 2026; The Hollywood Reporter excerpt is dated January 1, 2027."
+        ],
+        "conflicts_or_unknowns": [
+          "The News-Herald says the film seems to be set in the 1970s, but that is not definite.",
+          "Variety calls Dynevor’s character Abby, while the News-Herald and TheWrap call her Abigail."
+        ],
+        "core_story_facts": [
+          "The film stars Joseph Gordon-Levitt and Phoebe Dynevor as Patrick and Abigail; Variety says its opening scene shows them preparing for the home birth of their first child. [S1; S2; S3]",
+          "The story is set mainly at a New Age retreat, in a period that the News-Herald says seems—but is not definitely—the 1970s. [S2]",
+          "The News-Herald describes Patrick and Abigail’s home life as idyllic, with the couple dancing to Bob Dylan’s “Forever Young.” [S2]",
+          "As the story progresses, the New Agers separate Patrick from his wife, while Abigail willingly embarks on a dramatic journey with them. [S2]",
+          "TheWrap says Abigail embraces the healing, while Heyman sustains uncertainty about whether Patrick is overreacting to ordinary New Age language. [S3]",
+          "TheWrap calls the cult-horror premise flimsy and familiar, but says the film still plays as a horror movie through its final shot. [S3]",
+          "The Hollywood Reporter describes the film’s portrait of a grieving couple trying to move past a painful loss as sincere, while criticizing its horror as schlocky and heavy-handed. [S4]"
+        ],
+        "critical_context": [
+          "The News-Herald says director Mark Heyman described the film as deeply personal, drawing on his parents’ experiences with a New Age spiritual group in the late 1970s and a tragedy they experienced. [S2]",
+          "The Hollywood Reporter identifies the film as a Vertical release and suggests it may find a more stable refuge on streaming. [S4]"
+        ],
+        "supported_facts": [
+          "Director Mark Heyman said the film grew out of his parents’ experiences around a New Age spiritual group in the late 1970s and a tragedy they experienced. [S2]",
+          "The Hollywood Reporter identifies “Pendulum” as a Vertical release and says it may find a more stable refuge on streaming. [S4]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798803399,
+      "task_id": "Mc4FFADdatXZHiM92TBnC3",
+      "title": "Longform source-audit recovery | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New"
+    },
+    "astrotobby:10907cf6179108766e88c95d:story-outline:v7": {
+      "account": 1,
+      "balance_after": 121,
+      "balance_before": 121,
+      "completed_at": 1798803398,
+      "created_at": 1798803378,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 121,
+      "refresh_before": 121,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeatedly restate the headline’s sincere-versus-schlocky contrast.",
+          "Do not invent plot points, character details, scenes, scares, or specific performance judgments."
+        ],
+        "central_question": "Can Pendulum’s sincere approach to new-age horror make its schlocky qualities work?",
+        "hook": "Pendulum is framed as both sincere and schlocky—a contradiction that makes its horror premise intriguing, but the visible source provides only the review headline, not the evidence behind that judgment.",
+        "movements": [
+          "Hook: Establish the tension in the review’s description and pose whether earnestness can carry schlock.",
+          "Set up: Identify Pendulum as a new-age horror film starring Joseph Gordon-Levitt and Phoebe Dynevor; avoid implying a plot not provided by the source.",
+          "Read the praise carefully: Explore what the headline’s word “sincere” signals, while noting that the visible text does not say whether this refers to the themes, performances, or filmmaking.",
+          "Raise the caveat: Treat “schlocky” as the review’s stated reservation and ask whether the excess is an asset or a liability, without fabricating examples.",
+          "Payoff: Conclude that the headline offers a qualified, mixed verdict: sincerity is part of the film’s appeal, but schlock is part of the package. The full review’s supporting evidence is unavailable in the visible source."
+        ],
+        "payoff": "The supported takeaway is a qualified one: the review sees sincerity in Pendulum, but does not set aside its schlock. No more specific verdict can be substantiated from the headline alone."
+      },
+      "status": "completed",
+      "submitted_at": 1798803379,
+      "task_id": "UctUego8HFBThqwi2MdjCM",
+      "title": "Longform story outline | ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor in a Sincere if Schlocky New Age Hor"
+    },
     "astrotobby:11091a6c74b89d92c34360d1:engagement-review:v1:0": {
       "account": 1,
       "balance_after": 197,
@@ -1715,6 +1843,102 @@
       "submitted_at": 1798023129,
       "task_id": "8qY2yhYrKsEpBT95KUhBD3",
       "title": "Longform story outline | Tributes paid after death of Robert Bell, founding member of The Blue Nile (inline-text retry)"
+    },
+    "astrotobby:15504b96c5e70c4d9b2f15df:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 110,
+      "balance_before": 111,
+      "completed_at": 1798804068,
+      "created_at": 1798804030,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 110,
+      "refresh_before": 111,
+      "rejection_history": [],
+      "result": {
+        "clarity": 5,
+        "hook": 6,
+        "overall": 4.1,
+        "pacing": 3,
+        "payoff": 3,
+        "repeated_ideas": [
+          "Contestants concealing or shaping their identities and using professional backgrounds as tactics.",
+          "The game’s deception, suspicion, and psychological pressure.",
+          "The prize and high stakes for contestants, reiterated in several forms.",
+          "Contestants arriving at the castle on New Year’s Day, repeated in the opening and closing."
+        ],
+        "retention": 3,
+        "specificity": 5,
+        "story_arc": 4,
+        "unsupported_claims": [
+          "The series is the “fifth regular series” and “the biggest television show in Britain.”",
+          "The cast is one contestant larger than previous outings; the £120,000 prize; the celebrity edition’s 16-million audience; and the claim that civilian contestants have no prior social connection.",
+          "Claudia Winkleman’s stated views about the civilian cast’s “vim,” the atmosphere, and viewers quickly investing in the contestants.",
+          "The claim that contestants are proactively concealing their identities as a significant tactical evolution.",
+          "Andrew’s age, wine-merchant cover, past business experience, “human lie detector” description, two-decade preparation, and attributed statements about his skills.",
+          "Amiel’s age, job and cover story, consultancy and digital-strategy work, and reasoning about being suspected.",
+          "Amiyna’s age, occupation, fashion-stylist sideline, and stated social strategy.",
+          "Jack’s age, origin, occupation, deafness and cochlear-implant history, and claimed tactical advantage.",
+          "Trisha’s occupation and stated approach; Maddy’s age, law degree, planned persona, and intentions.",
+          "The cast’s age range and Kamala’s age, occupation, motives, and attributed statement about ruthlessness.",
+          "The other listed occupations; Neil’s age, former-magistrate role, stand-up experience, and claims about handling hecklers.",
+          "The claim that the mix of backgrounds is designed to create friction, and descriptions of contestants’ objectives and game mechanics beyond what the excerpts state.",
+          "The first two episodes’ BBC One schedule, the “million-strong audiences” claim, and claims about producers’ hopes or the celebrity edition’s collaborative nature.",
+          "The narration’s quoted phrases and attributed statements are not substantiated by the supplied excerpts."
+        ],
+        "weaknesses": [
+          "The opening has a usable cast hook, but quickly buries it under inflated framing such as “the biggest television show in Britain.” Keep the focus on the contestants and their choices.",
+          "The narration lacks a developing arc: it becomes a long catalogue of profiles, then repeats general claims about deception and pressure. Select fewer examples and connect them through a clear progression.",
+          "Pacing and retention suffer from repeated explanations of strategies, personas, suspicion, and stakes. Cut duplicate material and shorten the middle.",
+          "The ending offers no specific payoff and closes with several similar suspense lines. End on one concrete, source-supported tension.",
+          "Numerous precise details and quotations are unsupported by the supplied excerpts. Verify them against the full sources or remove them.",
+          "Copy-edit clarity issues include “a intense” and “a environment”; vague wording such as “million-strong audiences” also needs clarification."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798804030,
+      "task_id": "RAqsJRSMuJZvXBqfPJrbzz",
+      "title": "Independent engagement re-review 0 | Poker player, pilot and part-time wrestler among new Traitors contestants"
+    },
+    "astrotobby:15504b96c5e70c4d9b2f15df:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 107,
+      "balance_before": 110,
+      "completed_at": 1798804140,
+      "created_at": 1798804069,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": 107,
+      "refresh_before": 110,
+      "rejection_history": [],
+      "result": {
+        "narration": "A professional poker player plans to enter the castle as a wine merchant. A political assistant says he will call himself a civil servant. And a local government officer intends to lead with her side career in fashion. They are among 23 strangers heading to the Scottish Highlands for the fifth regular series of The Traitors, which begins on New Year’s Day.\n\nThe cast includes a former RAF pilot, an A&E nurse, a bus driver, a farmer and a primary school teacher. They come from different jobs and parts of the UK and Ireland. Among them are Caroline, a 61-year-old former RAF pilot from Somerset, and Taylor, a supermarket brand manager and amateur wrestler from Hertfordshire. Their backgrounds give the group plenty to talk about. For some, though, what they choose to say about those backgrounds is already part of the game.\n\nAndrew, 44, is a professional poker player from London. He says he will not tell the others what he does. Instead, he plans to pose as a wine merchant, drawing on a wine business he used to run. Andrew sees poker as preparation for either role in the game, Traitor or Faithful. He says he has spent 20 years training for the castle. He believes his work has taught him to spot a lie as well as bluff convincingly.\n\nAmiel has a different reason for concealing his job. He works as a political assistant for a corporate and political consultancy. He also previously ran the home secretary’s digital strategy and social media operation. Amiel says he worries that people will see a career in politics and assume he cannot be trusted. His plan is to describe himself as a civil servant. He is trying to control the first impression his work might create, rather than risk having the others decide what it says about him.\n\nAmiyna, 37, is also keeping her main job to herself, but she gives another reason. She works in local government and calls the job mundane. She plans to introduce herself through her side work as a fashion stylist. Amiyna hopes that will give the others more to ask her about and help her show more of her personality. Andrew wants to conceal a profession he sees as useful to the game. Amiyna wants to begin with the work she thinks will make people more curious.\n\nOther contestants are not describing false identities. They are looking at how their real lives might shape the way they play. Jack, a 32-year-old metal fabricator from Manchester, says he wants to use his experience of deafness as an advantage. He wears a cochlear implant and can hear with it, but says he spent 22 years unable to hear properly. He believes that experience taught him to notice what people leave unsaid. Jack describes this as a personal strength he hopes to bring into the castle.\n\nTrisha, 28, works as airline cabin crew in south Wales. She says meeting different people on flights and staying calm under pressure have prepared her for the game. She also thinks people tend to underestimate her because of her job, and says she is comfortable with that. Maddy, 24, expects assumptions about her appearance and age to have a similar effect. She has a law degree, but says she may present herself as naive and ditzy while watching the others closely. Both see the gap between how they might be judged and what they bring to the game as useful.\n\nThe cast’s ages span from 24 to 72. Kamala, the oldest contestant, is a retired financial adviser. She says she would rather win the money than make friends. The prize can reach £120,000, and her answer is direct about what she wants from the competition. Neil, 63, is a former magistrate and renovator from London. He says his experience of stand-up comedy has given him a thick skin. He has bombed on stage and been heckled, and does not expect much in the castle to unnerve him.\n\nThose are not the only unusual combinations in the group. Taylor is a wrestler outside a supermarket brand manager’s day job. The wider cast also includes an emergency medic, an accountant, a banking associate, an exam invigilator and a recycling warden. Their occupations do not tell us how they will play. They do show the range of lives brought together for this series, from people used to dealing with the public to people whose work happens far from a round table.\n\nThat mix matters in a game where, as host Claudia Winkleman has pointed out, regular contestants usually arrive without knowing one another. The celebrity players, by contrast, play for charity. The civilians are competing for themselves. Winkleman has described a total difference in how the two groups approach the game. She has also called this year’s cast especially excited and said she expects viewers to become fond of them.\n\nThe audience for the format is already substantial. The previous regular series drew 12 million viewers last January. The celebrity edition attracted 16 million in October. Those figures set the context for the new series, but the story begins with the people entering the castle: some ready to hide their jobs, others relying on qualities they believe people may overlook, and at least one determined to put the prize ahead of friendship.\n\nThe new series starts at 20:00 on BBC One and iPlayer on Friday, 1 January. At the round table, Andrew’s plan creates a specific test. He has a real connection to the wine trade, because he used to run a wine business. But he is entering as a poker player who intends to keep that fact hidden. The others will meet the wine merchant first. Whether they accept that account is the tension Andrew brings with him into the castle."
+      },
+      "status": "completed",
+      "submitted_at": 1798804070,
+      "task_id": "2bpdioHqA8uhchQhr9n76d",
+      "title": "Manus targeted engagement revision 1 | Poker player, pilot and part-time wrestler among new Traitors contestants"
+    },
+    "astrotobby:15504b96c5e70c4d9b2f15df:engagement-revision:v3:1:length-repair:v1": {
+      "account": 1,
+      "balance_after": 106,
+      "balance_before": 107,
+      "completed_at": 1798804167,
+      "created_at": 1798804141,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 106,
+      "refresh_before": 107,
+      "rejection_history": [],
+      "result": {
+        "evidence_sufficient": false,
+        "narration": "",
+        "reason": "The supplied source excerpts are visibly truncated and do not substantiate enough distinct details to expand the 976-word draft to the 1,000-word minimum without padding or adding unsupported claims."
+      },
+      "status": "completed",
+      "submitted_at": 1798804142,
+      "task_id": "4nJgwaxBtwzkmwUBaATdwn",
+      "title": "Manus length repair 1 | Poker player, pilot and part-time wrestler among new Traitors contestants"
     },
     "astrotobby:1737775c133c521498eea0af:engagement-revision:v8:1": {
       "account": 1,
@@ -4484,6 +4708,129 @@
       "task_id": "6VZqAaoEGK2F3pKd7q7Z7f",
       "title": "Longform story outline | Poker player, pilot and part-time wrestler among new Traitors contestants"
     },
+    "astrotobby:36509d05e22539127650125f:source-audit:v6": {
+      "account": 1,
+      "balance_after": 119,
+      "balance_before": 120,
+      "completed_at": 1798803542,
+      "created_at": 1798803501,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 119,
+      "refresh_before": 120,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "2026-12-08: Cinemablend published a 2027 TV premiere-dates article. The supplied excerpt names The Pitt Season 3, High Potential Season 3, and a Baywatch reboot, but gives no premiere dates for them. [S3]",
+          "2027-01-01 00:00 UTC: NPR published its January television roundup. [S1]",
+          "2027-01-01 10:00 UTC: wknofm.org published NPR-sourced material later that day. [S2]",
+          "January 2027, exact day unspecified: NPR’s photo caption says The Pitt Season 3 “starts Jan.” This is a program date, unlike the article publication dates above. [S1]"
+        ],
+        "conflicts_or_unknowns": [
+          "No direct factual disagreement is established. NPR gives a January start for The Pitt, while the supplied Cinemablend excerpt names the season but gives no date; that is missing detail, not a conflicting date.",
+          "The exact premiere date for The Pitt Season 3 is not supplied. [S1]",
+          "The Baywatch reboot’s premiere date and whether it premieres in January are not established by substantive article text in the excerpts; it appears in the supplied headlines and Cinemablend’s 2027 introduction. [S1; S2; S3]",
+          "The supplied Cinemablend excerpt does not establish whether High Potential Season 3 premieres in January. [S3]",
+          "No detailed release schedule, ratings, audience response, or other measurable consequences are provided in the excerpts.",
+          "The source bundle contains only two distinct publishers: NPR and Cinemablend. S2 reproduces NPR material, so it is not independent corroboration."
+        ],
+        "core_story_facts": [
+          "The NPR excerpt identifies The Pitt Season 3 and says it starts in January, but supplies no exact premiere day. [S1]",
+          "The NPR-distributed excerpt says Michael “Robby” Robinavitch returns after a long break to a job that nearly pushed him over the edge the previous season; it gives no further details about the return or those events. [S2]"
+        ],
+        "critical_context": [
+          "NPR frames its article as a roundup of anticipated January television and describes the lineup generally as including prequels, reboots, new series, and returning shows. [S1; S2]",
+          "Cinemablend names The Pitt Season 3, High Potential Season 3, and a Baywatch reboot among shows it anticipates for 2027, but the supplied excerpt does not establish their premiere dates. [S3]",
+          "Cinemablend labels some other dates in its excerpt as rumored or likely, including February and March windows; they should not be narrated as confirmed January releases. [S3]",
+          "The evidence supports only two core-story facts and comes from two distinct publishers, not the requested minimum of six facts from three independent publishers. The excerpts are insufficient to meet that threshold without padding or inference."
+        ],
+        "supported_facts": [
+          "NPR’s January 1 roundup describes anticipated programs coming in January and generally characterizes the lineup as including prequels, reboots, new series, and returning shows. [S1; S2]",
+          "A photo caption in the NPR excerpt identifies Noah Wyle in The Pitt Season 3 and says it “starts Jan.” [S1]",
+          "The NPR-distributed excerpt says Michael “Robby” Robinavitch returns after a long break to a job that nearly pushed him over the edge the previous season; it does not specify the break’s length or the events behind that description. [S2]",
+          "Cinemablend’s December 8, 2026 introduction names The Pitt Season 3, High Potential Season 3, and a Baywatch reboot among shows anticipated for 2027, without supplying premiere dates for them. [S3]",
+          "Cinemablend labels several other listed windows as rumored or likely, including February for The Walking Dead: Daryl Dixon Season 4 and A Knight of the Seven Kingdoms, and March for Daredevil: Born Again Season 3. [S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798803504,
+      "task_id": "9sh4fjGhMZQ2oQCPSuYUyr",
+      "title": "Longform source audit | A new Baywatch , Season 3 of The Pitt and more TV coming in January"
+    },
+    "astrotobby:36509d05e22539127650125f:source-audit:v6:fact-recovery": {
+      "account": 1,
+      "balance_after": 118,
+      "balance_before": 119,
+      "completed_at": 1798803605,
+      "created_at": 1798803563,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 118,
+      "refresh_before": 119,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Cinemablend published its January 2027 TV schedule on December 8, 2026. [S3]",
+          "NPR and WKNOFM published January TV coverage on January 1, 2027. [S1; S2]",
+          "The excerpts place the Baywatch and The Rockford Files special previews, and The Pitt Season 3, in January; they do not give exact premiere days. [S2; S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "The WKNOFM excerpt appears to republish NPR coverage, so the sources represent only two clearly distinct report origins—NPR and Cinemablend. The requested threshold of three distinct publishers is not established.",
+          "Exact January dates for the Baywatch and The Rockford Files special previews are absent from the excerpts."
+        ],
+        "core_story_facts": [
+          "Baywatch is described as a highly anticipated reboot arriving in January 2027. [S3]",
+          "Fox has a Baywatch special preview scheduled for January. [S2]",
+          "The Pitt Season 3 is included among the television offerings coming in January. [S1; S3]",
+          "The Rockford Files has an NBC special preview scheduled for January. [S2]",
+          "High Potential Season 3 is included in the January 2027 TV schedule. [S3]",
+          "The Pitt depicts 15 hours at a Pittsburgh emergency room in real time. [S2]",
+          "The Pitt is described as having won Emmy awards and drawn substantial viewership. [S2]"
+        ],
+        "critical_context": [
+          "The January slate is described as spanning reboots, prequels, new series, and returning favorites. [S1; S2]"
+        ],
+        "supported_facts": [
+          "Cinemablend lists The Walking Dead: Daryl Dixon Season 4 and A Knight of the Seven Kingdoms as rumored for February, not as January premieres. [S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798803564,
+      "task_id": "TysB8NuUR2jsp786w39H6c",
+      "title": "Longform source-audit recovery | A new Baywatch , Season 3 of The Pitt and more TV coming in January"
+    },
+    "astrotobby:36509d05e22539127650125f:story-outline:v7": {
+      "account": 1,
+      "balance_after": 119,
+      "balance_before": 119,
+      "completed_at": 1798803562,
+      "created_at": 1798803542,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 119,
+      "refresh_before": 119,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the headline’s promise of a new Baywatch and The Pitt season three in every movement.",
+          "Do not restate the absence of details more than needed to distinguish confirmed facts from unknowns."
+        ],
+        "central_question": "What can viewers actually take away from January’s TV headline when its specific titles and release details are largely unavailable?",
+        "hook": "January’s TV preview pairs a new Baywatch with season three of The Pitt—and hints at more shows to come.",
+        "movements": [
+          "Set up the month as a mix of a new arrival, a returning series, and additional programming; note that the visible source supplies only the headline.",
+          "Explore the promise of a new Baywatch without assuming its cast, format, premise, or relationship to earlier versions.",
+          "Turn to The Pitt: season three is identified, but dates and season-specific story details are not provided.",
+          "Address the headline’s “and more” by explaining that other January releases are implied but unnamed in the visible material.",
+          "Close with a useful, restrained takeaway: the headline flags two notable TV items and a broader slate, while a detailed watchlist requires information not present in the source."
+        ],
+        "payoff": "The supported takeaway is a January slate led by a new Baywatch and The Pitt’s third season, with additional TV releases indicated but not identified. Specific dates, platforms, and plot details remain unknown."
+      },
+      "status": "completed",
+      "submitted_at": 1798803543,
+      "task_id": "RNGB4pKoxYFAuLqR7VdzBu",
+      "title": "Longform story outline | A new Baywatch , Season 3 of The Pitt and more TV coming in January"
+    },
     "astrotobby:3b67c5e7d24e505a829ca78e:script-draft:v9": {
       "account": 1,
       "balance_after": 7,
@@ -4631,6 +4978,138 @@
       "submitted_at": 1798045487,
       "task_id": "SzgEFnh7YoNDGVrHBUTyVV",
       "title": "Longform story outline | Clint Eastwood Remembered: TV’s ‘Rawhide’ Star On The Directors Who Made Him A Hollywood Legend"
+    },
+    "astrotobby:3b7528a1a2884621d3f4a25b:source-audit:v6": {
+      "account": 1,
+      "balance_after": 116,
+      "balance_before": 118,
+      "completed_at": 1798803705,
+      "created_at": 1798803659,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 116,
+      "refresh_before": 118,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "The subject is Sri Ramakrishna Paramahamsa, described by Variety as a 19th-century Bengali mystic. [S2]",
+          "Variety’s report was published at 2027-01-01 02:30 UTC; it reports the biopic project and an approximate six-hour total runtime. [S2]",
+          "Filmfare’s report was published at 2027-01-01 04:16:08 UTC; it reports installment titles and planned release windows. [S3]",
+          "The Statesman’s report was published at 2027-01-01 04:33:16 UTC; it reports source books, story scope, production credits, and planned music. [S1]",
+          "Part One, “Lilaprasanga,” is planned for Kali Puja 2027, followed by Part Two, “Kathamrita,” on Poila Boishakh 2028. These are reported plans. [S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "No direct disagreement appears in the substantive excerpts. Filmfare supplies specific planned release occasions; Variety gives an approximate runtime but no schedule, and The Statesman’s excerpt gives neither specific release occasion. [S1; S2; S3]",
+          "The Statesman headline mentions 2027/2028 releases and a six-hour saga, but its supplied report text does not substantiate those details. The release windows are supported in Filmfare’s article text, and the approximate runtime is supported in Variety’s article text. [S1; S2; S3]",
+          "The reports do not establish whether filming has begun, the production schedule or current stage beyond describing the project as in the works or being made. [S1; S2; S3]",
+          "The supplied excerpts do not identify a cast, budget, distributor, release territories, or completion status, and do not confirm that the planned releases occurred. [S1; S2; S3]",
+          "The excerpts do not provide the full narrative scope, explain how the cited books will be used, or assign particular compositions to either installment. [S1]",
+          "The reports’ publication dates are not established as the project’s announcement date. The supplied Variety excerpt is brief; its substantive paragraph supports the subject, director, and approximate runtime, while its other visible feed headlines are unrelated. [S2]"
+        ],
+        "core_story_facts": [
+          "Subhrajit Mitra is making a two-part biographical film about Sri Ramakrishna Paramahamsa, titled “Yugavatar Sri Ramakrishna.” [S1; S2; S3]",
+          "Variety reports that the two installments will run for about six hours in total. [S2]",
+          "The installments are titled “Part One: Lilaprasanga” and “Part Two: Kathamrita.” [S3]",
+          "The planned release sequence is Part One during Kali Puja 2027 and Part Two on Poila Boishakh 2028. [S3]",
+          "The Statesman reports that books by Achintya Kumar Sengupta and Swami Gambhirananda were used for the project. [S1]",
+          "The Statesman says the story begins with Gadadhar Chattopadhyay’s birth in Kamarpukur and includes Dr Mahendralal Sarkar, who treated Ramakrishna during his final illness. [S1]",
+          "The Statesman identifies Smriti Rekha Creation as producer and Dr Moon Chattaraj as presenter. [S1]",
+          "The reported music plan draws on compositions by Vivekananda, Rabindranath Tagore, Adi Shankaracharya, Ramprasad Sen, and Kamalakanta Bhattacharya. [S1]"
+        ],
+        "critical_context": [
+          "Treat the 2027 and 2028 release occasions as reported plans, not completed releases. [S3]",
+          "The reports describe different project details rather than contradictory schedules: Filmfare gives the planned release windows, Variety the approximate combined runtime, and The Statesman the reported source material and production details. [S1; S2; S3]",
+          "The Statesman reports that Mitra began making documentaries for Doordarshan at age 18, and Filmfare recounts his family’s connection to the Ramakrishna Order; these are background details, not developments in the film’s production. [S1; S3]"
+        ],
+        "supported_facts": [
+          "Variety describes Ramakrishna as a 19th-century Bengali mystic whose followers carried his teachings beyond India. [S2]",
+          "Filmfare reports Mitra’s personal connection to Ramakrishna’s teachings, including his account that his family was connected to the ideals of the Ramakrishna Order and that worship was part of daily life in his childhood home. [S3]",
+          "The Statesman reports that Mitra began making documentaries for Doordarshan at age 18. [S1]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798803660,
+      "task_id": "7QJY45usxh7GyHrCnxwBjM",
+      "title": "Longform source audit | Sri Ramakrishna Two-Part Biopic in the Works From ‘Avijatrik’ Director Subhrajit Mitra (EXCLUSIV"
+    },
+    "astrotobby:3b7528a1a2884621d3f4a25b:source-audit:v6:fact-recovery": {
+      "account": 1,
+      "balance_after": 115,
+      "balance_before": 116,
+      "completed_at": 1798803767,
+      "created_at": 1798803726,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 115,
+      "refresh_before": 116,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Kali Puja 2027: “Part One: Lilaprasanga” is scheduled for release. [S3]",
+          "Poila Boishakh 2028: “Part Two: Kathamrita” is scheduled for release. [S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "The Variety excerpt ends partway through its list of source books, so it does not establish the complete bibliography. [S2]",
+          "The Statesman excerpt does not provide installment subtitles or exact release dates; Filmfare supplies those details. [S1; S3]"
+        ],
+        "core_story_facts": [
+          "Subhrajit Mitra is making a two-part biographical film titled “Yugavatar Sri Ramakrishna,” planned to run about six hours across both parts. [S1; S2; S3]",
+          "Filmfare names the installments “Part One: Lilaprasanga” and “Part Two: Kathamrita,” scheduled for Kali Puja 2027 and Poila Boishakh 2028, respectively. [S3]",
+          "Mitra is handling research, screenplay, dialogues, and production design for the project. [S3]",
+          "Filmfare says the project involved extensive historical and biographical research, engagement with principal writings on Ramakrishna’s life, and attention to the philosophical depth of his realization and universal vision. [S3]",
+          "The Statesman reports that the filmmakers used books by Achintya Kumar Sengupta and Swami Gambhirananda. [S1]",
+          "The story begins with the birth of Gadadhar Chattopadhyay, the name by which Ramakrishna was first known, in Kamarpukur. [S1]",
+          "The film will include Dr. Mahendralal Sarkar, who treated Ramakrishna during his final illness. [S1]",
+          "The music will draw on compositions by Vivekananda, Rabindranath Tagore, Adi Shankaracharya, Ramprasad Sen, and Kamalakanta Bhattacharya. [S1]",
+          "Smriti Rekha Creation is producing the project, with Dr. Moon Chattaraj presenting it. [S1]",
+          "The film centers on Ramakrishna’s life; Variety describes him as a 19th-century Bengali mystic whose followers carried his teachings beyond India. [S2]"
+        ],
+        "critical_context": [
+          "The Statesman reports that Mitra aims to portray Ramakrishna’s life with historical integrity and reverence. [S1]",
+          "Filmfare reports that the producer described her involvement as an expression of reverence for Sri Ramakrishna and his teachings. [S3]"
+        ],
+        "supported_facts": [
+          "Variety identifies Mitra as the director of the National Film Award-winning film “Avijatrik.” [S2]",
+          "The Statesman reports that Mitra began making documentaries for Doordarshan at age 18. [S1]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798803729,
+      "task_id": "VjWrJeEjfgY7MuwCCSWqVV",
+      "title": "Longform source-audit recovery | Sri Ramakrishna Two-Part Biopic in the Works From ‘Avijatrik’ Director Subhrajit Mitra "
+    },
+    "astrotobby:3b7528a1a2884621d3f4a25b:story-outline:v7": {
+      "account": 1,
+      "balance_after": 116,
+      "balance_before": 116,
+      "completed_at": 1798803726,
+      "created_at": 1798803706,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 116,
+      "refresh_before": 116,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not restate the announcement in every movement.",
+          "Do not imply a connection between Avijatrik and the biopic’s style or themes without evidence.",
+          "Do not present missing details as confirmed."
+        ],
+        "central_question": "What does the announced two-part format signal about the planned Sri Ramakrishna biopic—and what remains unknown about its execution?",
+        "hook": "A filmmaker is taking on Sri Ramakrishna’s life not in one film, but in two parts.",
+        "movements": [
+          "Opening: Establish the reported project—a two-part Sri Ramakrishna biopic directed by Subhrajit Mitra—and pose the format question.",
+          "The two-part choice: Treat the structure as the project’s defining announced feature; note that the available text does not explain how the life will be divided.",
+          "The director: Introduce Mitra’s association with Avijatrik as the concrete prior credit cited in the headline, without claiming the new film will resemble it.",
+          "The open questions: Identify what the available text here does not establish, including cast, screenplay, production timeline, release plans, and the division between parts.",
+          "Payoff: Reaffirm the confirmed announcement and frame casting, production, or release information as the next developments to watch."
+        ],
+        "payoff": "The available details establish the biopic’s subject, two-part plan, and director, but not its cast, production timeline, release, or storytelling approach."
+      },
+      "status": "completed",
+      "submitted_at": 1798803707,
+      "task_id": "QNwNQ7WgTH2xqgZzJVRGnz",
+      "title": "Longform story outline | Sri Ramakrishna Two-Part Biopic in the Works From ‘Avijatrik’ Director Subhrajit Mitra (EXCLUSI"
     },
     "astrotobby:3e0a3f3524a2da1b877499e0:source-audit:v4": {
       "account": 2,
@@ -8412,6 +8891,125 @@
       "task_id": "SXAZM27y2w2Hd3fHdteHBV",
       "title": "Longform story outline | I’d Never Seen an ‘Avengers’ Movie. So I Started With ‘Doomsday’ - Variety"
     },
+    "astrotobby:61fa45fdc3e21693dc17a246:source-audit:v6": {
+      "account": 1,
+      "balance_after": 123,
+      "balance_before": 124,
+      "completed_at": 1798803195,
+      "created_at": 1798803154,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 123,
+      "refresh_before": 124,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Variety places Dave Chappelle's interview with Andy Cohen and Anderson Cooper on CNN's New Year's Eve Live on Dec. 31, 2026. [S3]",
+          "Variety's listed publication time is Jan. 1, 2027, 05:55 UTC. Deadline's listed publication time is Jan. 1, 2027, 05:04 UTC; its report concerns a separate segment about Cohen's AI comments. [S3; S1]",
+          "The supplied timestamps are publication times, not the precise airtime of the Chappelle exchange. No segment time or timezone is given. [S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "No direct disagreement about the Chappelle exchange appears in the supplied excerpts, but only Variety's substantive text discusses that exchange; the other publishers do not independently corroborate it. [S1; S2; S3; S4]",
+          "The Variety excerpt says Chappelle asked Cohen about his recent engagement and includes the question, “Is that true, Andy?” It ends before giving the full exchange or explaining its context. [S3]",
+          "The headline gives the “I Thought You Was a Wife!” wording and labels the remark homophobic, but the supplied substantive article text does not include that joke. Under the requested evidence standard, the headline alone is insufficient to establish its exact wording or context. [S3]",
+          "The supplied text does not establish the full sequence of remarks, Cohen or Cooper's immediate response, audience reaction, any later response or apology, or measurable consequences. [S3]",
+          "The excerpt does not give details of Cohen's engagement beyond calling it recent. [S3]"
+        ],
+        "core_story_facts": [
+          "Variety reports that Dave Chappelle was interviewed by Andy Cohen and Anderson Cooper during CNN's New Year's Eve Live on Dec. 31. [S3]",
+          "Variety reports that Chappelle asked Cohen about his recent engagement, including the question, “Is that true, Andy?” [S3]"
+        ],
+        "critical_context": [
+          "The source bundle does not support the requested minimum of six distinct core-story facts from three independent publishers. Only Variety's substantive excerpt addresses the incident, and it is truncated; do not pad the account with unrelated reports. [S3; S1; S2; S4]",
+          "Deadline's report describes a separate broadcast segment in which Cohen and Cooper played “Agree or Disagree” with Bridget Everett and Cohen criticized AI; it is not evidence about the Chappelle exchange. [S1]",
+          "Decider's report says the 2026 edition welcoming 2027 was not streaming live on HBO Max and could be watched on CNN with a valid cable login. This is viewing-access context, not corroboration of the exchange. [S2]",
+          "The Hollywood Reporter's excerpt concerns the Times Square ball drop, not the Chappelle interview. [S4]"
+        ],
+        "supported_facts": [
+          "Variety reports that Dave Chappelle was being interviewed by Andy Cohen and Anderson Cooper during CNN's New Year's Eve Live on Dec. 31, and that Chappelle asked Cohen about his recent engagement. [S3]",
+          "Variety describes the exchange as Chappelle “hit[ting] a sour note,” but the supplied excerpt ends before further explanation. [S3]",
+          "Deadline reports a separate moment on the same broadcast: Cohen and Cooper played an “Agree or Disagree” game with Bridget Everett, during which Cohen criticized AI. [S1]",
+          "Decider says the 2026 edition welcoming 2027 was not streaming live on HBO Max and could be watched on CNN with a valid cable login. [S2]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798803156,
+      "task_id": "NqMAHH5yvXXVzsGsmugL4j",
+      "title": "Longform source audit | Dave Chappelle Makes Homophobic Joke About Andy Cohen’s Engagement During ‘New Year’s Eve Live’:"
+    },
+    "astrotobby:61fa45fdc3e21693dc17a246:source-audit:v6:fact-recovery": {
+      "account": 1,
+      "balance_after": 122,
+      "balance_before": 123,
+      "completed_at": 1798803242,
+      "created_at": 1798803215,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 122,
+      "refresh_before": 123,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "On Dec. 31, Dave Chappelle was interviewed by Andy Cohen and Anderson Cooper during CNN’s New Year’s Eve Live. [S3]",
+          "During the interview, Chappelle asked whether Cohen’s recent engagement was true, then said, “I thought you was a wife.” [S3]",
+          "Chappelle added that John Mayer was “crestfallen” because Cohen “fell for some other dude.” [S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "The supplied excerpts support four distinct core-story facts, all from Variety. They do not support six facts from at least three publishers or substantive reporting from at least two publishers.",
+          "The excerpts do not provide further details about Cohen’s engagement or any response from Cohen to Chappelle’s remarks."
+        ],
+        "core_story_facts": [
+          "Dave Chappelle was interviewed by Andy Cohen and Anderson Cooper during CNN’s New Year’s Eve Live on Dec. 31. [S3]",
+          "Chappelle asked Cohen whether his recent engagement was true. [S3]",
+          "Chappelle responded, “I thought you was a wife.” [S3]",
+          "Chappelle said John Mayer was “crestfallen” because Cohen “fell for some other dude.” [S3]"
+        ],
+        "critical_context": [
+          "Variety characterized Chappelle’s remarks as a homophobic joke about Cohen’s engagement. [S3]"
+        ],
+        "supported_facts": [
+          "Andy Cohen and Anderson Cooper hosted CNN’s New Year’s Eve Live broadcast. [S1; S3]",
+          "The 2026 edition of New Year’s Eve Live with Anderson Cooper and Andy Cohen was not available to stream live on HBO Max. [S2]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798803217,
+      "task_id": "aFd5SKdgwHeL58jmEzpan4",
+      "title": "Longform source-audit recovery | Dave Chappelle Makes Homophobic Joke About Andy Cohen’s Engagement During ‘New Year’s E"
+    },
+    "astrotobby:61fa45fdc3e21693dc17a246:story-outline:v7": {
+      "account": 1,
+      "balance_after": 123,
+      "balance_before": 123,
+      "completed_at": 1798803215,
+      "created_at": 1798803195,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 123,
+      "refresh_before": 123,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not restate the quoted joke in every movement; use it once to establish the story, then focus on setup, context, and documented response.",
+          "Do not infer Chappelle’s intent, audience reaction, or consequences without support from the reports.",
+          "Do not describe this as a wider controversy unless the source material documents one."
+        ],
+        "central_question": "What was the context for Chappelle’s joke about Cohen’s engagement, and what documented response or significance followed?",
+        "hook": "During *New Year’s Eve Live*, Dave Chappelle directed the line “I thought you was a wife!” at Andy Cohen in connection with Cohen’s engagement, according to the headline. What happened around the joke—and what can the available reporting establish about how it landed?",
+        "movements": [
+          "1. The moment: Establish the reported setting, *New Year’s Eve Live*, and the headline’s quoted line. Use the exchange as the entry point, without adding details not present in the source.",
+          "2. The setup: Reconstruct what prompted the joke and how the exchange unfolded, using the reports’ account or cited footage. Clarify whether the material establishes that it was spontaneous or planned; do not assume either.",
+          "3. The wording and its interpretation: Examine the gendered language in the quote. Separate the verifiable fact that the line was said from any interpretation attributed to people or publications in the reports.",
+          "4. The response: Present documented reactions from Cohen, people present, or later commentators, distinguishing on-air response from subsequent statements. Include only reactions the source material actually reports.",
+          "5. What the record supports: Return to the exchange and explain its significance only as far as the documented context and responses allow. Do not imply broader fallout without evidence."
+        ],
+        "payoff": "The supported conclusion is that Chappelle made the quoted joke about Cohen’s engagement during *New Year’s Eve Live*. The available text does not include the underlying reports, so the setup, reactions, and any wider consequences cannot be established here; the full source material is needed to make those the outline’s evidence-led payoff."
+      },
+      "status": "completed",
+      "submitted_at": 1798803196,
+      "task_id": "jrn3eZLVBWeBwgnjD3zrFk",
+      "title": "Longform story outline | Dave Chappelle Makes Homophobic Joke About Andy Cohen’s Engagement During ‘New Year’s Eve Live’"
+    },
     "astrotobby:63bbb18e09222da982997007:source-audit:v6": {
       "account": 4,
       "balance_after": 44,
@@ -11088,6 +11686,179 @@
       "submitted_at": 1798001231,
       "task_id": "KBvxuDSp6g66qQZDsy8Yr7",
       "title": "Longform story outline | Last call for 2026 Black Friday streaming deals! Here’s a list"
+    },
+    "astrotobby:780729a189eda6ad92eea143:engagement-revision:v8:1": {
+      "account": 1,
+      "balance_before": 111,
+      "created_at": 1798804006,
+      "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+      "profile": "lite",
+      "refresh_before": 111,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | Poker player, pilot and part-time wrestler among new Traitors contestants"
+    },
+    "astrotobby:780729a189eda6ad92eea143:final-review:v8": {
+      "account": 1,
+      "balance_after": 111,
+      "balance_before": 112,
+      "completed_at": 1798804005,
+      "created_at": 1798803978,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 111,
+      "refresh_before": 112,
+      "rejection_history": [],
+      "result": {
+        "clarity": 8.0,
+        "hook": 9.0,
+        "overall": 6.0,
+        "pacing": 5.0,
+        "payoff": 7.0,
+        "repeated_ideas": [
+          "The draft repeatedly cautions that occupations do not predict personality or game performance, and that the reports cannot reveal outcomes. Consolidate these points."
+        ],
+        "retention": 6.0,
+        "specificity": 7.0,
+        "story_arc": 7.0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The middle and final sections lose momentum by repeating caveats about occupations, character, and outcomes. Keep the strongest version and use the space to develop the progression from Andrew’s self-presentation to the wider question of disclosure.",
+          "The late paragraph on series numbering, report timing, roster limits, and the age-range discrepancy interrupts the build toward the ending. Cut or compress this context so the ending can return more directly to the opening’s question.",
+          "Repeated idea: The draft repeatedly cautions that occupations do not predict personality or game performance, and that the reports cannot reveal outcomes. Consolidate these points."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798803979,
+      "task_id": "ARgXYoeYNjjCJtafUftMto",
+      "title": "Longform fact and retention review | Poker player, pilot and part-time wrestler among new Traitors contestants"
+    },
+    "astrotobby:780729a189eda6ad92eea143:script-draft:v9": {
+      "account": 1,
+      "balance_after": 112,
+      "balance_before": 113,
+      "completed_at": 1798803977,
+      "created_at": 1798803933,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 112,
+      "refresh_before": 113,
+      "rejection_history": [],
+      "result": {
+        "description": "A professional poker player, a former RAF pilot and an amateur wrestler bring striking backgrounds to the new series of The Traitors. But the cast announcement is a promise of contrasts—not proof of who will thrive.",
+        "narration": "A professional poker player says he would rather be a Traitor, and if asked whether he would admit to his job, his answer is: “Hell no!” That is one of the sharpest introductions possible for a contestant on The Traitors. And he is not the only person in the new cast whose occupation makes you wonder what they might bring to the game. Alongside Andrew are Caroline, a former RAF pilot, and Taylor, a supermarket brand manager who is also an amateur wrestler.\n\nThe new series begins on New Year’s Day, and this trio gives the cast announcement an instantly readable hook: cards, aircraft, wrestling. Three very different working lives, each carrying its own associations. But those associations are not the same thing as evidence of how anyone will perform. Before the contestants have played, the more interesting question is not who has the advantage. It is what these backgrounds make us expect—and whether the series will confirm any of it.\n\nAndrew is the contestant whose own description most directly invites that question. He is a 44-year-old professional poker player based in London. Asked whether he would admit to being a professional poker player, he replied, “Hell no!” He also said poker had given him skills to be both “a human lie detector” and “a professional bluffer.” That is a memorable pair of claims, and it sets up a neat tension: reading other people on one side, concealing your own intentions on the other.\n\nAndrew has also said he would prefer to be a Traitor, calling that role “the strongest hand to be dealt.” It is a telling way to frame his preference, because it borrows directly from the world he knows. But it remains his preference, not a prediction about what will happen. The announcement does not tell us what role he will have, how he will act, or whether his poker experience will translate into success. What it does give us is a contestant who has already described the skills he believes he brings—and who has made clear that he would not volunteer the job title that might explain them.\n\nThat is the first small payoff of the casting news: Andrew’s occupation is not just a label attached to his name. In his own comments, it becomes part of how he presents himself. He casts poker as both observation and performance, and he imagines the Traitor role as a powerful hand. Whether the game rewards either instinct is still unknown. For now, the gap between the confidence of the description and the uncertainty of the competition is the story.\n\nCaroline’s background opens a different line of thought. She is identified as a former RAF pilot. That is a concise, striking biography, but the available details stop there. There is no account here of her flying experience, what she learned in the role, or how she might approach the competition. It would be easy to turn “pilot” into a ready-made character: someone calm under pressure, someone who sees the bigger picture, someone who makes decisions quickly. But the announcement does not establish any of those traits.\n\nAnd that restraint matters. Casting headlines invite us to turn jobs into shorthand. A pilot becomes composure; a poker player becomes deception; a wrestler becomes physical confidence. Those are familiar associations, not confirmed facts about the people taking part. Caroline’s presence adds a new kind of biography to the lineup, but what it means will depend on what she actually says and does in the series. The headline can tell us where she has worked. It cannot tell us how she will play.\n\nTaylor brings a useful complication of his own. The BBC headline describes him as a part-time wrestler, while the article text calls him an amateur wrestler. The same reporting identifies him as a 31-year-old supermarket brand manager. That combination is more revealing than either label alone—not because we can infer how he will behave, but because it resists a single, tidy character description. He is introduced through a supermarket job and an activity that suggests a very different setting. Both details belong in the picture.\n\nIt would be just as misleading to make wrestling a shortcut for predicting Taylor’s social or strategic approach. The source material does not say that wrestling has prepared him for the competition, and it does not describe his style in the ring. What we can say is that the cast announcement places two distinct parts of his life side by side. That creates an immediate point of curiosity: which part, if either, will feel more relevant once the series is under way?\n\nThere is another contestant detail that sharpens the theme of disclosure. Amiel is described as a 23-year-old political assistant who said he would conceal his job. That does not make his situation identical to Andrew’s: the information we have is different, and the two comments should not be collapsed into a single motive. But the comparison does bring the cast announcement back to a central question of presentation. What do contestants choose to reveal about themselves, and what do they decide to keep back?\n\nEven there, the careful answer is limited. Andrew said he would not admit to being a professional poker player. Amiel said he would conceal his job. Those are the reported statements; the material does not tell us how either choice will play out. It does, however, show why occupational details can do more than decorate a cast list. They can become information a contestant manages—something to disclose, disguise, or let other people interpret. The suspense is not yet about whether either man succeeds. It is about what the audience will learn, and when.\n\nThe broader cast announcement is described by The Telegraph as series five, while the BBC calls it the new series. The reports appeared on New Year’s Day, when the BBC said the series begins. Those details place the news in the moment: this is not a retrospective account of a finished competition. It is an introduction to contestants before their stories in the series have unfolded. That timing makes the job titles feel like opening clues, but they are only clues about background—not answers to questions about character or outcome.\n\nAnd the boundaries of the available information are important. The reports do not establish the full contestant roster, the total number of contestants, or what will happen to Andrew, Taylor, Caroline or Amiel. The Telegraph’s reported age range for the cast also differs from the BBC’s identification of Amiel as 23, so there is no need to turn the ages into a sweeping claim about the group. The solid story is narrower, and stronger for being precise: a poker player who has openly described his preferred role and his view of his skills; a former RAF pilot; an amateur wrestler who also works as a supermarket brand manager; and a political assistant who says he would conceal his job.\n\nThat mix gives the new series an appealing set of contrasts before the competition has even begun. Andrew’s own words make his casting especially vivid. Taylor’s two roles complicate the easy image that one job title might create. Caroline’s background invites curiosity while leaving plenty unknown. And Amiel’s reported choice to conceal his work makes disclosure itself part of the conversation around the cast.\n\nBut a résumé is not a result. These occupations may shape what viewers expect, and the contestants may choose to use, hide or redefine those identities once they are in the series. The announcement cannot tell us which background will matter most—or whether any of them will matter in the way we assume. That is what happens next: the cast moves from introduction to competition, and the neat labels begin to meet the people behind them. For now, the strongest hand is not a prediction. It is the contrast itself—and the question of what these contestants will reveal when the game is no longer just a headline.",
+        "tags": [
+          "The Traitors",
+          "reality television",
+          "television",
+          "entertainment news",
+          "cast announcement",
+          "Andrew",
+          "Taylor",
+          "Caroline",
+          "poker",
+          "wrestling",
+          "RAF",
+          "BBC",
+          "2027"
+        ],
+        "title": "Poker Face, Pilot’s Instincts, Wrestling: The New Traitors Cast"
+      },
+      "status": "completed",
+      "submitted_at": 1798803933,
+      "task_id": "HQgNvQP7G3SUdZS4mrSGXg",
+      "title": "Longform narration draft | Poker player, pilot and part-time wrestler among new Traitors contestants"
+    },
+    "astrotobby:780729a189eda6ad92eea143:source-audit:v6": {
+      "account": 1,
+      "balance_after": 113,
+      "balance_before": 115,
+      "completed_at": 1798803912,
+      "created_at": 1798803866,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 113,
+      "refresh_before": 115,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "After the previous series ended, Kamala said she applied to The Traitors; no date for the application or ending is given. [S1]",
+          "The Telegraph report is dated 1 January 2027 at 00:01 UTC and describes the 2027 cast. [S1]",
+          "The BBC reports are dated 1 January 2027 at 02:07 UTC. The BBC says the new series begins on New Year's Day; the excerpt itself does not state the year in that sentence. [S2; S3]",
+          "The publication timestamps do not establish when contestants were selected or when the cast announcement was first made. [S1; S2; S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "The Telegraph says the cast ranges in age from 24 to 72, while the BBC identifies Amiel as 23. The supplied excerpts do not resolve the discrepancy. [S1; S2]",
+          "The BBC headline calls Taylor a part-time wrestler, while the article text calls him an amateur wrestler. The excerpts do not explain whether these descriptions refer to a distinction. [S2; S3]",
+          "The excerpts do not establish the full contestant roster, total contestant count, detailed game rules, when contestants were selected, or whether Andrew was ultimately a Traitor or concealed his job during play. [S1; S2; S3]",
+          "No episode outcomes, contestant performance results, audience figures, material consequences, or later developments are supplied. Intentions and self-assessments should not be presented as proven abilities or results. [S1; S2; S3]",
+          "S2 and S3 are BBC reports with the same headline and publication timestamp, not independent publishers. The bundle provides only two distinct publishers, BBC and The Telegraph, so it cannot support the requested threshold of three independent publishers. [S1; S2; S3]"
+        ],
+        "core_story_facts": [
+          "The reports announce contestants for the 2027 cast of The Traitors; The Telegraph calls it series five, while the BBC describes it as the new series. [S1; S2]",
+          "The BBC reports that the new series begins on New Year's Day. In the reporting context, the reports are dated 1 January 2027 and The Telegraph identifies the cast as the 2027 cast. [S2; S3]",
+          "Andrew, a 44-year-old professional poker player, is among the announced contestants. [S1; S2]",
+          "When asked whether he would admit to being a professional poker player, Andrew replied, “Hell no!” [S3]",
+          "Andrew said poker gave him skills to be both “a human lie detector” and “a professional bluffer.” [S2; S3]",
+          "Andrew said he would prefer to be a Traitor, calling that role “the strongest hand to be dealt.” [S1]",
+          "Taylor, a 31-year-old supermarket brand manager and amateur wrestler, is among the announced contestants. [S2; S3]",
+          "Caroline, a former RAF pilot, is among the announced contestants. [S2; S3]",
+          "Amiel, a 23-year-old political assistant, said he would conceal his job. [S2]",
+          "Neil, a former magistrate, is identified as a contestant; he said stand-up comedy had given him a thick skin. [S2]"
+        ],
+        "critical_context": [
+          "Andrew's stated preference to be a Traitor and his response about disclosing his poker occupation are separate details; neither establishes which role he received or how he behaved during the game. [S1; S3]",
+          "The BBC excerpts S2 and S3 are duplicate coverage from the same publisher; do not count them as independent corroboration. The source bundle has only two distinct publishers, so the six-fact, three-independent-publisher standard cannot be met without padding. [S1; S2; S3]",
+          "The reports concern a cast announcement and impending series start. The supplied material documents contestant descriptions and some stated intentions, but no game results or measurable outcomes. [S1; S2; S3]"
+        ],
+        "supported_facts": [
+          "The Telegraph describes the 2027 cast as ranging from 24 to 72 and including a professional poker player, former RAF pilot, former magistrate, farmer, bus driver, political assistant, and wrestler. [S1]",
+          "Andrew is a 44-year-old professional poker player based in London. The Telegraph says he would prefer to be a Traitor, calling it “the strongest hand to be dealt.” [S1]",
+          "Andrew said he believed poker gave him skills to be both “a human lie detector” and “a professional bluffer.” [S2; S3]",
+          "Taylor is described as a 31-year-old supermarket brand manager and amateur wrestler. [S2; S3]",
+          "Caroline is identified as a former RAF pilot. [S2; S3]",
+          "Amiel is described as a 23-year-old political assistant who said he would conceal his job. [S2]",
+          "Neil is described as a former magistrate who said stand-up comedy had given him a thick skin. [S2]",
+          "Kamala, described by The Telegraph as 72 and a retired financial adviser, applied after the previous series ended and said she wanted to be a Traitor. [S1]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798803868,
+      "task_id": "2nQ66pFfvyX8ko9Y3E7QGs",
+      "title": "Longform source audit | Poker player, pilot and part-time wrestler among new Traitors contestants"
+    },
+    "astrotobby:780729a189eda6ad92eea143:story-outline:v7": {
+      "account": 1,
+      "balance_after": 113,
+      "balance_before": 113,
+      "completed_at": 1798803932,
+      "created_at": 1798803912,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 113,
+      "refresh_before": 113,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeatedly restate the poker player, pilot, and part-time wrestler lineup; introduce it in the hook, then develop each profession’s distinct connection to the story.",
+          "Do not present occupational backgrounds as proven advantages in the competition.",
+          "Do not invent contestant names, biographies, show details, premiere dates, rules, alliances, or outcomes."
+        ],
+        "central_question": "What promise does this mix of professional backgrounds offer for the new season of The Traitors, and how much can we infer before seeing them play?",
+        "hook": "A poker player, a pilot, and a part-time wrestler are among the new contestants on The Traitors—a striking set of résumés for a competition built around suspicion and deception.",
+        "movements": [
+          "1. Casting hook (about 1 minute): Introduce the three occupations named in the headline and frame the story around the contrast they create. The available source does not provide names or the full cast list.",
+          "2. Three backgrounds, three possible lenses (about 1–1.5 minutes): Consider, without predicting performance, how poker may evoke reading opponents, piloting represents a specialized profession, and wrestling has a performance-oriented dimension. Clarify that the headline does not establish any contestant’s skill or advantage; further details about their careers are unknown.",
+          "3. The competition question (about 1.5–2 minutes): Move from résumé contrast to the question of whether these backgrounds will shape how contestants assess one another, or matter less once the game begins. Avoid claims about rules, roles, alliances, or strategy, which the source does not provide.",
+          "4. Supported payoff (about 1 minute): Return to the casting mix as the announcement’s concrete appeal. The headline supports a story about contrast and anticipation, not a prediction about who will excel or alter the game. The contestants’ actual performance remains unknown."
+        ],
+        "payoff": "The casting announcement offers an immediately legible mix of identities; whether those backgrounds matter in the game is still unknown. The source material available here supports a brief casting-angle outline, not a detailed profile or season preview."
+      },
+      "status": "completed",
+      "submitted_at": 1798803913,
+      "task_id": "PZJBY4Wewy4Gt827v4AMcd",
+      "title": "Longform story outline | Poker player, pilot and part-time wrestler among new Traitors contestants"
     },
     "astrotobby:7bf989d5e8b1a7d1fe9d3774:engagement-review:v1:0": {
       "account": 1,
