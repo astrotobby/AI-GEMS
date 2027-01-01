@@ -1,11 +1,11 @@
 {
   "accounts": {
     "account-1": {
-      "checked_at": 1798807261,
+      "checked_at": 1798809609,
       "max_refresh_credits": 300,
       "next_refresh_time": 1798837200,
-      "refresh_credits": 71,
-      "total_credits": 71
+      "refresh_credits": 55,
+      "total_credits": 55
     },
     "account-2": {
       "checked_at": 1798016710,
@@ -407,6 +407,127 @@
       "submitted_at": 1797969255,
       "task_id": "ZU8M9SKJqxMyEqGW5J894g",
       "title": "Longform story outline | Herman Mashaba: Johannesburg mayor cuts services to Nigerian consulate over unpaid South Africa"
+    },
+    "astrotobby:077269353a1653e38251ca58:source-audit:v6": {
+      "account": 1,
+      "balance_after": 61,
+      "balance_before": 62,
+      "completed_at": 1798809284,
+      "created_at": 1798809252,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 61,
+      "refresh_before": 62,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "WION's roundup is dated December 28, 2026; its excerpt gives January 1, 2027, as the availability date on Netflix for an unnamed crime-thriller series. [S3]",
+          "NPR is dated January 1, 2027, at 00:00 UTC, and KRVS at 10:00 UTC. These are publication timestamps, not established premiere dates for the shows. [S1; S2]",
+          "NPR and KRVS share the same roundup framing; KRVS identifies its item as an NPR story. Treat them as one reporting lineage, not independent confirmations. [S1; S2]"
+        ],
+        "conflicts_or_unknowns": [
+          "No substantive source disagreement is evident; the principal limitation is missing detail.",
+          "The supplied article text does not substantively verify Baywatch's format, participants, release date, or other specifics. Its appearance in a headline is not sufficient evidence under the supplied audit rules. [S1; S2]",
+          "The excerpts do not establish The Pitt Season 3's premiere date, plot, production or distribution details, or consequences. [S1]",
+          "KRVS says Michael “Robby” Robinavitch returns after a long break to a job that nearly pushed him over the edge the previous season, but the supplied sentence does not explicitly name the show or quantify the break. [S2]",
+          "The full list of January programs and their individual dates is not present in the excerpts. [S1; S2]",
+          "WION's excerpt does not clearly identify the unnamed Netflix crime-thriller series or connect it to the lead story. [S3]",
+          "The evidence does not meet the requested threshold of six distinct core-story facts from three independent publishers: NPR and KRVS appear to be one reporting lineage, and WION's excerpt concerns a separate OTT roundup."
+        ],
+        "core_story_facts": [
+          "NPR's photo caption identifies Noah Wyle as appearing in The Pitt Season 3; the excerpt does not establish when the season premieres or what happens in it. [S1]"
+        ],
+        "critical_context": [
+          "NPR says its article is a list of anticipated television programs coming in January, but the supplied excerpt does not substantively identify the listed shows. [S1]",
+          "KRVS characterizes its January roundup as spanning prequels, reboots, new series, and returning favorites. [S2]",
+          "NPR's background says the television industry once tended to slow down at the start of the year, with networks resuming after the holidays and programmers trying series outside the fall season. This is general context, not evidence about a specific January 2027 release. [S1]",
+          "WION's excerpt says an unnamed crime-thriller series is available on Netflix from January 1, 2027, and stars Jamie Dornan in a dual role as identical twins Adam and Lee. It is not established as part of the lead story. [S3]"
+        ],
+        "supported_facts": [
+          "NPR describes its article as a list of anticipated television programs coming in January; the excerpt does not substantively name the programs in that list. [S1]",
+          "NPR's caption identifies Noah Wyle in The Pitt Season 3, without providing a premiere date or further season details. [S1]",
+          "KRVS says Michael “Robby” Robinavitch returns after a long break to a job that nearly pushed him over the edge the previous season; the excerpt does not explicitly attribute that sentence to a particular show. [S2]",
+          "WION's excerpt gives January 1, 2027, as the Netflix availability date for an unnamed crime-thriller series starring Jamie Dornan as identical twins Adam and Lee. [S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798809252,
+      "task_id": "ckYYPALZJU4qyapThDSr9f",
+      "title": "Longform source audit | A new Baywatch , Season 3 of The Pitt and more TV coming in January"
+    },
+    "astrotobby:077269353a1653e38251ca58:source-audit:v6:fact-recovery": {
+      "account": 1,
+      "balance_after": 60,
+      "balance_before": 61,
+      "completed_at": 1798809337,
+      "created_at": 1798809304,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 60,
+      "refresh_before": 61,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "The excerpts identify Baywatch and Season 3 of The Pitt among television offerings coming in January; the specific dates are not preserved. [S1; S2]",
+          "The Rockford Files is listed as an NBC special preview in January. [S2]"
+        ],
+        "conflicts_or_unknowns": [
+          "The excerpts do not specify the January day for the Baywatch special preview or the other listed January programming.",
+          "The requested threshold is not met: the relevant reporting is from NPR and a brief NPR-syndicated excerpt carried by KRVS; WION’s excerpt is about a separate OTT roundup, not the lead story."
+        ],
+        "core_story_facts": [
+          "The headline identifies a new Baywatch and Season 3 of The Pitt among television offerings coming in January. [S1; S2]",
+          "Baywatch is listed as a Fox special preview in January; the specific day is missing from the excerpt. [S2]",
+          "The Pitt is described as centering each season on a real-time depiction of 15 hours at a Pittsburgh emergency room. [S2]",
+          "The Pitt is described as a phenomenon with Emmy success and substantial viewership. [S2]",
+          "The Rockford Files is listed as an NBC special preview in January. [S2]"
+        ],
+        "critical_context": [
+          "S1 and S2 substantially overlap: S2 carries NPR material, so they do not establish independent reporting from two publishers.",
+          "The NPR introduction characterizes January television offerings as including prequels, reboots, new series, and returning favorites, arriving in a rush. [S1; S2]"
+        ],
+        "supported_facts": [
+          "The NPR introduction says the TV industry once tended to slow down around the beginning of the year, with networks returning after the holidays and programmers trying series outside the fall season. [S1; S2]",
+          "WION’s headline describes a roundup of six OTT titles for the week of December 28, 2026–January 3, 2027; the excerpt provides no substantive details about those titles. [S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798809305,
+      "task_id": "dxcpo6XzKrdGdBrNyaqGEf",
+      "title": "Longform source-audit recovery | A new Baywatch , Season 3 of The Pitt and more TV coming in January"
+    },
+    "astrotobby:077269353a1653e38251ca58:story-outline:v7": {
+      "account": 1,
+      "balance_after": 61,
+      "balance_before": 61,
+      "completed_at": 1798809304,
+      "created_at": 1798809285,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 61,
+      "refresh_before": 61,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the headline’s three-part list in every movement.",
+          "Do not treat the word “new” as proof that Baywatch is a reboot, revival, or new season.",
+          "Do not invent dates, platforms, plots, casts, or unnamed January titles."
+        ],
+        "central_question": "What can viewers actually know about January’s TV lineup from the available information—and what remains unconfirmed?",
+        "hook": "January’s TV tease pairs a “new” Baywatch with Season 3 of The Pitt, but the headline leaves key viewing details unanswered.",
+        "movements": [
+          "Hook and scope (0:45–1:00): Introduce the two named titles and the mention of additional January TV. Establish that the source provides only headline-level details.",
+          "Baywatch: what “new” tells us—and doesn’t (1:15–1:30): The source calls Baywatch new, but does not identify its format, cast, premise, platform, or release date. Keep the ambiguity explicit.",
+          "The Pitt reaches Season 3 (1:15–1:30): The season number identifies it as a continuing series. The source does not provide a premiere date, plot, platform, or cast details.",
+          "The rest of January’s slate (1:15–1:30): The source signals more TV but names no other shows, so their genres, schedules, and platforms cannot be assessed.",
+          "Payoff: a starting list, not a complete guide (0:45–1:00): Recap what is established—new Baywatch, The Pitt Season 3, and additional January programming—and what remains unknown. Conclude that the headline offers a starting point, not enough information to compare releases or plan a watchlist."
+        ],
+        "payoff": "Viewers have two named titles to watch for, but the supplied details do not establish release dates, platforms, storylines, or the identities of the other January shows."
+      },
+      "status": "completed",
+      "submitted_at": 1798809285,
+      "task_id": "dohXMk8PEpjSN3YJCCvUKW",
+      "title": "Longform story outline | A new Baywatch , Season 3 of The Pitt and more TV coming in January"
     },
     "astrotobby:07b0ed3d97e37b5d73f4eef5:source-audit:v2": {
       "account": 2,
@@ -25945,6 +26066,173 @@
       "task_id": "gb5MR9KDKEy5DyL4STFxyx",
       "title": "Longform story outline | 'I feel like an alien' says Zoella as she returns to YouTube"
     },
+    "astrotobby:e00e3aec6500fcf8c8030597:engagement-revision:v8:1": {
+      "account": 1,
+      "balance_before": 66,
+      "created_at": 1798808760,
+      "error": "account-1: Manus task prompt is 14360 characters; local safety ceiling is 13500. Non-evidence prompt content is too large to compact safely; task was not submitted.",
+      "profile": "lite",
+      "refresh_before": 66,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
+    "astrotobby:e00e3aec6500fcf8c8030597:final-review:v8": {
+      "account": 1,
+      "balance_after": 66,
+      "balance_before": 67,
+      "completed_at": 1798808760,
+      "created_at": 1798808721,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 66,
+      "refresh_before": 67,
+      "rejection_history": [],
+      "result": {
+        "clarity": 8.0,
+        "hook": 6.0,
+        "overall": 5.0,
+        "pacing": 4.0,
+        "payoff": 5.0,
+        "repeated_ideas": [
+          "The contrast between power/progress and peace/salvation is restated throughout, especially in the opening, technology discussion, religious framing, synthesis, and conclusion. State it clearly once, develop the distinct supporting ideas, and remove repeated explanations."
+        ],
+        "retention": 4.0,
+        "specificity": 6.0,
+        "story_arc": 6.0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The paragraph explaining that the reports are not independent shifts into source-audit process rather than the homily, then the narration summarizes the same points again. Condense that caveat and avoid the subsequent recap.",
+          "The ending returns to the opening contrast but adds little beyond it; the final question is broad and hypothetical. Make the closing takeaway more specific to the reported appeal, without implying a response or consequence the sources do not establish.",
+          "Repeated idea: The contrast between power/progress and peace/salvation is restated throughout, especially in the opening, technology discussion, religious framing, synthesis, and conclusion. State it clearly once, develop the distinct supporting ideas, and remove repeated explanations."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798808723,
+      "task_id": "DdDu9xpiDPxu4eKHUFRwZY",
+      "title": "Longform fact and retention review | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
+    "astrotobby:e00e3aec6500fcf8c8030597:script-draft:v9": {
+      "account": 1,
+      "balance_after": 67,
+      "balance_before": 69,
+      "completed_at": 1798808719,
+      "created_at": 1798808674,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 67,
+      "refresh_before": 69,
+      "rejection_history": [],
+      "result": {
+        "description": "In a New Year homily, Pope Leo XIV called for peace and salvation while warning that power and technological progress cannot provide them. His appeal also recalled forgotten wars and violence against Christians in Mozambique.",
+        "narration": "On the first day of 2027, Pope Leo XIV offered a stark contrast: a call for peace and salvation alongside a warning that the world is dominated by what he called the “worship of power.” The words came during a homily at Mass in Rome. The occasion, identified in a published caption, was the Solemnity of Mary, Mother of God, and the 60th World Day of Peace. The setting was a New Year observance. The message was not simply a seasonal wish. It was a moral challenge about what can, and cannot, save a world in need of peace.\n\nThat contrast is the heart of the story. Leo’s appeal points toward peace; his description of the world points toward power. And he places another modern force beside power: the accelerating pursuit of technological progress. His reported argument is direct. Neither devotion to power nor the rush toward new technology can guarantee salvation. The warning does not require us to guess at a particular target. The supplied reporting does not say that he named a leader, a government, a conflict, or a company. It gives us a broader moral frame—and that boundary matters.\n\nThe phrase “worship of power” is forceful because it turns power into more than a tool or an advantage. It presents power as something people might treat as an ultimate answer. That is an interpretation of the phrase, not a claim about a specific person or institution. In Leo’s reported remarks, this outlook stands against the possibility of peace and salvation. The phrase asks listeners to consider what happens when power becomes the measure of what matters. But the excerpts do not spell out a detailed political program or policy response. What they preserve is the contrast itself: power on one side, peace and salvation on the other.\n\nTechnology enters the same contrast, but it is important not to turn the warning into a claim that Leo rejected technology. The reported point is narrower: accelerating technological progress cannot guarantee salvation. Progress may change what people can do; it cannot, by itself, answer the question of what a society should value. That distinction is the hinge in his message. The concern is not described as a list of inventions or a prediction about the future. It is an appeal not to confuse speed, capability, or power with the deeper answer he is asking people to seek.\n\nThen the homily turns toward a different kind of desire. Leo said that amid change, a thirst for peace and freedom was growing. He also spoke of hunger for what is freely given and true, untainted by interests and calculations. Those ideas give the appeal a second movement. The warning is not only about what cannot deliver salvation; it is also about what people long for. Peace and freedom are not presented as products of power or technological speed. The reported language points instead toward something genuine, freely given, and not reduced to a calculation of advantage.\n\nThat shift makes the message more than a condemnation. If the story stopped at the phrase about power, the focus would be on what Leo rejects. But his reported words also describe a growing thirst for peace and freedom, and a hunger for truth untouched by interests. The movement is from critique toward longing: from a world framed by power to people who still seek something different. The excerpts do not identify who is experiencing this thirst, or quantify it. They report it as Leo’s observation. Its place in the homily matters because it shows the appeal is not only a warning; it is also an expression of hope.\n\nThe word “salvation” gives that hope a religious dimension. Leo called for salvation as well as peace, and the supplied reporting places those words in a homily during Mass. The material does not provide a full transcript or a detailed explanation of how he developed the idea. So the careful reading is also the strongest one: this was a religious appeal, made in a religious setting, and framed around the limits of power and progress. Salvation is not treated in the reported remarks as something technology can promise. Nor does the excerpt reduce it to a political result. It remains part of the larger spiritual appeal.\n\nThere is also a stark reminder of violence. The Associated Press excerpt says Leo recalled forgotten wars and expressed shock at a recent slaughter of Christians in Mozambique. The supplied material gives no further details about the event. It does not identify who was responsible, say where precisely it happened, or connect it to a named conflict. Those gaps should stay gaps. What can be said is that the references to wars and to Christians killed in Mozambique sharpen the setting for his call: peace is not an abstract word in a message that also recalls violence and suffering.\n\nThat detail changes the emotional register without changing the evidence. A New Year homily can invite reflection on what lies ahead, but these reported remarks also look toward pain that risks being forgotten. Leo’s mention of forgotten wars places memory beside his appeal for peace. His expression of shock at the slaughter in Mozambique makes the plea more immediate, while the lack of detail in the excerpt means we should not supply a narrative the source does not give. The important point is the juxtaposition: a call for peace, a reminder of conflicts that can fade from attention, and grief over Christians killed.\n\nThe occasion adds another layer. The published caption identifies the Mass as marking the 60th World Day of Peace, and the reporting places the homily at the beginning of the New Year. That combination brings the central words into focus: peace is not a side note in the account of the day. It is part of the occasion and the appeal. But the available excerpts do not show a detailed list of actions for governments, institutions, or individuals. They do not report a response from an audience or any political reaction. The story is about the message Leo gave, not about consequences the supplied material cannot establish.\n\nThe repeated reports should not be mistaken for a chorus of independent confirmations. The audit notes that some excerpts carry substantially overlapping remarks, and that the material does not establish several independent accounts of the homily. That does not erase the central report. It does mean the responsible version of the story stays close to it: Leo called for peace and salvation; he described the world through the language of power; he said neither power nor accelerating technological progress could guarantee salvation; and he spoke of a growing thirst for peace, freedom, and what is true and freely given. The account also records his references to forgotten wars and violence in Mozambique.\n\nPut together, those elements form a clear progression. The opening contrast challenges the idea that power is enough. The mention of technology extends that challenge to progress when progress is treated as a promise of salvation. The language of thirst and hunger turns toward what people seek instead. And the references to wars and killings bring the appeal back to human suffering without giving us license to invent details. Each part supports the next: critique, longing, spiritual framing, and a reminder of violence that should not be forgotten.\n\nThe takeaway is not that the homily offered a quick solution. The excerpts do not report one. It is that Leo’s New Year appeal places peace and salvation against a world he describes as devoted to power, while insisting that technological acceleration cannot guarantee either. He also points to a desire for peace, freedom, and truth, and recalls suffering that can slip from view. What happens next in this story is not a reported policy change or a documented response. It is the question his message leaves with its audience: if power and progress cannot save us, what will we choose to value instead?",
+        "tags": [
+          "Pope Leo XIV",
+          "Vatican",
+          "New Year",
+          "peace",
+          "salvation",
+          "World Day of Peace",
+          "Catholic Church",
+          "homily",
+          "worship of power",
+          "technology",
+          "Mozambique",
+          "religion",
+          "current affairs"
+        ],
+        "title": "Pope Leo XIV’s New Year Appeal: Peace in a World of Power"
+      },
+      "status": "completed",
+      "submitted_at": 1798808675,
+      "task_id": "h3vaYCUHSmVraQKhmte62Z",
+      "title": "Longform narration draft | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
+    "astrotobby:e00e3aec6500fcf8c8030597:source-audit:v6": {
+      "account": 1,
+      "balance_after": 69,
+      "balance_before": 71,
+      "completed_at": 1798808646,
+      "created_at": 1798808595,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 69,
+      "refresh_before": 71,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Friday, Jan. 1, 2027: S7’s caption dates a Mass in St. Peter’s Basilica and says it marked the World Day of Peace; S3 describes Leo’s remarks as a homily during Mass in Rome. [S3; S7]",
+          "The listed stories were published Jan. 1, 2027. These are publication dates and do not, by themselves, establish when every event mentioned in the reports occurred. [S1; S2; S3; S4; S5; S6; S7]"
+        ],
+        "conflicts_or_unknowns": [
+          "No substantive disagreement about Leo’s central remarks is apparent in the excerpts. S1 and S3 carry substantially overlapping language.",
+          "The excerpts do not establish three independent publishers with substantive reporting. S3 is explicitly an AP report; several other excerpts reproduce AP material, and S2 says AP is solely responsible for its content. S1 has substantive text, but its wording overlaps the AP excerpt and the bundle does not establish whether it is independent reporting.",
+          "S2, S4, S5, S6, and S8 provide little or no substantive article text in the supplied excerpts; headlines, captions, fragments, or feed clutter do not independently corroborate the full account.",
+          "The excerpts do not identify the wars Leo recalled or provide details about the reported slaughter of Christians in Mozambique. They do not establish whether Leo connected either reference to his remarks about power or technological progress. [S3]",
+          "The full homily, any concrete proposal or subsequent response, and any measurable outcome are not supplied. [S1; S3]",
+          "The accuracy of the “60th World Day of Peace” wording in S7’s caption is not independently verified by the bundle. [S7]"
+        ],
+        "core_story_facts": [
+          "On Friday at the start of the New Year, Pope Leo XIV used a homily during Mass to call for peace and salvation. S3 places the report in Rome; an S7 caption locates the Mass in St. Peter’s Basilica on Jan. 1, 2027. [S3; S7]",
+          "Leo characterized the world as dominated by the “worship of power.” This is his reported framing, not an independently established description of the world. [S1; S3]",
+          "Leo said neither the worship of power nor accelerating technological progress could guarantee salvation. [S1; S3]",
+          "He said that amid change, thirst for peace and freedom was growing. [S1; S3]",
+          "He described a hunger for what is freely given and true, untainted by interests and calculations. [S1; S3]",
+          "The AP excerpt says Leo recalled forgotten wars and expressed shock at a recent slaughter of Christians in Mozambique; it gives no further particulars about either reference. [S3]"
+        ],
+        "critical_context": [
+          "The reported remarks are a homily’s moral and religious framing; the excerpts do not independently demonstrate the broader claim that the world is dominated by the worship of power. [S1; S3]",
+          "Do not imply that Leo named specific wars, detailed the Mozambique event, or linked either one directly to the homily’s criticism of power and technological progress. [S3]",
+          "Multiple AP excerpts are repeated distribution of one report, not separate independent confirmations. [S2; S3; S4; S5; S6; S7]",
+          "The supplied material documents remarks and limited references to wars and Mozambique, but no resulting decision, response, or outcome. [S1; S3]"
+        ],
+        "supported_facts": [
+          "S1 and S3 report that Leo opened the New Year on Friday by calling for peace and salvation and describing the world as dominated by the “worship of power.” [S1; S3]",
+          "In his homily, Leo said neither the worship of power nor accelerating technological progress could guarantee salvation. He also said that amid change, thirst for peace and freedom was growing, as was hunger for what is freely given and true, “untainted by interests and calculations.” [S1; S3]",
+          "The AP excerpt says Leo recalled forgotten wars and expressed shock at a recent slaughter of Christians in Mozambique, without naming the wars or giving details of the Mozambique event. [S3]",
+          "S3 describes the remarks as a homily during Mass in Rome. S7’s caption identifies a Mass in St. Peter’s Basilica on Friday, Jan. 1, 2027. [S3; S7]",
+          "S1 and S3 include substantially overlapping central remarks; the bundle does not establish that they are independent accounts. [S1; S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798808596,
+      "task_id": "96sTh74ZYVTzNKaWEdtTdf",
+      "title": "Longform source audit | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
+    "astrotobby:e00e3aec6500fcf8c8030597:story-outline:v7": {
+      "account": 1,
+      "balance_after": 69,
+      "balance_before": 69,
+      "completed_at": 1798808674,
+      "created_at": 1798808646,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 69,
+      "refresh_before": 69,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeatedly restate the phrase “worship of power”; introduce it in the hook, unpack it once, then return to its contrast with peace in the payoff.",
+          "Do not imply the Pope named a specific leader, conflict, country, or institution; none appears in the supplied material.",
+          "Do not invent audience reaction, political response, proposals, or consequences."
+        ],
+        "central_question": "What does the Pope mean by warning against a world dominated by the “worship of power,” and how does that warning shape his appeal for peace and salvation?",
+        "hook": "The headline sets a striking contrast: the Pope urges peace and salvation while describing the world as dominated by the “worship of power.” The available material does not provide the setting or fuller context of the remarks.",
+        "movements": [
+          "1. Hook and stakes (45–60 sec): Introduce the contrast in the headline. Establish only what is reported: the Pope urges peace and salvation and warns against the worship of power. Pose the central question.",
+          "2. Unpack the phrase (60–75 sec): Treat “worship of power” as the central moral critique. Make clear that the supplied material does not identify a particular government, leader, conflict, or institution as its target.",
+          "3. Connect peace and salvation (60–90 sec): Examine the two-part appeal: peace as the public-facing plea, salvation as its religious and moral horizon. Do not attribute specific proposals or immediate-event references without the full remarks.",
+          "4. Mark the evidence boundary (60–75 sec): Explain that the headline conveys the warning but not its full argument. The occasion, audience, examples, reactions, and follow-up are unknown; those details are needed to assess the message’s reach.",
+          "5. Payoff (60–75 sec): Return to the contrast between peace and a society centered on power. The supported takeaway is that the Pope’s reported message calls for a different moral orientation. Its reception and impact remain unknown."
+        ],
+        "payoff": "The supported conclusion is a moral contrast: the Pope’s reported appeal places peace and salvation against a world he describes as devoted to power. Without the full remarks or evidence of response, the specific target and lasting impact remain unknown."
+      },
+      "status": "completed",
+      "submitted_at": 1798808648,
+      "task_id": "jh4Cx3Gh74wd8oCV5ZDWyo",
+      "title": "Longform story outline | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
     "astrotobby:e1dac98d5589d5dc7667449b:final-review:v8": {
       "account": 1,
       "balance_before": 111,
@@ -28482,6 +28770,270 @@
       "submitted_at": 1798015635,
       "task_id": "U3sPS2HQiyqyogTPWFthvE",
       "title": "Longform story outline | Dirty Harry to Million Dollar Baby: Watch the highlights of Clint Eastwood's Hollywood career"
+    },
+    "astrotobby:f9990fd71018f13fb89b9625:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 65,
+      "balance_before": 66,
+      "completed_at": 1798808862,
+      "created_at": 1798808822,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 65,
+      "refresh_before": 66,
+      "rejection_history": [],
+      "result": {
+        "clarity": 5,
+        "hook": 7,
+        "overall": 5,
+        "pacing": 4,
+        "payoff": 5,
+        "repeated_ideas": [
+          "The contrast between worship of power or technological progress and the need for salvation and peace recurs throughout.",
+          "The idea that AI regulation or technological limits are necessary for freedom, ethics, or human flourishing is repeated in several forms.",
+          "Humility, vulnerability, and shared humanity are repeatedly framed as alternatives to power and control.",
+          "The closing question and conclusion restate the earlier argument about power, peace, and human fragility."
+        ],
+        "retention": 5,
+        "specificity": 6,
+        "story_arc": 6,
+        "unsupported_claims": [
+          "The claim that this is the sixty-fifth observance; the excerpts identify it as the 60th World Day of Peace.",
+          "The opening’s claims about fireworks fading, the world looking toward digital horizons, and 2027 being defined by rapid AI integration and shifting global conflicts.",
+          "The account of a written message issued days earlier calling for the “disarming of technology,” an outright ban on lethal autonomous weapons, and binding, verifiable AI rules; these details are not present in the supplied excerpt text.",
+          "The account of Vespers, the Te Deum, Leo’s walk to the Nativity scene, the AP photographs, and his pretending to warm his hands at a fake hearth.",
+          "The references to forgotten wars, recent violence, and a slaughter of Christians in Mozambique.",
+          "The schedule and details of the January 6 Epiphany Mass and January 10 baptism Mass, including the claims about its location and symbolism.",
+          "Interpretive claims that technology and political dominance obstruct human flourishing, that modern systems lack inherent goodness, or that the Pope’s message provides a concrete pathway to salvation or lasting peace.",
+          "The quotation “freely given and true, untainted by interests and calculations” and the phrase “whirlwind of change” are not verifiable from the supplied excerpt text."
+        ],
+        "weaknesses": [
+          "Correct the internal contradiction that calls this the sixty-fifth observance before identifying it as the sixtieth; the excerpts specify the 60th World Day of Peace.",
+          "Trim interpretive asides that replace reported facts with the narrator’s conclusions.",
+          "Shorten the narration: it repeatedly returns to the same power, technology, salvation, and peace contrast, slowing the story.",
+          "Keep the focus on the New Year’s message; the Nativity anecdote and future liturgical schedule pull attention from the central story.",
+          "Clearly distinguish reported statements from interpretation, especially when inferring motives, consequences, or links between theology and policy.",
+          "Give the ending a more grounded payoff; the closing question and conclusion mostly restate themes already repeated."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798808824,
+      "task_id": "3qVJ2Nz7Nszfdv7JnuR5f5",
+      "title": "Independent engagement re-review 0 | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
+    "astrotobby:f9990fd71018f13fb89b9625:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 63,
+      "balance_before": 65,
+      "completed_at": 1798808941,
+      "created_at": 1798808862,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 63,
+      "refresh_before": 65,
+      "rejection_history": [],
+      "result": {
+        "narration": "On January 1, Pope Leo XIV opened 2027 with a call for peace and salvation. He delivered it during Mass in St. Peter’s Basilica, marking the Catholic Church’s 60th World Day of Peace and the Solemnity of Mary, Mother of God.\n\nIn his homily, Leo described a world shaped by what he called the “worship of power” and a growing thirst for technological progress. He said the world feels a profound need for salvation, “which neither the worship of power nor the acceleration of technological progress can in any way guarantee.”\n\nThen he turned to what he sees growing amid that change: a thirst for peace and freedom, and a hunger for what is freely given and true, “untainted by interests and calculations.” The two observations frame his New Year’s message: technological progress and power cannot guarantee salvation, while the desire for peace and freedom remains.\n\nThe homily followed a written message Leo had issued for the same day. That message focused on artificial intelligence and his call for what he termed the “disarming of technology.” He urged an outright ban on lethal autonomous weapons. He also called for binding, verifiable international rules on artificial intelligence.\n\nThose proposals were part of his earlier written message; in the New Year’s homily, he returned to the broader question of what power and technological acceleration can provide. His answer was that neither can guarantee salvation.\n\nThe Mass came hours after Leo had celebrated a Vespers service giving thanks for the past year. But his message for the World Day of Peace looked ahead, urging attention to peace and freedom in a world changing rapidly. He did not present technological progress as an answer to the world’s need for salvation. Instead, he pointed to the limits of power and speed—and to the continuing hunger for what is freely given and true.\n\nThat is the central appeal in Leo’s first-day message: amid change, seek peace and freedom, and do not mistake power or technological progress for a guarantee of salvation."
+      },
+      "status": "completed",
+      "submitted_at": 1798808864,
+      "task_id": "Gs8eLG4zRdp8sMGiBJtTzu",
+      "title": "Manus targeted engagement revision 1 | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
+    "astrotobby:f9990fd71018f13fb89b9625:engagement-revision:v3:1:length-repair:v1": {
+      "account": 1,
+      "balance_after": 62,
+      "balance_before": 63,
+      "completed_at": 1798808968,
+      "created_at": 1798808942,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 62,
+      "refresh_before": 63,
+      "rejection_history": [],
+      "result": {
+        "evidence_sufficient": false,
+        "narration": "On January 1, Pope Leo XIV opened the new year by calling for peace and salvation for a world he described as dominated by the “worship of power” and a thirst for technological progress. He celebrated Mass in St. Peter’s Basilica at the Vatican for the Solemnity of Mary, Mother of God, marking the Catholic Church’s 60th World Day of Peace. In his homily, Leo said the world feels a profound need for salvation, “which neither the worship of power nor the acceleration of technological progress can in any way guarantee.”",
+        "reason": "The supplied source excerpts end mid-sentence and provide too few distinct, verified details to sustain 1,000 useful spoken words without padding or invention."
+      },
+      "status": "completed",
+      "submitted_at": 1798808943,
+      "task_id": "6wLrP2WH4v8xhKDmYji53s",
+      "title": "Manus length repair 1 | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
+    "astrotobby:fb0a6ae17995d1c0e0b1c884:engagement-revision:v8:1": {
+      "account": 1,
+      "balance_before": 57,
+      "created_at": 1798809556,
+      "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+      "profile": "lite",
+      "refresh_before": 57,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | Alicia Keys to Return as Host of the 2027 Grammys"
+    },
+    "astrotobby:fb0a6ae17995d1c0e0b1c884:final-review:v8": {
+      "account": 1,
+      "balance_after": 57,
+      "balance_before": 58,
+      "completed_at": 1798809555,
+      "created_at": 1798809524,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 57,
+      "refresh_before": 58,
+      "rejection_history": [],
+      "result": {
+        "clarity": 8.0,
+        "hook": 5.0,
+        "overall": 5.0,
+        "pacing": 3.0,
+        "payoff": 6.0,
+        "repeated_ideas": [
+          "The draft repeatedly restates that Keys is returning for a third hosting stint after 2019 and 2020, that ABC is returning after CBS, and that the date and lineup remain unknown. These points recur in the opening, middle explanations, recap, and closing; consolidate them."
+        ],
+        "retention": 4.0,
+        "specificity": 6.0,
+        "story_arc": 5.0,
+        "unsupported_claims": [
+          "The claim that Keys is a 17-time Grammy winner [S3] is not substantiated by the supplied S3 excerpt. Verify it against the source or remove it."
+        ],
+        "weaknesses": [
+          "The narration spends too long qualifying what the announcement does not reveal. Keep only the most useful unknowns to improve momentum and retention.",
+          "The middle detours into Keys’ award tally and then explains that it does not establish why she was chosen; this adds little to the central question and interrupts the arc.",
+          "The ending answers the opening, but mostly repeats the headline and “double return” framing already established, making the payoff feel redundant.",
+          "Unsupported or overstated claim: The claim that Keys is a 17-time Grammy winner [S3] is not substantiated by the supplied S3 excerpt. Verify it against the source or remove it.",
+          "Repeated idea: The draft repeatedly restates that Keys is returning for a third hosting stint after 2019 and 2020, that ABC is returning after CBS, and that the date and lineup remain unknown. These points recur in the opening, middle explanations, recap, and closing; consolidate them."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798809524,
+      "task_id": "GdfqHoizZxwefyLP4McfPP",
+      "title": "Longform fact and retention review | Alicia Keys to Return as Host of the 2027 Grammys"
+    },
+    "astrotobby:fb0a6ae17995d1c0e0b1c884:script-draft:v9": {
+      "account": 1,
+      "balance_after": 58,
+      "balance_before": 59,
+      "completed_at": 1798809523,
+      "created_at": 1798809471,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 58,
+      "refresh_before": 59,
+      "rejection_history": [],
+      "result": {
+        "description": "Alicia Keys is set to host the Grammys again in 2027, reuniting the ceremony with a familiar emcee as it returns to ABC. Here’s what the announcement confirms—and what remains to be revealed.",
+        "narration": "Alicia Keys is set to host the 2027 Grammy Awards, bringing a familiar face back to music’s biggest night. It will be her third hosting stint, following the ceremonies in 2019 and 2020. That is the headline. But this announcement also comes with a second return: the Grammys are scheduled to go back to ABC, the network that carried the ceremony before its long run on CBS. So the story is not simply that a former host is coming back. It is a familiar host returning as the awards show itself changes networks.\n\nTo understand what the word “return” means here, start with Keys’ earlier appearances in the role. She hosted in 2019, then again in 2020. The 2027 ceremony will make that a third turn as emcee. The reports do not describe the details of her hosting plans, or say what will be different this time. They establish the appointment, not the shape of the performance. That distinction matters: a host announcement gives us a name and a point of continuity, while leaving plenty of room for the production to take form later.\n\nKeys is also a 17-time Grammy winner, according to Deadline. That gives the appointment a clear connection to the awards themselves: the person set to lead the ceremony is an artist with a substantial history of recognition from the Recording Academy. It does not tell us which musical moments, if any, she will take part in during the broadcast. Nor does it confirm who else will appear. For now, the grounded takeaway is narrower, but still notable: this is not a first-time host being introduced to the Grammys. It is a return to a job Keys has already held twice.\n\nThere is a useful difference between what Keys’ Grammy history tells us and what her new appointment tells us. Her award tally is background; the hosting announcement is a specific plan for 2027. One helps explain why her name is familiar in this setting, while the other establishes what role she is expected to take. The available reports do not say that her past wins determined the choice, or give a reason for the decision. We can recognize the connection without turning it into a claim about the organizers’ thinking.\n\nThen there is the broadcast home. The 2027 Grammys are scheduled to return to ABC after airing on CBS through 2026, according to The Express Tribune. That timeline stretches back further than a single network switch might suggest. ABC carried the ceremony in 1971 and 1972, and CBS took over in 1973, continuing through 2026. So ABC’s next Grammys telecast is not the show’s first on that network. It is a return after a long stretch elsewhere.\n\nThat history puts the change in perspective. “Back to ABC” is accurate; “the Grammys have never been on ABC before” would not be. And while outlets characterize the network’s return in slightly different ways, the timeline in the supplied reporting is straightforward: two years on ABC, then decades on CBS, followed by a scheduled move back for 2027. The show’s host and broadcaster are both familiar in different ways—Keys from recent Grammy ceremonies, ABC from the event’s earlier television history. Together, those choices give the upcoming edition a recognizable thread across two different kinds of return.\n\nThe two changes also operate on different timelines. Keys’ hosting history reaches back to 2019 and 2020; the network history reaches back to the early 1970s. One is a return within the recent story of the ceremony, while the other reconnects the broadcast to a much earlier chapter. They are part of the same 2027 announcement, but they are not the same kind of news. Keeping that distinction in view helps explain why this is more than a simple casting update, without suggesting that either move predicts how the ceremony itself will unfold.\n\nThe ceremony’s reported plans also include a live telecast on ABC, Disney+ and Hulu from the Crypto.com Arena in Los Angeles, according to The Hollywood Reporter. That supplies more of the setting than the headline alone: the event is planned for a Los Angeles venue, with a live broadcast across a television network and two streaming platforms. But the exact calendar date is not established in the supplied material. And those logistical details do not fill in the creative ones. The available reports do not name additional presenters or performers, or explain what the ceremony’s running order will look like.\n\nThat boundary is important because a host’s name can make an announcement feel more complete than it is. We can identify who is expected to lead the show and where it is scheduled to happen. We can identify the networks and platforms listed for the live telecast. But the lineup and the specific shape of the evening are still open questions in the information available here. There is a difference between knowing the frame of a broadcast and knowing what will happen inside it. The confirmed frame is meaningful; it simply is not the full program.\n\nOne reported announcement came in a video featuring Keys and her husband, Swizz Beatz. The Hollywood Reporter says the video is where Keys announces she will host. It offers a way to understand how the news was presented, but the excerpt does not provide a fuller account of the conversation or explain the couple’s plans for the ceremony. That leaves the central point clear without asking the video to prove more than the reporting supports: Keys is set to return as host, while the rest of the program remains to be announced.\n\nAnd that is where this story sits right now: part confirmation, part open space. We know the host. We know this will be her third time in the role, after 2019 and 2020. We know the show is scheduled to return to ABC after CBS carried it through 2026, and that the reported broadcast plan includes ABC, Disney+ and Hulu from the Crypto.com Arena in Los Angeles. We also know the sources do not establish the ceremony’s exact date or reveal the full lineup of people who will join Keys.\n\nThe useful thing about separating those facts from the unknowns is that it keeps the announcement in proportion. A host can shape the night’s identity, but a host appointment is not a complete program. A network return can make the broadcast feel like a new chapter, but the history shows that ABC is a returning home, not an entirely new one. For Keys, the news marks another turn at the center of the Grammys. For viewers, it offers a clear reason to recognize the 2027 ceremony before the rest of its details arrive.\n\nSo the answer to the immediate question is straightforward: Alicia Keys is set to host the 2027 Grammys, returning to the role for a third time. What comes next is the information the current reports leave open—the exact date and the additional details of the show. Until those are confirmed, the most memorable part of the announcement may be its double return: Keys back at the microphone, and the Grammys back on ABC.",
+        "tags": [
+          "Alicia Keys",
+          "2027 Grammys",
+          "Grammy Awards",
+          "music news",
+          "entertainment news",
+          "awards season",
+          "television",
+          "ABC",
+          "Disney+",
+          "Hulu",
+          "Crypto.com Arena",
+          "Swizz Beatz"
+        ],
+        "title": "Alicia Keys Returns to Host the 2027 Grammys"
+      },
+      "status": "completed",
+      "submitted_at": 1798809472,
+      "task_id": "XgqMsBnd6GwPVfJoMm863g",
+      "title": "Longform narration draft | Alicia Keys to Return as Host of the 2027 Grammys"
+    },
+    "astrotobby:fb0a6ae17995d1c0e0b1c884:source-audit:v6": {
+      "account": 1,
+      "balance_after": 59,
+      "balance_before": 60,
+      "completed_at": 1798809451,
+      "created_at": 1798809405,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 59,
+      "refresh_before": 60,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "The Express Tribune says ABC broadcast the Grammys in 1971 and 1972; Deadline identifies 1972 as the last previous ABC telecast. [S3; S4]",
+          "The Express Tribune says CBS carried the ceremony from 1973 through 2026. [S4]",
+          "Alicia Keys hosted the Grammys in 2019 and 2020. [S1; S4]",
+          "Keys is set to return as host for the 2027 ceremony, which is also scheduled to return to ABC. [S1; S2; S3]",
+          "The Hollywood Reporter says the ceremony will air live on a Sunday in February 2027, but the supplied excerpt cuts off before the specific date. [S2]"
+        ],
+        "conflicts_or_unknowns": [
+          "The Express Tribune headline describes a seven-year break, while its body and other reports say Keys last hosted in 2020. Because the exact 2027 ceremony date is missing from the supplied material, the precise elapsed time cannot be verified. [S1; S4]",
+          "The reports characterize ABC’s return at different levels of detail: Variety says it is the first time in decades, Deadline says since 1972, and The Express Tribune gives the 1971–72 ABC and 1973–2026 CBS timeline. [S1; S3; S4]",
+          "The exact date of the 2027 ceremony is not preserved in the Hollywood Reporter excerpt. [S2]",
+          "The Express Tribune headline mentions a major career milestone but its supplied article text does not identify it. [S4]",
+          "The excerpts do not explain the reason for the network move, the selection process for Keys, or the terms of the broadcast arrangement. [S1; S2; S3; S4]",
+          "The Hollywood Reporter excerpt describes an announcement video but does not establish whether it was the first or only announcement of Keys’s hosting role. [S2]"
+        ],
+        "core_story_facts": [
+          "Alicia Keys is set to return as host of the 2027 Grammys; Variety describes it as her third hosting stint. [S1; S3]",
+          "Keys previously hosted the ceremony in 2019 and 2020. [S1; S4]",
+          "The 2027 Grammys are scheduled to return to ABC after airing on CBS through 2026, according to The Express Tribune; Variety and Deadline also report the ABC return. [S1; S3; S4]",
+          "ABC previously broadcast the Grammys in 1971 and 1972, according to The Express Tribune; Deadline identifies 1972 as the last previous ABC telecast. [S3; S4]",
+          "The Hollywood Reporter says the 2027 ceremony is scheduled to air live on ABC, Disney+ and Hulu from the Crypto.com Arena in Los Angeles on a Sunday in February; the exact date is missing from the excerpt. [S2]",
+          "The Hollywood Reporter describes Keys announcing that she will host in a video with Swizz Beatz; the excerpt says they refer to themselves as “the Deans” and identifies his given name as Kasseem Daoud Dean. [S2]"
+        ],
+        "critical_context": [
+          "The reports describe a return to ABC after a long CBS run, not the Grammys’ first-ever ABC broadcast: The Express Tribune says ABC carried the ceremony in 1971 and 1972 before CBS from 1973 through 2026. [S4]",
+          "The supplied excerpts support Keys’s hosting return and the network/platform details, but do not explain the reason for the network change or the decision to select her. [S1; S2; S3; S4]",
+          "The Express Tribune’s headline refers to a career milestone but the excerpt does not specify what it is; do not present that milestone as established. [S4]"
+        ],
+        "supported_facts": [
+          "Alicia Keys is set to host the 2027 Grammy Awards, returning to the role after hosting in 2019 and 2020; Variety calls this her third hosting stint. [S1; S4]",
+          "The Grammys’ 2027 telecast is set to return to ABC. Variety says this is the first time in decades, and Deadline says the previous ABC telecast was in 1972. [S1; S3]",
+          "The Express Tribune gives the network timeline as ABC in 1971 and 1972, followed by CBS from 1973 through 2026. [S4]",
+          "The Hollywood Reporter says the 2027 ceremony will air live on ABC, Disney+ and Hulu from the Crypto.com Arena in Los Angeles on a Sunday in February; its excerpt does not preserve the exact date. [S2]",
+          "The Hollywood Reporter describes a video involving Keys and Swizz Beatz in which Keys announces she will host and the pair refer to themselves as “the Deans”; it identifies Swizz Beatz’s given name as Kasseem Daoud Dean. [S2]",
+          "Deadline describes Keys as a 17-time Grammy winner. [S3]",
+          "The Express Tribune headline characterizes the gap as seven years, while its body says Keys last hosted in 2020. The supplied material does not establish the precise elapsed time to the 2027 ceremony. [S4]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798809407,
+      "task_id": "2UzEcmtFWGzoeVoMreXZZH",
+      "title": "Longform source audit | Alicia Keys to Return as Host of the 2027 Grammys"
+    },
+    "astrotobby:fb0a6ae17995d1c0e0b1c884:story-outline:v7": {
+      "account": 1,
+      "balance_after": 59,
+      "balance_before": 59,
+      "completed_at": 1798809471,
+      "created_at": 1798809451,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 59,
+      "refresh_before": 59,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the host announcement as though it were new information in every movement.",
+          "Do not invent the ceremony date, venue, broadcast details, co-hosts, presenters, nominees, performances, rationale for the selection, or audience response.",
+          "Do not treat the word “return” as evidence of the number, timing, or reception of Keys’ earlier hosting appearances."
+        ],
+        "central_question": "What does Alicia Keys’ return as host tell us about the 2027 Grammys—and what remains unknown?",
+        "hook": "Alicia Keys is set to return as host of the 2027 Grammys, but the supplied report names no other details about the ceremony.",
+        "movements": [
+          "1. The confirmed headline (about 0:45): Establish Keys’ planned return as the sole confirmed development in the supplied material.",
+          "2. What “return” establishes (about 1:15): The wording implies she has hosted before, but the source gives no dates, number of appearances, or account of those shows.",
+          "3. The event still taking shape (about 1:30): Identify the unanswered basics—date, venue, broadcast details, presenters, and any plans for Keys’ role—without speculating about them.",
+          "4. What the announcement can and cannot signal (about 1:15): Treat the host appointment as a signpost for the ceremony, while noting that the report offers no reason for the choice or details about the format.",
+          "5. A bounded payoff (about 1:00): Resolve the narrow question—the report says Keys will return—while making clear that the ceremony’s broader shape remains unknown pending further details."
+        ],
+        "payoff": "The host question has an answer in the supplied report: Alicia Keys is set to return. The report does not establish when or where the ceremony will take place, how it will be presented, or what Keys’ role will involve."
+      },
+      "status": "completed",
+      "submitted_at": 1798809452,
+      "task_id": "PsmjDD8myEqdYmWxnyDerR",
+      "title": "Longform story outline | Alicia Keys to Return as Host of the 2027 Grammys"
     },
     "astrotobby:fb6ad2ff8bebc4e440dfa9a2:engagement-revision:v8:1": {
       "account": 4,
@@ -34950,6 +35502,25 @@
       "status": "completed",
       "submitted_at": 1798325331,
       "task_id": "NrYnZ28c2ugbP4F2XtPPX7",
+      "title": "Long-form provider fallback | gemini-unconfigured"
+    },
+    "generic-fallback:gemini-unconfigured:85a187e64765ce2049db91ff6e9b046bb0468c23": {
+      "account": 1,
+      "balance_after": 55,
+      "balance_before": 57,
+      "completed_at": 1798809609,
+      "created_at": 1798809564,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 55,
+      "refresh_before": 57,
+      "rejection_history": [],
+      "result": {
+        "text": "# Alicia Keys Is Returning to Host the 2027 Grammys — What We Know\n\n**[OPEN]**\n\nAlicia Keys is returning to the Grammy stage as host. The 17-time Grammy winner is set to emcee the 2027 ceremony, marking her third time in the role—and her first time hosting since 2020.\n\nThere’s another change alongside Keys’ return: the Grammys are moving to ABC. So this announcement is about more than a familiar face taking the microphone again. It also marks a new chapter for the broadcast.\n\nHere’s what the reports say, what Keys brings to the role, and what we still don’t know.\n\n**[THE ANNOUNCEMENT]**\n\nThe announcement came just after midnight on January 1, according to Deadline. It was made during ABC’s broadcast of *Dick Clark’s New Year’s Rockin’ Eve with Ryan Seacrest 2027*.\n\nThe Express Tribune reports that viewers saw a prerecorded video featuring Keys and her husband, music producer Swizz Beatz. The Hollywood Reporter, Variety and Deadline also report that Keys will host the 2027 ceremony.\n\nThat makes this a return to a role she knows well. Keys hosted the Grammys in 2019 and again in 2020. After her two-year run, Trevor Noah hosted from 2021 through 2026, according to The Hollywood Reporter.\n\nNow, after not hosting since 2020, Keys is coming back for a third stint.\n\n**[WHY ALICIA KEYS IS A FAMILIAR FIT]**\n\nKeys isn’t returning as an outsider to the Grammy stage. She is a 17-time Grammy winner, and The Hollywood Reporter reports that she won five Grammys in a single night at age 21. She has also performed at the ceremony nine times.\n\nThat experience gives her a connection to the event from multiple angles: as a host, a performer and an award winner. The reports establish that track record; they don’t tell us exactly what her hosting approach will be in 2027, or what the ceremony’s format will look like.\n\nHer previous hosting years also give the return some history. She led the show in 2019 and 2020, then the ceremony moved into six years with Noah as host. The 2027 edition brings Keys back after that stretch—not as a first-time choice, but as someone who has already carried the broadcast twice.\n\n**[THE ABC CHANGE]**\n\nThe host announcement arrives as the Grammys move to ABC. Variety describes the ceremony as making its return to the network for the first time in decades. Deadline also reports the move to ABC, while The Express Tribune calls it a new chapter for the event.\n\nThat network change is one of the clearest reasons this year’s ceremony is being framed as a transition. There is a returning host with prior Grammy experience, and there is a different broadcast home. The sources confirm those two pieces; they don’t say what prompted the change, or how it will affect the show’s production.\n\nThe announcement itself was made on ABC, during *New Year’s Rockin’ Eve*. That puts the news directly inside the network’s New Year’s programming—but it doesn’t tell us anything yet about the 2027 ceremony’s date, venue, performers or nominees.\n\n**[THE STORY’S OTHER CONTEXT]**\n\nKeys’ 2020 hosting year carried a particularly difficult moment. The Hollywood Reporter says she hosted the Staples Center ceremony just hours after Kobe Bryant died.\n\nThat is part of the history attached to her previous stint, but it is not a forecast of what the 2027 show will be like. What is confirmed is simpler: she has hosted twice before, she has a long Grammy history, and she is returning for a third time.\n\n**[WHAT TO WATCH FOR]**\n\nThe announcement gives us a headline, not the complete show plan. The supplied reports do not provide a ceremony date, a list of performers, a host format, or details about how the move to ABC will shape the broadcast.\n\nFor now, the key facts are these: Alicia Keys is set to host the 2027 Grammys; it will be her third time in the role, after hosting in 2019 and 2020; and the ceremony is moving to ABC.\n\nThat combination makes the return notable: a past host stepping back into the job as the awards show begins a new broadcast chapter. What remains to be seen is how the Grammys build the rest of the night around her.\n\n**[CLOSE]**\n\nAlicia Keys is back at the center of Grammy night—this time with a third hosting run and a new network home for the ceremony.\n\nWe’ll have to wait for more details before we know what the 2027 show itself will look like. For now, the host is set: Alicia Keys.\n\n**[SOURCE NOTES]**  \nBased only on the supplied excerpts from The Hollywood Reporter, Variety, Deadline and The Express Tribune, all dated January 1, 2027. The source excerpts do not specify the ceremony date, venue, performers or nominees."
+      },
+      "status": "completed",
+      "submitted_at": 1798809565,
+      "task_id": "njJgooAiMep9X63cNXkXqw",
       "title": "Long-form provider fallback | gemini-unconfigured"
     },
     "generic-fallback:gemini-unconfigured:b1fd8f4380157ef29eba34e2062cf1f932127e4e": {
