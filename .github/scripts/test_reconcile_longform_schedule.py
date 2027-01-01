@@ -525,6 +525,74 @@ class LongformScheduleRecoveryTests(unittest.TestCase):
         self.assertNotEqual((result.get("channel"), result.get("slot")), ("digital_nomad", "12:00"))
         self.assertEqual(result["blocked_slots"][0]["job_id"], key)
 
+    def test_exhausted_gemini_visual_verifier_failure_gets_one_retry_after_verifier_fix(self):
+        target = date(2027, 1, 2)
+        now = datetime(2027, 1, 2, 11, 0, tzinfo=EAT)
+        key = job_id(target, "digital_nomad", "12:00")
+        completed = {
+            job_id(target, channel, slot): {"status": "scheduled"}
+            for channel, slot in SLOTS
+            if (channel, slot) != ("digital_nomad", "12:00")
+        }
+        completed[key] = {
+            "status": "failed",
+            "attempt_count": 4,
+            "failure": {
+                "stage": "rendering",
+                "message": "Gemini visual verifier returned an invalid result object.",
+                "failed_at": "2027-01-01T15:38:45.563823+00:00",
+            },
+        }
+        result = select_next_slot({"jobs": completed}, target, now)
+        self.assertEqual(result["action"], "dispatch")
+        self.assertEqual((result["channel"], result["slot"]), ("digital_nomad", "12:00"))
+        self.assertTrue(result["publish_now"])
+        self.assertTrue(result["allow_past_slot"])
+
+    def test_exhausted_non_visual_failure_is_not_retried_by_visual_verifier_fix(self):
+        target = date(2027, 1, 2)
+        now = datetime(2027, 1, 2, 11, 0, tzinfo=EAT)
+        key = job_id(target, "astrotobby", "10:00")
+        completed = {
+            job_id(target, channel, slot): {"status": "scheduled"}
+            for channel, slot in SLOTS
+            if (channel, slot) != ("astrotobby", "10:00")
+        }
+        completed[key] = {
+            "status": "failed",
+            "attempt_count": 4,
+            "failure": {
+                "stage": "researching",
+                "message": "All configured long-form script-generation providers were exhausted.",
+                "failed_at": "2027-01-01T16:07:08.456267+00:00",
+            },
+        }
+        result = select_next_slot({"jobs": completed}, target, now)
+        self.assertEqual(result["action"], "blocked")
+        self.assertIn("retries exhausted", result["blocked_slots"][0]["reason"])
+
+    def test_visual_verifier_failure_after_fix_epoch_is_not_given_an_extra_retry(self):
+        target = date(2027, 1, 2)
+        now = datetime(2027, 1, 2, 11, 0, tzinfo=EAT)
+        key = job_id(target, "digital_nomad", "12:00")
+        completed = {
+            job_id(target, channel, slot): {"status": "scheduled"}
+            for channel, slot in SLOTS
+            if (channel, slot) != ("digital_nomad", "12:00")
+        }
+        completed[key] = {
+            "status": "failed",
+            "attempt_count": 4,
+            "failure": {
+                "stage": "rendering",
+                "message": "Gemini visual verifier returned an invalid result object.",
+                "failed_at": "2027-01-01T17:00:01+00:00",
+            },
+        }
+        result = select_next_slot({"jobs": completed}, target, now)
+        self.assertEqual(result["action"], "blocked")
+        self.assertIn("retries exhausted", result["blocked_slots"][0]["reason"])
+
     def test_failed_job_after_four_attempts_requires_manual_review(self):
         key = self.key("astrotobby", "10:00")
         completed = {
