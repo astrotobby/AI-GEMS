@@ -614,6 +614,16 @@ def recover_stored_marker_upload(yt, channel: str, entry: dict, ledger, slot_key
     return None
 
 
+def custom_short_occupies_slot(entry: dict | None) -> bool:
+    """True only when a custom Astro Tobby Short was actually scheduled."""
+    if not isinstance(entry, dict):
+        return False
+    video_id = str(entry.get("short_video_id") or "").strip()
+    status = str(entry.get("status") or "").strip()
+    marked = entry.get("custom_cloned_voice") is True or entry.get("source_kind") == "custom_cloned_voice"
+    return bool(video_id) and status == "scheduled" and marked
+
+
 def channel_date_short_uploads(ledger: dict, channel: str, day: str, exclude_slot: str | None = None) -> int:
     """Count Shorts already accepted for this channel and Kenya slot date."""
     count = 0
@@ -622,6 +632,8 @@ def channel_date_short_uploads(ledger: dict, channel: str, day: str, exclude_slo
             continue
         entry = (ledger.get("slots") or {}).get(f"{channel}:{day}:{slot_name}") or {}
         if entry.get("short_video_id") or entry.get("verified_public") is True:
+            count += 1
+        elif channel == "astrotobby" and custom_short_occupies_slot(entry):
             count += 1
     return count
 
@@ -1104,6 +1116,14 @@ def execute_slot(args) -> int:
 def publish_slot(args) -> int:
     slot_key = f"{args.channel}:{args.date}:{args.slot}"
     ledger = load_ledger()
+    existing = (ledger.get("slots") or {}).get(slot_key) or {}
+    if args.channel == "astrotobby" and custom_short_occupies_slot(existing):
+        print(
+            "SLOT_SKIPPED_CUSTOM_SCHEDULED "
+            f"channel=astrotobby date={args.date} slot={args.slot} "
+            f"short={existing.get('short_video_id')}"
+        )
+        return 0
     entry = ledger["slots"].setdefault(slot_key, {"attempt": 1, "attempt_history": []})
     entry["last_attempt_at"] = datetime.now(timezone.utc).isoformat()
     entry["recovery_attempts"] = int(entry.get("recovery_attempts", 0)) + (1 if args.recovery else 0)
@@ -1372,6 +1392,8 @@ def due_overdue_slots(now=None, ledger=None):
             key = f"{channel}:{day.isoformat()}:{slot}"
             entry = ledger["slots"].get(key, {})
             if entry.get("verified_public") is True:
+                continue
+            if channel == "astrotobby" and custom_short_occupies_slot(entry):
                 continue
             if channel_date_short_uploads(ledger, channel, day.isoformat()) >= SHORTS_PER_CHANNEL_PER_DAY:
                 continue

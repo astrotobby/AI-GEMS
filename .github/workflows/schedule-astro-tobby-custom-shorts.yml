@@ -1,0 +1,238 @@
+name: Schedule Astro Tobby custom cloned-voice Shorts
+
+# Manual batches only. This workflow never runs on a timer and never uploads
+# to any channel except Astro Tobby (UCxndvpcFaVhN1bJxgWIjG_A).
+on:
+  workflow_dispatch:
+    inputs:
+      release_repo:
+        description: GitHub repository that holds the Shorts batch release
+        type: string
+        required: true
+        default: astrotobby/astro-blog
+      release_tag:
+        description: Release tag, for example yt-shorts-batch-2027-01-14
+        type: string
+        required: true
+      live:
+        description: Upload and schedule the batch (false keeps this a dry-run)
+        type: boolean
+        required: true
+        default: false
+      max_uploads:
+        description: Maximum new uploads this run (YouTube quota safety)
+        type: string
+        required: false
+        default: "4"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: astro-tobby-custom-shorts
+  cancel-in-progress: false
+
+jobs:
+  custom-shorts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout AI-GEMS
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version
+          ffprobe -version
+
+      - name: Install YouTube API dependencies
+        run: |
+          python -m pip install --disable-pip-version-check \
+            google-api-python-client google-auth google-auth-httplib2 pynacl
+
+      - name: Restore YouTube OAuth token/client cache
+        if: ${{ inputs.live }}
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            whop-clipper/work
+            ~/.cache/huggingface
+          key: clipper-auth-restore
+          restore-keys: |
+            clipper-
+
+      - name: Restore permanent encrypted YouTube OAuth secrets when configured
+        if: ${{ inputs.live }}
+        env:
+          YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+          YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}
+        run: python .github/scripts/youtube_oauth_secret_storage.py --restore
+
+      - name: Download release assets
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_REPO: ${{ inputs.release_repo }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          MEDIA_DIR="${RUNNER_TEMP}/astro-tobby-custom-shorts"
+          mkdir -p "$MEDIA_DIR"
+          gh release download "$RELEASE_TAG" --repo "$RELEASE_REPO" --dir "$MEDIA_DIR"
+          shopt -s nullglob
+          for archive in "$MEDIA_DIR"/*.zip; do
+            unzip -o "$archive" -d "$MEDIA_DIR"
+          done
+          MANIFEST=""
+          while IFS= read -r candidate; do
+            MANIFEST="$candidate"
+            break
+          done < <(find "$MEDIA_DIR" -type f -name manifest.json)
+          if [ -z "$MANIFEST" ]; then
+            echo "manifest.json was not found in the downloaded release assets" >&2
+            exit 1
+          fi
+          echo "manifest=$MANIFEST" >> "$GITHUB_OUTPUT"
+          echo "media_dir=$MEDIA_DIR" >> "$GITHUB_OUTPUT"
+
+      - name: Restore prior Astro Tobby Shorts state artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p state
+          ARTIFACT_ID="$(
+            gh api \
+              "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=yt-shorts-astro-tobby-state&per_page=100" \
+              --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at) | reverse | .[0].id // empty'
+          )"
+          if [ -n "$ARTIFACT_ID" ]; then
+            gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" > /tmp/yt-shorts-astro-tobby-state.zip
+            unzip -o /tmp/yt-shorts-astro-tobby-state.zip -d state
+            if [ ! -f state/state.json ]; then
+              FOUND=""
+              while IFS= read -r candidate; do
+                FOUND="$candidate"
+                break
+              done < <(find state -type f -name state.json)
+              if [ -n "$FOUND" ]; then
+                cp "$FOUND" state/state.json
+              fi
+            fi
+          fi
+          if [ ! -f state/state.json ]; then
+            printf '%s\n' '{"channel_id":"UCxndvpcFaVhN1bJxgWIjG_A","items":[]}' > state/state.json
+          fi
+
+      - name: Schedule custom cloned-voice Shorts
+        env:
+          LIVE: ${{ inputs.live }}
+          MAX_UPLOADS: ${{ inputs.max_uploads }}
+          MANIFEST: ${{ steps.release.outputs.manifest }}
+          MEDIA_DIR: ${{ steps.release.outputs.media_dir }}
+          YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}
+          YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ASTRO_TOBBY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          YOUTUBECLIENT_ID: ${{ secrets.YOUTUBECLIENT_ID }}
+          YOUTUBECLIENT_SECTRET: ${{ secrets.YOUTUBECLIENT_SECTRET }}
+          YOUTUBE_SECRETS_MIGRATION_TOKEN: ${{ secrets.YOUTUBE_SECRETS_MIGRATION_TOKEN }}
+        run: |
+          set -euo pipefail
+          ARGS=(
+            --manifest "$MANIFEST"
+            --media-dir "$MEDIA_DIR"
+            --state-file state/state.json
+            --ledger-file whop-clipper/state/shorts/ledger.json
+            --max-uploads "$MAX_UPLOADS"
+          )
+          if [ "$LIVE" = "true" ]; then
+            ARGS+=(--live)
+          fi
+          python .github/scripts/schedule_astro_tobby_custom_shorts.py "${ARGS[@]}"
+
+      - name: Persist Shorts ledger after live custom schedules
+        if: ${{ always() && inputs.live }}
+        run: |
+          set -euo pipefail
+          LEDGER="whop-clipper/state/shorts/ledger.json"
+          if [ ! -f "$LEDGER" ]; then
+            echo "No Shorts ledger is present."
+            exit 0
+          fi
+          if git diff --quiet -- "$LEDGER"; then
+            echo "No new custom Shorts slots were recorded."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "$LEDGER" /tmp/custom-shorts-ledger.json
+          if [ -f "${LEDGER}.bak" ]; then
+            cp "${LEDGER}.bak" /tmp/custom-shorts-ledger.json.bak
+          fi
+          git fetch origin main
+          git checkout -B persist-custom-shorts-ledger origin/main
+          cp /tmp/custom-shorts-ledger.json "$LEDGER"
+          if [ -f /tmp/custom-shorts-ledger.json.bak ]; then
+            cp /tmp/custom-shorts-ledger.json.bak "${LEDGER}.bak"
+          fi
+          git add "$LEDGER"
+          if git diff --cached --quiet; then
+            echo "Main already has the recorded custom Shorts slots."
+            exit 0
+          fi
+          git commit -m "shorts: record scheduled Astro Tobby custom Shorts slots [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "Custom Shorts ledger persisted."
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main
+          done
+          echo "Could not persist the Shorts ledger after three attempts." >&2
+          exit 1
+
+      - name: Print scheduled video summary
+        if: always()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("state/state.json")
+          if not path.is_file():
+              print("No state.json was written.")
+              raise SystemExit(0)
+          payload = json.loads(path.read_text(encoding="utf-8"))
+          print("Scheduled Astro Tobby Shorts")
+          print(f"{'id':<28} {'video_id':<14} {'publish_at_utc':<22} {'publish_at_eat':<22} url")
+          for item in payload.get("items") or []:
+              print(
+                  f"{str(item.get('id') or ''):<28} "
+                  f"{str(item.get('video_id') or '-'):<14} "
+                  f"{str(item.get('publish_at_utc') or ''):<22} "
+                  f"{str(item.get('publish_at_eat') or ''):<22} "
+                  f"{item.get('url') or '-'}"
+              )
+          PY
+
+      - name: Upload updated state artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yt-shorts-astro-tobby-state
+          path: state/state.json
+          if-no-files-found: error
