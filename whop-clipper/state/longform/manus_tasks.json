@@ -1,11 +1,11 @@
 {
   "accounts": {
     "account-1": {
-      "checked_at": 1798812743,
+      "checked_at": 1798852650,
       "max_refresh_credits": 300,
-      "next_refresh_time": 1798837200,
-      "refresh_credits": 7,
-      "total_credits": 7
+      "next_refresh_time": 1798923600,
+      "refresh_credits": 234,
+      "total_credits": 234
     },
     "account-2": {
       "checked_at": 1798016710,
@@ -157,6 +157,194 @@
       "submitted_at": 1798513960,
       "task_id": "e7ZTVXpzZ6wPgaLtVfne2L",
       "title": "Longform story outline | ‘The Further Mis-Adventures of Cliff Booth’ Villain Matt Groove on His ‘Epic’ Brawl With Brad P"
+    },
+    "astrotobby:035f235d6547eab918890f4b:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 242,
+      "balance_before": 243,
+      "completed_at": 1798852313,
+      "created_at": 1798852274,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 242,
+      "refresh_before": 243,
+      "rejection_history": [],
+      "result": {
+        "clarity": 5,
+        "hook": 4.5,
+        "overall": 4.6,
+        "pacing": 3.5,
+        "payoff": 4.5,
+        "repeated_ideas": [
+          "Heavy rain, flooding, and hazardous driving conditions are described in the opening, middle, and later rainfall recap.",
+          "The Pasadena-area tornado warning and the Altadena and Oxnard tornadoes are repeated in near-identical detail.",
+          "The safety rationale for postponing is explained multiple times.",
+          "The Jan. 2 schedule and parade broadcast details recur, including again at the end."
+        ],
+        "retention": 4,
+        "specificity": 5.5,
+        "story_arc": 5,
+        "unsupported_claims": [
+          "The excerpts provided do not establish that the storm was a “massive natural disaster,” that traditions had stood “unbroken for well over a century,” or that this was unprecedented in sports and entertainment history.",
+          "The excerpts provided do not substantiate the exact rainfall totals, specific flooded neighborhoods, tornado warnings and touchdowns, property damage in fire-stricken areas, or shin-deep water at stadium entrances.",
+          "The excerpts provided do not substantiate the named officials’ titles and remarks, the news-conference details, the forecast of a storm band between 2 and 3 p.m. PT, or the detailed list and timing of the joint announcement.",
+          "The excerpts provided do not establish that this was the first Rose Bowl postponement, that the parade was delayed for the first time in its 137- or 138-year history, or that it was rescheduled to Jan. 2.",
+          "The excerpts provided do not substantiate the parade’s NBC/Peacock schedule, the game’s ABC broadcast, ticket and travel instructions, or the claims about updated gate, parking, and transportation guidance.",
+          "The excerpts provided do not substantiate Senator Sasha Renée Pérez’s statement, Texas coach Steve Sarkisian’s remarks, the winner advancing to the Orange Bowl on Jan. 14, or the comparison with the previous year’s game and parade."
+        ],
+        "weaknesses": [
+          "The hook inflates the event into a “massive natural disaster” and an unprecedented sports-and-entertainment moment without establishing that scale.",
+          "Repeated storm, flooding, tornado, safety, and broadcast details make the narration feel assembled from overlapping drafts; consolidate them.",
+          "The long run of operational detail delays the central decision and weakens retention; prioritize the postponement, stated reason, and key consequences.",
+          "The ending speculates about cleanup, transportation recovery, and the next storm band rather than delivering a sourced resolution or a sharper takeaway.",
+          "The parade’s history is stated as either 137 or 138 years, an unresolved internal contradiction.",
+          "Distinguish confirmed information from forecasts and contingency planning, and verify the specific claims against sources before presenting them as fact."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798852275,
+      "task_id": "A8hrJVVrv97jtj2hyFqGNN",
+      "title": "Independent engagement re-review 0 | Rose Bowl Game Postponed to Jan. 2 Due to Severe Weather in California"
+    },
+    "astrotobby:035f235d6547eab918890f4b:engagement-review:v1:1": {
+      "account": 1,
+      "balance_after": 241,
+      "balance_before": 241,
+      "completed_at": 1798852393,
+      "created_at": 1798852379,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 241,
+      "refresh_before": 241,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and source excerpts are unavailable in the message, so I cannot assess the revision or verify its claims."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798852380,
+      "task_id": "VgPjKGMXHCvq62ZsQNYbsv",
+      "title": "Independent engagement re-review 1 | Rose Bowl Game Postponed to Jan. 2 Due to Severe Weather in California"
+    },
+    "astrotobby:035f235d6547eab918890f4b:engagement-review:v1:2": {
+      "account": 1,
+      "balance_after": 238,
+      "balance_before": 238,
+      "completed_at": 1798852521,
+      "created_at": 1798852507,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 238,
+      "refresh_before": 238,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and complete source excerpts are not available in the visible text, so I can’t assess the revision or determine whether it passes."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798852508,
+      "task_id": "gWnEQQuw6QKq6uZLmSq6C9",
+      "title": "Independent engagement re-review 2 | Rose Bowl Game Postponed to Jan. 2 Due to Severe Weather in California"
+    },
+    "astrotobby:035f235d6547eab918890f4b:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 241,
+      "balance_before": 242,
+      "completed_at": 1798852378,
+      "created_at": 1798852314,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 241,
+      "refresh_before": 242,
+      "rejection_history": [],
+      "result": {
+        "narration": "The Rose Bowl Game was set for New Year’s Day in Pasadena. Then heavy rain changed the schedule. Organizers moved the game to Saturday, January 2, with kickoff at 1 p.m. Pacific Time. The decision also moved the Rose Parade, another fixture of the holiday in Pasadena. For the first time, fans would have to follow both events on a different day.\n\nThe rain had been falling across Southern California throughout the week. By Friday morning, flooding and severe weather were affecting communities across the region. Pasadena had recorded at least five inches of rain over 48 hours, according to the information cited in the reports. Areas farther north of Los Angeles had received as much as 18 inches.\n\nThe dangers were not limited to flooded streets. A tornado warning was issued for the Pasadena area early Friday, after a tornado was confirmed in nearby Altadena on Thursday. It caused property damage in areas affected by fires. Another tornado touched down in Oxnard, in Ventura County. These reports put the conditions around the planned game in a different light: the question was no longer just whether the stadium could host a football game, but whether it was safe to bring thousands of people there.\n\nFlooded streets were also reported in Larchmont, South Los Angeles and the San Fernando Valley. The reports described dangerous driving conditions, adding to the broader disruption across the area. The weather problems were not confined to the stadium grounds or to one nearby neighborhood. Fans, workers and others involved in the events were facing conditions across a much wider part of Southern California.\n\nAt the stadium, water had collected around the entrances. Reporters described it as shin-deep in some places. The playing surface itself was in better shape. Rose Bowl Stadium general manager and CEO Jens Weiden said at a Friday news conference that the field had been covered since the rain began. He said it was almost completely dry, helped by the crown of the field, which directs water toward the sidelines and drainage system.\n\nBut a playable field could not settle the larger question. College Football Playoff executive director Rich Clark said forecasts earlier in the week had suggested conditions could improve by game time. New information changed that outlook. Another band of rain was expected to pass through the area between 2 and 3 p.m. Pacific Time. With flooding already reported overnight and into the morning, the forecast added to the risks surrounding the event.\n\nThe College Football Playoff, the Tournament of Roses, the City of Pasadena, Rose Bowl Stadium, the SEC, the ACC, Wake Forest University and the University of Texas made the decision jointly. Their announcement said safety was the priority. That meant considering not only the players and coaches, but also fans, stadium workers, event staff, first responders and people in the Pasadena and Los Angeles communities.\n\nThe game had been scheduled for Friday, January 1, at 5 p.m. Pacific Time, with Texas facing Wake Forest in a College Football Playoff quarterfinal. Instead, it was set for Saturday, January 2, at 1 p.m. Pacific Time, or 4 p.m. Eastern. ABC would still carry the game. KTVU reported that this was the first time the Rose Bowl Game had been postponed in its history.\n\nThe parade moved, too. The Rose Parade, normally held on New Year’s Day, was rescheduled for Saturday morning. KTVU reported that this was the first time it had been moved. NBC planned to air it at 8 a.m. Pacific Time, with streaming on Peacock. The change put two major Pasadena events on the same Saturday, but at different times: the parade in the morning, then the game in the afternoon.\n\nFor people who had planned to attend, organizers advised fans not to travel to the stadium on Friday. Ticket holders were told to keep their tickets and purchase confirmations while officials worked through updated information on gate openings, parking, transportation and tickets. Those details had not yet been finalized in the announcement. The guidance gave attendees a clear immediate step: stay away from the stadium that day and hold on to their ticket records while event officials worked on the revised arrangements.\n\nThe announcement acknowledged the disruption to fans, teams and staff, as well as to the people who had spent time preparing for the events. The change affected more than kickoff. It required event organizers and public safety officials to coordinate around a new day, updated access information and the conditions on the ground. The reports did not provide a final account of how those arrangements would work, so attendees were directed to wait for further guidance.\n\nThe decision also drew support from Senator Sasha Renée Pérez, who represents Pasadena. In a statement, she backed the postponement and said public safety came first. She also supported the earlier decision to delay the parade. Texas coach Steve Sarkisian said his team was used to adapting to change and would use the extra day to prepare for Wake Forest. His comments pointed to one immediate consequence for the players: the schedule changed, but the quarterfinal was still ahead.\n\nThe winner of the game was due to face the winner of the Peach Bowl matchup between BYU and Georgia in the Orange Bowl on January 14. That next step remained on the playoff calendar, even as the weather disrupted the opening days of the new year in Pasadena.\n\nThe postponement came after another rainy Rose Bowl the previous year. That time, most of the storm had passed before the game, and the parade went ahead, though attendees and floats were soaked. This year, the conditions led organizers to make a different call. The field was nearly dry, but flooding, tornado warnings and the forecast for more rain shaped the decision beyond the stadium itself.\n\nSo the immediate outcome was a new timetable, not a cancellation. The parade was set for Saturday morning, and Texas and Wake Forest were set to play Saturday afternoon. The event’s long-standing New Year’s schedule gave way to the conditions on the ground. Organizers chose to move both traditions rather than ask fans, teams and workers to proceed as planned."
+      },
+      "status": "completed",
+      "submitted_at": 1798852315,
+      "task_id": "iHML8AD3Fn584GZnKKdkxA",
+      "title": "Manus targeted engagement revision 1 | Rose Bowl Game Postponed to Jan. 2 Due to Severe Weather in California"
+    },
+    "astrotobby:035f235d6547eab918890f4b:engagement-revision:v3:2": {
+      "account": 1,
+      "balance_after": 238,
+      "balance_before": 240,
+      "completed_at": 1798852507,
+      "created_at": 1798852441,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 238,
+      "refresh_before": 240,
+      "rejection_history": [],
+      "result": {
+        "narration": "For the first time in Rose Bowl Game history, the game moved. KTVU reported that a tornado warning had been issued for the Pasadena area as torrential rain soaked Southern California. The quarterfinal between Texas and Wake Forest had been set for New Year’s Day at 5 p.m. Pacific. Now it would start Saturday, January 2, at 1 p.m. The change began with a simple question: could the event go ahead safely when the danger reached far beyond the stadium?\n\nRain had been falling across the region throughout the week. It was still coming down Friday morning. Pasadena had recorded at least five inches over 48 hours, according to reports cited in the coverage. Farther north of Los Angeles, some areas had received as much as 18 inches. By then, flooding was showing up across the region, from Larchmont and South Los Angeles to the San Fernando Valley. Heavy rain had also prompted flash flooding.\n\nThe threat was not limited to water on the roads. A tornado had been confirmed in nearby Altadena on Thursday, and a warning followed for the Pasadena area early Friday. The earlier tornado caused property damage in areas affected by fires. Another tornado touched down in Oxnard, in Ventura County. Those reports offered a sharper picture of the conditions around the game: this was not only a question of whether rain would make football difficult. People traveling to Pasadena and working at the event would have to contend with severe weather across Southern California.\n\nSome roads were flooded, and driving conditions were described as dangerous. The stadium stood at the center of the schedule, but it was part of a much larger region dealing with the storm. The weather mattered to the fans on the way in, the workers setting up, and the emergency responders who would be needed if conditions worsened. The game’s location did not insulate it from what was happening across the area.\n\nBut here was the surprising contrast: the field was almost dry. Water had collected around the stadium entrances, and reporters described it as shin-deep in some places. Inside the grounds, the playing surface was in better shape. Rose Bowl Stadium general manager and CEO Jens Weiden said at a Friday news conference that the field had been covered since the rain began. He said it was nearly completely dry. The field’s crown helped direct water toward the sidelines and drainage system.\n\nThat was good news for the playing surface, but it did not answer the question facing organizers. A team might be able to play on the field. That did not mean the wider event could safely proceed as planned. The distinction became even more important as the forecast changed.\n\nCollege Football Playoff executive director Rich Clark said forecasts earlier in the week had suggested conditions might improve by game time. By Friday, another band of rain was expected between 2 and 3 p.m. Pacific. Flooding had already been reported overnight and into the morning. Clark’s account put the decision at a turning point: the outlook that had once left room for the original schedule now included more rain during the afternoon.\n\nThe call came jointly from eight organizations: the College Football Playoff, the Tournament of Roses, the City of Pasadena, Rose Bowl Stadium, the SEC, the ACC, Wake Forest University and the University of Texas. Their announcement said safety was the priority. The decision covered more than the players and coaches. It also involved fans, stadium and event staff, first responders, and people in Pasadena and Los Angeles communities.\n\nThe timetable changed by a full day and several hours. Texas and Wake Forest had been scheduled to play Friday, January 1, at 5 p.m. Pacific, or 8 p.m. Eastern. The new kickoff was Saturday, January 2, at 1 p.m. Pacific, or 4 p.m. Eastern. The game would remain a College Football Playoff quarterfinal, and ABC would still broadcast it. KTVU reported that this was the first postponement in the Rose Bowl Game’s history.\n\nThe Rose Parade had to move as well. Usually held on New Year’s Day, it was rescheduled for Saturday morning. KTVU reported this was the first time the parade had been moved. The 138-year-old event was now set for 8 a.m. Pacific, with NBC planning to air it and Peacock to stream it. That left Pasadena with both traditions on the same Saturday: the parade in the morning, followed by the game in the afternoon.\n\nFor people who had planned to attend, the immediate instruction was clear: do not travel to the stadium on Friday. Ticket holders were told to keep their tickets and purchase confirmations. Updated details about gate openings, parking, transportation and tickets were still being worked out. The announcement did not settle those logistics. It told attendees to wait for further information rather than make a trip to the stadium that day.\n\nThe change reached the teams, too. Texas coach Steve Sarkisian said his players were used to adapting and would use the extra day to prepare for Wake Forest. The game remained ahead; the preparation calendar simply had another day in it.\n\nThere was a recent point of comparison. The previous year’s Rose Bowl was also rainy, but most of the storm had passed before the game. The parade went ahead, though attendees and floats were soaked. This time, the reports included flooding, tornado warnings and another expected band of rain. Senator Sasha Renée Pérez, who represents Pasadena, supported the postponement and said public safety came first. She also backed the earlier decision to delay the parade.\n\nFor the teams, the extra day changed preparation, not the stakes. Texas and Wake Forest were still playing for a place in the Orange Bowl on January 14. Their opponent would be the winner of the Peach Bowl matchup between BYU and Georgia. The Rose Bowl’s date had shifted, but the next step in the playoff remained on the calendar."
+      },
+      "status": "completed",
+      "submitted_at": 1798852441,
+      "task_id": "aiuuFyVAfitQvAep7zLMA5",
+      "title": "Manus targeted engagement revision 2 | Rose Bowl Game Postponed to Jan. 2 Due to Severe Weather in California"
+    },
+    "astrotobby:035f235d6547eab918890f4b:engagement-revision:v3:3": {
+      "account": 1,
+      "balance_after": 235,
+      "balance_before": 237,
+      "completed_at": 1798852616,
+      "created_at": 1798852552,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 235,
+      "refresh_before": 237,
+      "rejection_history": [],
+      "result": {
+        "narration": "The Rose Bowl field was nearly dry. Outside the stadium, floodwater was rising, tornado warnings had been issued, and another band of rain was expected. Organizers had to decide whether a playable field was enough to hold the game safely. On Friday, they postponed the Texas–Wake Forest playoff quarterfinal by one day.\n\nThe game had been set for New Year’s Day at 5 p.m. Pacific, or 8 p.m. Eastern, in Pasadena. It would now start Saturday, January 2, at 1 p.m. Pacific, or 4 p.m. Eastern. The shift came as heavy rain continued across Southern California, with dangerous conditions affecting roads and communities around the stadium.\n\nRain had fallen throughout the week and was still coming down Friday morning. Reports cited in coverage said Pasadena had received at least five inches over 48 hours. Some areas north of Los Angeles had received as much as 18 inches. Flooding was reported in places including Larchmont, South Los Angeles and the San Fernando Valley. Reports also described flash flooding, and some roads were said to be dangerous to drive.\n\nThe danger was not limited to flooded streets. A tornado was confirmed in nearby Altadena on Thursday. Reports said it caused property damage in areas affected by fires. Another tornado touched down in Oxnard, in Ventura County. Early Friday, a tornado warning was issued for the Pasadena area.\n\nThat was the setting for the safety decision. Fans would be traveling to the game, and workers and first responders would be on site. With flooding already affecting the region, the journey to Pasadena was part of the risk organizers had to consider, not just conditions inside the stadium.\n\nAnd that was the contrast: the field itself was almost completely dry. Water had collected around stadium entrances, with reporters describing it as shin-deep in some places. But Rose Bowl Stadium general manager and CEO Jens Weiden said at a Friday news conference that the field had been covered since the rain began. The field’s crown helped move water toward the sidelines and drainage system.\n\nA dry field could make football possible. It did not settle whether the full event could go ahead. The weather forecast had also changed. College Football Playoff executive director Rich Clark said earlier forecasts had suggested conditions might improve by game time. By Friday, forecasters expected another band of rain between 2 and 3 p.m. Pacific. Flooding had already been reported overnight and into the morning.\n\nWith that outlook, the question was no longer just how the field would play. Eight organizations made the call together: the College Football Playoff, the Tournament of Roses, the City of Pasadena, Rose Bowl Stadium, the SEC, the ACC, Wake Forest University and the University of Texas. Their announcement named safety as the priority.\n\nThe change kept the game in the playoff quarterfinal round, and ABC was still set to broadcast it. KTVU reported that this was the first postponement in Rose Bowl Game history. But football was only one part of Pasadena’s New Year’s schedule. The Rose Parade, usually held on January 1, was moved to Saturday morning.\n\nKTVU reported that the parade’s rescheduling was also a first. The 138-year-old event was set for 8 a.m. Pacific, with NBC planning to air it and Peacock to stream it. That placed the parade and the game on the same Saturday, with five hours between the parade’s scheduled start and kickoff. For Pasadena, the storm had changed the timing of both major events.\n\nFor people planning to attend, the immediate instruction was clear: do not travel to the stadium on Friday. Ticket holders were told to keep their tickets and purchase confirmations. Details about gate openings, parking, transportation and ticket arrangements were still being worked out. The announcement did not settle those logistics. Attendees were told to wait for updated information rather than make a trip that day.\n\nThe teams had to adjust, too. Texas coach Steve Sarkisian said his players were used to adapting and would use the extra day to prepare for Wake Forest. The game was still ahead; the preparation calendar had shifted by a day. The extra time changed when the teams would play, but not who they were facing.\n\nThe previous year offered a comparison, but not the same conditions. That Rose Bowl was rainy, yet most of the storm had passed before kickoff. The parade went ahead, though attendees and floats were soaked. This time, the reports included flooding, tornado warnings and more rain expected during the afternoon. The forecast left organizers facing a different decision than the one made a year earlier.\n\nSenator Sasha Renée Pérez, who represents Pasadena, supported postponing the game and said public safety came first. She had also backed the earlier decision to delay the parade. Her response reflected the local stakes as the city’s plans moved from Friday to Saturday.\n\nThe playoff path remained in place. Texas and Wake Forest were still playing for a place in the Orange Bowl on January 14. Their opponent would be the winner of the Peach Bowl matchup between BYU and Georgia. The weather answered the opening question: a nearly dry field was not enough to make the full event safe to hold. For attendees, Friday became a day to stay away from the stadium; for the playoff, the quarterfinal moved to Saturday, with the Orange Bowl date still ahead."
+      },
+      "status": "completed",
+      "submitted_at": 1798852553,
+      "task_id": "cYCMwG34zNtFpaKY2Htf9p",
+      "title": "Manus targeted engagement revision 3 | Rose Bowl Game Postponed to Jan. 2 Due to Severe Weather in California"
+    },
+    "astrotobby:035f235d6547eab918890f4b:engagement-revision:v3:3:length-repair:v1": {
+      "account": 1,
+      "balance_after": 234,
+      "balance_before": 235,
+      "completed_at": 1798852650,
+      "created_at": 1798852617,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 234,
+      "refresh_before": 235,
+      "rejection_history": [],
+      "result": {
+        "evidence_sufficient": false,
+        "narration": "Heavy rain affected Southern California throughout the week and continued Friday morning. A tornado was confirmed in nearby Altadena on Thursday, and a tornado warning was issued for Pasadena early Friday. The game between Texas and Wake Forest had been scheduled for New Year’s Day in Pasadena, with kickoff at 5 p.m. Pacific, or 8 p.m. Eastern. It was postponed to Saturday, January 2, with kickoff moved to 1 p.m. Pacific, or 4 p.m. Eastern. Coverage described the postponement as a joint decision involving the College Football Playoff, the Tournament of Roses, the City of Pasadena, Rose Bowl Stadium, the SEC and the ACC. It was reported as the first postponement in the event’s 125-year history.",
+        "reason": "The excerpts support the postponement, schedule, weather context and some participating organizations, but not enough distinct verified detail to reach 1,000 useful spoken words. Key draft details—including field conditions, rainfall totals, attendee instructions and the parade—are not substantiated in the supplied excerpts."
+      },
+      "status": "completed",
+      "submitted_at": 1798852617,
+      "task_id": "NFvyy6AHMX2JHy3ZRLTwMF",
+      "title": "Manus length repair 3 | Rose Bowl Game Postponed to Jan. 2 Due to Severe Weather in California"
     },
     "astrotobby:066453f8d7b80fd01d22b87c:source-audit:v6": {
       "account": 1,
@@ -3805,6 +3993,179 @@
       "task_id": "5KEPR4bbcvNmYsB9MUbhAr",
       "title": "Longform story outline | NBA awards expansion franchise to Las Vegas - CNN"
     },
+    "astrotobby:2859b21c83c70b6b9b40f8a5:engagement-revision:v8:1": {
+      "account": 1,
+      "balance_before": 279,
+      "created_at": 1798850734,
+      "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+      "profile": "lite",
+      "refresh_before": 279,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | The Most Anticipated Horror Movies of 2027"
+    },
+    "astrotobby:2859b21c83c70b6b9b40f8a5:final-review:v8": {
+      "account": 1,
+      "balance_after": 279,
+      "balance_before": 280,
+      "completed_at": 1798850734,
+      "created_at": 1798850689,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 279,
+      "refresh_before": 280,
+      "rejection_history": [],
+      "result": {
+        "clarity": 8.0,
+        "hook": 6.0,
+        "overall": 6.0,
+        "pacing": 5.0,
+        "payoff": 6.0,
+        "repeated_ideas": [
+          "The narration repeatedly notes that the evidence cannot establish audience interest, reveal plot details, or predict success; keep one concise caveat instead of revisiting the limitation throughout.",
+          "The closing recap repeats the four films’ evidence already covered in the body; shorten it to emphasize the answer and its qualification."
+        ],
+        "retention": 5.0,
+        "specificity": 7.0,
+        "story_arc": 7.0,
+        "unsupported_claims": [
+          "“A filmmaker whose name is already tied to a modern horror hit.” The supplied audit confirms Parker Finn directs Possession but does not establish this additional association in its stated core facts. Verify and cite it against S2, or remove the claim."
+        ],
+        "weaknesses": [
+          "The opening sets up a question, but “a famous horror title” versus “another film” is vague. Make the first 15 seconds’ contrast more specific and intriguing.",
+          "The midpoint names The Exorcist: Martyrs as the strongest case without establishing a clear standard for weighing its franchise recognition against Possession’s connection to a cult classic. Make the comparison criteria concrete so the payoff feels earned.",
+          "Repeated caveats about missing details and the limits of the evidence slow the narration. Condense them, especially where they repeat that preview placement or release dates do not prove audience interest.",
+          "Transitions such as “And that’s where the comparison gets interesting” and “And there’s another candidate” announce new sections but offer little fresh curiosity. Strengthen the mid-roll re-hooks around the candidate changes, particularly after the midpoint.",
+          "Unsupported or overstated claim: “A filmmaker whose name is already tied to a modern horror hit.” The supplied audit confirms Parker Finn directs Possession but does not establish this additional association in its stated core facts. Verify and cite it against S2, or remove the claim.",
+          "Repeated idea: The narration repeatedly notes that the evidence cannot establish audience interest, reveal plot details, or predict success; keep one concise caveat instead of revisiting the limitation throughout.",
+          "Repeated idea: The closing recap repeats the four films’ evidence already covered in the body; shorten it to emphasize the answer and its qualification."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798850690,
+      "task_id": "PADbMzoLAe7uiDEYdjuA7K",
+      "title": "Longform fact and retention review | The Most Anticipated Horror Movies of 2027"
+    },
+    "astrotobby:2859b21c83c70b6b9b40f8a5:script-draft:v9": {
+      "account": 1,
+      "balance_after": 280,
+      "balance_before": 282,
+      "completed_at": 1798850688,
+      "created_at": 1798850610,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 280,
+      "refresh_before": 282,
+      "rejection_history": [],
+      "result": {
+        "description": "A release date and a famous title can make a horror film look like an obvious frontrunner. But what does the available evidence actually tell us about the genre’s most anticipated films of 2027?",
+        "narration": "A famous horror title, a major director, and a release date on the calendar: that sounds like an easy way to pick the most anticipated movie of 2027. But another film arrives with a different kind of claim—a connection to a cult classic, and a filmmaker whose name is already tied to a modern horror hit. So which one has the strongest case? The answer depends on what we mean by “anticipated,” and the evidence points somewhere more careful than a simple popularity contest.\n\nThere’s a reason the question feels timely. The Hollywood Reporter describes the previous year as a record-breaking one for horror, both at the box office and during awards season. That’s a broad assessment of the genre’s recent momentum, not proof that any particular upcoming film will repeat it. Still, it raises the stakes for the titles now appearing in 2027 previews. The year’s lineup includes franchise continuations, a remake connected to a cult film, and a new project from the director of Skinamarink. They offer different kinds of appeal—and, importantly, very different amounts of information.\n\nStart with the clearest calendar marker. Variety’s 2027 film preview lists The Exorcist: Martyrs for March 12 and names Mike Flanagan as its director. That gives the film two concrete points of interest: a reported release date and an identified filmmaker. The title itself also places it within a recognizable horror property. Those details make it a natural front-runner in a conversation about anticipation. But there’s a limit here: the supplied preview evidence doesn’t tell us the film’s plot, how it will connect to earlier entries, or how audiences will respond. A clear place on the calendar is a useful signal. It isn’t a verdict on the movie.\n\nAnd that’s where the comparison gets interesting. The Hollywood Reporter’s 2027 horror preview lists Possession for June 11 and describes it as a psychological-horror remake of Andrzej Żuławski’s 1981 film. It identifies Parker Finn as director. The original is characterized in the report as a cult classic, so this isn’t just a new title with a release date: it comes with a specific film history attached. The Exorcist: Martyrs has the earlier listed date and a famous franchise name. Possession has a stated relationship to a particular earlier work, plus its own date and director. Neither set of facts proves which film has more audience interest. But now we can pay off the opening question: if “strongest case” means the most concrete, documented reasons to watch the announcement, The Exorcist: Martyrs has the clearest combination of a recognizable property, a named director, and a specific date. Possession is the strongest counterpoint, not a detail to skip.\n\nThat answer is deliberately narrower than saying The Exorcist: Martyrs is the most anticipated horror film of 2027. The evidence supplied doesn’t include audience polling, ticket sales, or comparable measures of interest. It lets us compare what the previews actually establish, not read the minds of moviegoers. And there’s another candidate that shows why this distinction matters. ScreenRant says details for A Quiet Place: Part III remain largely under wraps. That fact is meaningful in its own way: the title is part of the 2027 horror conversation, but the available excerpt doesn’t provide enough plot information to make a detailed case about what this installment will do. Its place in a preview is evidence of attention from the outlet, not evidence of the story’s specifics.\n\nNow consider a very different sort of anticipation: The Land of Nod. Dread Central identifies it as Kyle Edward Ball’s sophomore feature and Skinamarink as his feature debut. That link gives the project a clear creative context without requiring us to invent a plot or promise a particular experience. But the excerpt doesn’t establish a release date or offer enough detail to compare its story with the other films. That absence doesn’t make the movie uninteresting; it means the case we can make from this material is about the filmmaker’s next feature, not about unreported details. A project can stand out as a fresh direction in a year of recognizable properties, while still being the least defined of the titles here.\n\nSo the picture of 2027 horror is not simply “sequels versus originals,” or “big names versus smaller films.” It’s a set of different kinds of evidence. The Exorcist: Martyrs has a date, a named director, and a recognizable title. Possession has a date, a named director, and a stated connection to Żuławski’s 1981 cult classic. A Quiet Place: Part III comes with an explicit note that its details remain largely under wraps. The Land of Nod is identified as Ball’s second feature after Skinamarink, but the supplied information leaves its release timing and story open. Those are four distinct reasons to keep an eye on a film—and four different limits on what we can responsibly say.\n\nThere’s one last caution: a preview list is a snapshot, not a promise. Silver Screen Riot says its list is arranged by release date and places films without dates alphabetically at the end. That tells us how to read that list’s ordering; it doesn’t tell us that a film’s position measures excitement, certainty, or likely success. And the supplied source audit flags a passage about The Conjuring: First Communion as truncated or misaligned, so it can’t establish a complete release date or a reliable additional detail. Leaving it out is more informative than filling the gaps with a guess.\n\nThe most solid takeaway is not that one of these films is guaranteed to dominate. It’s that The Exorcist: Martyrs currently makes the strongest evidence-based case in this limited comparison, while Possession offers the clearest competing combination of a release date and a documented link to a cult classic. The rest of the picture is still taking shape: one film’s story remains largely under wraps, and another is identified through its director’s previous feature. As more reliable details emerge, the comparison can change. For now, the calendar gives us a starting point—not a ranking of quality, and certainly not a guarantee of what audiences will love.",
+        "tags": [
+          "horror movies",
+          "2027 movies",
+          "The Exorcist: Martyrs",
+          "Possession",
+          "A Quiet Place Part III",
+          "The Land of Nod",
+          "Mike Flanagan",
+          "Parker Finn",
+          "Kyle Edward Ball",
+          "film previews",
+          "movie releases",
+          "horror franchises"
+        ],
+        "title": "Horror’s 2027 Heavyweights: The Exorcist, Possession and Beyond"
+      },
+      "status": "completed",
+      "submitted_at": 1798850612,
+      "task_id": "XeKY24C24BMMNtcTLbRpxm",
+      "title": "Longform narration draft | The Most Anticipated Horror Movies of 2027"
+    },
+    "astrotobby:2859b21c83c70b6b9b40f8a5:source-audit:v6": {
+      "account": 1,
+      "balance_after": 282,
+      "balance_before": 284,
+      "completed_at": 1798850588,
+      "created_at": 1798850524,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 282,
+      "refresh_before": 284,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "S5 and S6 were published Dec. 29, 2026; S7 and S8 on Dec. 30; S3 and S4 on Dec. 31; S1 and S2 on Jan. 1, 2027. These are article publication dates, not film release dates. [S1; S2; S3; S4; S5; S6; S7; S8]",
+          "Variety’s 2027 film preview lists The Exorcist: Martyrs for March 12; The Hollywood Reporter’s 2027 horror preview lists Possession for June 11. Neither excerpt appends a year to its date; the 2027 association comes from the respective preview. [S1; S2]"
+        ],
+        "conflicts_or_unknowns": [
+          "The supplied substantive excerpts do not give conflicting release dates for The Exorcist: Martyrs or Possession. However, only Variety provides the Exorcist date and director, and only The Hollywood Reporter provides the Possession date and remake/director details; the bundle offers no independent confirmation of those particulars.",
+          "The Conjuring: First Communion passage is truncated or misaligned. It does not establish a complete release date or reliably connect the Brendan Fraser and Rachel Weisz return claim to that film. [S2]",
+          "Silver Screen Riot’s fragment, “Back to the Maryland woods. Releasing 2027 from Black Bear,” does not identify the film or establish how the release note relates to the list. [S6]",
+          "ScreenRant says A Quiet Place: Part III plot details remain largely under wraps. Its proposed continuation of the struggle against sound-sensitive extraterrestrial creatures is a presumption, not confirmed plot information. No release date is provided in the excerpt. [S3]",
+          "The excerpts do not establish release dates, plots, or production status for most of the titles mentioned or implied. The supplied evidence cannot support six distinct core-story facts from at least three publishers without counting opinions, speculation, headlines alone, or unrelated material."
+        ],
+        "core_story_facts": [
+          "Variety’s 2027 film preview schedules The Exorcist: Martyrs for March 12; the excerpt’s placement in a 2027 preview supports the year association, although the date itself has no year attached. [S1]",
+          "Variety names Mike Flanagan as director of The Exorcist: Martyrs. [S1]",
+          "The Hollywood Reporter’s 2027 horror preview lists Possession for June 11; the year association comes from the preview context, as the excerpt does not append a year to the date. [S2]",
+          "The Hollywood Reporter describes the new Possession as a psychological-horror remake of Andrzej Żuławski’s 1981 film and identifies Parker Finn as director of the new take. [S2]",
+          "The Hollywood Reporter characterizes Żuławski’s original Possession as a 1981 cult classic, establishing the source’s stated connection between the upcoming film and the earlier work. [S2]",
+          "ScreenRant reports that plot details for A Quiet Place: Part III remain largely under wraps; the suggested continuation of the struggle against sound-sensitive extraterrestrial creatures is explicitly presented as presumed, not confirmed. [S3]"
+        ],
+        "critical_context": [
+          "Dread Central identifies Kyle Edward Ball’s The Land of Nod as the director’s sophomore feature and Skinamarink as his feature debut, but the excerpt gives no release date or plot details. Its claim that the film is the writer’s most anticipated is an opinion, not confirmation of release status. [S8]",
+          "Silver Screen Riot describes its list as ordered by release date, with undated films at the end, but the supplied fragment is insufficient to identify one of the listed films. [S6]",
+          "S4 concerns horror games, S7 concerns older disturbing horror films, and S5 mentions The Blair Witch Project and Spider-Verse without giving concrete 2027 horror-film details. They do not substantiate additional core facts for this lead. [S4; S5; S7]"
+        ],
+        "supported_facts": [
+          "Variety includes The Exorcist: Martyrs in its 2027 film preview, gives March 12 as its date, and names Mike Flanagan as director. [S1]",
+          "The Hollywood Reporter includes Possession in its 2027 horror preview, lists June 11, and describes Parker Finn as directing a psychological-horror remake of Andrzej Żuławski’s 1981 cult classic. [S2]",
+          "ScreenRant says details for A Quiet Place: Part III remain largely under wraps and presents its proposed continuation against sound-sensitive extraterrestrial creatures as a presumption. [S3]",
+          "Dread Central identifies Kyle Edward Ball’s The Land of Nod as his sophomore feature and Skinamarink as his feature debut; the supplied excerpt gives no release date or plot details for The Land of Nod. [S8]",
+          "The Hollywood Reporter excerpt contains a passage about The Conjuring: First Communion followed by a claim about Brendan Fraser and Rachel Weisz returning, but the fragment does not reliably establish the cast claim’s connection to the film or a complete date. [S2]",
+          "Silver Screen Riot’s excerpt says its list is in release order and places films still waiting for dates alphabetically at the end. Its Maryland-woods/Black Bear fragment does not identify a film. [S6]",
+          "The supplied S4 report is about horror games; S7 is about older disturbing horror movies; and S5 provides no concrete 2027 horror-film details beyond references to The Blair Witch Project and Spider-Verse. [S4; S5; S7]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798850525,
+      "task_id": "J639EmxsCWY3DAGoCzWxX9",
+      "title": "Longform source audit | The Most Anticipated Horror Movies of 2027"
+    },
+    "astrotobby:2859b21c83c70b6b9b40f8a5:story-outline:v7": {
+      "account": 1,
+      "balance_after": 282,
+      "balance_before": 282,
+      "completed_at": 1798850610,
+      "created_at": 1798850588,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 282,
+      "refresh_before": 282,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not imply anticipation guarantees quality or success.",
+          "Do not repeat the same franchise, talent, release-date, or audience-interest detail across movements.",
+          "Do not present unannounced details or speculation as fact."
+        ],
+        "central_question": "Which 2027 horror movie has the strongest evidence-based claim to anticipation—and is it the obvious one?",
+        "hook": "The most anticipated horror movie of 2027 may not be the title audiences expect. The report’s clearest contrast can reveal why—but only after comparing what is actually known.",
+        "movements": [
+          "0:00–1:30 — Establish the question and define what counts as evidence of anticipation using only the report’s stated criteria and confirmed details.",
+          "1:30–2:55 — Examine the strongest established-property or recognizable-name candidate, if the report includes one; explain the basis for its appeal without treating buzz as a quality forecast.",
+          "2:55–4:20 — Midpoint payoff: compare two reported films using the clearest supported contrast, such as release timing, franchise recognition, or announced creative talent. Explain what the contrast indicates—and what it cannot prove.",
+          "4:20–5:35 — Turn to the report’s less familiar or more uncertain candidate, if applicable. Separate confirmed announcements from details that remain unknown.",
+          "5:35–6:45 — Synthesize the evidence, identify the film with the strongest documented case for anticipation, and close with the report’s supported takeaway about the 2027 slate."
+        ],
+        "payoff": "Resolve the opening question by naming the film with the strongest case based on the report’s concrete evidence, while making clear that anticipation is not a prediction of quality or success."
+      },
+      "status": "completed",
+      "submitted_at": 1798850590,
+      "task_id": "Ctm8hhZXavwGUo9ZCtoqCw",
+      "title": "Longform story outline | The Most Anticipated Horror Movies of 2027"
+    },
     "astrotobby:292fce7ace5ec027a01fc98b:source-audit": {
       "account": 2,
       "balance_after": 119,
@@ -4505,6 +4866,137 @@
       "submitted_at": 1798085060,
       "task_id": "bzYkc4qctwqRpeeozDdxHT",
       "title": "Longform story outline | ‘Emily in Paris’ Stars Tease There’s “Always The Potential For More” After Final Season: “We’re"
+    },
+    "astrotobby:2edd4c03e4d3ffdd83969f29:source-audit:v6": {
+      "account": 1,
+      "balance_after": 253,
+      "balance_before": 255,
+      "completed_at": 1798851803,
+      "created_at": 1798851746,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 253,
+      "refresh_before": 255,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "2022: Geo News reports that Taylor Swift announced a feature-film directorial debut with Searchlight Pictures. The excerpt does not establish its current production status. [S6]",
+          "Date unknown: Anne Hathaway gave the Variety Awards Circuit podcast interview. Variety places it before her retreat from public view; Rolling Stone identifies the interview as the source of Hathaway's collaboration comment. [S1; S3]",
+          "January 1, 2027: The supplied reports were published by Variety (17:00 UTC), Rolling Stone (18:51), Inquisitr (21:20), Heavy.com (22:20), and Geo News (22:26). [S1–S4; S6]",
+          "January 2, 2027: Entertainment Weekly published its report at 00:04 UTC. [S5]"
+        ],
+        "conflicts_or_unknowns": [
+          "Geo News reports a 2022 Searchlight feature-directing announcement and says Swift's first major movie project was still awaited; Heavy calls a possible Hathaway collaboration theoretical, without a timetable, and something that may never happen. These accounts are not necessarily contradictory: an announced directing debut does not establish a Hathaway collaboration or an active production. [S2; S6]",
+          "Geo News's headline says Swift 'responds' to Hathaway's wish, but the supplied excerpt contains Hathaway's answer and no response from Swift to the wish. [S6]",
+          "Heavy's headline mentions Travis Kelce, but its supplied excerpt does not establish that he is involved in a Hathaway–Swift project. [S2]",
+          "The exact date of the Variety interview and the date or location of the Eras Tour-related interaction are not supplied. [S1; S3; S5]",
+          "No supplied excerpt confirms a Swift offer, Hathaway casting, an active production, or an agreement to collaborate. [S2; S3; S5; S6]",
+          "The excerpts do not establish whether Hathaway formally added Swift to a director wish list or was answering hypothetically. [S3]",
+          "The supplied excerpts are short or truncated. Variety's excerpt does not include the full collaboration exchange, and the recollections do not provide all surrounding context. Avoid inferring details beyond them. [S1; S3; S5]",
+          "The reports do not substantiate six distinct core-story facts. Rolling Stone and Entertainment Weekly cover the same underlying Variety interview, and the remaining excerpts provide limited project-status context rather than further confirmed developments."
+        ],
+        "core_story_facts": [
+          "In a Variety interview, Hathaway said she would be 'so down' to collaborate with Swift 'on anything,' answering a question about Swift directing a movie. This expresses interest, not an agreement to work together. [S3; S5]",
+          "Hathaway named Richard Linklater and Greta Gerwig among directors on her wish list, contextualizing the filmmaking discussion in which Swift came up. [S3]",
+          "The reports describe an earlier Eras Tour-related interaction between Hathaway and Swift. Hathaway recalled Swift saying she was happy Hathaway was there and would wave enthusiastically; the supplied excerpts give no date or location. [S3; S5]",
+          "Geo News reports that Swift announced a feature-film directorial debut with Searchlight Pictures in 2022. The announcement provides context for the question to Hathaway but does not establish a current project or casting plan. [S6]",
+          "Variety says Hathaway made the comment in its Awards Circuit podcast interview, conducted before her retreat from public view; the supplied excerpt gives no exact recording date. [S1; S3]"
+        ],
+        "critical_context": [
+          "Variety says Hathaway sat for the interview before withdrawing from public view after a year promoting five films while pregnant with her third child. The excerpt gives no interview date. [S1]",
+          "Rolling Stone identifies its report as based on an interview with Variety, and Entertainment Weekly covers the same exchange. These are multiple publishers reporting one interview, not independent confirmation of a collaboration. [S3; S5]",
+          "Swift's reported Searchlight announcement and the lack of a confirmed Hathaway collaboration are distinct matters; do not present the announcement as evidence that Hathaway is involved. [S6; S2; S3; S5]"
+        ],
+        "supported_facts": [
+          "Hathaway's reported answer to the collaboration question was that she would be 'so down' to work with Swift on anything. Rolling Stone and Entertainment Weekly describe the exchange. [S3; S5]",
+          "Rolling Stone reports that Hathaway mentioned Richard Linklater and Greta Gerwig among directors on her wish list. The excerpt does not establish whether Swift was already formally on that list. [S3]",
+          "Entertainment Weekly connects Hathaway and Swift to an earlier interaction during Swift's Eras Tour and quotes Hathaway recalling Swift saying she was happy she was there and would wave enthusiastically. [S5; S3]",
+          "Geo News reports that Swift announced a feature-directing debut with Searchlight Pictures in 2022, and says her first major movie project was still awaited. [S6]",
+          "Heavy.com characterizes a possible Hathaway–Swift project as theoretical, without a timetable, and something that may never happen. This is Heavy's framing, not a confirmed production status attributed in the excerpt to Swift or Hathaway. [S2]",
+          "Variety says Hathaway sat for its Awards Circuit podcast interview before her retreat from public view, after a year promoting five films while pregnant with her third child. The excerpt says she and Adam Shulman welcomed their third child in November but does not specify the year. [S1]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798851746,
+      "task_id": "DENi4aQSkfMdkPhdR3mrYb",
+      "title": "Longform source audit | Here’s What Anne Hathaway Said About a Potential Taylor Swift Collaboration"
+    },
+    "astrotobby:2edd4c03e4d3ffdd83969f29:source-audit:v6:fact-recovery": {
+      "account": 1,
+      "balance_after": 249,
+      "balance_before": 250,
+      "completed_at": 1798851918,
+      "created_at": 1798851864,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 249,
+      "refresh_before": 250,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Swift announced a feature-film directorial debut with Searchlight Pictures in 2022. [S6]",
+          "Hathaway attended a Swift Eras Tour show in Germany and later recalled receiving a note from Swift promising to wave enthusiastically. [S5]",
+          "In the Variety interview published January 1, 2027, Hathaway was asked whether Swift belonged on her dream-director list and expressed willingness to collaborate. [S3; S6]"
+        ],
+        "conflicts_or_unknowns": [
+          "The excerpts do not support six distinct core-story facts without counting repeated versions of Hathaway’s quote or padding with tangential context.",
+          "The supplied excerpts do not establish that a collaboration has been planned, agreed to, or is in development.",
+          "Variety’s excerpt does not include the substantive answer about Swift; it is present in the excerpts from other outlets."
+        ],
+        "core_story_facts": [
+          "Hathaway said, “Anything Taylor Swift would ever want to collaborate on, I would be so down for.” The repeated publication of this statement represents one fact. [S3; S4; S5; S6]",
+          "The question to Hathaway framed the possibility as Swift directing a movie and asked whether Swift belonged on Hathaway’s dream-director list, in the context of Swift’s “Patient Zero” music video. [S3]",
+          "Hathaway said she has a director wish list that includes Richard Linklater and Greta Gerwig. [S3]",
+          "Swift announced a feature-film directorial debut with Searchlight Pictures in 2022; Geo News reported that her first major movie project was still awaited. [S6]",
+          "Hathaway had a prior personal connection with Swift: while Hathaway attended Swift’s Eras Tour in Germany, Swift sent her a note and said she would wave enthusiastically. [S5; S6]"
+        ],
+        "critical_context": [
+          "The outlets’ coverage largely repeats Hathaway’s expression of interest; the excerpts do not report a confirmed project or a response from Swift to the collaboration proposal. [S3; S4; S5; S6]"
+        ],
+        "supported_facts": [
+          "The Variety interview was for its Awards Circuit podcast. Hathaway said she promoted five movies during a long year and was pregnant with her third child during that period; the excerpt says she and Adam Shulman welcomed the baby in November. [S1]",
+          "Entertainment Weekly reports that Hathaway attended a Taylor Swift Eras Tour show in Germany and recalled receiving a note from Swift, who said she would wave enthusiastically at her. [S5]",
+          "Geo News reports that Swift announced her feature-film directorial debut with Searchlight Pictures in 2022 and says her first major movie project was still awaited as of its January 1, 2027 article. [S6]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798851866,
+      "task_id": "CkzsPxXonDi27fBhcZTFDp",
+      "title": "Longform source-audit recovery | Here’s What Anne Hathaway Said About a Potential Taylor Swift Collaboration"
+    },
+    "astrotobby:2edd4c03e4d3ffdd83969f29:story-outline:v7": {
+      "account": 1,
+      "balance_after": 250,
+      "balance_before": 253,
+      "completed_at": 1798851864,
+      "created_at": 1798851804,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": 250,
+      "refresh_before": 253,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not restate Hathaway’s “so down” quote in every movement; use it once, then build on its context.",
+          "Do not treat the Eras Tour note or Mother Mary influences as evidence of a planned collaboration.",
+          "Do not imply Swift has cast Hathaway or that a project is in development."
+        ],
+        "central_question": "Is Anne Hathaway’s enthusiasm about working with Taylor Swift a collaboration announcement—or an open invitation grounded in a real creative connection?",
+        "hook": "Hathaway says she would collaborate with Swift on anything—but the question that prompted the answer was narrower, and the story behind their connection began before this interview.",
+        "movements": [
+          "0:00–0:15 — Open the curiosity loop: introduce Hathaway’s enthusiastic comment, distinguish it from a project announcement, and promise to explain the question and their existing connection.",
+          "0:15–1:25 — The exchange: In Variety, Hathaway was asked which directors remained on her wish list. The interviewer mentioned seeing her watch Swift’s “Patient Zero” video and asked if Swift could be on that list. Hathaway answered, “Oh my gosh! Of course, of course! Anything Taylor Swift would ever want to collaborate on, I would be so down for.” Re-hook: the question was specifically about directors.",
+          "1:25–2:40 — Why Swift came up: connect the question to Swift’s announced feature-directing ambitions. Searchlight announced in 2022 that Swift would direct a feature based on an original script. Don’t speculate about timing or casting. Re-hook: Hathaway’s answer was part of a broader list of filmmakers she hopes to work with.",
+          "2:40–3:45 — A wish list, not a secret project: Hathaway also named Richard Linklater, Greta Gerwig, Alejandro G. Iñárritu, and Los Javis. She said she is still learning her craft and would only consider directing for a story she felt only she could tell. Mid-video payoff: the remark expressed openness in response to a director-wish-list question; it did not announce a Swift–Hathaway project. Re-hook: their connection predates the interview.",
+          "3:45–5:20 — The personal and creative backstory: Hathaway recounted attending Swift’s Eras Tour in Germany in 2024 and receiving a note from Swift promising to wave enthusiastically. Hathaway has also said Swift influenced her pop-star performance in Mother Mary. Make clear these details demonstrate warmth and influence, not a production plan. Re-hook: what can audiences actually conclude?",
+          "5:20–6:40 — Supported payoff: Hathaway has voiced admiration and willingness to work with Swift, and there is a credible creative context for that interest. But the reported exchange names no project, role, offer, schedule, or commitment. End on the distinction: the door is open, but a collaboration is not confirmed."
+        ],
+        "payoff": "Hathaway’s comment is a genuine invitation of interest, not a project announcement. Her prior connection to Swift makes the possibility resonate, but the reporting confirms no joint project."
+      },
+      "status": "completed",
+      "submitted_at": 1798851806,
+      "task_id": "AiuExPV4z65cQNyMvFCbZP",
+      "title": "Longform story outline | Here’s What Anne Hathaway Said About a Potential Taylor Swift Collaboration"
     },
     "astrotobby:2fe83e77e03ddd112dc19adc:script-draft:v9": {
       "account": 1,
@@ -8801,6 +9293,93 @@
       "task_id": "fDrF8ktDNAwy5ETUNqMaFe",
       "title": "Longform story outline | Doctor Foster on BBC recap , what series 3 is about , full cast list and episodes"
     },
+    "astrotobby:5a8d2026e393408df472b96a:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 288,
+      "balance_before": 289,
+      "completed_at": 1798850357,
+      "created_at": 1798850325,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 288,
+      "refresh_before": 289,
+      "rejection_history": [],
+      "result": {
+        "clarity": 5,
+        "hook": 6.5,
+        "overall": 4.8,
+        "pacing": 4.5,
+        "payoff": 5,
+        "repeated_ideas": [
+          "The commutation’s effect and the 2036 possible release date are explained more than once.",
+          "The case is repeatedly framed as polarizing, divisive, or contested.",
+          "The victim’s family’s pain and the lasting grief over Halbach’s death recur throughout and in the closing."
+        ],
+        "retention": 5,
+        "specificity": 6,
+        "story_arc": 5.5,
+        "unsupported_claims": [
+          "The excerpts shown do not substantiate the claim that the series drew twenty million viewers, won four Emmys, or was filmed over ten years.",
+          "The excerpts do not establish the January 1 announcement, December 11 hearing, 2036 supervision date, 2048 parole date, twelve-year reduction, or Dassey’s projected age at release.",
+          "The excerpts do not support the detailed claims about Dassey’s prison education, volunteer work, workplace assistance, or faith-community involvement, or Evers’s 2019 denial and November policy change.",
+          "The excerpts do not establish the specific conviction counts and charges, interrogation and trial evidence, 2017–2018 appellate history, or quoted positions of prosecutors and judges.",
+          "The excerpts do not substantiate the quoted hearing remarks attributed to Dassey or Jennifer Camp, nor the names and roles of William Duffin and David Crowley.",
+          "The excerpts do not establish that authorities had no physical evidence tying Dassey to the crime scene, that Avery was the primary perpetrator, or that the commutation was granted over relatives’ opposition."
+        ],
+        "weaknesses": [
+          "Verify the many precise dates, figures, quotations, legal-history details, and named individuals against fuller source text; the supplied excerpts are too truncated to support most of them.",
+          "Resolve the chronology around January 1, the December 11 hearing, Evers’s departure, and Crowley’s succession; the excerpts do not establish these dates or sequence.",
+          "Correct or clarify “twenty-quarter years,” which is not a meaningful duration and makes the commutation-history claim unclear.",
+          "Trim repeated explanations of the commutation’s effect and the 2036 release possibility.",
+          "Reduce repeated framing of the case as divisive and the family’s grief.",
+          "Shorten the dense legal and case-history passages or connect them more directly to the commutation; the ending mostly restates broad themes rather than delivering a distinct final payoff."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798850325,
+      "task_id": "Xu5mxjjhXMWMknCoSxuEqz",
+      "title": "Independent engagement re-review 0 | Brendan Dassey’s Life Sentence Commuted; Wisconsin Man Was Featured In ‘Making a Mu"
+    },
+    "astrotobby:5a8d2026e393408df472b96a:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 285,
+      "balance_before": 288,
+      "completed_at": 1798850416,
+      "created_at": 1798850358,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": 285,
+      "refresh_before": 288,
+      "rejection_history": [],
+      "result": {
+        "narration": "On January 1, Wisconsin Governor Tony Evers commuted Brendan Dassey’s life sentence. The decision brought a new turn in a case that had already moved from a teenager’s confession, through years of appeals, to a Netflix series watched around the world. But the commutation did not resolve the long-running dispute over how Dassey’s confession was obtained, or erase the objections of Teresa Halbach’s family.\n\nBefore the commutation, Dassey was not eligible for parole until 2048. Under the new sentence, he could become eligible as early as 2036. The governor’s office said his sentence would transition to extended supervision in February of that year. That is a change in when Dassey may be considered for release, not a guarantee he will leave prison then. A commutation reduces a prison sentence; it is not a pardon. Dassey’s convictions remain in place.\n\nEvers said the decision recognized Dassey’s rehabilitation and the young age at which he was sentenced to spend the rest of his life in prison. The governor’s office also pointed to Dassey’s efforts while incarcerated. He sought further education, volunteered, filled in for other inmates at work when needed, and took part in his faith community. Those details formed part of the governor’s stated reason for the decision.\n\nThe move marked a shift in Evers’ position. In 2019, he rejected Dassey’s first commutation request. At the time, Evers said it was his policy not to grant commutations. He changed course in November and became Wisconsin’s first governor in 25 years to grant them. On January 1, he granted Dassey’s request only days before leaving office. Fellow Democrat David Crowley was set to succeed him on January 4.\n\nTo understand why the decision drew such attention, it helps to return to the case. Dassey was 16 in 2005, when he told Wisconsin authorities that he had joined his uncle, Steven Avery, in the rape and murder of photographer Teresa Halbach. He said they burned her body in a bonfire. Halbach had gone to Avery’s auto salvage yard on a photography assignment on Halloween. Her remains were later found in a firepit on the property.\n\nAvery’s history was part of the story that brought the case to television. He had spent 18 years in prison after being wrongfully convicted of sexual assault and attempted murder, before DNA evidence exonerated him in 2003. In 2007, he was convicted of Halbach’s murder. Dassey was convicted that year, at 17, of first-degree intentional homicide, second-degree sexual assault, and mutilation of a corpse. Avery received a life sentence without the possibility of parole.\n\nThe confession became central to the case against Dassey. Video of his questioning played an important role at trial. CNN reported that authorities had no physical evidence tying Dassey to the crimes. At trial, Dassey testified that his confession was made up, but the jury convicted him.\n\nAt a commutation hearing on December 11, Dassey explained what he said had happened during the questioning. “I ended up saying I was involved in raping and murdering Teresa when that wasn’t true,” he said. He said he made up a story because he thought he would get in trouble if he did not say what investigators wanted to hear. He also said he was alone, scared, and did not know how to handle himself.\n\nHis lawyers have argued that Dassey was intellectually impaired and that experienced officers manipulated him into accepting their version of events. Wisconsin prosecutors have maintained that his confession was voluntary. They pointed to his mother’s consent for investigators to speak with him, Dassey’s agreement to speak, and what they described as standard questioning techniques, including a sympathetic tone and encouragement to be honest. Those competing accounts shaped the dispute over how the confession was obtained, but they did not change the jury’s verdict.\n\nAfter the conviction, Dassey’s lawyers challenged it in court. In 2017, U.S. Magistrate Judge William Duffin overturned the conviction, finding the confession involuntary. The Seventh U.S. Circuit Court of Appeals later reversed that decision. The appeals court concluded that the state court’s finding—that Dassey had participated voluntarily—was reasonable. One dissenting judge called the case “a profound miscarriage of justice.” In 2018, the U.S. Supreme Court declined to hear Dassey’s appeal without comment. He could seek another trial if a judge agreed that new evidence warranted one, but the Supreme Court’s decision ended that appeal.\n\nThe December 11 hearing was about the sentence, not a new trial. Members of Halbach’s family spoke against reducing it. They said an early release would send a painful message. Her cousin Jennifer Camp said the prospect of a reduced sentence was deeply upsetting to her, the family, and the community. “Teresa’s life was taken,” she said. “She will never get a second chance at life. So why should he?” Evers granted the commutation despite the family’s opposition.\n\nThe case reached a far wider audience through Netflix’s Making a Murderer, which documented Avery’s and Dassey’s cases. Reports describe the series as a 2015 release; Deadline reported that it was watched by 20 million people and won four Emmy Awards. It brought the legal arguments over Dassey’s confession to viewers around the world, while his conviction remained in place and his appeals continued.\n\nThe commutation came after the ordinary appeal had failed, but it did not come from a court reversing the verdict. It was an act of executive clemency by a governor who had once said he would not grant commutations. That distinction is the case’s new chapter: the jury’s decision still stands, while the sentence—and the question of when Dassey may be considered for release—has changed."
+      },
+      "status": "completed",
+      "submitted_at": 1798850359,
+      "task_id": "3F4Dp4rGbdFLpxJFFpSmbm",
+      "title": "Manus targeted engagement revision 1 | Brendan Dassey’s Life Sentence Commuted; Wisconsin Man Was Featured In ‘Making a "
+    },
+    "astrotobby:5a8d2026e393408df472b96a:engagement-revision:v3:1:length-repair:v1": {
+      "account": 1,
+      "balance_after": 284,
+      "balance_before": 285,
+      "completed_at": 1798850443,
+      "created_at": 1798850417,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 284,
+      "refresh_before": 285,
+      "rejection_history": [],
+      "result": {
+        "evidence_sufficient": false,
+        "narration": "",
+        "reason": "The supplied source excerpts are truncated mid-sentence and do not support enough distinct, verified detail to produce 1,000 useful words. Much of the draft’s case chronology, legal history, hearing testimony, quotations, and named individuals cannot be substantiated from the provided excerpts; expanding it to the requested length would require unsupported claims or padding."
+      },
+      "status": "completed",
+      "submitted_at": 1798850417,
+      "task_id": "9rytKDFTpNXteMMcthnrpu",
+      "title": "Manus length repair 1 | Brendan Dassey’s Life Sentence Commuted; Wisconsin Man Was Featured In ‘Making a Murderer’"
+    },
     "astrotobby:5ac52e6e8693a738e276194a:engagement-revision:v8:1": {
       "account": 1,
       "balance_before": 51,
@@ -10648,6 +11227,186 @@
       "task_id": "9eM5prcjXbRzdjiEfz3qAG",
       "title": "Longform story outline | ‘Heated Rivalry’ Wraps ‘A Kingfisher Christmas’ Special Starring François Arnaud & Robbie G.K."
     },
+    "astrotobby:68467dd79b42d73039d3b85a:engagement-revision:v8:1": {
+      "account": 1,
+      "balance_before": 289,
+      "created_at": 1798850311,
+      "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+      "profile": "lite",
+      "refresh_before": 289,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | Brendan Dassey’s Life Sentence Commuted; Wisconsin Man Was Featured In ‘Making a Murdere"
+    },
+    "astrotobby:68467dd79b42d73039d3b85a:final-review:v8": {
+      "account": 1,
+      "balance_after": 289,
+      "balance_before": 290,
+      "completed_at": 1798850310,
+      "created_at": 1798850285,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 289,
+      "refresh_before": 290,
+      "rejection_history": [],
+      "result": {
+        "clarity": 9.0,
+        "hook": 8.0,
+        "overall": 8.0,
+        "pacing": 7.0,
+        "payoff": 8.0,
+        "repeated_ideas": [
+          "The draft repeatedly says the commutation is not an immediate release or conviction reversal, and that 2036 is not a guaranteed release date. Keep the distinction at the opening, midpoint payoff, and close; trim intervening restatements."
+        ],
+        "retention": 7.0,
+        "specificity": 8.0,
+        "story_arc": 8.0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The central distinction is over-repeated from the opening through the ending, slowing the middle and dulling the final emphasis. Consolidate the repeated explanations.",
+          "Repeated idea: The draft repeatedly says the commutation is not an immediate release or conviction reversal, and that 2036 is not a guaranteed release date. Keep the distinction at the opening, midpoint payoff, and close; trim intervening restatements."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798850285,
+      "task_id": "QpqveWXUppHJUxkEqZfMoD",
+      "title": "Longform fact and retention review | Brendan Dassey’s Life Sentence Commuted; Wisconsin Man Was Featured In ‘Making a Mu"
+    },
+    "astrotobby:68467dd79b42d73039d3b85a:script-draft:v9": {
+      "account": 1,
+      "balance_after": 290,
+      "balance_before": 291,
+      "completed_at": 1798850284,
+      "created_at": 1798850225,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 290,
+      "refresh_before": 291,
+      "rejection_history": [],
+      "result": {
+        "description": "Wisconsin Governor Tony Evers commuted Brendan Dassey’s life sentence, moving his reported earliest path to supervision from 2048 to 2036. The decision changes the timeline—not the conviction—and leaves the case’s disputes unresolved.",
+        "narration": "A life sentence has been commuted. But Brendan Dassey is not walking out of prison today. The change moves the earliest reported point at which he could transition to extended supervision from 2048 to 2036. That is twelve years earlier—and still years away. So what, exactly, changed? And what did not? The answer matters, because a commutation can sound like the end of a case when it is really a change to one part of the sentence.\n\nWisconsin Governor Tony Evers commuted Dassey’s life sentence on a Friday, just days before Evers was due to leave office. Dassey became widely known through the Netflix series Making a Murderer, which brought his case to a large audience. The headline is dramatic. The legal distinction underneath it is essential: the reports describe a commutation, not a reversal of Dassey’s conviction, and not an immediate release.\n\nThat difference is the whole story’s starting point. A sentence can change while a conviction remains in place. And a new date on the horizon is not the same thing as a guaranteed release. To understand why the decision has drawn attention, it helps to separate those ideas before turning back to the case that made Dassey a familiar name to viewers.\n\nDassey was sixteen when he confessed to Wisconsin authorities, according to reports from KCTV and CNN. The reports connect the case to the 2005 rape and murder of Teresa Halbach. People reports that Dassey was convicted of murder and sexual assault in 2007. Those are the core facts behind the sentence that Evers later commuted.\n\nFor many people, though, this case did not first arrive as a legal timeline. It arrived as a television story. Making a Murderer documented Dassey’s case and helped make him the focus of a broader public discussion. A series can put one person’s case in front of viewers who might otherwise never follow it. But attention does not settle the underlying questions. It can make the stakes feel immediate, while the legal consequences remain specific and slow-moving.\n\nAnd that brings us to the question the headline leaves hanging: if Dassey has not been released, what practical difference does the commutation make? The key is the timeline. The reports say the earliest stated point for parole or extended supervision moved from 2048 to 2036—a change of twelve years. One account gives February 8, 2036, as the date for that transition.\n\nThat is the midpoint payoff: the decision moves a possible future threshold, not Dassey through the prison gates now. The earlier date gives him an opportunity to be considered for a different status sooner than under the previous sentence. It does not say that he will be released on that date. Eligibility and outcome are different things, and the available reports do not establish what decision would be made when that point arrives.\n\nSo the commutation is consequential, but it is not a declaration that every disputed question has been resolved. It changes the amount of time built into the sentence before Dassey could reach that reported point. It does not, in the reporting provided, undo the conviction. That distinction can get lost in a short headline, especially when the subject is someone whose case has already been framed for television audiences as a continuing debate.\n\nThere is another complication: this was not Evers’s first reported decision involving Dassey. The Independent says Evers denied an earlier commutation request in 2019 while maintaining a policy against sentence reductions. The later action, near the end of his time in office, represents a different outcome from that earlier refusal. The supplied reports do not give a complete account of what changed in the intervening years, so the safest way to describe the contrast is simply that the earlier request was denied and this one was granted.\n\nEvers’s stated reasons, as reported by People, were Dassey’s rehabilitation and the young age at which he was sentenced. Those reasons place the decision in a discussion of how a person’s age at sentencing and later conduct should matter. They explain the factors Evers cited; they do not by themselves resolve the arguments people have about the case or determine what happens next.\n\nAnd there is a perspective the headline cannot leave out: Halbach’s family opposed a reduced sentence. Reports describe the prospect as deeply upsetting to the family. That opposition makes clear that this is not only a question of dates or administrative status. A sentence reduction can have a profound meaning for the people connected to the victim, even when the person serving the sentence remains in prison and the conviction is unchanged.\n\nThat is why the words matter so much. Calling this an exoneration would go beyond what the reports say. Calling it an immediate release would be wrong. But describing it as a small technical adjustment would also miss the twelve-year shift in the reported timeline. It is a significant change to Dassey’s sentence, alongside an unresolved divide over what that change should mean.\n\nThe case’s legal path has also continued beyond the documentary conversation. The supplied outline notes that the U.S. Supreme Court declined to hear Dassey’s appeal in 2018. That fact does not tell us what the commutation means for the questions viewers debated, and it should not be treated as a new ruling overturning the conviction. It is part of the case’s history, not a substitute for the specific action taken now.\n\nSo what happens next? The reports establish a commutation and a reported future point for parole or extended supervision. They do not establish an immediate release, a guaranteed outcome in 2036, or a reversal of the conviction. The next meaningful point in this story is therefore not a promised walk out of prison, but the possibility of consideration under the changed timeline—and whatever decisions may be made when that point comes.\n\nFor viewers who first encountered Brendan Dassey through Making a Murderer, the most memorable takeaway may be that a headline can describe a turning point without describing an ending. Evers moved the earliest reported transition from 2048 to 2036. Dassey remains convicted, and the family’s opposition remains part of the story. The sentence changed. The outcome did not arrive with it.",
+        "tags": [
+          "Brendan Dassey",
+          "Making a Murderer",
+          "true crime",
+          "Netflix",
+          "Wisconsin",
+          "Tony Evers",
+          "Teresa Halbach",
+          "commutation",
+          "life sentence",
+          "parole eligibility",
+          "documentary",
+          "criminal justice"
+        ],
+        "title": "Brendan Dassey’s Sentence Changed. His Conviction Didn’t."
+      },
+      "status": "completed",
+      "submitted_at": 1798850227,
+      "task_id": "BLSDqm5SVZJX5Hx5uAW7RJ",
+      "title": "Longform narration draft | Brendan Dassey’s Life Sentence Commuted; Wisconsin Man Was Featured In ‘Making a Murderer’"
+    },
+    "astrotobby:68467dd79b42d73039d3b85a:source-audit:v6": {
+      "account": 1,
+      "balance_after": 296,
+      "balance_before": 298,
+      "completed_at": 1798850148,
+      "created_at": 1798850083,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 296,
+      "refresh_before": 298,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "2005: Reports place the Halbach crime in 2005. [S4; S5; S7]",
+          "When Dassey was 16, he confessed to Wisconsin authorities, according to KCTV and CNN; the excerpts do not give a precise confession date. [S4; S5]",
+          "2007: People dates Dassey’s murder and sexual-assault convictions to 2007. [S6]",
+          "2015 or 2016: Most reports date the Netflix series Making a Murderer to 2015; Deadline calls it a 2016 docuseries. The supplied material does not resolve the discrepancy. [S1; S2; S3; S4; S5; S7]",
+          "2019: The Independent says Evers denied an earlier commutation request while maintaining a policy against sentence reductions. People also describes the new action as contrasting with Evers’ previous policy. [S3; S6]",
+          "Friday, reported on 1 January 2027: Evers commuted Dassey’s life sentence. People says Evers was due to leave office three days later. [S1; S2; S3; S4; S5; S6]",
+          "2036 versus 2048: Reports say the change moves the earliest stated parole or extended-supervision point forward by 12 years. [S1; S2; S3; S4; S5; S7]"
+        ],
+        "conflicts_or_unknowns": [
+          "Eligibility versus outcome: Most accounts say Dassey becomes eligible for parole or extended supervision in 2036. ABC’s excerpt says he “will enter extended supervision” in 2036, but also describes the change as becoming eligible. Safest wording: 2036 is the reported earliest eligibility point, not a confirmed release date. [S1; S2; S3; S4; S5; S7]",
+          "Documentary year: Most reports call Making a Murderer a 2015 series; Deadline says 2016. The supplied excerpts do not resolve this. [S1; S2; S3; S4; S5; S7]",
+          "Conviction wording: People specifies 2007 murder and sexual-assault convictions; several other outlets summarize the convictions as rape and murder. The excerpts do not include the legal records needed to reconcile the terminology. [S1; S2; S3; S4; S5; S6]",
+          "Publisher independence is not clear for all matching reports. NewsBreak’s URL identifies The Independent, and its excerpt closely matches The Independent’s; KCTV and CNN also carry substantially matching passages. Do not treat repeated wording as wholly independent corroboration. [S1; S3; S4; S5]",
+          "Some excerpts contain unexplained fragments, including “Ms Cullen, 60,” “I was alone and scared,” and unrelated headline text. The supplied text does not establish their speakers, context, or relevance. [S1; S2; S7]",
+          "The commutation order’s exact terms, any conditions, and the parole or extended-supervision process are not included. The reports do not establish whether Dassey will be released in 2036 or what happens if he is not released then.",
+          "The excerpts summarize Evers’ stated reasons but do not provide a full decision statement or supporting assessment of rehabilitation. The identity and relationship of the family member quoted in several excerpts are not consistently given.",
+          "The excerpts do not settle disputes about the confession. ABC reports prosecutors’ position that it was voluntary; that position should not be narrated as an independently established conclusion. [S2]"
+        ],
+        "core_story_facts": [
+          "Evers commuted Dassey’s life sentence. The supplied reports document a commutation; none reports that the conviction was reversed. [S1; S2; S3; S4; S5; S6]",
+          "The reported practical change is an opportunity to be considered for parole or extended supervision in 2036 instead of 2048—12 years earlier. The reports do not establish that release is automatic or guaranteed. [S1; S2; S3; S4; S5; S7]",
+          "KCTV and CNN report that Dassey was 16 when he confessed to Wisconsin authorities and connect the case to the 2005 rape and murder of Teresa Halbach and to his uncle, Steven Avery. This is case background, not independent proof of the confession’s accuracy. [S4; S5]",
+          "People reports that Evers cited Dassey’s rehabilitation and young age at sentencing as reasons for the commutation; the supplied text gives no further detail about the assessment. [S6]",
+          "Reports say Halbach’s family opposed a reduced sentence. One reported family objection called the prospect deeply upsetting, and The Independent says the objection was presented at a hearing. [S2; S3; S4; S6]",
+          "The Independent says Evers denied an earlier commutation request in 2019 while maintaining a policy against sentence reductions; People also describes the new action as a contrast with his previous policy. [S3; S6]",
+          "People says Evers was due to leave office three days after the commutation. The supplied reports do not show that the timing caused or motivated his decision. [S2; S5; S6]",
+          "ABC reports that Wisconsin prosecutors have long maintained Dassey’s confession was voluntary. The excerpts do not provide enough detail to adjudicate the dispute. [S2]"
+        ],
+        "critical_context": [
+          "Do not describe the commutation as an exoneration, reversal of conviction, guaranteed release, or finding that the confession was false; those claims are not supported by the supplied reports. [S1; S2; S3; S4; S5; S6]",
+          "Distinguish the reported change in eligibility from an actual release: the conservative account is that 2036 is the earliest stated parole or extended-supervision point. [S1; S2; S3; S4; S5; S7]",
+          "The reports’ repeated wording may reflect shared or republished copy rather than separate confirmation. NewsBreak’s URL identifies The Independent, and KCTV and CNN excerpts substantially match. [S1; S3; S4; S5]",
+          "The 2015/2016 documentary-year discrepancy and the varying conviction descriptions should be preserved as unresolved rather than silently harmonized. [S1; S2; S3; S4; S5; S6; S7]",
+          "The bundle includes reports of both Evers’ stated rationale and family opposition, as well as prosecutors’ position on the confession; it does not include the full order, hearing record, or underlying legal documents. [S2; S3; S6]"
+        ],
+        "supported_facts": [
+          "Wisconsin Gov. Tony Evers commuted Brendan Dassey’s life sentence on a Friday, according to reports published on 1 January 2027. The excerpts do not supply the commutation order. [S1; S2; S3; S4; S5; S6]",
+          "Reports give 2036 rather than 2048 as the earliest stated parole or extended-supervision point, a 12-year change. They do not establish that Dassey will be released then. [S1; S2; S3; S4; S5; S7]",
+          "KCTV and CNN report that Dassey was 37 at the time of coverage, was 16 when he confessed to Wisconsin authorities, and was connected in the reports to his uncle Steven Avery and photographer Teresa Halbach in accounts of the 2005 crime. [S4; S5]",
+          "People reports that Evers cited Dassey’s rehabilitation and young age at sentencing as reasons for the commutation. [S6]",
+          "People says the commutation came three days before Evers was due to leave office. ABC describes him as an exiting governor; CNN’s headline calls him lame-duck. [S2; S5; S6]",
+          "Reports say the move ran counter to the wishes of Halbach’s family and include an objection that a reduced sentence was deeply upsetting. The excerpts do not consistently identify the speaker’s relationship to Halbach. [S2; S3; S4; S6]",
+          "The Independent says Evers denied Dassey’s commutation request in 2019 while maintaining a policy against sentence reductions. People also says the move contrasted with his previous declaration that he would not grant commutations as a policy. [S3; S6]",
+          "ABC reports that Wisconsin prosecutors have long maintained Dassey’s confession was voluntary; the excerpt does not provide their full argument or a response from Dassey’s representatives. [S2]",
+          "People identifies Dassey’s convictions as murder and sexual assault in 2007. Other reports summarize the convictions as rape and murder. [S1; S2; S3; S4; S5; S6]",
+          "Most excerpts connect Dassey’s public profile to Netflix’s Making a Murderer and date the series to 2015; Deadline calls it a 2016 docuseries and says it won four Emmys. [S1; S2; S3; S4; S5; S7]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798850084,
+      "task_id": "aMEqGMLqxiSmnjoDAchhvK",
+      "title": "Longform source audit | Brendan Dassey’s Life Sentence Commuted; Wisconsin Man Was Featured In ‘Making a Murderer’"
+    },
+    "astrotobby:68467dd79b42d73039d3b85a:story-outline:v7": {
+      "account": 1,
+      "balance_after": 291,
+      "balance_before": 296,
+      "completed_at": 1798850225,
+      "created_at": 1798850148,
+      "credit_usage": 5,
+      "profile": "lite",
+      "refresh_after": 291,
+      "refresh_before": 296,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not imply Dassey is being released immediately; the commutation sets a transition to extended supervision on February 8, 2036.",
+          "Do not describe the commutation as a pardon or a reversal of his conviction.",
+          "Keep Dassey’s account of his confession, the prosecution’s position, and the Halbach family’s objections clearly attributed."
+        ],
+        "central_question": "What does Brendan Dassey’s life-sentence commutation actually change, and why does it leave the central dispute over his case unresolved?",
+        "hook": "Open on the apparent contradiction: Dassey’s life sentence has been commuted, yet he remains in prison for years. Hold back the exact date and what the commutation changes until the midpoint.",
+        "movements": [
+          "**1. A commutation, not an immediate release (0:00–1:25).** Establish that Wisconsin Gov. Tony Evers commuted Dassey’s sentence shortly before leaving office. Introduce his connection to Netflix’s *Making a Murderer*. Set the question of what the decision means without revealing the new date. Sources: [AP](https://apnews.com/article/making-murderer-brendan-dassey-avery-f0c560131cbf2568693989d2b302995f), [PBS NewsHour](https://www.pbs.org/newshour/nation/wisconsin-governor-shortens-prison-sentence-of-making-a-murderer-subject-brendan-dassey). **Re-hook:** What did the governor change—and why has Dassey’s case remained contested?",
+          "**2. The case behind the documentary debate (1:25–2:55).** Dassey was 16 when he confessed to involvement in the 2005 rape and murder of Teresa Halbach; a jury convicted him in 2007. Explain that video of the confession played a central role at trial. Dassey later said his account was made up; prosecutors have maintained that the confession was voluntary. AP reports authorities had no physical evidence tying Dassey to the crimes. Attribute each position and avoid presenting the documentary as a court ruling. Source: [AP](https://apnews.com/article/making-murderer-brendan-dassey-avery-f0c560131cbf2568693989d2b302995f). **Re-hook:** Public debate continued even as Dassey’s conviction survived appeals.",
+          "**3. Midpoint payoff: the new date (2:55–4:25).** Reveal that the commutation sets Dassey’s transition to extended supervision for February 8, 2036. His prior eligibility date was November 2048, about 12 years later. Explain that this is not immediate release and does not erase his conviction; the conditions of extended supervision had not yet been determined. Sources: [AP](https://apnews.com/article/making-murderer-brendan-dassey-avery-f0c560131cbf2568693989d2b302995f), [Wisconsin Examiner](https://wisconsinexaminer.com/2027/01/01/dassey-receives-commutation-from-gov-evers/). **Re-hook:** The date is clear; why did Evers grant the change despite objections from Halbach’s family?",
+          "**4. Rehabilitation and the family’s opposition (4:25–5:55).** Evers cited Dassey’s age when sentenced and his prison conduct, including education, job training, work, and volunteer activities. Present this as the governor’s stated rationale. Contrast it with Halbach family members’ opposition and their view that Dassey had not taken responsibility. Keep the focus on the clemency decision, not claims that either side changed the jury verdict. Sources: [Wisconsin Examiner](https://wisconsinexaminer.com/2027/01/01/dassey-receives-commutation-from-gov-evers/), [AP](https://apnews.com/article/making-murderer-brendan-dassey-avery-f0c560131cbf2568693989d2b302995f). **Re-hook:** With appeals exhausted, clemency—not a new trial—became the route that changed his sentence.",
+          "**5. What changed, and what did not (5:55–7:30).** Note that the U.S. Supreme Court declined to hear Dassey’s appeal in 2018. Evers had rejected an earlier commutation request in 2019 before later resuming commutations in Wisconsin. Close on the supported outcome: the sentence now provides a 2036 transition to extended supervision, but the conviction stands and the supervision conditions remain to be determined. Sources: [AP](https://apnews.com/article/making-murderer-brendan-dassey-avery-f0c560131cbf2568693989d2b302995f), [PBS NewsHour](https://www.pbs.org/newshour/nation/wisconsin-governor-shortens-prison-sentence-of-making-a-murderer-subject-brendan-dassey)."
+        ],
+        "payoff": "The headline does not mean Dassey is free now: the commutation moves his transition to extended supervision from 2048 to February 8, 2036. It changes the sentence’s timeline, not the conviction or the unresolved public dispute around his confession."
+      },
+      "status": "completed",
+      "submitted_at": 1798850149,
+      "task_id": "7kqLd2K6exY2md3WaQYCEg",
+      "title": "Longform story outline | Brendan Dassey’s Life Sentence Commuted; Wisconsin Man Was Featured In ‘Making a Murderer’"
+    },
     "astrotobby:6c6b68c770bde94fd76221e3:engagement-expansion:v7:1:1": {
       "account": 3,
       "balance_after": 141,
@@ -12266,6 +13025,204 @@
       "submitted_at": 1798001231,
       "task_id": "KBvxuDSp6g66qQZDsy8Yr7",
       "title": "Longform story outline | Last call for 2026 Black Friday streaming deals! Here’s a list"
+    },
+    "astrotobby:75dfe308d2c6f4309fe36739:engagement-revision:v8:1": {
+      "account": 1,
+      "balance_before": 243,
+      "created_at": 1798852268,
+      "error": "account-1: Manus task prompt is 14149 characters; local safety ceiling is 13500. Non-evidence prompt content is too large to compact safely; task was not submitted.",
+      "profile": "lite",
+      "refresh_before": 243,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | Rose Bowl Game Postponed to Jan. 2 Due to Severe Weather in California"
+    },
+    "astrotobby:75dfe308d2c6f4309fe36739:final-review:v8": {
+      "account": 1,
+      "balance_after": 243,
+      "balance_before": 245,
+      "completed_at": 1798852267,
+      "created_at": 1798852213,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 243,
+      "refresh_before": 245,
+      "rejection_history": [],
+      "result": {
+        "clarity": 7.0,
+        "hook": 3.0,
+        "overall": 4.0,
+        "pacing": 3.0,
+        "payoff": 4.0,
+        "repeated_ideas": [
+          "The weather-driven postponement and January 2 date are restated throughout the narration.",
+          "The lack of detail about officials’ deliberations and the full operational assessment is repeated across multiple sections."
+        ],
+        "retention": 3.0,
+        "specificity": 7.0,
+        "story_arc": 4.0,
+        "unsupported_claims": [
+          "The narration says the revised kickoff was reported as 1 p.m. without a time zone, but the supplied S6 excerpt specifies 1 p.m. PT / 4 p.m. ET. Correct this or verify which source text is authoritative. [S6]"
+        ],
+        "weaknesses": [
+          "The opening question is answered almost immediately, so it does not create the required curiosity loop to pay off mid-video. Later callbacks mostly repeat the answer rather than reveal new information.",
+          "Repeated explanations and caveats slow the pacing and weaken progression. Consolidate them and use the space for distinct developments.",
+          "The late discussion of the social-media post, decision-making, and weather descriptions follows several summary-style closings and feels appended. Move essential context earlier and end once with a direct payoff.",
+          "Unsupported or overstated claim: The narration says the revised kickoff was reported as 1 p.m. without a time zone, but the supplied S6 excerpt specifies 1 p.m. PT / 4 p.m. ET. Correct this or verify which source text is authoritative. [S6]",
+          "Repeated idea: The weather-driven postponement and January 2 date are restated throughout the narration.",
+          "Repeated idea: The lack of detail about officials’ deliberations and the full operational assessment is repeated across multiple sections."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798852215,
+      "task_id": "BjM5aknoybz95qzu4YMiRa",
+      "title": "Longform fact and retention review | Rose Bowl Game Postponed to Jan. 2 Due to Severe Weather in California"
+    },
+    "astrotobby:75dfe308d2c6f4309fe36739:script-draft:v9": {
+      "account": 1,
+      "balance_after": 246,
+      "balance_before": 247,
+      "completed_at": 1798852178,
+      "created_at": 1798852126,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 246,
+      "refresh_before": 247,
+      "rejection_history": [],
+      "result": {
+        "description": "Severe weather in Southern California pushed the Texas–Wake Forest Rose Bowl Game from January 1 to January 2. Here’s what reports confirm, what changed, and what remains unknown.",
+        "narration": "The Rose Bowl was supposed to be part of New Year’s Day. Then the game disappeared from Friday’s schedule. The reason was severe weather in Southern California—but what, exactly, was confirmed, and when should viewers now expect the matchup? The answers are straightforward. Some of the details around them are not.\n\nThe game is a College Football Playoff quarterfinal between Texas and Wake Forest. It had been scheduled for Friday, January 1, 2027, in Pasadena. Instead, officials postponed it until Saturday, January 2. That change puts one of college football’s most recognizable New Year’s Day events on a different day, and it came as heavy rain and dangerous weather conditions affected Southern California.\n\nIt is tempting to fill in the gaps when a familiar event suddenly shifts. Was the field unusable? Was there one decisive moment? Did a particular official make the call? The available reporting does not establish those details. What it does establish is the central point: severe weather prompted the postponement, and Saturday became the replacement date.\n\nThat may sound like a simple schedule update. But it is also a rare one. Reports describe this as the first postponement in Rose Bowl Game history. That makes the decision notable beyond this particular quarterfinal: an event with a long-standing New Year’s Day association was moved because conditions around Southern California had become serious enough for officials to change the plan.\n\nAnd there is another part of the story that helps explain why this wasn’t just a game-day adjustment. The Rose Parade was also rescheduled for Saturday, January 2. Reports likewise describe the parade’s move as a first in its history. The parade and the game are separate events, but both changes show how widely the weather disrupted the New Year’s Day schedule in Pasadena. The sources do not agree on how many years of history to assign to the parade, so there is no need to attach a specific number to that claim.\n\nHere’s the key point behind the opening question: the postponement was attributed to severe weather, and January 2 is the confirmed new date. That is the clear answer. But the reports also leave important boundaries around what can responsibly be said. They do not establish every operational concern behind the call, and they do not provide a detailed account of how officials evaluated the conditions.\n\nOne useful detail cuts against an assumption viewers might make. CBS reported that Rose Bowl officials said the field was in good condition despite the rain. That does not cancel out the weather rationale, and it does not tell us every factor officials considered. It does mean the reported reason should not be casually simplified into “the field was unplayable.” The sources say the field was in good condition; they also say severe weather led to the postponement. Both facts belong in the same account.\n\nThe decision itself was described by Variety as a joint one involving the College Football Playoff, the Tournament of Roses, the City of Pasadena, and Rose Bowl Stadium. That identifies the groups reported to be involved, but it does not tell us who proposed the move first or how the discussion unfolded. The distinction matters: knowing which organizations were part of a decision is not the same as knowing the private deliberations behind it. Nothing in the excerpts assigns sole responsibility to one person or organization.\n\nSo what changed for the teams and viewers? Most simply, the date. Texas and Wake Forest were no longer playing on Friday, January 1; they were scheduled to meet on Saturday, January 2. The Hollywood Reporter reported a revised kickoff of 1 p.m. on January 2. Its excerpt does not specify a time zone, so it is best to keep that detail exactly as reported rather than add one.\n\nThere is a second timing detail worth keeping straight. The Hollywood Reporter says the original kickoff was set for 5 p.m. Pacific Time, or 8 p.m. Eastern Time, on January 1. The replacement kickoff is reported only as 1 p.m. on January 2, without a time zone in the excerpt. That means the safe comparison is the calendar change—from Friday to Saturday—not a claim that the game moved earlier or later on the clock. The new date is clear; the time-zone detail is not.\n\nThe reports also contain a small naming discrepancy. Variety refers to the event as the “2026 Rose Bowl Game,” while The Hollywood Reporter calls it the “2027 Rose Bowl Game.” The schedule facts in the audit point to the game being postponed from January 1 to January 2, 2027. Rather than treating the differing labels as a separate development, the clearest way to describe the event is simply as the Rose Bowl Game.\n\nThat leaves a useful distinction between what’s known and what isn’t. The date changed. The stated reason was severe weather in Southern California. The matchup remained Texas against Wake Forest in a College Football Playoff quarterfinal. The revised kickoff was reported as 1 p.m. on January 2. And the parade was moved to that same Saturday. Those are the solid pieces. The sources do not provide a full weather assessment, a detailed safety protocol, or a minute-by-minute account of the decision.\n\nThe next thing to watch, then, is the rescheduled event itself: whether the game proceeds on Saturday as planned, and what updates officials provide about timing. The available reports establish the new schedule, not the outcome of the game or any later change. That is why the most accurate takeaway is also the simplest: severe weather interrupted a New Year’s Day tradition, and officials moved the Rose Bowl Game—and the Rose Parade—to January 2.\n\nFor a historic first, the story is not about a dramatic play or an unexpected result. It is about a schedule giving way to conditions on the ground. The Rose Bowl was moved, the reason was severe weather, and Saturday became the new date. Beyond that, the details should wait for confirmation.",
+        "tags": [
+          "Rose Bowl",
+          "College Football Playoff",
+          "Texas Longhorns",
+          "Wake Forest",
+          "Pasadena",
+          "Southern California weather",
+          "Rose Parade",
+          "college football",
+          "sports news",
+          "game postponement",
+          "January 2027"
+        ],
+        "title": "Why the Rose Bowl Moved Off New Year’s Day"
+      },
+      "status": "completed",
+      "submitted_at": 1798852127,
+      "task_id": "9bqe86SQqzejaFjBtzyspQ",
+      "title": "Longform narration draft | Rose Bowl Game Postponed to Jan. 2 Due to Severe Weather in California"
+    },
+    "astrotobby:75dfe308d2c6f4309fe36739:script-expansion:v8:1": {
+      "account": 1,
+      "balance_after": 245,
+      "balance_before": 246,
+      "completed_at": 1798852211,
+      "created_at": 1798852178,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 245,
+      "refresh_before": 246,
+      "rejection_history": [],
+      "result": {
+        "continuation": "There is one more detail about how the change became public. KVII reports that Texas Football shared the officials’ announcement in a social-media post. That gives us a confirmed route by which the news was circulated, but it should not be confused with a fuller account from the organizations involved. A post sharing an announcement can establish that the update was communicated; by itself, it does not explain the reasoning, the conversations, or the conditions that led to it. Those are different kinds of evidence, and the reporting here supports the first more clearly than the second.\n\nThat distinction is especially useful when several institutions are named together. Variety identifies the College Football Playoff, the Tournament of Roses, the City of Pasadena, and Rose Bowl Stadium as participants in the joint decision. The report helps locate the decision among the groups connected to the event, while leaving the internal process undescribed. There is no basis in these excerpts to assign a particular concern to any one group, or to reconstruct a sequence of approvals. A careful account can name who was involved without turning that fact into a story about who led the discussion.\n\nThe weather descriptions also come from reporting at different levels of detail. Some accounts use the broad phrase severe weather; others emphasize heavy or torrential rain, and one headline also mentions flooding. Those terms reinforce the general picture of difficult conditions in the region, but they do not amount to a complete local forecast or a precise description of what was happening at the stadium at every moment. The reported condition of the field is a separate observation, not a full assessment of every concern surrounding the event.\n\nSo the record is useful precisely because it has edges. It documents an announcement, identifies the organizations reported to be involved, and gives the reason officials stated. It also leaves room for further confirmation rather than inviting a guess about details the reports do not supply."
+      },
+      "status": "completed",
+      "submitted_at": 1798852179,
+      "task_id": "2VabEGqyMHthpKFnsxGgys",
+      "title": "Longform sourced continuation 1 | Rose Bowl Game Postponed to Jan. 2 Due to Severe Weather in California"
+    },
+    "astrotobby:75dfe308d2c6f4309fe36739:source-audit:v6": {
+      "account": 1,
+      "balance_after": 247,
+      "balance_before": 249,
+      "completed_at": 1798852090,
+      "created_at": 1798852023,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 247,
+      "refresh_before": 249,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Friday, January 1, 2027: The Rose Bowl Game, a College Football Playoff quarterfinal between Texas and Wake Forest, had been scheduled for that day. Reports published January 1 said officials postponed it amid severe weather. [S1; S3; S4; S5]",
+          "Announcement: KVII reports that Texas Football shared the officials’ announcement in a social-media post at 12:59 p.m.; the excerpt does not specify a time zone. [S5]",
+          "Saturday, January 2: The game was rescheduled, with a 1 p.m. kickoff reported by The Hollywood Reporter. The Rose Parade was also moved to that day. [S2; S4; S6]"
+        ],
+        "conflicts_or_unknowns": [
+          "The reported length of the Rose Parade’s history differs: CBS and KTVU say 138 years, while Variety and The Hollywood Reporter say 137 years. The excerpts do not resolve the discrepancy. Avoid stating a precise number; sources support that it was described as the first postponement. [S1; S2; S4; S6]",
+          "Variety calls it the “2026 Rose Bowl Game,” while The Hollywood Reporter calls it the “2027 Rose Bowl Game.” The excerpts do not explain the discrepancy; use the matchup and event dates rather than asserting a definitive edition-year label. [S2; S6]",
+          "Variety’s excerpt says officials announced the parade delay on “30,” but the surrounding text is incomplete, so it does not clearly establish the full date. [S2]",
+          "The supplied reports do not establish the exact decision time, which participant initiated the postponement, the detailed decision process, the amount of rain or flooding, or whether the game ultimately started or finished as scheduled.",
+          "The excerpts do not report actual attendance or other measurable impacts, nor whether refunds or ticket exchanges were offered. They also do not specify the time zone for the reported 1 p.m. kickoff or the 12:59 p.m. social-media post. [S5; S6]",
+          "Deadline’s excerpt mixes unrelated headlines and site-feed material with the story text; rely only on its identifiable claims about the schedule, weather, and warnings. [S3]"
+        ],
+        "core_story_facts": [
+          "The Rose Bowl Game was a College Football Playoff quarterfinal featuring Texas and Wake Forest, originally scheduled for Friday, January 1. [S1; S3; S4; S5]",
+          "Officials postponed the game until Saturday, January 2, because of severe weather and heavy rain in Southern California; KVII additionally reports flooding, while Deadline mentions flash-flood and tornado warnings. [S1; S2; S3; S4; S5; S6]",
+          "The revised kickoff was scheduled for 1 p.m. on January 2; the excerpt does not give a time zone. [S6]",
+          "Variety reports the postponement was a joint decision involving the College Football Playoff, Tournament of Roses, City of Pasadena, Rose Bowl Stadium, SEC, ACC, Wake Forest University, and the University of Texas. [S2]",
+          "KTVU describes this as the first postponement in Rose Bowl Game history; KVII also calls it the first, attributing that historical point to The Associated Press. [S4; S5]",
+          "The Rose Parade was rescheduled to Saturday, January 2, and reports describe it as the first such postponement in its history. The sources disagree on the parade’s reported history length. [S1; S2; S4; S6]",
+          "KVII reports that fans were advised not to travel to Rose Bowl Stadium on Friday and to retain their tickets and purchase confirmations. [S5]",
+          "The Hollywood Reporter says the delay would provide additional time to address storm-related impacts and prepare for the game, with weather and stadium conditions monitored in coordination with public-safety officials. [S6]"
+        ],
+        "critical_context": [
+          "The stated reason for the game postponement was severe Southern California weather, including heavy or torrential rain. KVII also cites flooding; Deadline mentions flash-flood and tornado warnings. [S1; S2; S3; S5; S6]",
+          "The reports identify the game as a Texas–Wake Forest College Football Playoff quarterfinal. [S1; S5]",
+          "CBS reports that Rose Bowl officials said the field was in good condition despite the rain, crediting the stadium ground crew. This is useful operational context but does not establish that all storm-related risks were resolved. [S1]",
+          "The reports give inconsistent parade-history counts and game-year labels; avoid presenting either as settled. [S1; S2; S4; S6]"
+        ],
+        "supported_facts": [
+          "The game was a College Football Playoff quarterfinal between Texas and Wake Forest. [S1; S5]",
+          "The game was postponed from Friday, January 1, to Saturday, January 2, 2027. Deadline says it was originally set for “tonight” and moved to Saturday, January 2; CBS and KTVU describe the original date as Friday, while the reports were published January 1. [S1; S3; S4]",
+          "The revised kickoff was scheduled for 1 p.m. on January 2, according to The Hollywood Reporter. The excerpt does not specify a time zone. [S6]",
+          "Variety reports the delay was a joint decision involving the College Football Playoff, Tournament of Roses, City of Pasadena, Rose Bowl Stadium, SEC, ACC, Wake Forest University, and the University of Texas. [S2]",
+          "KTVU describes this as the first postponement in Rose Bowl Game history; KVII also calls it the first, attributing that historical point to The Associated Press. [S4; S5]",
+          "The Rose Parade was also moved to Saturday, January 2, and sources describe that as a first in its history. CBS and KTVU say the parade’s history spans 138 years, while Variety and The Hollywood Reporter say 137 years. [S1; S2; S4; S6]",
+          "KVII says Texas Football shared the officials’ announcement in a social-media post at 12:59 p.m.; the excerpt does not specify a time zone. [S5]",
+          "KVII reports that fans were advised not to travel to Rose Bowl Stadium on Friday and to retain their tickets and purchase confirmations. [S5]",
+          "CBS reports that Rose Bowl officials said the field was in good condition despite the rain, crediting the stadium ground crew. [S1]",
+          "The Hollywood Reporter excerpt says the delay would allow additional time to address storm impacts and prepare for the game, and that weather and stadium conditions would be monitored with public-safety officials. [S6]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798852025,
+      "task_id": "QQbD2Aj8FMmEurTa7gdky8",
+      "title": "Longform source audit | Rose Bowl Game Postponed to Jan. 2 Due to Severe Weather in California"
+    },
+    "astrotobby:75dfe308d2c6f4309fe36739:story-outline:v7": {
+      "account": 1,
+      "balance_after": 247,
+      "balance_before": 247,
+      "completed_at": 1798852124,
+      "created_at": 1798852090,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 247,
+      "refresh_before": 247,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the postponement and Jan. 2 date in every movement; state them clearly at the start, pay off the loop midway, and recap once at the end.",
+          "Do not repeat the weather explanation without adding verified context.",
+          "Avoid unsupported claims about teams, kickoff time, officials, fans, travel, broadcast plans, related events, or future conditions."
+        ],
+        "central_question": "What prompted the Rose Bowl Game’s schedule change, and what is the confirmed new date?",
+        "hook": "A major game has moved—but what does the announcement actually confirm, and what remains unknown?",
+        "movements": [
+          "0:00–1:00 — Establish the surprise: the Rose Bowl Game was postponed and is now scheduled for Jan. 2. Open a 15-second curiosity loop about why the change happened and what the new date means. Stick to the supplied facts.",
+          "1:00–2:15 — Explain the stated reason: severe weather in California. Avoid naming conditions, storms, or decision-makers unless the source supports them. Re-hook: why a postponement rather than a simple delay?",
+          "2:15–3:30 — Pay off the opening loop: the reported reason is severe weather, and the confirmed replacement date is Jan. 2. Clarify that no exact kickoff time or other schedule detail is established by the headline.",
+          "3:30–4:45 — Explain what viewers can take from the announcement: the game’s timing changed. Distinguish that from unconfirmed effects on teams, travel, fans, or coverage. Re-hook toward the clearest practical takeaway: the new date.",
+          "4:45–5:45 — Close with the supported summary: severe weather in California prompted the postponement, and the game is scheduled for Jan. 2. Do not predict further changes."
+        ],
+        "payoff": "Resolve the opening loop by stating plainly that severe weather in California prompted the postponement and that Jan. 2 is the confirmed new date. End by emphasizing that these are the two established facts, without adding unsupported implications."
+      },
+      "status": "completed",
+      "submitted_at": 1798852093,
+      "task_id": "SbDZm6ZgdafHFNpBFT5pHD",
+      "title": "Longform story outline | Rose Bowl Game Postponed to Jan. 2 Due to Severe Weather in California"
     },
     "astrotobby:77358bde5760791ad26b0bf4:engagement-revision:v8:1": {
       "account": 1,
@@ -27264,6 +28221,127 @@
       "task_id": "8qbVFBt487sTDkMq2K7e8r",
       "title": "Longform story outline | Taylor Sheridan Refunded Jennifer Lawrence for an Acting Class as a Teen Because She Was Alread"
     },
+    "astrotobby:e9d45ca5a57466900e5f7b42:source-audit:v6": {
+      "account": 1,
+      "balance_after": 259,
+      "balance_before": 261,
+      "completed_at": 1798851569,
+      "created_at": 1798851512,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 259,
+      "refresh_before": 261,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Dec. 26, 2026: The Independent published its year-end best-films article; this is a publication date, not an event date. [S2]",
+          "Dec. 31, 2026: Novastream published its year-end best-films article; this is a publication date, not an event date. [S3]",
+          "Jan. 1, 2027, 07:15 UTC: Tom’s Guide published its streaming article. Its excerpt says Primetime is scheduled for HBO Max starting Jan. 29, 2027. [S4]",
+          "Jan. 1, 2027, 22:10 UTC: Variety published its January streaming-list article; the excerpt gives no individual streaming dates. [S1]",
+          "April 2027: Tom’s Guide describes Play House as upcoming in theaters. Its excerpt cautions that titles and dates are subject to change. [S4]"
+        ],
+        "conflicts_or_unknowns": [
+          "No direct source disagreement is established. Variety gives no individual streaming dates; Tom’s Guide supplies one for Primetime. [S1; S4]",
+          "The Independent and Novastream excerpts concern year-end film lists, not the January streaming schedule, so they neither confirm nor contradict streaming availability. [S2; S3]",
+          "The supplied excerpts do not give the complete 20-film list or substantiate the titles in Variety’s headline as January streaming arrivals. Do not infer their dates or services from the headline. [S1]",
+          "Variety alludes to two Robert Pattinson films but does not identify them in the excerpt. [S1]",
+          "Only Primetime has a specific platform and date in the substantive excerpts; Tom’s Guide warns that titles and dates may change. [S4]",
+          "Buddy’s premise is described, but its streaming service and date are not supplied. Play House is described as an upcoming theatrical release, not as a January streaming title. [S4]",
+          "The packet does not establish audience outcomes, commercial consequences, distributor explanations, or responses to the schedule. [S1; S4]"
+        ],
+        "core_story_facts": [
+          "Tom’s Guide’s January streaming roundup specifies Primetime on HBO Max starting Jan. 29, 2027; the same excerpt cautions that titles and dates are subject to change. [S4]"
+        ],
+        "critical_context": [
+          "The source bundle does not support six distinct core-story facts from at least three publishers: only Tom’s Guide gives a specific January streaming service and date in substantive excerpt text. The other year-end film-list excerpts do not fill that gap. [S2; S3; S4]",
+          "Variety’s excerpt describes January’s streaming lineup as including a “double dose” of Robert Pattinson, but does not identify the two films or specify their platforms or dates. [S1]",
+          "Tom’s Guide gives Buddy a Barney-like-character-gone-bad pitch but does not establish its January streaming availability. Its mention of Play House is a separate upcoming theatrical release. [S4]"
+        ],
+        "supported_facts": [
+          "Variety’s Jan. 1, 2027 article introduces a rundown of new January streaming movies and says the lineup includes a “double dose” of Robert Pattinson; the excerpt does not identify the films. [S1]",
+          "The Independent’s Dec. 26, 2026 excerpt discusses word-of-mouth and several 2026 films, including Obsession, The Drama, and Possible Love; it does not substantiate January streaming availability. [S2]",
+          "Novastream’s Dec. 31, 2026 excerpt lists films including Primetime and Hope among a writer’s honorable mentions; it does not give streaming dates or services. [S3]",
+          "Tom’s Guide says Primetime is scheduled to be available on HBO Max starting Jan. 29, 2027, and notes that titles and dates are subject to change. [S4]",
+          "Tom’s Guide describes Buddy with the pitch of a Barney-like character “gone bad,” but does not specify a streaming date or service. [S4]",
+          "Tom’s Guide describes Play House as upcoming in theaters in April 2027; its excerpt does not establish that it is part of the January streaming lineup. [S4]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798851512,
+      "task_id": "RFG5gkJT948MizaeQzBfH9",
+      "title": "Longform source audit | 20 Best Movies New to Streaming in January: ‘Primetime,’ ‘Fjord,’ ‘Hope,’ ‘Buddy,’ ‘Frankenstein"
+    },
+    "astrotobby:e9d45ca5a57466900e5f7b42:source-audit:v6:fact-recovery": {
+      "account": 1,
+      "balance_after": 255,
+      "balance_before": 257,
+      "completed_at": 1798851660,
+      "created_at": 1798851615,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 255,
+      "refresh_before": 257,
+      "rejection_history": [],
+      "result": {
+        "chronology": [],
+        "conflicts_or_unknowns": [
+          "The Variety excerpt ends mid-entry after “Frankenstein: The Reborn Cut (Jan.”, so its exact arrival date and the rest of the lineup cannot be confirmed. [S1]"
+        ],
+        "core_story_facts": [
+          "Variety presents 20 movies new to streaming in January and names Primetime, Fjord, Hope, Buddy, and Frankenstein: The Reborn Cut in the headline. [S1]",
+          "Variety says the new year's streaming lineup starts with a double dose of Robert Pattinson. [S1]",
+          "Variety says Fjord was named one of its best movies of 2026. [S1]",
+          "Variety says Fjord received four Golden Globe nominations, including best motion picture drama. [S1]"
+        ],
+        "critical_context": [
+          "The supplied excerpts do not support the requested threshold of six distinct core facts from at least three publishers, including two with substantive reporting; the four directly supported core facts above all come from S1.",
+          "Tom's Guide says plenty of movies are moving from theaters to streaming in January 2027, but the excerpt provides no specific titles or arrival dates. [S4]",
+          "Novastream's year-end list includes Primetime and Hope among Kahn's honourable mentions; it does not establish their January streaming availability. [S3]"
+        ],
+        "supported_facts": [
+          "Tom's Guide describes January 2027 as a month when plenty of movies are moving from theaters to streaming. [S4]",
+          "Novastream lists Primetime and Hope among Kahn's honourable mentions in its year-end movie selections. [S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798851616,
+      "task_id": "4fFkALAHDf9ZLSYqnWdSSm",
+      "title": "Longform source-audit recovery | 20 Best Movies New to Streaming in January: ‘Primetime,’ ‘Fjord,’ ‘Hope,’ ‘Buddy,’ ‘Fra"
+    },
+    "astrotobby:e9d45ca5a57466900e5f7b42:story-outline:v7": {
+      "account": 1,
+      "balance_after": 257,
+      "balance_before": 259,
+      "completed_at": 1798851615,
+      "created_at": 1798851569,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 257,
+      "refresh_before": 259,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not imply the roundup is a definitive ranking; Variety describes it as a list of buzzy January arrivals.",
+          "Do not guess which two Robert Pattinson films Variety refers to; the excerpt does not name them.",
+          "Do not assign streaming services or release dates. The supplied excerpt does not provide them.",
+          "Keep The Independent’s 2026 cinema trends as context, not as claims about every film in the January roundup."
+        ],
+        "central_question": "Is January’s streaming lineup mainly a second chance to catch films viewers missed in theaters, or does it also include titles already drawing wider recognition?",
+        "hook": "Opening curiosity loop, first 15 seconds: Set up the contrast between Fjord, which Variety names among its best movies of 2026 and says earned four Golden Globe nominations, and a January roundup also framed as a second chance to catch films missed in theaters. What kind of streaming month does that make this?",
+        "movements": [
+          "0:00–1:30 — Establish the January roundup. Variety calls it a 20-movie list and names Primetime, Fjord, Hope, Buddy and Frankenstein: The Reborn Cut in its headline. Clarify that the excerpt describes the films as buzzy, not as a definitive ranking. Re-hook at 1:30: shift from the list’s scope to its standout signals.",
+          "1:30–3:00 — Focus on the names that shape the roundup. Variety mentions a double dose of Robert Pattinson but the excerpt does not identify the films. Introduce Fjord’s reported year-end recognition and four Golden Globe nominations, including best motion picture drama. Re-hook at 3:00: ask whether this is mainly a catch-up list or also includes a title with recognition beyond the roundup.",
+          "3:00–4:30 — Pay off the opening loop around 3:45: the supported answer is both. Variety gives Fjord awards-season and year-end recognition, while Tom’s Guide frames January streaming arrivals as a second chance for movies viewers missed in theaters. Don’t imply this explains the arrival of every individual film. Re-hook at 4:30: widen the lens to the wider 2026 movie conversation.",
+          "4:30–6:00 — Add the theatrical context. The Independent says movies in 2026 increasingly depended on word of mouth, with some profitable hits becoming “real events,” and notes audience interest in original, attention-grabbing ideas. Present this as year-end context, not as a description of every film in the January list. Re-hook at 6:00: return to the concrete details the excerpts provide.",
+          "6:00–7:30 — Close on the evidence and its limits. Recap the five headline titles, Fjord’s recognition, and Variety’s Pattinson mention. Frame the list’s supported promise as a chance to discover January arrivals, including a title already singled out for recognition—not a guarantee that every pick is a must-watch."
+        ],
+        "payoff": "The strongest supported takeaway is that January’s list combines a second-chance opportunity for streaming viewers with at least one title, Fjord, that Variety says already earned year-end recognition and four Golden Globe nominations. The supplied excerpts do not include the full 20-film lineup, streaming services, most release dates, or the two Pattinson titles."
+      },
+      "status": "completed",
+      "submitted_at": 1798851570,
+      "task_id": "EAbNAdrKxUbiPf3UrJVETy",
+      "title": "Longform story outline | 20 Best Movies New to Streaming in January: ‘Primetime,’ ‘Fjord,’ ‘Hope,’ ‘Buddy,’ ‘Frankenstei"
+    },
     "astrotobby:eabd0964071f53c461efc473:engagement-revision:v8:1": {
       "account": 1,
       "balance_before": 95,
@@ -29272,6 +30350,288 @@
       "submitted_at": 1798808943,
       "task_id": "6wLrP2WH4v8xhKDmYji53s",
       "title": "Manus length repair 1 | Pope urges peace and salvation for world dominated by 'worship of power'"
+    },
+    "astrotobby:faee402452c6ae41fb7cf009:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 279,
+      "balance_before": 279,
+      "completed_at": 1798850774,
+      "created_at": 1798850753,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 279,
+      "refresh_before": 279,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and full source excerpts are not available in the visible text, so a grounded re-review cannot be completed."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798850754,
+      "task_id": "isqmmg7TgU9uHmJer3Czny",
+      "title": "Independent engagement re-review 0 | The Most Anticipated Horror Movies of 2027"
+    },
+    "astrotobby:faee402452c6ae41fb7cf009:engagement-review:v1:1": {
+      "account": 1,
+      "balance_after": 276,
+      "balance_before": 276,
+      "completed_at": 1798850899,
+      "created_at": 1798850885,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 276,
+      "refresh_before": 276,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and full source excerpts are not visible in the provided message, so I can’t assess the revision or verify its claims."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798850886,
+      "task_id": "VYeJ6bUntK5YrgVyJ79Qh2",
+      "title": "Independent engagement re-review 1 | The Most Anticipated Horror Movies of 2027"
+    },
+    "astrotobby:faee402452c6ae41fb7cf009:engagement-review:v1:2": {
+      "account": 1,
+      "balance_after": 272,
+      "balance_before": 272,
+      "completed_at": 1798851081,
+      "created_at": 1798851066,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 272,
+      "refresh_before": 272,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The revised narration is not visible in the provided message, so it cannot be evaluated.",
+          "The source excerpts are truncated, so claims cannot be checked against the complete source material."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798851069,
+      "task_id": "oTRjCmN26XjEt4uGfGnzc5",
+      "title": "Independent engagement re-review 2 | The Most Anticipated Horror Movies of 2027"
+    },
+    "astrotobby:faee402452c6ae41fb7cf009:engagement-review:v1:3": {
+      "account": 1,
+      "balance_after": 269,
+      "balance_before": 269,
+      "completed_at": 1798851186,
+      "created_at": 1798851171,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 269,
+      "refresh_before": 269,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and complete source excerpts are not visible in the provided message, so an evidence-based review cannot be completed. Scores of 0 indicate unavailable, not a rating."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798851172,
+      "task_id": "GmAVtZRRHd69GnGQgUpSHL",
+      "title": "Independent engagement re-review 3 | The Most Anticipated Horror Movies of 2027"
+    },
+    "astrotobby:faee402452c6ae41fb7cf009:engagement-review:v1:4": {
+      "account": 1,
+      "balance_after": 266,
+      "balance_before": 266,
+      "completed_at": 1798851289,
+      "created_at": 1798851275,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 266,
+      "refresh_before": 266,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and complete source excerpts are not visible in the provided message, so an evidence-based review and score cannot be completed."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798851276,
+      "task_id": "WG9V9kgCg6gBeyBQx8Fe3z",
+      "title": "Independent engagement re-review 4 | The Most Anticipated Horror Movies of 2027"
+    },
+    "astrotobby:faee402452c6ae41fb7cf009:engagement-review:v1:5": {
+      "account": 1,
+      "balance_after": 262,
+      "balance_before": 262,
+      "completed_at": 1798851405,
+      "created_at": 1798851385,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 262,
+      "refresh_before": 262,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and complete source excerpts are not available in the message text, so an evidence-based re-review cannot be completed."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798851386,
+      "task_id": "8B9Bwh2NU7Gm3FcY5Y3LNk",
+      "title": "Independent engagement re-review 5 | The Most Anticipated Horror Movies of 2027"
+    },
+    "astrotobby:faee402452c6ae41fb7cf009:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 276,
+      "balance_before": 278,
+      "completed_at": 1798850884,
+      "created_at": 1798850805,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 276,
+      "refresh_before": 278,
+      "rejection_history": [],
+      "result": {
+        "narration": "A first-time feature director’s horror film sparked a bidding war before most audiences had seen it. Universal Pictures and Blumhouse Atomic paid more than ten million dollars for River after its premiere at the Toronto International Film Festival. That purchase is one of the first stories in horror’s 2027 release slate. It also sets up a question that runs through the year: which films will earn that kind of confidence, and which ones will have to prove themselves another way?\n\nRiver arrives January 15. Director Joshua Giuliano leads a cast that includes Jessica Rothe and Jane Levy. Rothe is known for the Happy Death Day films. She told The Hollywood Reporter she hoped River’s wider release might bring good fortune to a possible third installment. That’s a hope, not a confirmed sequel. For now, River’s own path from festival premiere to a major release is the story.\n\nTwo weeks later, A24 takes a different route with Slayground. Jeremy Saulnier, who directed Green Room, sets the film on Halloween night. Cory Michael Smith plays an amnesiac scare-actor who wakes to find his co-workers murdered. He has to work out what happened, and who may be responsible. The film pairs a contained mystery with a cast led by Smith. After River’s bidding war, Slayground shifts the focus from how a project is bought to what kind of horror it can deliver.\n\nFebruary brings a film that stretches the genre’s boundaries. Remain is billed as a supernatural romantic thriller, not straight horror. M. Night Shyamalan co-wrote its story with romance novelist Nicholas Sparks. Jake Gyllenhaal plays Tate, a reclusive architect whose work takes him to a coastal town. There, he meets Wren, played by Phoebe Dynevor, and becomes caught in a deadly mystery. Shyamalan’s signature twist is part of the promise. But the film’s unusual pairing also raises a more basic question: how much can a horror story change shape and still keep its audience uneasy?\n\nThe answer grows more consequential in March, when a major franchise changes direction. The Exorcist: Martyrs arrives March 12. Universal’s earlier rights deal was intended to launch a trilogy directed by David Gordon Green. The first film, The Exorcist: Believer, opened in 2023. After its box office and critical reception disappointed, the planned sequels were dropped. In their place, Mike Flanagan is writing, directing, and producing a new take. Blumhouse has described it as radical.\n\nScarlett Johansson stars as Detective Julie Miller, in what is described as her first true horror role. The cast also includes John Leguizamo and Chiwetel Ejiofor. The change behind the camera is the key development: the franchise is not continuing the original plan. It is starting again with a different filmmaker and approach. The question now is whether that reset can make a familiar title feel unsettling again.\n\nApril offers a very different kind of bet. Play House, the feature debut of Nicolas Curcio, was made for just over one hundred thousand dollars. The story follows a man renovating a rundown house to win back his ex. Then he finds tapes of an unaired children’s television show in the basement. The show begins to bleed into his real life. Curcio co-wrote the film with his wife and creative partner, Kirby Gladstein. After its Fantastic Fest premiere, the film landed at Focus Features. The modest production and unusual premise make Play House another example of a project reaching a larger distributor by way of a festival.\n\nThen, in May, one of the creators tied to that changing path returns with a new film. Curry Barker directs Anything But Ghosts, opening May 7. He also writes, produces, edits, and stars. Barker and Cooper Tomlinson play fake paranormal investigators who encounter real ghosts. They first built an audience through their YouTube sketch-comedy series That’s a Bad Idea.\n\nBarker’s previous feature, Obsession, had a successful box office and awards run. Anything But Ghosts was filmed before Obsession came out, so it cannot simply be read as a response to that success. But its release puts two very different moments in the same story: an internet creator making a new film, and a studio audience now waiting to see what he does next. Focus Features and Blumhouse Atomic are backing him again. The question is whether the comic premise can carry a horror film beyond the audience that already knows his work.\n\nJune raises the scale of the bets. On June 4, Sony releases Skeletons, a creature feature told through the eyes of a young boy. He slowly discovers that his parents are hiding a disturbing secret about his mother. Brian Duffield adapted the film from Philip Fracassi’s short story Fail-Safe, and J.T. Mollner directs. Brie Larson takes on her first full-fledged horror movie. Sony secured the project after a bidding contest that also involved Paramount, Warner Bros., and Neon.\n\nOne week later, Paramount releases Possession, a remake of Andrzej Żuławski’s 1981 cult film. Parker Finn, the filmmaker behind Smile, directs Margaret Qualley and Callum Turner as a divorcing couple whose marriage spirals into madness. This project also drew bids from several major companies before landing at Paramount. Skeletons and Possession both arrived through competition among studios, but they offer different kinds of risk: one builds a creature story from a short tale, while the other revisits a film with a devoted following.\n\nThat leaves the summer to test how much strength a familiar franchise still has. A Quiet Place Part III opens July 30. John Krasinski returns as writer and director. Emily Blunt, Noah Jupe, and Millicent Simmonds return to the story of the Abbott family’s struggle to survive. Cillian Murphy is also back, alongside newcomers including Jack O’Connell and Jason Clarke. After the fresh starts and remakes in June, this is a continuation. The audience already knows the central danger. The film has to find another chapter in the family’s fight to live with it.\n\nAugust turns to a different kind of recognition. Jason arrives August 13, the first big-screen Friday the 13th film in nearly two decades. Steve Miner, a veteran of the franchise, directs. Schuyler White plays the hockey-masked killer, who targets a communal art colony. The return follows renewed interest in the property. Peacock’s Crystal Lake prequel became one of the streamer’s biggest scripted debuts and secured a second-season renewal. That success gives the film a connection to a larger revival, but Jason’s return also has a simple test: can the character still work on the big screen after such a long absence?\n\nA week later, Neon releases The Young People, written and directed by Osgood Perkins. Lola Tung and Nico Parker play friends whose relationship turns sinister when one begins behaving in disturbing ways. The premise keeps the threat close to the characters, rather than placing it in a franchise’s established world. With Jason, August revisits a famous killer. With The Young People, it moves into a more personal kind of fear.\n\nSeptember brings a prequel and a reboot. The Conjuring: First Communion opens September 10. It follows the conclusion of Ed and Lorraine Warren’s story in The Conjuring: Last Rites, released in 2025. This film goes back to an earlier chapter in the lives of the real-life demonologist and medium. Garrett Wareing and Amanda Fix play younger versions of the investigators. Rodrigue Huart directs, with Peter Safran and James Wan among the producers.\n\nThen, on September 24, Lionsgate and Blumhouse Atomic bring back The Blair Witch Project. The original became a found-footage sensation after its 1999 Sundance debut. The new version comes from Dylan Clark, a young filmmaker whose YouTube short films caught the attention of Jordan Peele and Sam Raimi. That path recalls the attention around Barker and Kane Parsons. But the reboot has a different burden: its title carries the memory of a film that made a microbudget production feel frighteningly real. The new film must make that format matter again.\n\nOctober closes this run with The Mummy: Book of the Dead. Universal’s film brings back Brendan Fraser and Rachel Weisz, nearly twenty years after the original trilogy. Radio Silence, the directing team of Matt Bettinelli-Olpin and Tyler Gillett, is at the helm. Michael Johnston joins the cast after a breakout year in Obsession. The release brings the story back to familiar stars, while adding a filmmaker team known for the Ready or Not films.\n\nAcross the year, the bets keep changing. River and Play House move from festival attention toward wide release. Anything But Ghosts puts a creator with an online following in front of a larger audience. The Exorcist abandons its earlier sequel plan. Jason and The Mummy return to established names, while The Blair Witch Project asks a new filmmaker to revisit a landmark title. Each film has a different problem to solve. And the payoff is not simply whether horror can repeat a successful year. It is whether these projects can make their separate risks—new voices, familiar stories, and unusual combinations—work for audiences in 2027."
+      },
+      "status": "completed",
+      "submitted_at": 1798850808,
+      "task_id": "g4k5ELjphKahBe5rMrkufh",
+      "title": "Manus targeted engagement revision 1 | The Most Anticipated Horror Movies of 2027"
+    },
+    "astrotobby:faee402452c6ae41fb7cf009:engagement-revision:v3:2": {
+      "account": 1,
+      "balance_after": 273,
+      "balance_before": 275,
+      "completed_at": 1798851013,
+      "created_at": 1798850955,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 273,
+      "refresh_before": 275,
+      "rejection_history": [],
+      "result": {
+        "narration": "A first-time feature director’s horror film sparked a bidding war before most audiences had seen it. After River premiered at the Toronto International Film Festival, Universal Pictures and Blumhouse Atomic paid more than ten million dollars for it. That is a striking show of confidence. But a big deal does not tell us what audiences will embrace. In 2027, horror’s risks keep changing: some films arrive with festival attention, some take familiar stories in new directions, and others ask whether a famous name can still frighten us.\n\nRiver opens January 15. Director Joshua Giuliano’s film stars Jessica Rothe and Jane Levy. Rothe, known for the Happy Death Day films, told The Hollywood Reporter she hoped a wider release for River might bring good fortune to a possible third installment. That is a hope, not a confirmed sequel. For now, River’s own journey is the story: a first feature moves from a festival premiere to a major release, with a substantial purchase behind it. The audience still has to decide whether that confidence was well placed.\n\nTwo weeks later, Slayground narrows the focus. On Halloween night, an amnesiac scare-actor wakes to find his co-workers murdered. Cory Michael Smith plays the man trying to piece together what happened and who might be responsible. Jeremy Saulnier, the director of Green Room, puts a contained mystery at the center of the film. River’s story begins with a deal made before most people could see it. Slayground’s begins with a performer who cannot trust his own memory.\n\nThen horror bends toward romance. Remain, arriving in February, is billed as a supernatural romantic thriller rather than straight horror. M. Night Shyamalan co-wrote the story with romance novelist Nicholas Sparks. Jake Gyllenhaal plays Tate, a reclusive architect whose work takes him to a coastal town. There, he meets Wren, played by Phoebe Dynevor, and finds himself caught in a deadly mystery. Shyamalan’s signature twist is part of the promise, but the pairing of romance and supernatural suspense is the more unusual proposition. The tension has to come not just from what is hiding in the mystery, but from how these two kinds of story fit together.\n\nIn March, that question of fit becomes a question of trust. The Exorcist: Martyrs arrives after the franchise’s earlier plan fell apart. Universal’s rights deal was meant to launch a trilogy directed by David Gordon Green. The first film, The Exorcist: Believer, opened in 2023. After its box office and critical reception disappointed, the planned sequels were dropped.\n\nMike Flanagan is now writing, directing, and producing a new take, which Blumhouse has described as radical. Scarlett Johansson stars as Detective Julie Miller, in what is described as her first true horror role. The important change is not another chapter in the original plan. That plan is over. This is a reset, with a new filmmaker and a new approach to a familiar title. The question is whether the change can make the franchise unsettling again.\n\nApril offers a different route to a wider audience. Play House, the feature debut of Nicolas Curcio, was made for just over one hundred thousand dollars. A man renovating a rundown house to win back his ex discovers tapes of an unaired children’s television show in the basement. Then the show starts bleeding into his real life. Curcio co-wrote the film with his wife and creative partner, Kirby Gladstein. After its premiere at Fantastic Fest, it landed at Focus Features. Its strange premise and tiny budget make the festival-to-distributor journey part of the story, but the film still has to make the tapes feel frightening.\n\nAnd the year’s clearest insight about confidence arrives before summer. A festival purchase can put a finished film in front of a much larger audience. A bidding contest can signal interest in a project before that audience has seen it. A franchise return leans on something else: recognition, and the expectations that come with it. These are different kinds of backing, not guarantees of the same thing. The films have to earn their way with viewers.\n\nThat distinction matters when Curry Barker returns in May with Anything But Ghosts. Barker directs, writes, produces, edits, and stars. He and Cooper Tomlinson play fake paranormal investigators who encounter real ghosts. The two first built an audience with their YouTube sketch-comedy series That’s a Bad Idea. Barker’s previous feature, Obsession, had a successful box-office and awards run. But Anything But Ghosts was filmed before Obsession came out. It cannot simply be read as a response to that success.\n\nInstead, its release brings two moments together: an internet creator making a new film, and a larger audience now waiting to see what he does next. Focus Features and Blumhouse Atomic are backing him again. The specific test is whether a comic setup about fake investigators can carry a horror film beyond viewers who already know Barker’s work.\n\nBy June, the competition moves to projects with bigger studio stakes. Sony releases Skeletons on June 4. Told through the eyes of a young boy, it follows his growing discovery that his parents are hiding a disturbing secret about his mother. Brian Duffield adapted the film from Philip Fracassi’s short story Fail-Safe, and J.T. Mollner directs. Brie Larson takes on her first full-fledged horror movie. Sony secured the project after a bidding contest involving Paramount, Warner Bros., and Neon.\n\nA week later, Paramount releases Possession, a remake of Andrzej Żuławski’s 1981 cult film. Parker Finn, who directed Smile, leads Margaret Qualley and Callum Turner as a divorcing couple whose marriage spirals into madness. This project also drew bids from several major companies before landing at Paramount. Together, these June films show two ways to take on risk: build a creature story from a short tale, or revisit a film with a devoted following. The first has to make a new premise stick. The second has to justify returning to a story people already remember.\n\nThen the summer turns to familiar worlds. A Quiet Place Part III opens July 30, with John Krasinski back as writer and director. Emily Blunt, Noah Jupe, and Millicent Simmonds return as the Abbott family. Cillian Murphy is also back, joined by newcomers including Jack O’Connell and Jason Clarke. After June’s adaptation and remake, this is a continuation. The central danger is already known. The next chapter has to give the family’s struggle somewhere new to go.\n\nAugust brings back an even older horror icon. Jason arrives August 13, the first big-screen Friday the 13th film in nearly two decades. Steve Miner, a veteran of the franchise, directs. Schuyler White plays the hockey-masked killer, who targets a communal art colony. The return follows renewed interest in the property: Peacock’s Crystal Lake prequel became one of the streamer’s biggest scripted debuts and secured a second-season renewal. That is evidence of interest in the larger franchise. The movie still faces its own test: whether Jason can command the big screen after such a long absence.\n\nA week later, The Young People shifts the threat closer to home. Written and directed by Osgood Perkins, it stars Lola Tung and Nico Parker as friends whose relationship turns sinister when one begins behaving in disturbing ways. There is no established killer to return to. The unease comes from a change between two people who know each other.\n\nSeptember revisits two more titles, but in different ways. The Conjuring: First Communion opens September 10, after the conclusion of Ed and Lorraine Warren’s story in The Conjuring: Last Rites, released in 2025. This film goes back to an earlier chapter in the lives of the real-life demonologist and medium. Garrett Wareing and Amanda Fix play younger versions of the investigators.\n\nThen, on September 24, Lionsgate and Blumhouse Atomic bring back The Blair Witch Project. The original became a found-footage sensation after its 1999 Sundance debut. The new version comes from Dylan Clark, a young filmmaker whose YouTube short films caught the attention of Jordan Peele and Sam Raimi. That path recalls the attention around Barker and Kane Parsons. But Blair Witch carries a specific burden: the original made a microbudget production feel frighteningly real. The new film has to make that format matter again, rather than relying on the memory of what it once did.\n\nOctober closes the run with The Mummy: Book of the Dead. Brendan Fraser and Rachel Weisz return, nearly twenty years after the original trilogy. Radio Silence, the directing team behind the Ready or Not films, is at the helm. Michael Johnston joins the cast after a breakout year in Obsession. The film brings back familiar stars while putting them in the hands of a different directing team.\n\nSo the year’s confidence question has no single answer. River and Play House arrive with festival stories behind them. Anything But Ghosts brings an online creator to a larger audience. The Exorcist has to begin again after its sequel plan was abandoned. Skeletons and Possession came through studio bidding, but one builds from a short story while the other revisits a cult film. And the returns of Jason, The Conjuring, Blair Witch, A Quiet Place, and The Mummy all carry different expectations.\n\nThe most telling contrast is between the projects that arrive with a history and the ones that still have to create one. A familiar name can bring an audience to the door. A festival deal or a bidding war can show that someone believed in a film early. Neither settles what happens next. In 2027, each movie has to turn that first vote of confidence into a reason for viewers to stay afraid."
+      },
+      "status": "completed",
+      "submitted_at": 1798850956,
+      "task_id": "keEdKMTnjKKoPpjfzJFZpV",
+      "title": "Manus targeted engagement revision 2 | The Most Anticipated Horror Movies of 2027"
+    },
+    "astrotobby:faee402452c6ae41fb7cf009:engagement-revision:v3:3": {
+      "account": 1,
+      "balance_after": 269,
+      "balance_before": 271,
+      "completed_at": 1798851170,
+      "created_at": 1798851117,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 269,
+      "refresh_before": 271,
+      "rejection_history": [],
+      "result": {
+        "narration": "Can a horror movie be a hit before audiences have seen it? River arrives in January with an unusual head start: after its premiere at the Toronto International Film Festival, Universal Pictures and Blumhouse Atomic paid more than ten million dollars for it. That deal puts a first feature from director Joshua Giuliano on a major release path. It doesn’t tell us what audiences will think when the film opens.\n\nRiver opens January 15. Jessica Rothe and Jane Levy star. Rothe, known for the Happy Death Day films, told The Hollywood Reporter she hoped a wider release for River might help bring good fortune to a possible third installment. That sequel remains a hope. First, River has to make its own story land.\n\nTwo weeks later, Slayground starts from a more contained puzzle. On Halloween night, an amnesiac scare-actor wakes to find his co-workers murdered. Cory Michael Smith plays the man trying to work out what happened and who might be responsible. Jeremy Saulnier, who directed Green Room, builds the film around a character who can’t rely on his memory. River’s early story is about how the film reached a big audience. Slayground’s is about a man who doesn’t know what to trust.\n\nThen horror moves into romance. Remain, arriving in February, is billed as a supernatural romantic thriller. M. Night Shyamalan co-wrote the story with romance novelist Nicholas Sparks. Jake Gyllenhaal plays Tate, a reclusive architect who travels to a coastal town for work. There he meets Wren, played by Phoebe Dynevor, and becomes caught in a deadly mystery. Shyamalan is known for twists, but the more unusual question is how the romance and supernatural suspense fit together. The mystery has to pull both stories forward.\n\nIn March, a familiar horror name faces a different kind of test. The Exorcist: Martyrs follows the collapse of the franchise’s earlier plan. Universal’s rights deal was meant to launch a trilogy directed by David Gordon Green. The first film, The Exorcist: Believer, opened in 2023. After its box-office and critical reception disappointed, the planned sequels were dropped.\n\nNow Mike Flanagan is writing, directing, and producing a new take, which Blumhouse has described as radical. Scarlett Johansson stars as Detective Julie Miller, in what is described as her first true horror role. This isn’t the next chapter of Green’s planned trilogy. That plan is gone. Martyrs starts over with a new filmmaker and a new approach. Can that change make a title audiences already know feel disturbing again?\n\nApril brings a smaller production and a stranger premise. In Play House, a man renovating a rundown home to win back his ex finds tapes of an unaired children’s television show in the basement. Soon, the show starts bleeding into his real life. Nicolas Curcio made the film for just over one hundred thousand dollars. It is his feature debut, co-written with his wife and creative partner, Kirby Gladstein. After its premiere at Fantastic Fest, the film landed at Focus Features. Now the challenge is to make those tapes feel frightening beyond the festival crowd.\n\nSo what can an early deal actually buy? A festival purchase can carry a finished film to a larger audience. A bidding contest can show that companies want a project before the public has seen it. Neither settles how viewers will respond. That answer belongs to the movie itself, and each film has to earn it in a different way.\n\nCurry Barker’s Anything But Ghosts arrives in May with an audience already familiar with his work. Barker directs, writes, produces, edits, and stars. He and Cooper Tomlinson play fake paranormal investigators who encounter real ghosts. The two first built an audience with their YouTube sketch-comedy series That’s a Bad Idea. Barker’s earlier feature, Obsession, had a successful box-office and awards run. But Anything But Ghosts was filmed before Obsession came out, so it wasn’t made in response to that success.\n\nFocus Features and Blumhouse Atomic are backing Barker again. The more specific question is whether a comic setup about fake investigators can work as a horror film for people who don’t already know his online work. His next release brings his internet beginnings into a different kind of spotlight.\n\nJune shifts from that creator-led path to projects that drew competition from major studios. Sony’s Skeletons opens June 4. Seen through the eyes of a young boy, it follows his discovery that his parents are hiding a disturbing secret about his mother. J.T. Mollner directs, and Brian Duffield adapted the film from Philip Fracassi’s short story Fail-Safe. Brie Larson takes on her first full-fledged horror movie. Sony secured the project after a bidding contest involving Paramount, Warner Bros., and Neon. Here, the test is whether a story built around a child’s discovery can make its secret frightening on screen.\n\nA week later, Paramount releases Possession, a remake of Andrzej Żuławski’s 1981 cult film. Parker Finn, who directed Smile, leads Margaret Qualley and Callum Turner as a divorcing couple whose marriage spirals into madness. Several major companies bid for the project before it landed at Paramount. Skeletons starts from a short story; Possession returns to a film with an established following. One must make its premise work for a new audience. The other has to offer a reason to revisit a story viewers may already know.\n\nIn July, the slate moves from adaptation and remake to a direct continuation. A Quiet Place Part III opens July 30, with John Krasinski back as writer and director. Emily Blunt, Noah Jupe, and Millicent Simmonds return as the Abbott family. Cillian Murphy is also back, alongside newcomers including Jack O’Connell and Jason Clarke. The danger comes from a world audiences have already entered. Now the next chapter has to take the family’s struggle somewhere new.\n\nAugust brings back a killer who has been away from theaters even longer. Jason arrives August 13, the first big-screen Friday the 13th film in nearly two decades. Steve Miner, a veteran of the franchise, directs. Schuyler White plays the hockey-masked killer, who targets a communal art colony. Interest in the wider franchise has had a recent boost: Peacock’s Crystal Lake prequel became one of the streamer’s biggest scripted debuts and earned a second-season renewal. But a television series and a feature film are different releases. Jason has to work on the big screen after a long absence.\n\nA week later, The Young People turns away from a returning killer. Osgood Perkins wrote and directed the film, which stars Lola Tung and Nico Parker as friends. Their relationship turns sinister when one begins behaving in disturbing ways. The tension comes from a change between two people who know each other, rather than a familiar figure returning to the screen.\n\nSeptember brings two more returns, with different histories behind them. The Conjuring: First Communion opens September 10. It goes back to an earlier chapter in the lives of Ed and Lorraine Warren, after their story concluded in The Conjuring: Last Rites, released in 2025. Garrett Wareing and Amanda Fix play younger versions of the investigators.\n\nThen, on September 24, Lionsgate and Blumhouse Atomic bring back The Blair Witch Project. The original became a found-footage sensation after its 1999 Sundance debut. The new film comes from Dylan Clark, a young filmmaker whose YouTube short films caught the attention of Jordan Peele and Sam Raimi. His route to the project recalls the paths of Barker and Kane Parsons, another young filmmaker who made a splash. But Blair Witch has a specific challenge: the original made a microbudget production feel frighteningly real. The new film has to make found footage matter again, rather than leaning on the memory of that first impact.\n\nOctober closes this run with The Mummy: Book of the Dead. Brendan Fraser and Rachel Weisz return nearly twenty years after the original trilogy. Radio Silence, the directing team behind the Ready or Not films, is at the helm. Michael Johnston joins the cast after a breakout year in Obsession. Familiar stars meet a different directing team, setting up a new version of a world audiences remember.\n\nThe clearest audience test in this slate belongs to films that return to a known title or story. The Exorcist has to recover from a dropped plan. Possession and Blair Witch invite comparison with influential earlier films. A Quiet Place, Jason, The Conjuring, and The Mummy bring back worlds or figures audiences already recognize. Those projects don’t just need to be frightening. They have to give viewers a reason to accept this particular return. Newer stories face a different challenge: they must introduce their own characters, rules, and fears. In 2027, the sharpest test is not whether a horror film has a famous name behind it. It’s whether the film gives that name—or a new one—a fresh reason to scare us."
+      },
+      "status": "completed",
+      "submitted_at": 1798851118,
+      "task_id": "Tj2KRAsCujL8NFoUXTW6Vr",
+      "title": "Manus targeted engagement revision 3 | The Most Anticipated Horror Movies of 2027"
+    },
+    "astrotobby:faee402452c6ae41fb7cf009:engagement-revision:v3:4": {
+      "account": 1,
+      "balance_after": 266,
+      "balance_before": 268,
+      "completed_at": 1798851274,
+      "created_at": 1798851215,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 266,
+      "refresh_before": 268,
+      "rejection_history": [],
+      "result": {
+        "narration": "A horror movie can attract a major deal before the public knows whether it works. River arrived at the Toronto International Film Festival with a bidding contest behind it. Universal Pictures and Blumhouse Atomic paid more than ten million dollars for the film, the first feature from director Joshua Giuliano. It opens January 15, with Jessica Rothe and Jane Levy starring. Rothe told The Hollywood Reporter she hoped the wider release might help bring good fortune to a possible third Happy Death Day film. For now, River has to make its own story land.\n\nThat’s a question of trust in a different form in Slayground. On Halloween night, an amnesiac scare-actor wakes to find his co-workers murdered. Cory Michael Smith plays a man trying to piece together what happened when he can’t rely on his own memory. Director Jeremy Saulnier, whose credits include Green Room, builds the mystery around that uncertainty. River begins with a film that has already drawn buyers. Slayground begins with a character who can’t trust his recollection.\n\nThen comes a film that has to balance two kinds of story. Remain is billed as a supernatural romantic thriller. M. Night Shyamalan co-wrote it with romance novelist Nicholas Sparks. Jake Gyllenhaal plays Tate, a reclusive architect who travels to a coastal town for work. There, he meets Wren, played by Phoebe Dynevor, and becomes caught in a deadly mystery. Shyamalan is known for twists, but Remain also has to make the romance and suspense move together. Neither can feel like a detour from the other.\n\nA more familiar name faces a different kind of uncertainty in The Exorcist: Martyrs. Universal had planned a trilogy directed by David Gordon Green, beginning with 2023’s The Exorcist: Believer. After that film’s box-office and critical reception disappointed, the planned sequels were dropped. Mike Flanagan is now writing, directing, and producing a new take. Blumhouse has described it as radical. Scarlett Johansson stars as Detective Julie Miller, in what is described as her first true horror role. The earlier trilogy plan is over. This film has a new director and a new approach to a title audiences already know.\n\nPlay House offers a smaller route to the screen. A man renovating a rundown home to win back his ex discovers tapes of an unaired children’s television show in the basement. The show begins to bleed into his real life. Nicolas Curcio made the film for just over one hundred thousand dollars. It is his feature debut, co-written with his wife and creative partner, Kirby Gladstein. After premiering at Fantastic Fest, it landed at Focus Features. Now those tapes have to carry their strange premise beyond the festival audience.\n\nBy May, anticipation takes a new shape. Some films bring a following built around a filmmaker, while others attract attention through a familiar story or a studio bidding contest. Curry Barker’s Anything But Ghosts combines the first of those routes with a deliberately comic setup. Barker directs, writes, produces, edits, and stars. He and Cooper Tomlinson play fake paranormal investigators who encounter real ghosts. The pair first built an audience with their YouTube sketch-comedy series That’s a Bad Idea. Barker’s earlier feature, Obsession, had a successful box-office and awards run. But Anything But Ghosts was filmed before Obsession came out, so it wasn’t made in response to that success. Focus Features and Blumhouse Atomic are backing Barker again. The film must also work for viewers who have never seen his online work.\n\nIn June, studio competition brings two very different projects into view. Sony’s Skeletons opens June 4. Told through the eyes of a young boy, it follows his discovery of a disturbing secret his parents are hiding about his mother. J.T. Mollner directs, and Brian Duffield adapted it from Philip Fracassi’s short story Fail-Safe. Brie Larson takes on her first full-fledged horror movie. Sony won the project after a bidding contest involving Paramount, Warner Bros., and Neon. Its central reveal begins with a child discovering that his family is keeping something from him.\n\nA week later, Paramount releases Possession, a remake of Andrzej Żuławski’s 1981 cult film. Parker Finn, director of Smile, leads Margaret Qualley and Callum Turner as a divorcing couple whose marriage spirals into madness. Several major companies bid for the project before it landed at Paramount. Skeletons starts with a short story and an unsettling family secret. Possession returns to a film with an established following. For the remake, the old story is already part of the audience’s expectations.\n\nThe next stretch turns from stories that need to establish themselves to worlds viewers have visited before. A Quiet Place Part III opens July 30, with John Krasinski back as writer and director. Emily Blunt, Noah Jupe, and Millicent Simmonds return as the Abbott family. Cillian Murphy is also back, joined by newcomers including Jack O’Connell and Jason Clarke. The film returns to the same dangerous world, but the family’s struggle has to move forward rather than simply repeat what came before.\n\nJason arrives August 13, the first big-screen Friday the 13th film in nearly two decades. Steve Miner, a veteran of the franchise, directs. Schuyler White plays the hockey-masked killer, who targets a communal art colony. The wider franchise has had a recent lift: Peacock’s Crystal Lake prequel became one of the streamer’s biggest scripted debuts and earned a second-season renewal. A television series and a feature film reach audiences in different ways. Jason now returns to theaters after a long absence.\n\nA week later, The Young People pulls the focus away from a returning killer. Osgood Perkins wrote and directed the film. Lola Tung and Nico Parker play friends whose relationship turns sinister when one begins behaving in disturbing ways. Instead of bringing back a known figure, the film finds its unease in a change between two people who already know each other.\n\nSeptember brings two more returns, each tied to a different part of horror’s past. The Conjuring: First Communion opens September 10. It goes back to an earlier chapter in the lives of Ed and Lorraine Warren, after their story concluded in The Conjuring: Last Rites, released in 2025. Garrett Wareing and Amanda Fix play younger versions of the investigators.\n\nThen, on September 24, Lionsgate and Blumhouse Atomic bring back The Blair Witch Project. The original became a found-footage sensation after its 1999 Sundance debut. This new film comes from Dylan Clark, a young filmmaker whose YouTube short films caught the attention of Jordan Peele and Sam Raimi. That path recalls Barker’s and Kane Parsons’s moves from online work toward feature films. Blair Witch carries a different burden, though: the original made a microbudget production feel frighteningly real. The new film has to make found footage compelling in its own right.\n\nOctober brings back another familiar world. Brendan Fraser and Rachel Weisz return for The Mummy: Book of the Dead, nearly twenty years after the original trilogy. Radio Silence, the directing team behind the Ready or Not films, is at the helm. Michael Johnston joins the cast after a breakout year in Obsession. The returning stars give audiences a link to the earlier films; the new directing team brings a different hand to the story.\n\nThose returns make the year’s central challenge concrete. The Exorcist: Martyrs has to begin again after the previous trilogy plan was dropped. Possession and Blair Witch invite direct comparisons with films that already have devoted audiences. A Quiet Place Part III has to carry the Abbott family’s story forward, while Jason brings a familiar killer back to theaters after nearly two decades. These films can borrow recognition from the past, but recognition alone can’t supply the next scare.\n\nThe newer premises face another kind of work. Slayground traps its lead inside a mystery he can’t remember. Remain asks supernatural suspense and romance to share one story. Play House builds fear from tapes in a basement, while Anything But Ghosts turns fake ghost-hunting into a real encounter. Each has to give its audience a reason to follow unfamiliar characters and rules. In 2027, the strongest horror may come from the film that makes its particular fear feel new, whether it starts with a title we know or a story we don’t."
+      },
+      "status": "completed",
+      "submitted_at": 1798851216,
+      "task_id": "jF4nL7VddiHwvh56mBqqyZ",
+      "title": "Manus targeted engagement revision 4 | The Most Anticipated Horror Movies of 2027"
+    },
+    "astrotobby:faee402452c6ae41fb7cf009:engagement-revision:v3:5": {
+      "account": 1,
+      "balance_after": 262,
+      "balance_before": 265,
+      "completed_at": 1798851384,
+      "created_at": 1798851320,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": 262,
+      "refresh_before": 265,
+      "rejection_history": [],
+      "result": {
+        "narration": "What does a horror movie still have to prove after a studio pays more than ten million dollars for it? River faces that question before most audiences have even seen it. A bidding contest followed its premiere at the Toronto International Film Festival. Universal Pictures and Blumhouse Atomic bought the film, Joshua Giuliano’s feature debut. But a deal can bring a movie to theaters. It can’t make its story work.\n\nThat gap between attention and belief runs through the horror films expected in 2027. Some arrive with familiar names and built-in audiences. Others have to make a new premise feel worth following. And a few sit between those two tests: they have attention already, but still need to show what makes this particular film different.\n\nRiver opens in theaters January 15, with Jessica Rothe and Jane Levy starring. Rothe told The Hollywood Reporter she hopes the wider release might help bring good fortune to a possible third Happy Death Day film. That possibility is separate from River’s own challenge. This film has to stand on its own story.\n\nSlayground starts from a more immediate problem. On Halloween night, an amnesiac scare-actor wakes to find his co-workers murdered. Cory Michael Smith plays a man forced to investigate without trusting his own memory. Director Jeremy Saulnier, whose credits include Green Room, places that uncertainty at the center of the mystery. The audience can follow the clues, but the lead character can’t be sure his own recollections are reliable.\n\nRemain sets up a different kind of balancing act. M. Night Shyamalan co-wrote it with romance novelist Nicholas Sparks. Jake Gyllenhaal plays Tate, a reclusive architect who travels to a coastal town for work. He meets Wren, played by Phoebe Dynevor, and becomes caught in a deadly mystery. Shyamalan is known for twists, but this film also has a romance to sustain. The suspense and the relationship have to belong in the same story.\n\nThose films ask viewers to enter unfamiliar situations. The Exorcist: Martyrs begins with a title audiences already know, and a history that has changed course. Universal had planned a trilogy directed by David Gordon Green. It began with 2023’s The Exorcist: Believer. After that film’s box-office and critical reception disappointed, the planned sequels were dropped.\n\nNow Mike Flanagan is writing, directing, and producing a new take. Blumhouse has described it as radical. Scarlett Johansson stars as Detective Julie Miller, in what is described as her first true horror role. The old trilogy plan is gone. This version has a new director and a new approach, but it still carries the expectations attached to The Exorcist.\n\nA smaller production faces no such inherited story. In Play House, a man renovating a rundown home to win back his ex discovers tapes of an unaired children’s television show in the basement. Then the show begins to bleed into his real life. Nicolas Curcio made the film for just over one hundred thousand dollars. It is his feature debut, co-written with his wife and creative partner, Kirby Gladstein. After premiering at Fantastic Fest, it landed at Focus Features. The tapes give the film its central image. Now the question is whether that image can hold an audience beyond the festival.\n\nCurry Barker’s Anything But Ghosts also starts with a clear setup, but its route to attention is different. Barker directs, writes, produces, edits, and stars. He and Cooper Tomlinson play fake paranormal investigators who encounter real ghosts. The two first built an audience with their YouTube sketch-comedy series That’s a Bad Idea. Barker’s earlier feature, Obsession, had a successful box-office and awards run. But Anything But Ghosts was filmed before Obsession came out. It wasn’t made in response to that success. Focus Features and Blumhouse Atomic are backing him again. The film must still connect with viewers who have never watched his online work.\n\nBy June, two films arrive with very different kinds of recognition. Sony’s Skeletons opens June 4. A young boy discovers a disturbing secret his parents are hiding about his mother. J.T. Mollner directs, and Brian Duffield adapted the film from Philip Fracassi’s short story Fail-Safe. Brie Larson takes on her first full-fledged horror movie. Sony won the project after a bidding contest involving Paramount, Warner Bros., and Neon. The boy’s discovery gives the story a clear point of view: the danger begins inside his own family.\n\nA week later, Paramount releases Possession, a remake of Andrzej Żuławski’s 1981 cult film. Parker Finn, the director of Smile, leads Margaret Qualley and Callum Turner as a divorcing couple whose marriage spirals into madness. Several major companies bid for the project before it landed at Paramount. Skeletons begins with a short story and a family secret. Possession begins with a film that already has a following. For the remake, that earlier work is part of what viewers bring with them.\n\nHere is the year’s clearest midpoint test: a bidding contest can tell us that a project drew interest. It cannot tell us what happens when audiences meet the finished film. River, Skeletons, and Possession all attracted buyers through competitive bidding. But they face different expectations. River is a debut feature. Skeletons adapts a short story. Possession returns to a cult film. The attention is measurable; the response to each story is still ahead.\n\nThe pressure shifts when familiar characters and worlds return. A Quiet Place Part III opens July 30, with John Krasinski back as writer and director. Emily Blunt, Noah Jupe, and Millicent Simmonds return as the Abbott family. Cillian Murphy is also back, alongside newcomers including Jack O’Connell and Jason Clarke. This installment has to move the family’s struggle forward. Returning to the same dangerous world is only the starting point.\n\nJason arrives August 13, the first big-screen Friday the 13th film in nearly two decades. Steve Miner, a veteran of the franchise, directs. Schuyler White plays the hockey-masked killer, who targets a communal art colony. The franchise has also had a recent lift on television: Peacock’s Crystal Lake prequel became one of the streamer’s biggest scripted debuts and earned a second-season renewal. The feature now brings Jason back to theaters after a long absence. The television series and the movie reach audiences in different ways.\n\nA week later, The Young People turns away from a returning killer. Osgood Perkins wrote and directed it. Lola Tung and Nico Parker play friends whose relationship turns sinister when one begins behaving in disturbing ways. The fear comes from a change in someone familiar, not from a monster viewers already recognize. That gives the film a different task from Jason: it has to make a friendship itself feel unstable.\n\nSeptember brings two more stories tied to horror’s past. The Conjuring: First Communion opens September 10. It returns to an earlier chapter in the lives of Ed and Lorraine Warren, after their story concluded in The Conjuring: Last Rites, released in 2025. Garrett Wareing and Amanda Fix play younger versions of the investigators. The film looks back within a story that had already reached its conclusion on screen.\n\nThen, on September 24, Lionsgate and Blumhouse Atomic bring back The Blair Witch Project. The original became a found-footage sensation after its 1999 Sundance debut. The new film comes from Dylan Clark, a young filmmaker whose YouTube short films caught the attention of Jordan Peele and Sam Raimi. That route from online work to a feature recalls Barker’s path, and Kane Parsons’s move toward feature films. But Blair Witch carries a specific comparison: the original made a microbudget production feel frighteningly real. The new film has to make its own found footage compelling.\n\nIn October, Brendan Fraser and Rachel Weisz return for The Mummy: Book of the Dead, nearly twenty years after the original trilogy. Radio Silence, the directing team behind the Ready or Not films, is at the helm. Michael Johnston joins the cast after a breakout year in Obsession. Fraser and Weisz connect the film to its earlier run. Radio Silence brings a different directing team to the story.\n\nPut these returns side by side and the challenge becomes concrete. The Exorcist: Martyrs starts again after the previous trilogy plan was dropped. Possession and Blair Witch face comparisons with films their audiences already know. A Quiet Place Part III has to carry the Abbott family’s story forward. Jason brings a familiar killer back to theaters after nearly two decades. Each title can count on recognition. Each still needs a reason for this particular chapter to exist.\n\nThe newer stories face the opposite test. Slayground makes its lead doubt his own memory. Remain has to keep its romance and deadly mystery moving together. Play House turns basement tapes into a threat, while Anything But Ghosts sends fake ghost-hunters into a real encounter. Their titles may be less familiar, but their premises give audiences a specific way in.\n\nSo what does River still have to prove after a studio pays more than ten million dollars? It has to make people care about River itself. The same standard reaches the rest of the slate, though the starting points differ. A famous title must earn its next chapter. An unfamiliar story must make its world matter. The deal puts River on the calendar; only the film can make its story land."
+      },
+      "status": "completed",
+      "submitted_at": 1798851321,
+      "task_id": "Lkvs4V4nK5ZuDPBZx8JToX",
+      "title": "Manus targeted engagement revision 5 | The Most Anticipated Horror Movies of 2027"
     },
     "astrotobby:fb0a6ae17995d1c0e0b1c884:engagement-revision:v8:1": {
       "account": 1,
@@ -36304,6 +37664,25 @@
       "status": "completed",
       "submitted_at": 1798788912,
       "task_id": "4ryjEhMALxggpTN8msCwrm",
+      "title": "Long-form provider fallback | independent-editorial-stage"
+    },
+    "generic-fallback:independent-editorial-stage:5bce286f62101730af94657ef5db4ce07b98105b": {
+      "account": 1,
+      "balance_after": 261,
+      "balance_before": 262,
+      "completed_at": 1798851433,
+      "created_at": 1798851406,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 261,
+      "refresh_before": 262,
+      "rejection_history": [],
+      "result": {
+        "text": "{\n  \"hook\": 8,\n  \"story_arc\": 6,\n  \"retention\": 6,\n  \"pacing\": 6,\n  \"specificity\": 8,\n  \"payoff\": 6,\n  \"clarity\": 8,\n  \"overall\": 6,\n  \"weaknesses\": [\n    \"The movie-by-movie rundown becomes repetitive; build stronger transitions that make each title advance the central argument.\",\n    \"Several entries get only a premise and a cast or production detail; add concrete story developments to keep the middle from feeling like a list.\",\n    \"The midpoint restates the bidding-contest idea rather than revealing a new consequence or changing the viewer’s understanding.\",\n    \"The ending echoes the opening but offers little beyond the general reminder that films must earn audience interest; land on a sharper final insight.\"\n  ]\n}"
+      },
+      "status": "completed",
+      "submitted_at": 1798851407,
+      "task_id": "PdXqNB2zk9sWP3XAdGsreE",
       "title": "Long-form provider fallback | independent-editorial-stage"
     },
     "generic-fallback:independent-editorial-stage:651da84e587a39ee57652e58b4a14f47a50d8f99": {
