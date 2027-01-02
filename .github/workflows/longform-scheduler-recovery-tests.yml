@@ -10,7 +10,13 @@ on:
       - ".github/scripts/schedule_recovery_heartbeat.py"
       - ".github/scripts/test_schedule_recovery_heartbeat.py"
       - ".github/scripts/test_verify_youtube_publications.py"
+      - ".github/scripts/test_longform_concurrency.py"
+      - ".github/scripts/defer_youtube_verification_if_longform_busy.py"
+      - ".github/scripts/test_defer_youtube_verification_if_longform_busy.py"
       - ".github/workflows/verify-youtube-publications.yml"
+      - ".github/workflows/inspect-existing-longform-upload.yml"
+      - ".github/workflows/reconcile-existing-longform-upload.yml"
+      - ".github/workflows/repair-duplicate-longform-visuals.yml"
       - ".github/workflows/source-shorts.yml"
       - ".github/triggers/verify-youtube-publications-now.json"
       - ".github/workflows/longform-scheduler-recovery.yml"
@@ -24,6 +30,13 @@ on:
       - ".github/scripts/test_reconcile_longform_schedule.py"
       - ".github/scripts/schedule_recovery_heartbeat.py"
       - ".github/scripts/test_schedule_recovery_heartbeat.py"
+      - ".github/scripts/test_longform_concurrency.py"
+      - ".github/scripts/defer_youtube_verification_if_longform_busy.py"
+      - ".github/scripts/test_defer_youtube_verification_if_longform_busy.py"
+      - ".github/workflows/verify-youtube-publications.yml"
+      - ".github/workflows/inspect-existing-longform-upload.yml"
+      - ".github/workflows/reconcile-existing-longform-upload.yml"
+      - ".github/workflows/repair-duplicate-longform-visuals.yml"
       - ".github/workflows/longform-scheduler-recovery.yml"
       - ".github/workflows/longform-youtube.yml"
       - ".github/workflows/longform-scheduler-recovery-tests.yml"
@@ -46,9 +59,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install workflow parser for concurrency regression tests
+        run: python -m pip install --disable-pip-version-check 'PyYAML>=6,<7'
       - name: Run long-form scheduler recovery regression tests
         run: |
           python .github/scripts/test_detect_youtube_quota_mode.py
           python .github/scripts/test_reconcile_longform_schedule.py
           python .github/scripts/test_schedule_recovery_heartbeat.py
           python .github/scripts/test_verify_youtube_publications.py
+          python .github/scripts/test_longform_concurrency.py
+          python .github/scripts/test_defer_youtube_verification_if_longform_busy.py

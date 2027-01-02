@@ -18,6 +18,8 @@ class ExistingLongformInspectorWorkflowTests(unittest.TestCase):
         self.assertIn("YOUTUBE_OAUTH_ASTRO_TOBBY_JSON: ${{ secrets.YOUTUBE_OAUTH_ASTRO_TOBBY_JSON }}", workflow)
         self.assertIn("YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON: ${{ secrets.YOUTUBE_OAUTH_DIJITOL_NOMAD_JSON }}", workflow)
         self.assertIn("youtube_oauth_secret_storage.py --restore", workflow)
+        self.assertNotIn("longform-global-visual-history", workflow)
+        self.assertIn("group: youtube-longform-inspect-existing", workflow)
 
     def test_inspector_reports_metadata_processing_and_duplicate_state(self):
         script = SCRIPT.read_text(encoding="utf-8")
