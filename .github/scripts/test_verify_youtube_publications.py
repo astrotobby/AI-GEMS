@@ -352,6 +352,10 @@ class VerificationWorkflowTriggerTests(unittest.TestCase):
         self.assertIn("types: [completed]", workflow)
         self.assertIn(".github/triggers/verify-youtube-publications-now.json", workflow)
         self.assertIn('cron: "*/15 * * * *"', workflow)
+        self.assertNotIn("longform-global-visual-history", workflow)
+        self.assertIn("group: youtube-publication-verification", workflow)
+        self.assertIn("queue: max", workflow)
+        self.assertIn("defer_youtube_verification_if_longform_busy.py", workflow)
 
 
 if __name__ == "__main__":

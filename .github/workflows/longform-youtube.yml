@@ -1,4 +1,5 @@
 name: Daily long-form YouTube
+run-name: Long-form channel=${{ inputs.channel || github.event.inputs.channel || github.event_name }} slot=${{ inputs.slot || github.event.inputs.slot || 'auto' }} date=${{ inputs.target_date || github.event.inputs.target_date || 'auto' }} dry_run=${{ inputs.dry_run == true && 'true' || inputs.dry_run == false && 'false' || github.event.inputs.dry_run || 'auto' }} publish_now=${{ inputs.publish_now == true && 'true' || 'false' }} quality_check_only=${{ inputs.quality_check_only == true && 'true' || 'false' }} repair=${{ inputs.repair_job_ids || github.event.inputs.repair_job_ids || 'none' }} allow_past_slot=${{ inputs.allow_past_slot == true && 'true' || 'false' }} qa_package=${{ inputs.qa_package_path || github.event.inputs.qa_package_path || 'none' }}
 
 on:
   # Production slots are started only by the recovery dispatcher. Direct
@@ -44,7 +45,7 @@ on:
         type: string
         required: false
       cancel_stale_run:
-        description: "Explicit recovery only: cancel an older run holding the shared visual-history lock."
+        description: "Retained for caller compatibility. Pending runs now queue instead of cancelling older waiters."
         type: boolean
         required: false
         default: false
@@ -108,10 +109,13 @@ permissions:
   actions: write
 
 concurrency:
-  # All four daily publication slots share one visual-history cache. Serialize
-  # them so fresh runners cannot overwrite each other's cross-channel asset history.
+  # All daily publication slots share one visual-history cache and YouTube ledger.
+  # Serialize writers so fresh runners cannot overwrite each other's state.
+  # GitHub's default concurrency queue keeps only one pending run; a newer
+  # waiter cancels the older pending run. queue: max keeps FIFO waiters.
   group: longform-global-visual-history
-  cancel-in-progress: ${{ inputs.cancel_stale_run == true }}
+  cancel-in-progress: false
+  queue: max
 
 jobs:
   render-and-publish:

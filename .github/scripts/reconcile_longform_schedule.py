@@ -2,10 +2,11 @@
 """Recover missed next-day long-form YouTube slots without duplicating uploads.
 
 This runs as a GitHub-native heartbeat: each recovery run schedules the next
-tick with workflow_dispatch, and staggered cron remains the backstop. It checks
-the committed production ledger and the main publishing workflow's active runs,
-then dispatches at most one missing slot. The publishing workflow remains the
-single writer for uploads and the shared visual-history registry.
+tick with workflow_dispatch, and staggered cron remains the backstop. It first
+re-queues long-form runs that GitHub cancelled before any job started, then
+checks the committed production ledger and the main publishing workflow's
+active runs, then dispatches at most one missing slot. The publishing workflow
+remains the single writer for uploads and the shared visual-history registry.
 """
 from __future__ import annotations
 
@@ -14,7 +15,7 @@ import os
 import sys
 import urllib.error
 import urllib.request
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -68,6 +69,18 @@ UPLOAD_EVIDENCE_FIELDS = (
     "scheduled_at",
     "published_verified_at",
 )
+ACTIVE_RUN_STATUSES = {"queued", "in_progress", "waiting", "requested", "pending"}
+CANCELLED_RECOVERY_LOOKBACK = timedelta(hours=36)
+CONCURRENCY_DROP_WINDOW = timedelta(seconds=15)
+SHARED_LOCK_WORKFLOWS = (
+    "longform-youtube.yml",
+    "repair-duplicate-longform-visuals.yml",
+    "reconcile-existing-longform-upload.yml",
+    "inspect-existing-longform-upload.yml",
+    "verify-youtube-publications.yml",
+)
+RUN_NAME_PREFIX = "Long-form "
+KNOWN_CHANNELS = {"astrotobby", "digital_nomad"}
 
 def job_id(target_date: date, channel: str, slot: str) -> str:
     return f"{target_date:%Y%m%d}_{channel}_{slot.replace(':', '')}"
@@ -381,12 +394,194 @@ def api_request(method: str, path: str, token: str, payload: dict | None = None)
         raise RuntimeError(f"GitHub API {method} failed: {type(exc).__name__}") from exc
 
 
+def parse_utc_timestamp(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
+def parse_longform_run_name(title: str | None) -> dict[str, str] | None:
+    """Recover workflow_dispatch inputs encoded in run-name/display_title."""
+    text = str(title or "").strip()
+    if not text.startswith(RUN_NAME_PREFIX) or " qa_package=" not in text:
+        return None
+    head, qa_package = text[len(RUN_NAME_PREFIX):].split(" qa_package=", 1)
+    fields: dict[str, str] = {}
+    for part in head.split():
+        if "=" not in part:
+            return None
+        key, value = part.split("=", 1)
+        fields[key] = value
+    required = (
+        "channel",
+        "slot",
+        "date",
+        "dry_run",
+        "publish_now",
+        "quality_check_only",
+        "repair",
+        "allow_past_slot",
+    )
+    if any(key not in fields for key in required):
+        return None
+    fields["qa_package"] = qa_package or "none"
+    return fields
+
+
+def dispatch_inputs_from_run_name(fields: dict[str, str]) -> dict[str, str] | None:
+    channel = fields.get("channel", "")
+    dry_run = fields.get("dry_run", "")
+    if channel not in KNOWN_CHANNELS or dry_run not in {"true", "false"}:
+        return None
+    slot = fields.get("slot") or ""
+    if slot in {"", "auto"}:
+        return None
+    payload = {
+        "channel": channel,
+        "slot": slot,
+        "dry_run": dry_run,
+        "publish_now": "true" if fields.get("publish_now") == "true" else "false",
+        "quality_check_only": "true" if fields.get("quality_check_only") == "true" else "false",
+        "allow_past_slot": "true" if fields.get("allow_past_slot") == "true" else "false",
+    }
+    target_date = fields.get("date") or ""
+    if target_date and target_date != "auto":
+        payload["target_date"] = target_date
+    repair = fields.get("repair") or "none"
+    if repair not in {"", "none"}:
+        payload["repair_job_ids"] = repair
+    qa_package = fields.get("qa_package") or "none"
+    if qa_package not in {"", "none"}:
+        payload["qa_package_path"] = qa_package
+    return payload
+
+
+def list_workflow_runs(token: str, workflow: str, per_page: int = 100) -> list[dict]:
+    path = f"/repos/{REPOSITORY}/actions/workflows/{workflow}/runs?per_page={per_page}"
+    response = api_request("GET", path, token) or {}
+    return list(response.get("workflow_runs") or [])
+
+
+def run_job_count(token: str, run_id: int) -> int:
+    path = f"/repos/{REPOSITORY}/actions/runs/{run_id}/jobs?per_page=1"
+    response = api_request("GET", path, token) or {}
+    return int(response.get("total_count") or 0)
+
+
+def equivalent_recovery_run_exists(runs: list[dict], cancelled: dict) -> bool:
+    title = str(cancelled.get("display_title") or "")
+    cancelled_created = parse_utc_timestamp(cancelled.get("created_at"))
+    cancelled_id = cancelled.get("id")
+    if not title.startswith(RUN_NAME_PREFIX):
+        return False
+    for run in runs:
+        if run.get("id") == cancelled_id:
+            continue
+        if str(run.get("display_title") or "") != title:
+            continue
+        if run.get("status") in ACTIVE_RUN_STATUSES:
+            return True
+        created = parse_utc_timestamp(run.get("created_at"))
+        if (
+            run.get("conclusion") == "success"
+            and created is not None
+            and cancelled_created is not None
+            and created >= cancelled_created
+        ):
+            return True
+    return False
+
+
+def concurrency_drop_detected(cancelled: dict, group_runs: list[dict]) -> bool:
+    """True when a never-started waiter disappeared as another shared-lock run arrived."""
+    cancelled_at = parse_utc_timestamp(cancelled.get("updated_at") or cancelled.get("created_at"))
+    cancelled_id = cancelled.get("id")
+    if cancelled_at is None:
+        return False
+    for run in group_runs:
+        if run.get("id") == cancelled_id:
+            continue
+        created = parse_utc_timestamp(run.get("created_at"))
+        if created is None:
+            continue
+        delta = cancelled_at - created
+        if timedelta(0) <= delta <= CONCURRENCY_DROP_WINDOW:
+            return True
+        # A later waiter can itself be cancelled immediately after replacing this one.
+        started = parse_utc_timestamp(run.get("run_started_at") or run.get("created_at"))
+        if started is None:
+            continue
+        if timedelta(0) <= (cancelled_at - started) <= CONCURRENCY_DROP_WINDOW:
+            return True
+    return False
+
+
+def recover_cancelled_never_started_runs(token: str, now: datetime | None = None) -> list[str]:
+    """Re-queue long-form runs that GitHub cancelled before any job started."""
+    current = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    longform_runs = list_workflow_runs(token, "longform-youtube.yml")
+    group_runs: list[dict] = []
+    for workflow in SHARED_LOCK_WORKFLOWS:
+        group_runs.extend(list_workflow_runs(token, workflow, per_page=30))
+
+    recovered: list[str] = []
+    candidates = []
+    for run in longform_runs:
+        if run.get("conclusion") != "cancelled":
+            continue
+        created = parse_utc_timestamp(run.get("created_at"))
+        if created is None or current - created > CANCELLED_RECOVERY_LOOKBACK:
+            continue
+        candidates.append(run)
+    candidates.sort(key=lambda item: item.get("created_at") or "")
+
+    dispatch_path = f"/repos/{REPOSITORY}/actions/workflows/{MAIN_WORKFLOW_ID}/dispatches"
+    for run in candidates:
+        run_id = int(run.get("id"))
+        if run_job_count(token, run_id) != 0:
+            continue
+        if not concurrency_drop_detected(run, group_runs):
+            continue
+        if equivalent_recovery_run_exists(longform_runs, run):
+            continue
+        fields = parse_longform_run_name(run.get("display_title"))
+        inputs = dispatch_inputs_from_run_name(fields) if fields else None
+        if inputs:
+            api_request(
+                "POST",
+                dispatch_path,
+                token,
+                {"ref": DEFAULT_BRANCH, "inputs": inputs},
+            )
+            recovered.append(
+                f"re-dispatched cancelled never-started run {run_id} as "
+                f"{inputs['channel']} {inputs['slot']} dry_run={inputs['dry_run']}"
+            )
+            longform_runs.append(
+                {
+                    "id": f"recovered-{run_id}",
+                    "display_title": run.get("display_title"),
+                    "status": "queued",
+                    "created_at": current.isoformat(),
+                }
+            )
+            continue
+        api_request("POST", f"/repos/{REPOSITORY}/actions/runs/{run_id}/rerun", token)
+        recovered.append(f"re-ran cancelled never-started run {run_id}")
+    return recovered
+
+
 def active_main_runs(token: str) -> list[dict]:
     path = f"/repos/{REPOSITORY}/actions/workflows/{MAIN_WORKFLOW_ID}/runs?per_page=100"
     response = api_request("GET", path, token) or {}
     runs = response.get("workflow_runs") or []
-    active_statuses = {"queued", "in_progress", "waiting", "requested", "pending"}
-    return [run for run in runs if run.get("status") in active_statuses]
+    return [run for run in runs if run.get("status") in ACTIVE_RUN_STATUSES]
 
 
 def write_summary(message: str) -> None:
@@ -404,13 +599,19 @@ def live_publishing_enabled(environ: dict[str, str] | None = None) -> bool:
 
 
 def main() -> int:
-    if not live_publishing_enabled():
-        write_summary("No action: LONGFORM_LIVE_ENABLED is not true.")
-        return 0
-
     token = os.environ.get("GH_TOKEN", "").strip()
     if not token:
         raise RuntimeError("GH_TOKEN is required for the recovery workflow")
+
+    recovered = recover_cancelled_never_started_runs(token)
+    if recovered:
+        write_summary("Recovered cancelled never-started long-form run(s): " + "; ".join(recovered))
+    else:
+        write_summary("No cancelled never-started long-form runs needed recovery.")
+
+    if not live_publishing_enabled():
+        write_summary("No action: LONGFORM_LIVE_ENABLED is not true.")
+        return 0
 
     from youtube_quota import live_upload_budget_allows_dispatch
 
