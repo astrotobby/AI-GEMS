@@ -181581,7 +181581,7 @@
       "status": "researching",
       "attempt_count": 4,
       "created_at": "2027-01-01T16:34:47.940839+00:00",
-      "updated_at": "2027-01-02T04:34:45.837554+00:00",
+      "updated_at": "2027-01-02T04:53:39.561861+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -181657,6 +181657,13 @@
     }
   },
   "recent_topics": [
+    {
+      "title": "20 Best Movies New to Streaming in January: ‘Primetime,’ ‘Fjord,’ ‘Hope,’ ‘Buddy,’ ‘Frankenstein: The Reborn Cut’ and More",
+      "package_title": "Massive Movies New to Streaming This January: Pattinson, Stan & Del Toro",
+      "channel": "astrotobby",
+      "job_id": "20270102_astrotobby_1500",
+      "used_at": "2027-01-02T04:53:38.127726+00:00"
+    },
     {
       "title": "This Indian Grammy nominee already has four Recording Academy certificates - Music Ally",
       "job_id": "20261120_astrotobby_1000"
