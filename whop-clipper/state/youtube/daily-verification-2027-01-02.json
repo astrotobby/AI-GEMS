@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "date": "2027-01-02",
+  "timezone": "Africa/Nairobi",
+  "generated_at": "2027-01-02T02:03:04.177359+00:00",
+  "published_requires_youtube_data_api_public": true,
+  "shorts_per_channel_per_day": 2,
+  "slots": [
+    {
+      "job_id": "20270102_astrotobby_1000",
+      "channel": "astrotobby",
+      "slot": "10:00",
+      "ledger_status": "failed",
+      "video_id": null,
+      "duration_seconds": null,
+      "visibility": null,
+      "publication_state": "failed",
+      "published": false,
+      "shorts_ids": [],
+      "quota_reason": null,
+      "scheduler_recovery_is_not_publication": true
+    },
+    {
+      "job_id": "20270102_digital_nomad_1200",
+      "channel": "digital_nomad",
+      "slot": "12:00",
+      "ledger_status": "failed",
+      "video_id": null,
+      "duration_seconds": null,
+      "visibility": null,
+      "publication_state": "failed",
+      "published": false,
+      "shorts_ids": [],
+      "quota_reason": null,
+      "scheduler_recovery_is_not_publication": true
+    },
+    {
+      "job_id": "20270102_astrotobby_1500",
+      "channel": "astrotobby",
+      "slot": "15:00",
+      "ledger_status": "researching",
+      "video_id": null,
+      "duration_seconds": null,
+      "visibility": null,
+      "publication_state": "in_progress",
+      "published": false,
+      "shorts_ids": [],
+      "quota_reason": null,
+      "scheduler_recovery_is_not_publication": true
+    },
+    {
+      "job_id": "20270102_digital_nomad_1800",
+      "channel": "digital_nomad",
+      "slot": "18:00",
+      "ledger_status": "failed",
+      "video_id": null,
+      "duration_seconds": null,
+      "visibility": null,
+      "publication_state": "failed",
+      "published": false,
+      "shorts_ids": [],
+      "quota_reason": null,
+      "scheduler_recovery_is_not_publication": true
+    },
+    {
+      "job_id": "20270102_astrotobby_2000",
+      "channel": "astrotobby",
+      "slot": "20:00",
+      "ledger_status": null,
+      "video_id": null,
+      "duration_seconds": null,
+      "visibility": null,
+      "publication_state": "missing",
+      "published": false,
+      "shorts_ids": [],
+      "quota_reason": null,
+      "scheduler_recovery_is_not_publication": true
+    }
+  ],
+  "shorts": [
+    {
+      "slot_key": "astrotobby:2027-01-02:first",
+      "channel": "astrotobby",
+      "slot": "first",
+      "ledger_status": "rendered",
+      "video_id": null,
+      "visibility": null,
+      "channel_id": null,
+      "expected_channel_id": "UCxndvpcFaVhN1bJxgWIjG_A",
+      "publication_state": "in_progress",
+      "published": false,
+      "quota_reason": null,
+      "marker": "AI-GEMS-SHORT:52d0a5e982140e6f"
+    },
+    {
+      "slot_key": "astrotobby:2027-01-02:second",
+      "channel": "astrotobby",
+      "slot": "second",
+      "ledger_status": "rendered",
+      "video_id": null,
+      "visibility": null,
+      "channel_id": null,
+      "expected_channel_id": "UCxndvpcFaVhN1bJxgWIjG_A",
+      "publication_state": "in_progress",
+      "published": false,
+      "quota_reason": null,
+      "marker": "AI-GEMS-SHORT:f28d5038d6fbec58"
+    },
+    {
+      "slot_key": "digital_nomad:2027-01-02:first",
+      "channel": "digital_nomad",
+      "slot": "first",
+      "ledger_status": null,
+      "video_id": null,
+      "visibility": null,
+      "channel_id": null,
+      "expected_channel_id": "UCE_cklDludc6nkU1_4K6JzA",
+      "publication_state": "missing",
+      "published": false,
+      "quota_reason": null,
+      "marker": null
+    },
+    {
+      "slot_key": "digital_nomad:2027-01-02:second",
+      "channel": "digital_nomad",
+      "slot": "second",
+      "ledger_status": null,
+      "video_id": null,
+      "visibility": null,
+      "channel_id": null,
+      "expected_channel_id": "UCE_cklDludc6nkU1_4K6JzA",
+      "publication_state": "missing",
+      "published": false,
+      "quota_reason": null,
+      "marker": null
+    }
+  ],
+  "shorts_per_channel": {
+    "astrotobby": {
+      "published": 0,
+      "cap": 2,
+      "within_cap": true
+    },
+    "digital_nomad": {
+      "published": 0,
+      "cap": 2,
+      "within_cap": true
+    }
+  }
+}
