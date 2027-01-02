@@ -181578,10 +181578,10 @@
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "researching",
+      "status": "failed",
       "attempt_count": 3,
       "created_at": "2027-01-01T16:34:47.940839+00:00",
-      "updated_at": "2027-01-02T03:22:31.312446+00:00",
+      "updated_at": "2027-01-02T03:38:29.467493+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -181599,7 +181599,15 @@
           "retry_after": "2027-01-02T02:45:42.129829+00:00",
           "attempt_count": 2
         }
-      ]
+      ],
+      "failure": {
+        "stage": "researching",
+        "type": "RuntimeError",
+        "message": "All configured long-form script-generation providers were exhausted under the zero-cost policy; every candidate either failed or violated the current stage's output contract. Gemini status: gemini-3.5-flash-lite:contract (Gemini gemini-3.5-flash-lite output failed the requested stage contract: Gemini gemini-3.5-flash-lite returned text, but it failed this stage's output contract (narration integrity issues: incomplete sentence ending in 'as'; output length 7); gemini-3.1-flash-lite:contract (Gem",
+        "failed_at": "2027-01-02T03:38:27.827586+00:00",
+        "retry_after": "2027-01-02T04:08:27.827586+00:00",
+        "attempt_count": 3
+      }
     },
     "20270102_digital_nomad_1800": {
       "job_id": "20270102_digital_nomad_1800",

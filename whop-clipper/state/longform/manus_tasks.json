@@ -1,11 +1,11 @@
 {
   "accounts": {
     "account-1": {
-      "checked_at": 1798859128,
+      "checked_at": 1798860503,
       "max_refresh_credits": 300,
       "next_refresh_time": 1798923600,
-      "refresh_credits": 117,
-      "total_credits": 117
+      "refresh_credits": 105,
+      "total_credits": 105
     },
     "account-2": {
       "checked_at": 1798016710,
@@ -8708,6 +8708,210 @@
       "submitted_at": 1798002891,
       "task_id": "nNRA6zTRC4SQrjCkR6HxiK",
       "title": "Longform story outline | ‘Avengers: Doomsday’ $355M+ Promo Campaign Sets Record, Surpassing ‘Spider-Man: Brand New Day’"
+    },
+    "astrotobby:4fbd6884de5bd4dcd958552b:engagement-revision:v8:1": {
+      "account": 1,
+      "balance_before": 105,
+      "created_at": 1798860470,
+      "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+      "profile": "lite",
+      "refresh_before": 105,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | Brendan Dassey’s Life Sentence Commuted; Wisconsin Man Was Featured In ‘Making a Murdere"
+    },
+    "astrotobby:4fbd6884de5bd4dcd958552b:final-review:v8": {
+      "account": 1,
+      "balance_after": 105,
+      "balance_before": 107,
+      "completed_at": 1798860470,
+      "created_at": 1798860431,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 105,
+      "refresh_before": 107,
+      "rejection_history": [],
+      "result": {
+        "clarity": 8.0,
+        "hook": 7.0,
+        "overall": 5.0,
+        "pacing": 4.0,
+        "payoff": 7.0,
+        "repeated_ideas": [
+          "The script repeatedly restates that the sentence changed but the conviction did not, that 2036 is an eligibility date rather than a promised release, and that the commutation did not free Dassey. Retain the clearest explanation and payoff; cut later restatements, especially in the closing paragraphs."
+        ],
+        "retention": 4.0,
+        "specificity": 6.0,
+        "story_arc": 6.0,
+        "unsupported_claims": [
+          "The claim that Halbach’s relatives opposed early release at a December 11 hearing is not traceable to a numbered source or supporting excerpt in the supplied audit. Add a source attribution or remove it.",
+          "The wording that Dassey was convicted “in connection with Halbach’s rape and murder” makes conflicting offense descriptions sound settled. People identifies murder and sexual assault, while other reports use rape and murder (S5; compare S2 and S4)."
+        ],
+        "weaknesses": [
+          "The 1,214-word narration substantially exceeds the stated 6:30 structure, implying roughly 8–9 minutes at a typical narration pace. Re-time the structure or cut material.",
+          "The draft lacks natural re-hooks about every 90 seconds. It has one marked mid-story turn, then largely continues explanatory recap; add distinct forward-driving beats at the required intervals.",
+          "Unsupported or overstated claim: The claim that Halbach’s relatives opposed early release at a December 11 hearing is not traceable to a numbered source or supporting excerpt in the supplied audit. Add a source attribution or remove it.",
+          "Unsupported or overstated claim: The wording that Dassey was convicted “in connection with Halbach’s rape and murder” makes conflicting offense descriptions sound settled. People identifies murder and sexual assault, while other reports use rape and murder (S5; compare S2 and S4).",
+          "Repeated idea: The script repeatedly restates that the sentence changed but the conviction did not, that 2036 is an eligibility date rather than a promised release, and that the commutation did not free Dassey. Retain the clearest explanation and payoff; cut later restatements, especially in the closing paragraphs."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798860432,
+      "task_id": "ZyFzRnkwrcjQ4hcoEtL4tm",
+      "title": "Longform fact and retention review | Brendan Dassey’s Life Sentence Commuted; Wisconsin Man Was Featured In ‘Making a Mu"
+    },
+    "astrotobby:4fbd6884de5bd4dcd958552b:script-draft:v9": {
+      "account": 1,
+      "balance_after": 110,
+      "balance_before": 112,
+      "completed_at": 1798860365,
+      "created_at": 1798860307,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 110,
+      "refresh_before": 112,
+      "rejection_history": [],
+      "result": {
+        "description": "Wisconsin Gov. Tony Evers commuted Brendan Dassey’s life sentence, advancing his reported eligibility for extended supervision from 2048 to 2036. The decision changes his sentence, but does not free him or overturn his convictions.",
+        "narration": "A date moved by twelve years—but Brendan Dassey is not walking out of prison today. Wisconsin Gov. Tony Evers has commuted Dassey’s life sentence, changing the reported date when he may become eligible for extended supervision from 2048 to 2036. That is a consequential change. It is also not a release date, a pardon, or a reversal of his conviction. So what, exactly, changed—and what remains in place?\n\nThe decision came on Friday, January 1, 2027, in the final stretch of Evers’ time as Wisconsin governor. Dassey was convicted as a teenager in connection with the 2005 rape and murder of photographer Teresa Halbach. His story became widely known through the Netflix series Making a Murderer, which documented his case. The new headline is dramatic: a life sentence commuted. But the fine print matters just as much as the headline. The reported effect is a change in when Dassey can be considered for a transition outside prison—not an announcement that he is now free.\n\nThat distinction is the story’s first important point. The reports describe 2036 as an eligibility date for extended supervision; some describe the relevant possibility as parole eligibility. Either way, the supplied accounts do not establish that Dassey will be released in 2036. Eligibility is a point at which a possibility can be considered. It is not a guarantee of what will happen next. The shift from 2048 to 2036 advances that possibility by twelve years, but leaves a substantial gap between the governor’s decision and any confirmed release.\n\nAnd to understand why the case remains so charged, we have to return to the beginning—not to the documentary’s audience, but to the conviction it brought into public view. Dassey was a teenager when convicted in connection with Halbach’s killing. CNN’s account says he was 16 when he confessed and identified the scene. That confession is central to the story, but the sources also warn against treating the dispute around it as settled. The available excerpts do not provide enough detail to resolve that dispute, and a commutation does not resolve it either.\n\nHere is the mid-story turn: the new decision can alter the consequences of the sentence without answering the questions that made Dassey’s case famous. The supplied accounts describe his conviction using different terms. People identifies 2007 convictions for murder and sexual assault; other reports describe rape and murder. Those descriptions are not identical, so the careful account is that he was convicted in 2007 in connection with Halbach’s rape and murder, while acknowledging that the reports vary in how they label the offenses. The commutation does not change that he remains convicted.\n\nThat is why the word “commuted” matters. In this case, the reports describe a change to Dassey’s life sentence, not a court finding that he was innocent. It is not an acquittal, and it is not a pardon. The decision advances his reported eligibility for extended supervision, but it does not settle the underlying questions about his confession or erase the convictions. Put plainly: the sentence has changed; the verdict has not.\n\nThe decision also followed an earlier request that did not succeed. The Independent reports that Evers denied Dassey’s commutation request in 2019 and attributes that earlier decision to a policy against granting commutations. In 2027, Evers cited Dassey’s rehabilitation and the young age at which he was sentenced as reasons for commuting the sentence. Those are the reasons the governor gave. The supplied information does not establish a private motive or provide a more detailed account of what changed between the earlier denial and this decision.\n\nThat history makes the announcement more than a simple calendar adjustment. In 2019, the request was denied; now the sentence has been commuted. Yet even with that change, the central distinction holds: the governor acted on the sentence, not on the conviction. The decision recognizes rehabilitation and age at sentencing as relevant considerations in Evers’ explanation, while leaving Dassey’s conviction in place. It changes what may happen sooner, without declaring what the final outcome must be.\n\nThere is another perspective to keep in view: Halbach’s relatives opposed early release at a December 11 hearing, according to the supplied outline. That opposition is part of the context surrounding the decision, not a reason to misstate its effect. The commutation did not itself release Dassey, and the reports do not say the relatives’ position changed the new eligibility date. The public story contains both the governor’s stated reasons and the family’s opposition; neither should be rewritten as a result the available material does not support.\n\nSo return to the number that opened this story: twelve years. Dassey’s reported eligibility for extended supervision has moved from 2048 to 2036. That is the practical payoff of the commutation, and it is significant precisely because it changes the timeline. But 2036 is not a promise, and January 1, 2027, was not the day he was freed. The sentence changed; the conviction remains; the disputed confession remains disputed.\n\nWhat happens next is therefore narrower—and less certain—than the headline might suggest. The commutation gives Dassey an earlier reported opportunity to be considered for extended supervision. Whether that opportunity results in release is not established by the reports, and the sources do not describe a new decision on his guilt or innocence. The clearest takeaway is also the easiest to lose in a fast-moving headline: a twelve-year shift in eligibility can reshape a person’s future, while leaving the most contested parts of the case unresolved.",
+        "tags": [
+          "Brendan Dassey",
+          "Making a Murderer",
+          "Tony Evers",
+          "Wisconsin",
+          "true crime",
+          "Netflix",
+          "Teresa Halbach",
+          "commutation",
+          "life sentence",
+          "extended supervision",
+          "criminal justice",
+          "documentary"
+        ],
+        "title": "Brendan Dassey’s Sentence Changed by 12 Years. His Conviction Didn’t."
+      },
+      "status": "completed",
+      "submitted_at": 1798860308,
+      "task_id": "j6XHFTZGmQtbKiXBTnjq2Y",
+      "title": "Longform narration draft | Brendan Dassey’s Life Sentence Commuted; Wisconsin Man Was Featured In ‘Making a Murderer’"
+    },
+    "astrotobby:4fbd6884de5bd4dcd958552b:script-expansion:v8:1": {
+      "account": 1,
+      "balance_after": 107,
+      "balance_before": 110,
+      "completed_at": 1798860430,
+      "created_at": 1798860365,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": 107,
+      "refresh_before": 110,
+      "rejection_history": [],
+      "result": {
+        "continuation": "One further piece of context is where this decision fell in the governor’s tenure. People reported that Evers was due to leave office in three days, while CNN characterized him as a lame-duck governor. Those descriptions tell us the decision came at the end of his time in office; they do not, by themselves, explain why he acted then, establish political calculations, or tell us what any other official might do. That distinction matters because a headline can make timing feel like an explanation. The supported explanation remains the one Evers gave: rehabilitation and the age at which Dassey was sentenced. Anything beyond that would be speculation.\n\nIt also helps to separate the reporting vocabulary from the action itself. Across the coverage, some accounts call the future possibility extended supervision, while others use parole eligibility. Those are the outlets’ descriptions of the pathway affected; the shared point is that the commutation brings forward eligibility, not that a release has been ordered. Readers should not treat the different labels as proof that two separate outcomes were granted. The accounts describe one commutation and one earlier opportunity for consideration.\n\nFor the same reason, the public debate should be assessed in layers. There is the governor’s explanation for changing the sentence; there is the family’s reported opposition at the December hearing; and there are the unresolved questions surrounding a conviction that drew wide attention through a documentary series. These perspectives can all be acknowledged without converting any one of them into a finding about guilt, innocence, or a future release decision. The record presented here supports a narrow conclusion: Evers changed the sentence and its reported timetable, while no new ruling on the conviction is described. That is a meaningful act with limits, and those limits are exactly what a careful account has to preserve."
+      },
+      "status": "completed",
+      "submitted_at": 1798860367,
+      "task_id": "bxrgQnQgpsYWkt86kcRe2K",
+      "title": "Longform sourced continuation 1 | Brendan Dassey’s Life Sentence Commuted; Wisconsin Man Was Featured In ‘Making a Murde"
+    },
+    "astrotobby:4fbd6884de5bd4dcd958552b:source-audit:v6": {
+      "account": 1,
+      "balance_after": 115,
+      "balance_before": 117,
+      "completed_at": 1798860255,
+      "created_at": 1798860205,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 115,
+      "refresh_before": 117,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "2005: Teresa Halbach was raped and murdered, according to the reports. CNN says Brendan Dassey confessed to participating with his uncle, Steven Avery, and that Halbach’s body was burned in a bonfire. [S2; S4]",
+          "2007: Dassey was convicted, according to People. The supplied accounts differ in how they describe the offenses. [S5; compare S2; S4]",
+          "2019: Evers denied Dassey’s commutation request, according to The Independent. [S3]",
+          "Friday, January 1, 2027: Wisconsin Gov. Tony Evers commuted Dassey’s life sentence. [S2; S3; S4; S5]",
+          "2036 rather than 2048: Dassey is reported to become eligible for extended supervision or parole, depending on the source’s terminology. [S2; S3; S4; S6]"
+        ],
+        "conflicts_or_unknowns": [
+          "The reports agree on a 12-year advancement but do not establish that Dassey will be released in 2036. The commutation should not be described as an immediate release or a guaranteed future release. [S2; S3; S4; S6]",
+          "ABC and Deadline describe eligibility for extended supervision; CNN and The Independent use parole eligibility or possible-release language. The supplied excerpts do not include the commutation document or explain the legal mechanics. [S2; S3; S4; S6]",
+          "The accounts variously describe the offenses as rape and murder or murder and sexual assault. The excerpts do not resolve the precise legal counts or explain the terminology difference. [S2; S4; S5]",
+          "CNN reports a confession and describes Dassey’s and Avery’s alleged conduct. The excerpts do not independently establish every detail of the confession or the bonfire account. [S4]",
+          "The quoted family opposition is not attributed by name in the excerpts. The bundle does not establish that the quoted speaker represented every family member. [S2; S3]",
+          "Most excerpts call Making a Murderer a 2015 series; Deadline’s excerpt says 2016. The supplied material does not explain the discrepancy. [S2; S3; S4; S6]",
+          "Unknown from the supplied reports: the exact legal terms and conditions of the commutation; whether Dassey will qualify for, apply for, or be granted release or extended supervision in 2036; the full basis for Evers’ decision; the identity and complete statement of the family member quoted; and any specific response to the commutation from Dassey, his counsel, prosecutors, or the incoming governor.",
+          "S1 is an aggregator-style feed excerpt rather than substantive reporting, and S6’s supplied article text is incomplete. They should not carry facts unsupported by substantive excerpts from other publishers. [S1; S6]"
+        ],
+        "core_story_facts": [
+          "On Friday, January 1, 2027, Wisconsin Gov. Tony Evers commuted Brendan Dassey’s life sentence; the reports describe a change to his sentence, not an immediate release. [S2; S3; S4; S5]",
+          "The commutation advances Dassey’s reported eligibility for extended supervision outside prison from 2048 to 2036, a 12-year change. The sources’ terminology varies, and none establishes that he will actually be released in 2036. [S2; S3; S4; S6]",
+          "Dassey was a teenager when convicted in connection with the 2005 rape and murder of Teresa Halbach; CNN says he was 16 when he confessed and identifies Steven Avery as his uncle and alleged accomplice. [S2; S4; S5]",
+          "People identifies Dassey’s convictions as 2007 murder and sexual assault convictions, while other reports describe them as rape and murder; the excerpts do not resolve the difference in legal terminology. [S2; S3; S4; S5]",
+          "Evers cited Dassey’s rehabilitation and young age at sentencing as reasons for the commutation. [S5]",
+          "The decision came after Evers denied Dassey’s commutation request in 2019; The Independent attributes that earlier denial to a policy against sentence reductions. [S3]",
+          "A member of Halbach’s family opposed reducing Dassey’s sentence, saying it was deeply upsetting to the family and community; The Independent reports the family argued early release would send a “painful message.” [S2; S3]",
+          "Wisconsin prosecutors have maintained that Dassey’s confession was voluntary, according to ABC. The excerpt does not report a new prosecutorial response to the commutation. [S2]"
+        ],
+        "critical_context": [
+          "The 2036 date is an eligibility date in the supplied reports, not a confirmed release date. Use the narrower supported description: the commutation advanced the reported earliest eligibility date by 12 years. [S2; S3; S4; S6]",
+          "Dassey’s case was documented in Netflix’s Making a Murderer. The series’ year is reported as 2015 by ABC, The Independent, and CNN, but as 2016 by Deadline; the documentary connection does not itself establish the commutation’s legal basis. [S2; S3; S4; S6]",
+          "People says Evers was due to leave office in three days, and CNN calls him a lame-duck governor. These are contextual details, not evidence of why he granted the commutation. [S4; S5]"
+        ],
+        "supported_facts": [
+          "Evers commuted Dassey’s life sentence on Friday, January 1, 2027. Reports were published January 1–2. [S2; S3; S4; S5]",
+          "The reported effect is eligibility for extended supervision outside prison in 2036 instead of 2048, a 12-year advancement; CNN and The Independent also describe it as parole eligibility or possible release. [S2; S3; S4; S6]",
+          "Reports identify Dassey as a teenager when convicted in connection with the 2005 rape and murder of photographer Teresa Halbach. CNN says he was 16 when he confessed to authorities and describes Avery as his uncle. [S2; S4; S5]",
+          "People says Dassey’s convictions were in 2007 for murder and sexual assault; other excerpts describe his conviction as rape and murder. [S2; S4; S5]",
+          "Evers cited Dassey’s rehabilitation and young age at sentencing as reasons for commuting the sentence. [S5]",
+          "The Independent reports Evers denied Dassey’s commutation request in 2019 and says Evers then maintained a policy against granting sentence reductions. People says the 2027 action contrasted with Evers’ previous declaration that he would not grant commutations as a policy. [S3; S5]",
+          "A member of Halbach’s family said the possibility of a reduced sentence was deeply upsetting to the family and community. The Independent also reports the family argued early release would send a “painful message.” [S2; S3]",
+          "ABC reports that Wisconsin prosecutors have long maintained Dassey’s confession was voluntary. [S2]",
+          "CNN reports Dassey was 37 at publication. People says Evers was due to leave office in three days; CNN describes him as a lame-duck governor. [S4; S5]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798860205,
+      "task_id": "4Zae4dSH2B3c832vbMZzfp",
+      "title": "Longform source audit | Brendan Dassey’s Life Sentence Commuted; Wisconsin Man Was Featured In ‘Making a Murderer’"
+    },
+    "astrotobby:4fbd6884de5bd4dcd958552b:story-outline:v7": {
+      "account": 1,
+      "balance_after": 112,
+      "balance_before": 115,
+      "completed_at": 1798860307,
+      "created_at": 1798860255,
+      "credit_usage": 3,
+      "profile": "lite",
+      "refresh_after": 112,
+      "refresh_before": 115,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not imply Dassey has been freed: the commutation sets an earlier transition to extended supervision in 2036, not immediate release.",
+          "Do not describe the commutation as a pardon, exoneration, acquittal, or court finding that his confession was false.",
+          "Do not present the disputed confession or claims of coercion as settled fact; include both the defense argument and prosecutors’ position.",
+          "Do not use the documentary’s renewed public attention as evidence that the conviction was overturned.",
+          "Do not speculate about future supervision conditions or whether a new-trial request will succeed."
+        ],
+        "central_question": "What did Wisconsin Gov. Tony Evers change by commuting Brendan Dassey’s life sentence—and what remains unchanged in the case that made him known through Making a Murderer?",
+        "hook": "Open on the striking contrast: Dassey’s sentence now points to extended supervision in 2036 instead of 2048—a 12-year shift, but not immediate release. Set up the distinction between shortening a sentence and overturning a conviction; resolve it midway through the video.",
+        "movements": [
+          "1. The date that moved—but not to today | 0:00–1:10. Establish that Evers commuted Dassey’s life sentence on Jan. 1, 2027, shortly before leaving office. Clarify that a commutation reduces a sentence; it is not a pardon or exoneration. Re-hook: The sentence is shorter, but the story began with a confession Dassey gave at 16.",
+          "2. The confession at the center of the case | 1:10–2:25. Briefly explain Dassey’s 2005 confession concerning the rape and murder of photographer Teresa Halbach, his later claim that it was made up, and its central role at trial. Balance the defense’s coercion and intellectual-impairment arguments against prosecutors’ position that the confession was voluntary. Note AP’s reporting that authorities had no physical evidence tying Dassey to the crimes, while the jury convicted him. Re-hook: Making a Murderer renewed scrutiny, but did not undo the verdict.",
+          "3. The court path closes | 2:25–3:40. Summarize the post-conviction challenge: a federal magistrate judge found the confession coerced, the full Seventh Circuit upheld the conviction 4–3, and the U.S. Supreme Court declined to hear the appeal in 2018. Emphasize that the conviction remained in place. Re-hook: With the court route stalled, Dassey sought relief through a different power—the governor’s commutation process.",
+          "4. What commutation could—and could not—decide | 3:40–5:05. Explain that Dassey applied through Wisconsin’s renewed process for people serving juvenile life sentences; he was convicted at 16 and had served more than 20 years. The process considered public safety, justice, prison conduct, rehabilitation and impact on victims and community. Note his continued denial of harming Halbach and the governor’s office account of his education, training and voluntary activities. Mid-video payoff: the commutation changed the sentence timeline, not the conviction or the disputed facts; the new supervision date is 2036 rather than 2048. Re-hook: That decision came despite opposition from Halbach’s relatives.",
+          "5. The decision and those who opposed it | 5:05–6:30. Report that Halbach’s relatives opposed early release at the Dec. 11 hearing; her cousin Jennifer Camp described the prospect of a reduced sentence as deeply upsetting. Include former prosecutor Ken Kratz’s criticism as reported by AP. Contrast their objections with Dassey’s attorneys, who had sought immediate release and described the commutation as progress while acknowledging that freedom remained years away. Re-hook: The headline says “commuted”; the practical result is an earlier date, not a resolution of the loss or the conviction.",
+          "6. The payoff: what changed, and what did not | 6:30–7:45. State the outcome precisely: AP reports a transition to extended supervision outside prison in 2036 rather than 2048; conditions had not yet been determined. Dassey remains convicted, and the commutation is not a finding that his confession was false. A new-trial request would be separate and would depend on a judge finding new evidence warrants it. Close on the supported payoff: the decision moves the prospect of life outside prison 12 years closer without resolving the contested confession or the impact of Halbach’s murder on her family. Reporting base: Associated Press, Wisconsin Public Radio and PBS NewsHour.",
+          "payoff the sentence now points to extended supervision in 2036 rather than 2048, but Dassey remains convicted and the commutation does not decide whether his confession was reliable. The outcome is meaningful sentence relief, not immediate freedom or exoneration."
+        ],
+        "payoff": "The sentence now points to extended supervision in 2036 rather than 2048, but Dassey remains convicted and the commutation does not decide whether his confession was reliable. The outcome is meaningful sentence relief, not immediate freedom or exoneration."
+      },
+      "status": "completed",
+      "submitted_at": 1798860256,
+      "task_id": "Z7hMfzNFbBbzt56EAMeYwK",
+      "title": "Longform story outline | Brendan Dassey’s Life Sentence Commuted; Wisconsin Man Was Featured In ‘Making a Murderer’"
     },
     "astrotobby:51b1a49ec591ca7b7e42d76d:final-review:v8": {
       "account": 1,
@@ -31060,6 +31264,51 @@
       "submitted_at": 1798807042,
       "task_id": "EV7mGwe4ytpTUuqojcU9Ed",
       "title": "Longform story outline | Dave Chappelle Makes Homophobic Joke About Andy Cohen’s Engagement During ‘New Year’s Eve Live’"
+    },
+    "astrotobby:f67b04c4985e81e0df57f0e1:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 105,
+      "balance_before": 105,
+      "completed_at": 1798860503,
+      "created_at": 1798860489,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 105,
+      "refresh_before": 105,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and complete source excerpts are not visible in the provided message, so I cannot assess them or assign meaningful scores."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798860490,
+      "task_id": "cjdaPTxKW8MXemJDw6rFzN",
+      "title": "Independent engagement re-review 0 | Brendan Dassey’s Life Sentence Commuted; Wisconsin Man Was Featured In ‘Making a Mu"
+    },
+    "astrotobby:f67b04c4985e81e0df57f0e1:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_before": 104,
+      "created_at": 1798860530,
+      "last_checked_at": 1798860955,
+      "last_error": "account-1: Manus task bKhym8ZoEPN2QpxyMZUBpx did not complete inside 420s (last status: running)",
+      "profile": "lite",
+      "refresh_before": 104,
+      "rejection_history": [],
+      "status": "submitted",
+      "submitted_at": 1798860531,
+      "task_id": "bKhym8ZoEPN2QpxyMZUBpx",
+      "title": "Manus targeted engagement revision 1 | Brendan Dassey’s Life Sentence Commuted; Wisconsin Man Was Featured In ‘Making a "
     },
     "astrotobby:f6851c969411d632e61df92f:engagement-revision:v8:1": {
       "account": 4,
