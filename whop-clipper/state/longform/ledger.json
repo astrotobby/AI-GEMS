@@ -181608,26 +181608,28 @@
       "owner_account": "chanzera3@gmail.com",
       "slot": "18:00",
       "publish_at": "2027-01-02T15:00:00+00:00",
-      "workflow_run_id": "53168095408",
+      "workflow_run_id": "53236189556",
       "workflow_run_attempt": "1",
-      "artifact_name": "longform-digital_nomad-53168095408",
+      "artifact_name": "longform-digital_nomad-53236189556",
       "title": "",
       "topic_title": "",
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "failed",
-      "attempt_count": 1,
+      "status": "researching",
+      "attempt_count": 2,
       "created_at": "2027-01-01T16:50:18.900377+00:00",
-      "updated_at": "2027-01-01T16:54:29.988012+00:00",
-      "failure": {
-        "stage": "researching",
-        "type": "RuntimeError",
-        "message": "Gemini visual verifier returned an invalid result object.",
-        "failed_at": "2027-01-01T16:54:29.016712+00:00",
-        "retry_after": "2027-01-01T17:24:29.016712+00:00",
-        "attempt_count": 1
-      }
+      "updated_at": "2027-01-02T02:36:00.156017+00:00",
+      "attempt_history": [
+        {
+          "stage": "researching",
+          "type": "RuntimeError",
+          "message": "Gemini visual verifier returned an invalid result object.",
+          "failed_at": "2027-01-01T16:54:29.016712+00:00",
+          "retry_after": "2027-01-01T17:24:29.016712+00:00",
+          "attempt_count": 1
+        }
+      ]
     }
   },
   "recent_topics": [
