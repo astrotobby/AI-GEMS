@@ -1,11 +1,11 @@
 {
   "accounts": {
     "account-1": {
-      "checked_at": 1798856140,
+      "checked_at": 1798859128,
       "max_refresh_credits": 300,
       "next_refresh_time": 1798923600,
-      "refresh_credits": 167,
-      "total_credits": 167
+      "refresh_credits": 117,
+      "total_credits": 117
     },
     "account-2": {
       "checked_at": 1798016710,
@@ -33461,6 +33461,170 @@
       "task_id": "jbFjLQNNSaGZLigobK77Gb",
       "title": "Longform story outline | Musk's SpaceX says it restricted Starlink in Ukraine over drone use"
     },
+    "digital_nomad:1c75f52d4b6c9b2799f5bb6f:source-audit:v6": {
+      "account": 1,
+      "balance_after": 146,
+      "balance_before": 148,
+      "completed_at": 1798858240,
+      "created_at": 1798858187,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 146,
+      "refresh_before": 148,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "June 2024–December 2026: The reported title-sharing period for Claude on the web and Claude Desktop, across all plans. OpenTools calls it 31 months; India Today says around two-and-a-half years. [S1; S3]",
+          "September 2025–July 2026: Mobile-app versions may have shared device location in some cases if Claude had location access. [S1; S5; S7]",
+          "January 1, 2027: Anthropic disclosed the issue in a Claude Help Center notice described as dated January 1. [S1; S3; S6]",
+          "January 1–2, 2027: Dates on the supplied reports are publication dates, not dates when the sharing began or ended. [S1–S8]"
+        ],
+        "conflicts_or_unknowns": [
+          "Duration descriptions vary—31 months, around two-and-a-half years, and more than two years—but the reports give the same June 2024–December 2026 period. [S1; S3; S6]",
+          "Some reports mention only titles and location; others also mention page addresses and possible prompt-related exposure. The narrower excerpts may omit details and do not establish that those other fields were not shared. [S1; S2; S3; S4; S5; S7]",
+          "XDA says titles sometimes contained initial prompts verbatim; other reports say page addresses could reveal prompt-related information. The supplied evidence does not establish that complete conversations were sent. [S3; S4; S5]",
+          "Location sharing was described as limited or conditional on Claude’s mobile app having location access, not as applying to every user or session. [S1; S5; S7]",
+          "Engadget reports Sift assured Anthropic that chat titles were not used to train its models; that does not establish whether data was used for other purposes, retained, or deleted. [S7]",
+          "The supplied excerpts do not state how many users or records were affected; whether records were accessed, further disclosed, retained, or deleted; the precision of location data; what remediation Anthropic implemented; or whether users received notification beyond the Help Center notice.",
+          "Thought Catalog reports an apology for a separate Claude Desktop fraud-prevention test but gives no details about the test or whether it was connected to this incident. [S6]"
+        ],
+        "core_story_facts": [
+          "Anthropic said it unintentionally sent Claude chat, project, and artifact titles to Sift, a vendor it uses to detect fake accounts and fraud; a Claude Help Center notice about the sharing was dated January 1, 2027. [S1; S3; S6; S7]",
+          "The reported title-sharing period was June 2024 through December 2026, covering Claude on the web and Claude Desktop across all subscription plans. [S1; S3; S6]",
+          "XDA reports that chat titles were usually generated topic summaries, but sometimes contained user-set titles or initial prompts verbatim; the reports do not establish that full chat transcripts were sent. [S5]",
+          "Several reports say page addresses or URLs were also sent; The Verge says some were addresses to pre-filled prompts and could reveal information about a chat. The supplied excerpts do not establish what any particular address revealed. [S3; S4; S5; S7]",
+          "In some cases Sift may have received device-location data from Claude’s mobile app when it had location access; reports give the relevant app-version period as September 2025 through July 2026. [S1; S5; S7]",
+          "Anthropic acknowledged that Sift did not need the information and that Anthropic should not have sent it. [S3; S8]",
+          "Engadget reports Sift assured Anthropic that chat titles were not used to train Sift’s models; the reports do not establish other vendor uses, retention, or deletion. [S7]",
+          "Thought Catalog reports that engineering chief Rahul Patil apologized for the delay in notifying users and for a separate fraud-prevention test in Claude Desktop; the excerpt gives no further details about that test. [S6]"
+        ],
+        "critical_context": [
+          "Sift was described as a third-party vendor Anthropic used for fraud detection, not as the Claude service itself. [S1; S3; S7]",
+          "The sources describe different data types: titles, page addresses, and, in some mobile cases, location. Do not conflate these with proof that full conversations were shared. [S3; S4; S5; S7]",
+          "The mobile-location account is conditional on app location access and a limited date window; it should not be generalized to all Claude users. [S1; S5; S7]",
+          "The claim about model training is a reported assurance from Sift to Anthropic, not proof of deletion or non-use for every purpose. [S7]",
+          "The supplied reports establish no count of affected users, documented downstream misuse, or specific remediation outcome."
+        ],
+        "supported_facts": [
+          "Anthropic said it unintentionally sent chat, project, and artifact titles to Sift, a vendor used to detect fake accounts and fraud. [S1; S3; S7]",
+          "OpenTools and India Today report that title sharing ran from June 2024 through December 2026 and covered Claude web and Desktop across all plans. [S1; S3]",
+          "XDA says titles were mostly generated topic summaries, but sometimes included user-set titles or initial prompts verbatim. [S5]",
+          "India Today, The Verge, XDA, and Engadget also describe page addresses or URLs as shared data; The Verge says some could be addresses to pre-filled prompts. [S3; S4; S5; S7]",
+          "OpenTools, XDA, and Engadget report that mobile location may have been collected in some cases when the app had location access, during September 2025–July 2026. [S1; S5; S7]",
+          "Engadget reports Sift assured Anthropic that chat titles were not used to train Sift’s models. [S7]",
+          "India Today and SSBCrack report Anthropic’s statement that Sift did not need the information and that Anthropic should not have sent it. [S3; S8]",
+          "Thought Catalog reports Rahul Patil’s apology for delayed notification and a separate Claude Desktop fraud-prevention test. [S6]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798858188,
+      "task_id": "6fm5MGsiSkqUPdWDs9skZi",
+      "title": "Longform source audit | Anthropic says it ‘unintentionally’ sent chat and location data to a third party"
+    },
+    "digital_nomad:1c75f52d4b6c9b2799f5bb6f:story-outline:v7": {
+      "account": 1,
+      "balance_after": 145,
+      "balance_before": 146,
+      "completed_at": 1798858274,
+      "created_at": 1798858241,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 145,
+      "refresh_before": 146,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the headline as though it proves details absent from the visible source.",
+          "Do not infer the third party’s identity, the transfer’s cause or scale, affected users, or any misuse or harm.",
+          "Keep Anthropic’s stated intent distinct from what is known about the reported transfer."
+        ],
+        "central_question": "What does Anthropic’s description of the transfer as unintentional explain—and what remains unknown about the chat and location data reportedly sent to a third party?",
+        "hook": "Opening 15-second curiosity loop: The report says both chat and location data were sent to a third party. What does “unintentional” tell us—and what does it leave unanswered about that transfer?",
+        "movements": [
+          "1. The transfer that raises two questions (0:00–1:10): Establish the reported transfer and frame the story around claimed intent versus reported data movement. Make clear that the full reports are not visible here, so the outline will distinguish supported facts from unknowns. Re-hook: The key is not just what the headline says was sent, but what the evidence can specify.",
+          "2. What the report says moved (1:10–2:20): Stay with the two categories named in the visible lead—chat and location. Add more precise definitions only if the source reports support them; do not infer contents, metadata, or location precision. Attribute the claim of unintentional transfer to Anthropic. Re-hook: “Unintentional” does not answer whether data actually left Anthropic.",
+          "3. Mid-video payoff: what “sent” establishes (2:20–3:35): Pay off the opening loop: the lead-story statement says data was sent to a third party, so calling the transfer unintentional is not the same as saying no transfer occurred. The visible material does not identify the recipient or establish the transfer’s scope. Re-hook: Knowing a transfer was reported is only part of the story; what can the evidence show about its reach?",
+          "4. Scope and consequences: evidence, not inference (3:35–4:50): Check the reports for supported details about who was affected, how much data was involved, when it happened, and what the third party received. Include only explicit findings; leave unsupported points unresolved. Do not imply misuse or harm without evidence. Re-hook: The most defensible takeaway may be narrower—and more useful—than speculation about what happened next.",
+          "5. Close on the supported takeaway (4:50–6:00): Recap only what the visible lead supports: Anthropic says the transfer was unintentional, and chat and location data were reportedly sent to a third party. Distinguish those points from unanswered questions about the recipient, scope, and consequences. Before recording, consult the full reports to add or substantiate any further specifics."
+        ],
+        "payoff": "“Unintentional” describes Anthropic’s stated intent; by itself, it does not settle what data crossed to whom or what followed. That distinction is the supported takeaway—not a conclusion about the transfer’s scope or consequences."
+      },
+      "status": "completed",
+      "submitted_at": 1798858241,
+      "task_id": "KdcDxFvV8LxBJC424thnBu",
+      "title": "Longform story outline | Anthropic says it ‘unintentionally’ sent chat and location data to a third party"
+    },
+    "digital_nomad:203ea3b18df56c5b215a665b:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 160,
+      "balance_before": 160,
+      "completed_at": 1798857657,
+      "created_at": 1798857642,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 160,
+      "refresh_before": 160,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration, full source excerpts, and requested output schema were not visible in the prompt, so the review cannot be completed without accessing the attachment."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798857643,
+      "task_id": "9cDHe59Muw5wZyXvGVa4Qr",
+      "title": "Independent engagement re-review 0 | Anthropic says some Claude user data was 'unintentionally' sent to a fraud detectio"
+    },
+    "digital_nomad:203ea3b18df56c5b215a665b:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 158,
+      "balance_before": 159,
+      "completed_at": 1798857732,
+      "created_at": 1798857687,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 158,
+      "refresh_before": 159,
+      "rejection_history": [],
+      "result": {
+        "narration": "A chat title about pins and needles appeared in a background request from Claude Desktop to an outside company. No one needed to read the conversation to guess what it was about. The title alone gave the subject away. Anthropic says some Claude user data was sent to a fraud detection vendor unintentionally. The company says chat, project and artifact titles were shared for more than two years. Here’s what went out, who was affected, and what Anthropic says it is doing now.\n\nThe example came from AI researcher David Bellamy, who found a cached record of network requests on his Mac. The entry was dated September 11, 2026. It read, “B12 and pins and needles relief – Claude.” The record also included an account identifier, a link to the chat and diagnostic information about the computer. The title wasn’t the conversation itself. But it was enough to reveal the topic.\n\nAnthropic described the issue in a support article updated on January 1. It said titles associated with chats, projects and artifacts had been sent to Sift, a company that provides fraud prevention services. The sharing happened from June 2024 through December 2026. Anthropic called it unintentional. The company’s notice did not say how many accounts were involved.\n\nThat example helps explain the central problem. Claude automatically creates titles for conversations, projects and artifacts. Users can also rename chats themselves. Anthropic acknowledged that automatically generated titles can sometimes repeat a user’s prompt word for word. So a title that looks like a short label can contain the very words a person entered into a conversation.\n\nThe title travelled as part of a background request—what developers sometimes call a payload. In plain terms, that’s the information an app sends when it contacts another service. The title wasn’t the only information involved. Anthropic also said some webpage addresses were sent. These included links with pre-filled prompts. In developer tools such as the Claude Console, an address could contain a live search query or the beginning of a prompt in the Playground.\n\nIn limited circumstances, mobile device location was also shared. This applied when a user had given Claude’s mobile app permission to access their location. Anthropic says that location data was sent between September 2025 and July 2026. That window was shorter than the period when titles were being shared, and the location sharing depended on the app having permission.\n\nThe title exposure covered web and desktop users on every subscription plan. Some Claude Code and Claude Duet sessions were also affected, but for shorter periods. Claude Code on the web was affected from January through May 2026; sessions in the desktop app were affected during 2026. Claude Duet sessions were affected from September through December 2026. The dates vary by product, so the disclosure does not describe one identical period for every Claude user.\n\nAnd not every way of using Claude sent titles to Sift. Anthropic said the issue did not affect the direct Claude API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, the command-line version of Claude Code, third-party desktop modes or Claude for Government. That distinction matters: the exposure depended on the product and route, not simply on whether someone used Claude.\n\nSo why was Sift receiving information connected to conversations at all? Sift is a fraud prevention service. Companies use services like it to help identify fake accounts, bots and other suspicious activity. Anthropic listed Sift among its subprocessors for abuse detection. A subprocessor is an outside company that helps a service run or perform a particular task. Seeing a fraud vendor on that kind of list may explain its role. It does not, by itself, tell a user what information the vendor receives in practice.\n\nAnthropic said the chat titles were not used to train outside machine-learning models. According to the company, Sift assured it that the data remained within fraud detection systems. Anthropic also said it and Sift were working together to delete the relevant records. Those assurances address what the vendor says it did with the information. They do not change the fact that titles and other details were transmitted.\n\nThe disclosure came just days after Anthropic removed device fingerprinting code from Claude apps. That code gathered background information about a device. The company’s chief technology officer, Rahul Patil, said the engineering team had reviewed privacy systems, found mistakes and planned to publish new privacy principles while auditing vendor relationships. The two disclosures are close in time, but they describe different data practices. The Sift issue involved information sent to a fraud detection service; the earlier change involved device fingerprinting.\n\nFor users, one practical limitation remains: Anthropic’s public notices did not provide a way to check whether a particular chat title was among the records sent to Sift. The company recommended updating mobile apps to version 1.260709 or later, refreshing open browser tabs and fully restarting desktop apps. Those steps address the client software. They cannot tell an individual whether a past title was transmitted.\n\nThe lesson is specific. A chat title can reveal sensitive context even when the conversation stays unread. A link can carry a search query or part of a prompt. And an app’s background connection to a third-party service can move information users may not expect to travel. Anthropic says the sharing happened unintentionally and that the records are being deleted. The title Bellamy found shows why the small details around a conversation can matter as much as the conversation itself."
+      },
+      "status": "completed",
+      "submitted_at": 1798857687,
+      "task_id": "2HACGpK825eBA5jHYpJpMY",
+      "title": "Manus targeted engagement revision 1 | Anthropic says some Claude user data was 'unintentionally' sent to a fraud detect"
+    },
+    "digital_nomad:203ea3b18df56c5b215a665b:engagement-revision:v3:1:length-repair:v1": {
+      "account": 1,
+      "balance_after": 157,
+      "balance_before": 158,
+      "completed_at": 1798857759,
+      "created_at": 1798857732,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 157,
+      "refresh_before": 158,
+      "rejection_history": [],
+      "result": {
+        "evidence_sufficient": false,
+        "narration": "",
+        "reason": "The source excerpts are truncated and do not support enough distinct details for a useful narration of at least 1,000 words without relying on unsupported claims or padding."
+      },
+      "status": "completed",
+      "submitted_at": 1798857733,
+      "task_id": "BeGGBf6THFgmmq3FEwiTYu",
+      "title": "Manus length repair 1 | Anthropic says some Claude user data was 'unintentionally' sent to a fraud detection vendor"
+    },
     "digital_nomad:223a49347ddb1e25c08681b6:engagement-revision:v8:1": {
       "account": 1,
       "balance_before": 112,
@@ -34007,6 +34171,101 @@
       "task_id": "o9qaujscrcYTTuNCi8Vdc4",
       "title": "Longform story outline | Musk's SpaceX says it restricted Starlink in Ukraine over drone use"
     },
+    "digital_nomad:2c9a68914687b157c9b4b861:source-audit:v6": {
+      "account": 1,
+      "balance_after": 161,
+      "balance_before": 163,
+      "completed_at": 1798857608,
+      "created_at": 1798857556,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 161,
+      "refresh_before": 163,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "June 2024–December 2026: Thought Catalog and SSBCrack report that titles from Claude web and desktop apps were sent to Sift during this period; Thought Catalog says this applied across all plans. [S6; S8]",
+          "September 11, 2026: Startup Fortune says researcher David Bellamy found a Claude Desktop request to Sift containing a chat title. [S1]",
+          "September 2025–July 2026: The reported window for possible mobile-location collection, conditional on the user having granted the Claude mobile app location access. [S4; S7]",
+          "New Year’s Eve / January 1, 2027: Breitbart reports a CTO apology on New Year’s Eve; Thought Catalog says Anthropic disclosed the issue on January 1. The excerpts do not establish the precise sequence. [S3; S6]"
+        ],
+        "conflicts_or_unknowns": [
+          "Breitbart says the data possibly included prompt text, but the other supplied excerpts do not corroborate that possibility. The reports support titles and certain page addresses more consistently. [S3; S4; S7]",
+          "Engadget and Dukagjini describe location collection as limited and dependent on the user granting mobile-app location access. Do not generalize it to all Claude users. [S4; S7]",
+          "The clearest recurring scope is Claude web and desktop. Startup Fortune additionally mentions some Claude Code and Claude Duet sessions, which the other supplied reports do not substantiate. [S1; S4; S6; S7]",
+          "The excerpts differ or lack enough detail to establish exactly when users were notified or whether the reported apology preceded public disclosure. [S3; S6]",
+          "Startup Fortune names David Bellamy and a dated request; JournalArta describes a user exposing a testing tool. The excerpts do not establish whether these are the same discovery. [S1; S2]",
+          "The supplied reports do not give the number of affected users or records, the number of location-sharing cases, or evidence that prompt text was actually sent. [S1–S8]",
+          "Anthropic said Sift did not use chat titles to train its models and was deleting the data, but the supplied material does not independently verify those statements or confirm deletion was completed. [S2; S7]",
+          "The excerpts do not establish that Sift misused the data or that model training occurred. They also do not provide a legal finding about consent or notification. [S1–S8]"
+        ],
+        "core_story_facts": [
+          "Anthropic acknowledged that it unintentionally sent Claude user data to Sift, a fraud-prevention vendor, and said Sift did not need all of that data. [S2; S4; S7]",
+          "The reported data included chat, project, and artifact titles from Claude’s web and desktop apps; reports specify June 2024 through December 2026, and Thought Catalog says the sharing covered all plans. [S4; S6; S8]",
+          "Certain page addresses were also reported as data sent to Sift. [S3; S4; S7]",
+          "In limited cases, Sift may have received mobile-device location from September 2025 through July 2026, conditional on the user having granted Claude’s mobile app location access. [S4; S7]",
+          "Startup Fortune says researcher David Bellamy found a Claude Desktop request to Sift dated September 11, 2026, containing a chat title. JournalArta separately reports that a user exposed a testing tool before Anthropic acknowledged the sharing; the excerpts do not confirm these accounts describe the same discovery. [S1; S2]",
+          "Anthropic said Sift had not used chat titles to train its models and was deleting the data; the supplied excerpts do not independently verify completed deletion. [S2; S7]",
+          "Thought Catalog reports that Anthropic’s engineering chief Rahul Patil apologized for the delay in notifying users; Breitbart reports a CTO apology on New Year’s Eve. The excerpts do not resolve the exact timing or relationship between these reports. [S3; S6]"
+        ],
+        "critical_context": [
+          "Frame this as reported unintended sharing of specified data with Anthropic’s fraud vendor, not as proof that all conversations or prompts were exposed. [S2; S3; S4; S7]",
+          "Keep mobile-location sharing conditional on the user having granted location access, and distinguish the recurring web/desktop scope from Startup Fortune’s less-corroborated mention of Claude Code and Claude Duet. [S1; S4; S6; S7]",
+          "Attribute the no-training and deletion statements to Anthropic or Sift as reported; the supplied excerpts do not independently verify them. [S2; S7]",
+          "The supplied excerpts support reports of inadequate user notification, but do not establish a legal finding or prove a lack of consent. [S2; S3]",
+          "Startup Fortune also contains unrelated material about European AI compute; it does not substantiate the Sift data-sharing story and should not be used to frame it. [S1]"
+        ],
+        "supported_facts": [
+          "Anthropic uses Sift, a third-party vendor, for fraud prevention, including detecting fake accounts and fraud. [S1; S6; S7]",
+          "Anthropic said chat, project, and artifact titles were unintentionally sent to Sift from Claude web and desktop apps. Reports give the period as June 2024 through December 2026; Thought Catalog specifies all plans. [S4; S6; S8]",
+          "Certain page addresses were also reported as included in the data sent. [S3; S4; S7]",
+          "Anthropic described mobile-location sharing as limited and conditional on a user having granted the Claude mobile app location access, with a reported period of September 2025 through July 2026. [S4; S7]",
+          "Anthropic said Sift did not need the data and that it should not have been sent. [S2; S4]",
+          "Anthropic said Sift did not use chat titles to train its models and was deleting the data; these statements are not independently verified in the supplied excerpts. [S2; S7]",
+          "Startup Fortune describes researcher David Bellamy finding a Claude Desktop request to Sift on September 11, 2026, containing a chat title. JournalArta separately says a user exposed a testing tool before Anthropic acknowledged the sharing. [S1; S2]",
+          "Thought Catalog says Anthropic disclosed the issue in a Claude Help Center article on January 1, 2027, and that engineering chief Rahul Patil apologized for the notification delay. Breitbart reports a CTO apology on New Year’s Eve; the excerpts do not reconcile the timing. [S3; S6]",
+          "Startup Fortune says Anthropic lists Sift among its subprocessors for fraud and abuse detection. [S1]",
+          "SSBCrack says chat titles can be brief summaries generated by Claude, but the supplied excerpt ends mid-sentence and does not provide the rest of that explanation. [S8]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798857556,
+      "task_id": "VBWnpPkGrGwARaeWHyhqZc",
+      "title": "Longform source audit | Anthropic says some Claude user data was 'unintentionally' sent to a fraud detection vendor"
+    },
+    "digital_nomad:2c9a68914687b157c9b4b861:story-outline:v7": {
+      "account": 1,
+      "balance_after": 160,
+      "balance_before": 161,
+      "completed_at": 1798857636,
+      "created_at": 1798857609,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 160,
+      "refresh_before": 161,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not equate a transfer to a vendor with public disclosure, misuse, or a confirmed breach; the available material does not establish those outcomes.",
+          "Do not invent the data types, number of users, timeframe, transfer mechanism, vendor access or retention, cause, or remediation.",
+          "Keep the distinction between Anthropic’s stated claim and details that remain unknown."
+        ],
+        "central_question": "What does Anthropic’s statement that some Claude user data was unintentionally sent to a fraud-detection vendor establish—and what remains unknown?",
+        "hook": "Anthropic says some Claude user data was sent to a fraud-detection vendor unintentionally. What data went, and what does that word actually tell us?",
+        "movements": [
+          "0:00–1:15 — Open with the word “unintentionally.” State the reported transfer precisely, then establish the gap: the available source does not specify what data, how much, or what happened after it arrived. Re-hook: What does “some user data” mean here?",
+          "1:15–2:30 — Separate the known claim from the unknowns. Known: Anthropic describes an unintended transfer to a fraud-detection vendor. Not established: data categories, affected-user count, timeframe, vendor access or retention, or further exposure. Re-hook: The key distinction leads to what the statement does—and does not—resolve.",
+          "2:30–3:45 — Mid-video payoff: “Unintentionally” characterizes the sending as unintended; it does not reveal the data’s contents or the incident’s consequences. Avoid asserting access, misuse, deletion, or exposure. Re-hook: To judge significance, the missing details matter more than the label.",
+          "3:45–5:00 — Identify the evidence needed to assess the incident: what data was included, how many users and what period were involved, what the vendor received or could access, whether it retained the data, and what steps followed. Frame each as an open question, not a fact. Re-hook: Without those answers, neither “nothing happened” nor “conversations were exposed” is supported.",
+          "5:00–6:30 — Return to the stated transfer and give a bounded conclusion: the available source supports that Anthropic reported an unintended transfer, but not its contents, scale, handling, or impact. Close with a standard for evaluating updates: look for specific information about data types, user scope, vendor handling, and remediation."
+        ],
+        "payoff": "The supported conclusion is narrow: Anthropic says some Claude user data was unintentionally sent to a fraud-detection vendor. The available material does not establish what the data contained, how many users were affected, how the vendor handled it, or what impact followed. The significance depends on those details."
+      },
+      "status": "completed",
+      "submitted_at": 1798857609,
+      "task_id": "Z28EXNZGVTtDSY58BqYGa6",
+      "title": "Longform story outline | Anthropic says some Claude user data was 'unintentionally' sent to a fraud detection vendor"
+    },
     "digital_nomad:2f18b1a28bbcf04b4eaaf298:source-audit:v6": {
       "account": 1,
       "balance_after": 31,
@@ -34545,6 +34804,186 @@
       "submitted_at": 1798003942,
       "task_id": "3WSPvz3q2CVX9Kw4SyFnsL",
       "title": "Longform story outline | Xbox service is ‘back to normal’ after this morning’s outage"
+    },
+    "digital_nomad:37d684f5763605fdde128b08:engagement-revision:v8:1": {
+      "account": 1,
+      "balance_before": 151,
+      "created_at": 1798857981,
+      "error": "account-1: Manus task.create returned HTTP 400 (unexpected error from node server)",
+      "profile": "lite",
+      "refresh_before": 151,
+      "rejection_history": [],
+      "safe_to_retry": true,
+      "status": "rejected",
+      "title": "Longform engagement rewrite 1 | US agencies must fix HaloPSA by 3 January , as AI tools hunt for ways in"
+    },
+    "digital_nomad:37d684f5763605fdde128b08:final-review:v8": {
+      "account": 1,
+      "balance_after": 151,
+      "balance_before": 152,
+      "completed_at": 1798857981,
+      "created_at": 1798857940,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 151,
+      "refresh_before": 152,
+      "rejection_history": [],
+      "result": {
+        "clarity": 8.0,
+        "hook": 8.0,
+        "overall": 7.0,
+        "pacing": 6.0,
+        "payoff": 8.0,
+        "repeated_ideas": [
+          "The narration repeatedly says the sources do not establish that AI agents found or enabled the HaloPSA exploit, and that active exploitation does not prove specific breaches or data theft."
+        ],
+        "retention": 7.0,
+        "specificity": 8.0,
+        "story_arc": 8.0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The 1,214-word narration is substantially longer than the stated 6:30 structure at a typical narration pace. Reconcile the target runtime or tighten the draft.",
+          "Consolidate repeated caveats about the lack of a proven link between AI-agent testing and exploitation, and about unknown incident consequences, so later sections can advance the story.",
+          "Repeated idea: The narration repeatedly says the sources do not establish that AI agents found or enabled the HaloPSA exploit, and that active exploitation does not prove specific breaches or data theft."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798857941,
+      "task_id": "W8zaVxKjdAhdhYXkk4Xaea",
+      "title": "Longform fact and retention review | US agencies must fix HaloPSA by 3 January , as AI tools hunt for ways in"
+    },
+    "digital_nomad:37d684f5763605fdde128b08:script-draft:v9": {
+      "account": 1,
+      "balance_after": 152,
+      "balance_before": 154,
+      "completed_at": 1798857939,
+      "created_at": 1798857886,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 152,
+      "refresh_before": 154,
+      "rejection_history": [],
+      "result": {
+        "description": "CISA’s HaloPSA deadline and reports of AI-agent testing appear side by side—but the evidence does not connect them. Here’s what the vulnerability reports establish, what they leave unanswered, and who the deadline covers.",
+        "narration": "A federal deadline is landing alongside a claim that AI agents were looking for a way into a HaloPSA system. Put those together and it sounds like one urgent story: AI found the flaw, attackers used it, and the government is racing to stop them. But the reporting supplied here does not establish that chain. It does report an actively exploited vulnerability and a separate account of AI-agent testing. So what, exactly, does the evidence connect—and what does it leave open?\n\nThe deadline is January 3, 2027. CISA added the HaloPSA vulnerability, CVE-2026-160777, nicknamed Halo2Shell, to its Known Exploited Vulnerabilities catalog on December 31, 2026. The reports say that listing led to a remediation deadline for federal civilian agencies. One source specifies Federal Civilian Executive Branch agencies, so this is not evidence that every government organization—or every HaloPSA customer—has the same order.\n\nThere is also a reason the notice is more than a routine reminder. The Hacker News and Crypto Briefing describe the flaw as actively exploited. That is a serious signal: the reporting says attackers are using the vulnerability. But the supplied excerpts do not say how many intrusions occurred, who was targeted, or whether any particular agency was compromised. Active exploitation establishes urgency. It does not fill in those missing details.\n\nAnd here is the first important distinction: the AI claim is not the explanation for that exploitation. The Next Web reports that AI agents tested one customer’s HaloPSA system more than three weeks before its January 1 report. That is a report about testing. It does not establish that those agents discovered Halo2Shell, exploited it, or were involved in the attacks CISA says are underway. Two worrying developments can appear in the same story without being the same event.\n\nTo see what makes Halo2Shell significant, look at the doorway the reporting describes. CISA’s quoted description identifies an authentication bypass involving HaloPSA’s /api/Tickets endpoint. Crypto Briefing says unauthenticated attackers could use it to run SQL commands against unpatched, self-hosted instances.\n\nIn plain English, authentication is the check that asks whether you’re allowed through the door. An authentication bypass is a flaw that may let someone get past that check. The endpoint named here is associated with tickets, and the reported risk involves SQL commands—instructions used to interact with a database. That is the technical shape of the vulnerability, as described in these excerpts. It is not proof that a particular attacker read, changed, or stole ticket data. The sources supplied here do not establish those outcomes.\n\nThat difference between a possible route and a confirmed result matters. A security report can tell us that a flaw allows a certain kind of access and that exploitation is happening, while still leaving the consequences of individual incidents unknown. If we turn “could run SQL commands” into “stole agency records,” we have crossed from explaining the report into inventing an incident. The evidence supports concern, not a made-up breach narrative.\n\nSo where does artificial intelligence fit? The Next Web’s account of agents testing a customer’s system points to a growing possibility: automated tools can be used to probe software. But the supplied material does not describe exactly what those agents did, what tools they used, what they found, or whether their testing was authorized. It does not show that an AI system identified this particular vulnerability. The account is a signal worth watching, not a technical postmortem of Halo2Shell.\n\nThere is another AI-related detail in the audit: in November 2026, the FBI warned about ARTEX, described as an AI hacking tool. But that mention is separate context. The excerpts do not say ARTEX was involved in HaloPSA, or that the reported agents were ARTEX. Combining those references into a claim that an AI hacking tool powered the HaloPSA attacks would go beyond what the sources establish.\n\nHere’s the mid-story answer to the question from the opening: the deadline and the AI-agent testing are both reported, but the material provided does not prove they are connected. The clearest, most concrete story is the vulnerability itself: a named HaloPSA flaw, an authentication bypass at a specified endpoint, reports of active exploitation, and a federal remediation deadline. The AI angle adds context about testing, not proof of how this flaw was found or used.\n\nThere is, however, a practical clue for organizations reviewing what happened. Lupovis advised searching HaloPSA tickets from December 1 onward for the terms “numa” or “authorized assessment.” Those are specific search suggestions in the reporting. The excerpts do not say that those terms were found in a particular organization’s tickets, or that either phrase confirms an attack. Think of them as prompts for a review, not a verdict. A search result would need to be assessed in context; the supplied sources do not give a basis for treating a match alone as proof of compromise.\n\nNow, who needs to act—and what does “fix it” mean in the available reporting? CISA’s KEV listing is described as triggering mandatory deadlines for federal civilian agencies, with the scope further specified as Federal Civilian Executive Branch agencies. The stated January 3 obligation concerns that group. The reports do not say the same deadline applies to every state or local government, every business, or every HaloPSA installation around the world.\n\nFor customers running HaloPSA on their own servers, the supplied sources state that the versions to install are 2.250.115 or beta 2.264.9. That is the available version information; the excerpts do not provide another fix version to substitute. If an organization is responsible for a self-hosted instance, the relevant question is whether it has installed one of the stated versions. The material here does not give instructions for cloud-hosted services or describe their update process, so it would be misleading to fill in those details.\n\nAnd the clock is part of the story. The January 3 date is close to the December 31 KEV listing, which is why the reports frame this as a short remediation window for the covered agencies. But a deadline is a requirement, not evidence of what happened afterward. These excerpts do not tell us which agencies completed remediation, whether every affected system was updated, or what CISA may report after January 3. Those outcomes remain to be seen.\n\nFor any organization sorting through the news, keep three questions separate. Is the organization covered by the reported federal requirement? Is it running a self-hosted HaloPSA instance, and has it installed one of the versions named in the reporting? And has it reviewed the suggested ticket clues from December 1 onward without mistaking a search term for proof? Those questions follow directly from what the sources say, while avoiding assumptions about the organization’s exposure or the result of any investigation.\n\nThe memorable takeaway is not that AI caused the HaloPSA attacks. The sources do not show that. It is that two kinds of evidence deserve different responses: a confirmed report of active exploitation warrants attention to the stated remediation, while an account of AI-agent testing warrants careful interpretation rather than a leap to attribution. For covered federal civilian agencies, the next stated milestone is January 3: address the flaw as required. After that, the important next development will be what reporting confirms about remediation and any additional evidence—not what a headline might lead us to assume.",
+        "tags": [
+          "HaloPSA",
+          "Halo2Shell",
+          "CVE-2026-160777",
+          "CISA",
+          "cybersecurity",
+          "AI agents",
+          "AI security",
+          "vulnerability",
+          "software patching",
+          "federal agencies",
+          "API security",
+          "digital business"
+        ],
+        "title": "HaloPSA’s January 3 Deadline—and What the AI Warning Actually Shows"
+      },
+      "status": "completed",
+      "submitted_at": 1798857887,
+      "task_id": "VsWHhVuFuHnMJXhdviLGv9",
+      "title": "Longform narration draft | US agencies must fix HaloPSA by 3 January , as AI tools hunt for ways in"
+    },
+    "digital_nomad:37d684f5763605fdde128b08:source-audit:v6": {
+      "account": 1,
+      "balance_after": 155,
+      "balance_before": 157,
+      "completed_at": 1798857859,
+      "created_at": 1798857812,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 155,
+      "refresh_before": 157,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "November 2026: The Next Web says the FBI warned about ARTEX, described as an AI hacking tool; the excerpt gives no precise date for the warning. [S3]",
+          "More than three weeks before The Next Web's January 1 report: AI agents reportedly tested one customer's HaloPSA system. The excerpt gives no exact date and does not clearly establish that ARTEX was involved. [S3]",
+          "From December 1 onward: Lupovis advised searching tickets for “numa” or “authorized assessment.” [S1; S3]",
+          "Thursday, December 31, 2026: CISA added CVE-2026-160777, nicknamed Halo2Shell, to its Known Exploited Vulnerabilities catalog. [S4]",
+          "January 1, 2027: The supplied reports were published during the day and described January 3 as the federal remediation deadline. [S1; S2; S3; S4]",
+          "January 3, 2027: Reported deadline for federal civilian agencies to address the vulnerability. [S2; S4]",
+          "At least through January 5, 2027: Halo trial versions were to remain unavailable. [S1; S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "No direct disagreement is evident in the excerpts about the CVE identifier, January 3 deadline, or stated self-hosted patch versions. The reports differ mainly in detail.",
+          "Scope: shorthand references to “US agencies” or “federal agencies” should not be taken to mean every government body. Crypto Briefing specifies Federal Civilian Executive Branch agencies subject to CISA directives. [S2; S4]",
+          "AI vulnerability research or testing is not established as the means of exploiting the published flaw. Brief IA distinguishes AI research from exploitation; The Next Web reports testing on one customer's system, but the excerpts do not connect it to the active exploitation campaign. [S1; S3; S4]",
+          "The Next Web names ARTEX but does not unambiguously say it was used in the reported test of the customer's system. [S3]",
+          "Unknown: affected organizations, number of compromised systems, whether data was accessed or taken, and the extent of any resulting access. [S1–S4]",
+          "Unknown: whether the anonymous test-ticket activity was connected to exploitation of CVE-2026-160777, who performed it, or whether other instances were affected. [S2]",
+          "Unknown: whether the Lupovis search terms produced confirmed matches or whether any AI agents exploited Halo2Shell. [S1; S3]",
+          "Unknown: agencies' or customers' remediation status by the deadline and any later CISA outcome report. [S1–S4]"
+        ],
+        "core_story_facts": [
+          "On December 31, 2026, CISA added Halo2Shell (CVE-2026-160777) to its KEV catalog; the reports say this led to a January 3, 2027 remediation deadline for federal civilian agencies. [S2; S4]",
+          "The reported January 3 obligation concerns federal civilian agencies, with Crypto Briefing specifying Federal Civilian Executive Branch agencies covered by CISA directives; it is not evidence of a deadline for every US agency or private HaloPSA user. [S2; S4]",
+          "CISA's description, quoted by The Hacker News, says an unauthenticated attacker could bypass authentication at the /api/Tickets endpoint, access trusted ticket-import functionality, and execute attacker-controlled SQL operations as the HaloPSA database login. [S2]",
+          "The Hacker News and Crypto Briefing describe the vulnerability as actively exploited, but the excerpts do not state the number of intrusions or their impact. [S2; S4]",
+          "The Next Web reports that AI agents had tested one customer's HaloPSA system more than three weeks before its January 1 report; this does not establish that AI agents exploited the published vulnerability. [S3]",
+          "For customers running HaloPSA on their own servers, the stated versions to install were 2.250.115 or beta 2.264.9. [S1; S3]",
+          "Lupovis advised searching tickets from December 1 onward for “numa” or “authorized assessment”; the excerpts describe this as a recommendation, not proof that a match confirms compromise. [S1; S3]",
+          "The Hacker News says Halo reported that test tickets were created through anonymous ticket creation and that this feature was then switched off on that instance; the excerpt does not establish who created them or whether other instances were affected. [S2]",
+          "Halo trial versions were to remain unavailable until at least January 5, after the reported federal remediation deadline. [S1; S3]"
+        ],
+        "critical_context": [
+          "The reported active exploitation of Halo2Shell and the reported AI-agent testing are separate threads in the supplied evidence. No excerpt establishes that AI tools caused or carried out the exploitation. [S1–S4]",
+          "Avoid implying widespread compromise, data theft, or successful AI-powered intrusion: the excerpts provide no victim count or confirmed data-impact figures. [S1–S4]",
+          "The January 3 deadline is specifically described as applying to federal civilian agencies; do not narrate it as a requirement for every US government body or all HaloPSA customers. [S2; S4]"
+        ],
+        "supported_facts": [
+          "CISA added CVE-2026-160777, nicknamed Halo2Shell, to its Known Exploited Vulnerabilities catalog on December 31, 2026. [S4]",
+          "Crypto Briefing says the KEV listing triggers mandatory deadlines for Federal Civilian Executive Branch agencies under CISA's Binding Operational Directives. [S4]",
+          "CISA's quoted description identifies an authentication bypass involving HaloPSA's /api/Tickets endpoint, trusted ticket-import functionality, and attacker-controlled SQL operations using the database login. [S2]",
+          "The reports describe the flaw as actively exploited. [S2; S4]",
+          "The stated self-hosted installation versions are 2.250.115 or beta 2.264.9. The excerpts do not give another fix version for other deployment types. [S1; S3]",
+          "Lupovis advised searching tickets from December 1 onward for “numa” or “authorized assessment”; the excerpts do not say a matching ticket proves compromise. [S1; S3]",
+          "Halo trial versions were to remain unavailable until at least January 5. [S1; S3]",
+          "The Next Web reports AI-agent testing on one customer's HaloPSA system more than three weeks before its report, and identifies ARTEX as an AI hacking tool the FBI warned about in November; it does not clearly link ARTEX to that particular test. [S3]",
+          "Brief IA says Halo distinguished AI vulnerability research on its platform from exploitation of the published vulnerability. [S1]",
+          "The supplied excerpts do not specify confirmed victims, the number of affected systems, data theft, successful SQL operations, or whether an AI tool exploited CVE-2026-160777. [S1–S4]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798857813,
+      "task_id": "7tScFL89aB2s894mBMQkDC",
+      "title": "Longform source audit | US agencies must fix HaloPSA by 3 January , as AI tools hunt for ways in"
+    },
+    "digital_nomad:37d684f5763605fdde128b08:story-outline:v7": {
+      "account": 1,
+      "balance_after": 154,
+      "balance_before": 155,
+      "completed_at": 1798857886,
+      "created_at": 1798857859,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 154,
+      "refresh_before": 155,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the January 3 deadline in every movement; state it up front and return to it only for the close.",
+          "Do not treat AI tools searching for entry points as proof of a successful intrusion or a direct AI-led attack.",
+          "Do not invent the vulnerability, affected versions, agency scope, fix details, breach status, or attacker identity."
+        ],
+        "central_question": "What does the January 3 HaloPSA fix deadline establish—and what does the report’s AI-hunting claim actually prove?",
+        "hook": "US agencies have until January 3 to fix HaloPSA, as AI tools are reported to be hunting for ways in. Are those two signals evidence of one confirmed attack, or separate reasons to take the deadline seriously?",
+        "movements": [
+          "0:00–1:15 — Open on the deadline and AI-hunting claim. Establish both as reported, and leave open whether they are connected.",
+          "1:15–2:35 — Separate what the reporting says from what it does not establish. Include technical details only if the source provides them.",
+          "2:35–3:55 — Mid-video payoff: the available lead supports a remediation deadline and a reported search for entry points, but does not establish a confirmed compromise linking them.",
+          "3:55–5:15 — Explain the operational stakes: clarify who is covered and what the required fix entails only if the reports say; keep the AI angle proportionate to the evidence.",
+          "5:15–6:30 — Close with the supported takeaway: act on the reported remediation requirement, while avoiding claims of a confirmed breach or proven AI-driven exploit."
+        ],
+        "payoff": "The deadline warrants attention, but the supplied lead does not prove that AI tools caused or enabled a confirmed breach. The evidence supports urgency about remediation—not claims beyond what the reporting establishes."
+      },
+      "status": "completed",
+      "submitted_at": 1798857860,
+      "task_id": "U8MBw9yaABGD8emGeWKSNW",
+      "title": "Longform story outline | US agencies must fix HaloPSA by 3 January , as AI tools hunt for ways in"
     },
     "digital_nomad:39ba608dc70c63bddb2f2e1d:engagement-review:v1:0": {
       "account": 1,
@@ -35616,6 +36055,138 @@
       "task_id": "89eK5ahWzTaLWikyeJXyJo",
       "title": "Longform story outline | Live-action Legend of Zelda gets first trailer"
     },
+    "digital_nomad:674a2136ae72b072e7a4bc0a:source-audit:v6": {
+      "account": 1,
+      "balance_after": 165,
+      "balance_before": 167,
+      "completed_at": 1798857427,
+      "created_at": 1798857382,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 165,
+      "refresh_before": 167,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "April 2025: A New Mexico court rejected Snap’s motion to dismiss the state’s lawsuit. [S1]",
+          "December 30, 2026: 96.3 KKOB reported an approximately $350 million settlement and said New Mexico’s separate case was continuing. This is the article publication date; it does not state the settlement’s exact date. [S1]",
+          "Earlier in the week before January 2, 2027: Snap reached a settlement with 37 attorneys general, according to the January 2 reports. The exact date is not given. [S2; S3]",
+          "January 2, 2027: Dukagjini and Engadget published reports describing the settlement terms and North Carolina’s $16 million share. [S2; S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "There is no direct contradiction about the amount: S1 calls it approximately $350 million, while S2 and S3 specify an initial $350 million payment that could rise to $500 million. This is a difference in precision in the supplied excerpts.",
+          "S2 explicitly says Engadget reported the settlement timing, and S2 and S3 share the same principal figures and North Carolina allocation. They are separate publishers, but the supplied text does not establish that all settlement details are independently sourced. S1 is a third publisher, but it chiefly reports on New Mexico’s separate lawsuit.",
+          "The exact settlement date; the full list of participating states; the payment division among states; and the conditions that could raise the total to $500 million are not stated.",
+          "The supplied reports do not explain how the adult-contact restrictions or nudity-reduction features work, when they take effect, how compliance will be monitored, or what enforcement applies.",
+          "No measured outcomes are reported, so the sources do not show whether the protections reduce predator contact or instances of nudity.",
+          "The excerpts do not say whether Snap admitted wrongdoing. They describe allegations, not findings established by the settlement.",
+          "The later status or outcome of New Mexico’s separate case is unknown from these excerpts."
+        ],
+        "core_story_facts": [
+          "Snap reached a settlement with a group of 37 attorneys general earlier in the week before the January 2, 2027 reports; the exact agreement date is not stated. [S2; S3]",
+          "The settlement calls for an initial total payment of $350 million to the states involved. [S2; S3]",
+          "The total payment could rise to $500 million, but the reports do not specify the conditions or mechanism for that increase. [S2; S3]",
+          "As described by Engadget, Snap agreed to restrict adults’ ability to contact teens; the reports do not explain how the restriction will work in practice. [S3]",
+          "Snap also agreed to introduce features aimed at reducing instances of nudity; the reports do not describe those features or provide evidence of their effectiveness. [S3]",
+          "North Carolina Attorney General Jeff Jackson said North Carolina is set to receive $16 million; the reports do not provide a breakdown of other states’ allocations. [S2; S3]",
+          "The settlement followed allegations that Snap had not taken adequate measures to protect children, including allegations concerning online predators. These are allegations, not findings established by the settlement in the supplied reports. [S2; S3]",
+          "New Mexico’s case is separate: in April 2025, a court rejected Snap’s motion to dismiss the state’s lawsuit. As of the December 30, 2026 report, the legal fight was continuing. [S1]",
+          "The national settlement does not establish that Snap is legally responsible for the conduct alleged in New Mexico’s lawsuit. [S1]"
+        ],
+        "critical_context": [
+          "Do not present the reported allegations as proven conduct or the settlement as a finding of liability. [S1; S2; S3]",
+          "Describe $350 million as the initial payment and $500 million as a possible total, not a guaranteed amount. [S2; S3]",
+          "Do not imply that the multistate settlement resolves New Mexico’s separate lawsuit. [S1]",
+          "The reports identify intended protections but do not provide implementation details or demonstrate that the measures have achieved safety outcomes. [S2; S3]"
+        ],
+        "supported_facts": [
+          "New Mexico Attorney General Raúl Torrez was pursuing a separate case against Snap; a New Mexico court rejected Snap’s motion to dismiss in April 2025. [S1]",
+          "The December 30 report said the national settlement could have implications for New Mexico’s efforts but did not explain what those implications might be. It also said the settlement does not establish liability in New Mexico’s case. [S1]",
+          "The January 2 reports describe allegations of inadequate child-safety measures, including failure to protect children from online predators. Dukagjini also mentions allegations that Snap designed its app to be addictive to teens and young people. These are reported allegations, not established conclusions in the supplied material. [S2; S3]",
+          "North Carolina Attorney General Jeff Jackson described measures intended to make it harder for adults to find and contact teens. The excerpts do not provide further operational detail. [S2]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798857383,
+      "task_id": "9dYRWk2k7goBtbFRLt968d",
+      "title": "Longform source audit | Snap's $350 million settlement includes increased protections from online predators"
+    },
+    "digital_nomad:674a2136ae72b072e7a4bc0a:source-audit:v6:fact-recovery": {
+      "account": 1,
+      "balance_after": 163,
+      "balance_before": 164,
+      "completed_at": 1798857501,
+      "created_at": 1798857461,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 163,
+      "refresh_before": 164,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Snap reached the settlement with a group of 37 attorneys general earlier in the week, according to S2 and S3. [S2; S3]"
+        ],
+        "conflicts_or_unknowns": [
+          "The requested three-publisher threshold is not supported: S2 and S3 provide direct reporting on the settlement, while S1 discusses the separate New Mexico case and settlement context.",
+          "The excerpts do not specify when the settlement agreement will take effect."
+        ],
+        "core_story_facts": [
+          "The settlement followed allegations that Snap had not taken adequate measures to protect children. [S2; S3]",
+          "The agreement requires an initial total payment of $350 million to the states involved, an amount that could rise to $500 million. [S2; S3]",
+          "Teen accounts are to be private by default. [S2]",
+          "Snap agreed to photo safeguards, including automatically blurring photos sent to or from teens if they may contain nudity. [S2]",
+          "The agreement calls for parent alerts. [S2]",
+          "The agreement calls for usage controls. [S2]",
+          "Snap agreed to restrict adult contact with teens. [S3]",
+          "Snap will provide law enforcement 24-hour assistance on emergency requests involving crimes against minors. [S3]",
+          "North Carolina Attorney General Jeff Jackson said $16 million of the settlement is coming to North Carolina. [S3]"
+        ],
+        "critical_context": [
+          "The settlement is separate from New Mexico Attorney General Raúl Torrez’s ongoing case, which focuses on allegations involving child exploitation and specific platform design features. [S1]"
+        ],
+        "supported_facts": [
+          "The New Mexico case focuses heavily on allegations involving child exploitation and specific platform design features, while the broader settlement addresses youth safety and potentially addictive social media practices. [S1]",
+          "The settlement does not establish that Snap is legally responsible for the conduct alleged in New Mexico’s lawsuit. [S1]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798857462,
+      "task_id": "QoChUXnaxDRnpARfk3AJzx",
+      "title": "Longform source-audit recovery | Snap's $350 million settlement includes increased protections from online predators"
+    },
+    "digital_nomad:674a2136ae72b072e7a4bc0a:story-outline:v7": {
+      "account": 1,
+      "balance_after": 164,
+      "balance_before": 165,
+      "completed_at": 1798857461,
+      "created_at": 1798857427,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 164,
+      "refresh_before": 165,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not repeat the $350 million figure in every movement; establish it at the opening and recap it at the end.",
+          "Do not restate the predator-protection point without adding context or clarifying what is and is not known.",
+          "Do not imply the settlement proves unreported allegations, admissions, implementation, or effectiveness."
+        ],
+        "central_question": "What does Snap’s $350 million settlement establish about protections from online predators—and what remains unknown about those protections?",
+        "hook": "First 15 seconds: Set the $350 million settlement against the less obvious part of the headline: it includes increased protections from online predators. Open the loop on what those protections change, then reserve the evidence-based answer for the middle.",
+        "movements": [
+          "1. The unexpected pairing (0:00–1:15): Establish the settlement amount and the inclusion of increased protections as the story’s two supported facts. Frame the tension between a financial resolution and a safety measure without adding unreported case details. Re-hook: shift attention from the dollar amount to what “increased protections” means.",
+          "2. Why the safety terms matter (1:15–2:35): Explain why the protection component merits attention alongside the financial settlement. Identify the questions a viewer would need answered—what the measures cover and how they operate—without suggesting those details are available. Re-hook: promise to separate what the agreement establishes from what it does not.",
+          "3. What the settlement establishes (2:35–4:00): State plainly that Snap’s settlement is $350 million and includes increased protections from online predators. Pay off the opening loop at the level the evidence supports: the settlement is not only a financial figure; it also includes a safety component. Note that the available source text does not specify the protections. Re-hook: turn to the difference between stated protections and demonstrated changes.",
+          "4. From stated protections to accountability (4:00–5:30): Treat implementation as an open follow-through question, not a reported outcome. Explain that assessing the measures would require details about their scope, compliance, and results; do not present these as known settlement terms. Re-hook: return to the distinction between the headline’s financial and safety components.",
+          "5. The supported takeaway (5:30–7:00): Recap the two confirmed facts and their significance. Close with the evidence-led distinction: the settlement amount establishes its financial scale, while the available material does not show the protections’ exact design or real-world impact."
+        ],
+        "payoff": "The opening loop resolves with the supported point that the $350 million settlement also includes increased protections from online predators. The ending is deliberately bounded: the source establishes that those protections are included, but does not describe their details or demonstrate their effects."
+      },
+      "status": "completed",
+      "submitted_at": 1798857429,
+      "task_id": "5siccU5kgEDqVWHBUnUvnD",
+      "title": "Longform story outline | Snap's $350 million settlement includes increased protections from online predators"
+    },
     "digital_nomad:7ca029487be5c4ccd9d49b84:script-draft:v9": {
       "account": 1,
       "balance_after": 159,
@@ -35759,6 +36330,127 @@
       "submitted_at": 1798268541,
       "task_id": "7NtaYtANu3R8NJBJ2pqLz9",
       "title": "Longform story outline | China warns of global economic chaos over US chip law"
+    },
+    "digital_nomad:7d1cc50ef6bb857c6d0a93cb:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 125,
+      "balance_before": 125,
+      "completed_at": 1798858850,
+      "created_at": 1798858836,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 125,
+      "refresh_before": 125,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and source excerpts are only in the inaccessible attachment; there is not enough visible material to review or score them."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798858837,
+      "task_id": "8JRxfTHc2fhap4ASzYuvqU",
+      "title": "Independent engagement re-review 0 | Plaud says an intruder accessed customer recordings and AI transcripts - Startup Fo"
+    },
+    "digital_nomad:7d1cc50ef6bb857c6d0a93cb:engagement-review:v1:1": {
+      "account": 1,
+      "balance_after": 123,
+      "balance_before": 123,
+      "completed_at": 1798858937,
+      "created_at": 1798858911,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 123,
+      "refresh_before": 123,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "I can’t assess the narration or verify claims because the attached content isn’t included in the message text."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798858911,
+      "task_id": "c2eXXemXRQzBJbeAZRSpnT",
+      "title": "Independent engagement re-review 1 | Plaud says an intruder accessed customer recordings and AI transcripts - Startup Fo"
+    },
+    "digital_nomad:7d1cc50ef6bb857c6d0a93cb:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 123,
+      "balance_before": 125,
+      "completed_at": 1798858909,
+      "created_at": 1798858862,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 123,
+      "refresh_before": 125,
+      "rejection_history": [],
+      "result": {
+        "narration": "A small recorder sits on a meeting table. It captures the people who chose to use it—and may capture everyone else in the room, too. That matters now because Plaud, the maker of AI voice recorders, says an intruder accessed customer files in its cloud storage. Those files included recordings, transcripts, and AI-generated summaries. The company has not said how many users or files were affected, or identified which individual files were accessed. So the central question is not just what happened to Plaud’s cloud storage. It is what the company can tell each customer about their own conversations.\n\nThe timeline begins on December 15. Plaud says it noticed suspicious activity in a limited portion of its Amazon Web Services cloud storage. The company did not conclude that customer files had been affected until December 31. That is a sixteen-day gap between the first warning sign and the finding that customer data was involved. Plaud says the review took time because investigators needed to determine who was affected and what information was involved. The company has not disclosed a total number of affected users or files.\n\nThe files at issue are more than ordinary account details. They may include the audio itself, a written transcript, or an AI summary created from a conversation. That can make a recording useful—and potentially sensitive. A meeting might include business plans, a client discussion, or details someone happened to say aloud. But the available information does not establish that every kind of conversation was captured, or that any particular person’s file was accessed. The scope is still unclear.\n\nPlaud says its physical devices remain secure. It has also said it has found no evidence that affected data was misused. Those statements offer some reassurance, but they do not answer whether a particular customer’s files were touched. Plaud has acknowledged that it cannot yet show individual customers which exact files were accessed. Outside security experts and investigators are still working to establish that level of detail, which the company says it intends to provide through the app.\n\nAnd that is where the next question begins: if you have not received a notice, does that mean your recordings were not affected? Not necessarily. Plaud says it is sending notifications in batches. So an empty inbox does not, by itself, confirm that an account was untouched. The company is notifying affected accounts, but it has not published a complete count or an individual file-by-file list.\n\nFor a team workspace, the notice may not go to every person who uses the account. Plaud says those communications are directed to the primary administrator or main point of contact. That means individual team members may need to check with the person who manages their workspace. It also means an organization may be waiting on the administrator to pass along what Plaud has shared. The notification route is one practical reason that an employee’s inbox alone may not tell the whole story.\n\nUntil Plaud can identify specific files, customers are left to consider what kinds of conversations their accounts may contain. A voice note could hold a figure, a name, or a project detail. That does not mean those details were accessed or misused. It means customers cannot yet match the company’s broad description of affected files to a precise list of their own recordings. For teams handling client calls or internal discussions, that uncertainty can make it harder to decide which conversations need attention first.\n\nThere is also a question about the people recorded who never opened a Plaud account. According to Plaud’s business data processing addendum, customers—not Plaud—are responsible for obtaining recording consent and notifying people in the room. In other words, the device owner or organization may have responsibilities to participants whose voices were captured. The supplied account of the incident does not say that every third party recorded has been contacted. Customers should not assume the service will notify every person who spoke near a recorder.\n\nThe timeline may also matter to organizations with specific notice terms in their contracts. The source material says some business contracts call for written notice within seventy-two hours of a confirmed security incident. Plaud, meanwhile, says it needed until December 31 to determine that customer files were affected after first noticing suspicious activity on December 15. Those dates raise a question about how a particular contract defines a confirmed incident and when its notice period begins. They do not, by themselves, establish that Plaud violated any contract. The company says its review was intended to identify the affected people and information accurately.\n\nA separate concern is what someone could do with information from a meeting if it were accessed. Names, negotiations, or deal terms can make a follow-up message sound convincing. That is a possible risk, not evidence that anyone has used Plaud data to target customers. Plaud warns that it will not ask users for passwords, verification codes, or full payment details. It advises customers to type website addresses themselves and verify payment requests through established channels. That warning is specific to the possibility of deceptive messages claiming to come from the company.\n\nPlaud also recommends two-step verification. For password-based logins, it offers a six-digit code by email. People who sign in through Google or Apple need to manage security through those accounts instead. These steps can help protect an account from a separate sign-in attempt. They cannot undo access to files that may already have been exposed, and they do not reveal which recordings were involved. That distinction is important while the investigation is still trying to establish the scope.\n\nFor affected accounts, Plaud is offering ninety days of free service. Starter-plan users receive Pro access, while existing paid subscribers and team workspaces receive an extension. That is the company’s stated compensation. It does not answer the questions customers are still waiting on: how many accounts were affected, which files were accessed, and when each customer can see that information.\n\nFor now, the story ends with a gap between a confirmed incident and a complete account of its reach. Plaud says customer files were affected, but it has not disclosed the number of users involved or mapped the accessed files for individual customers. It says the hardware is secure, it has found no evidence of misuse, and the cloud vulnerability has been remediated by the company with help from outside security experts. Plaud has also said it reported the incident to law enforcement. The next meaningful update will be the one that connects those broad statements to the recordings and accounts customers actually use."
+      },
+      "status": "completed",
+      "submitted_at": 1798858863,
+      "task_id": "i4Y69dMwGaLVbTJnfxvjRL",
+      "title": "Manus targeted engagement revision 1 | Plaud says an intruder accessed customer recordings and AI transcripts - Startup "
+    },
+    "digital_nomad:7d1cc50ef6bb857c6d0a93cb:engagement-revision:v3:2": {
+      "account": 1,
+      "balance_after": 118,
+      "balance_before": 122,
+      "completed_at": 1798859097,
+      "created_at": 1798858995,
+      "credit_usage": 4,
+      "profile": "lite",
+      "refresh_after": 118,
+      "refresh_before": 122,
+      "rejection_history": [],
+      "result": {
+        "narration": "A small recorder on a meeting table can turn a spoken conversation into several kinds of stored information. Plaud says an intruder accessed some customer recordings, transcripts, and AI-generated summaries in its cloud storage. The company has not disclosed how many users were affected or identified the exact files for each customer. That leaves a practical question: who should check for a notice, and what should they look for?\n\nThe timeline starts on December 15, when Plaud says it noticed suspicious activity in part of its Amazon Web Services cloud storage. The company determined on December 31 that customer files had been affected. Sixteen days passed between the first warning sign and that finding. Plaud says investigators needed time to determine who was affected and what information was involved.\n\nThat information can take more than one form. A Plaud user records a conversation, and the service may produce a transcript and an AI summary. The incident involved access to some of those stored materials. So a conversation can leave behind audio, text, or a summary. Plaud says it is working to identify which files were involved for customers.\n\nThe company says its physical devices remain secure. It also says it has found no evidence that affected data has been misused. Plaud says it remediated the cloud vulnerability with help from outside security experts and reported the incident to law enforcement. These are different parts of the response: the device, the company's findings about misuse, and the cloud storage issue.\n\nThe first practical reveal is about notifications. An empty inbox does not confirm that an account was unaffected. Plaud says it is sending emails in stages. A notice may arrive later, and the company says a missing email does not settle whether a workspace was affected.\n\nFor a team, the notice may not go directly to every person who uses the account. Plaud directs incident communications to the primary administrator or main point of contact for a workspace. A team member who used a recorder may need to check with that person rather than rely only on their own inbox.\n\nFollow the workflow from the team's side. Someone records a meeting with Plaud. The service stores the recording and may create a transcript and summary. After the incident, Plaud sends notices in stages, routing team communications through the primary contact. The administrator should check the email associated with the workspace and the Plaud app. If a notice arrives, the administrator can share it with colleagues and review the file information Plaud provides. Other team members can check with the administrator for an update.\n\nA recording may also include people who never opened a Plaud account. Plaud's business data processing addendum places responsibility for obtaining recording consent and notifying participants on customers, rather than on Plaud. For an organization, incident checks sit alongside its own recording practices. The company has not said that every person captured by a device has been contacted, so teams should review the consent and notification procedures they use for recorded meetings.\n\nThe dates raise a separate question for some businesses. The source material says some business contracts call for written notice within seventy-two hours of a confirmed security incident. Plaud noticed suspicious activity on December 15 and determined on December 31 that customer files had been affected. Whether a particular notice term applies depends on how that contract defines a confirmed incident and when its notice period begins. Those dates alone do not establish that Plaud violated a contract.\n\nThere is also a possible risk of deceptive messages that use details from a meeting to sound legitimate. That is a concern raised by the type of information involved, not evidence that anyone has used Plaud data to target customers. Plaud warns users that it will not ask for passwords, verification codes, or full payment details. It advises people to type website addresses themselves and verify payment requests through established channels. Do not provide those details through an unexpected message claiming to be from Plaud.\n\nPlaud also recommends two-step verification. For password-based sign-ins, it offers a six-digit code by email. People who sign in through Google or Apple need to manage security through those accounts. These steps can help guard against a separate attempt to enter an account. They do not determine which stored recordings were involved.\n\nFor affected accounts, Plaud is offering ninety days of free service. Starter-plan users receive Pro access. Existing paid subscribers and team workspaces receive an extension.\n\nFor individual users, check the Plaud app and the email tied to the account. If the account belongs to a team, check with its primary administrator or main point of contact as well. Turn on two-step verification where applicable, and treat unexpected requests for credentials or payment details as a warning. Organizations can also review their participant-notification procedures and any contract terms that set incident notice deadlines.\n\nPlaud says it intends to provide individual file details through the app. For team administrators, that update is the next step: it can connect the incident to the records their organization needs to review."
+      },
+      "status": "completed",
+      "submitted_at": 1798858996,
+      "task_id": "iMSyNYQjyDrJid7LRvHQRo",
+      "title": "Manus targeted engagement revision 2 | Plaud says an intruder accessed customer recordings and AI transcripts - Startup "
+    },
+    "digital_nomad:7d1cc50ef6bb857c6d0a93cb:engagement-revision:v3:2:length-repair:v1": {
+      "account": 1,
+      "balance_after": 117,
+      "balance_before": 118,
+      "completed_at": 1798859128,
+      "created_at": 1798859098,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 117,
+      "refresh_before": 118,
+      "rejection_history": [],
+      "result": {
+        "evidence_sufficient": false,
+        "narration": "",
+        "reason": "The supplied source excerpts are incomplete and support only a limited set of facts: the December 15 and December 31 timeline, the types of data accessed, the undisclosed number of affected users, the lack of evidence of misuse, and the 90-day service offer. They cannot sustain 1,000 useful spoken words without relying on unverified details or padding."
+      },
+      "status": "completed",
+      "submitted_at": 1798859098,
+      "task_id": "gQ24DHm2oULuWhLVsbyB4m",
+      "title": "Manus length repair 2 | Plaud says an intruder accessed customer recordings and AI transcripts - Startup Fortune"
     },
     "digital_nomad:7f6e2a0c8fe7d1fc1324a5fb:engagement-revision:v8:1": {
       "account": 1,
@@ -36069,6 +36761,276 @@
       "task_id": "XYvz4CrGzwq9hwtjN6KAdw",
       "title": "Longform story outline | Meta Staff Knew AI Cuts Publisher Traffic: 0.24% Cited - shattered.io"
     },
+    "digital_nomad:87aa7a053d2706d76e7f3d27:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 145,
+      "balance_before": 145,
+      "completed_at": 1798858314,
+      "created_at": 1798858300,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 145,
+      "refresh_before": 145,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and complete source excerpts are not visible in the provided message, so I cannot assess or verify them."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798858301,
+      "task_id": "hRoNr892jSKtHaGoHELFdN",
+      "title": "Independent engagement re-review 0 | Anthropic says it ‘unintentionally’ sent chat and location data to a third party"
+    },
+    "digital_nomad:87aa7a053d2706d76e7f3d27:engagement-review:v1:1": {
+      "account": 1,
+      "balance_after": 133,
+      "balance_before": 133,
+      "completed_at": 1798858471,
+      "created_at": 1798858457,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 133,
+      "refresh_before": 133,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "Unable to assess: the narration and source excerpts are only in the attachment, which I cannot inspect without using a tool."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798858458,
+      "task_id": "mo7kypjymbSWd3wuZiqA7C",
+      "title": "Independent engagement re-review 1 | Anthropic says it ‘unintentionally’ sent chat and location data to a third party"
+    },
+    "digital_nomad:87aa7a053d2706d76e7f3d27:engagement-review:v1:2": {
+      "account": 1,
+      "balance_after": 131,
+      "balance_before": 131,
+      "completed_at": 1798858562,
+      "created_at": 1798858548,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 131,
+      "refresh_before": 131,
+      "rejection_history": [],
+      "result": {
+        "clarity": 0,
+        "hook": 0,
+        "overall": 0,
+        "pacing": 0,
+        "payoff": 0,
+        "repeated_ideas": [],
+        "retention": 0,
+        "specificity": 0,
+        "story_arc": 0,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and source excerpts are not available in the visible message, so I cannot assess the revision or verify its claims."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798858549,
+      "task_id": "HsKUNBtG2vSaT5Vq2rKheP",
+      "title": "Independent engagement re-review 2 | Anthropic says it ‘unintentionally’ sent chat and location data to a third party"
+    },
+    "digital_nomad:87aa7a053d2706d76e7f3d27:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 133,
+      "balance_before": 144,
+      "completed_at": 1798858456,
+      "created_at": 1798858340,
+      "credit_usage": 11,
+      "profile": "lite",
+      "refresh_after": 133,
+      "refresh_before": 144,
+      "rejection_history": [],
+      "result": {
+        "narration": "A private Claude chat title appeared in a record sent to Sift, a fraud-prevention company. The title was “B12 and pins and needles relief – Claude.” AI researcher David Bellamy found it in his Mac’s cache, among hundreds of background requests to Sift. The record also included his account ID, a link to the chat, and details about his Mac.\n\nThat discovery put a small piece of interface text at the center of a larger question: what had Claude been sending to a company outside Anthropic, and for how long?\n\nAnthropic said it had unintentionally sent chat, project, and artifact titles to Sift. Sift is a vendor Anthropic uses to detect fake accounts and fraud. According to Anthropic, the sharing began in June 2024 and continued through December 2026 for Claude on the web and Claude Desktop. It applied across all plans.\n\nThe company’s explanation was brief. “Sift doesn’t need all this data, and we shouldn’t have sent it,” Anthropic said in its support notice. It said it was fixing the issue and working with Sift to delete the data.\n\nThe first concern is what a title can reveal. Claude often creates a short summary of a conversation, but a title can also contain a user’s prompt word for word. A title may be only a few words long, yet those words can identify the subject a person brought to the assistant. Bellamy’s example pointed to a health question. He later said the record he chose to share did not contain the most sensitive information of his that had gone to Sift.\n\nAnthropic said it did not send full conversations. The disclosure concerned titles, not message-by-message transcripts.\n\nAnd titles were only one part of the data flow. The company said project and artifact titles were sent too. Artifacts are items Claude creates alongside a chat, such as documents. Page addresses could also be passed to Sift when someone followed a link that opened Claude with a prompt already filled in. In those cases, the address itself might reveal the prompt.\n\nThe mobile data had a narrower window and depended on a permission. Anthropic said Claude’s mobile app may have sent device location to Sift from September 2025 through July 2026, but only in cases where a user had granted the app access to location. The report did not say that every mobile user’s location was sent.\n\nSo who was affected? The longest-running group was Claude on the web and Claude Desktop, across all plans, from June 2024 through December 2026. Several other products were involved for shorter periods in 2026: Claude Code on the web from January through May; Claude Code on Claude Desktop from January through December; and Claude Duet on the web and in Claude Desktop from September through December.\n\nThe exclusions matter just as much. Anthropic said the issue did not affect Claude API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, Claude Code in the terminal, Claude Desktop in third-party mode, or Claude for Government. This was not described as a leak from every way of using Claude. The affected areas were specific apps and services, with separate start and end dates.\n\nHow did the issue come to light? The Verge reported that users noticed Claude sending information to Sift around the same time that discussion was unfolding about other background data collection in Claude apps. Bellamy’s post showed what he found in his own cache: hundreds of requests and a record containing the chat title and technical details. Anthropic then acknowledged the sharing in a support update on January 1, 2027.\n\nThe cache gave a concrete example, but not a count. Anthropic had not disclosed how many users were affected or whether it would contact them directly.\n\nThere was also a separate, nearby privacy controversy. Days before this disclosure, Anthropic had removed a Claude Desktop module called Umber Finch that gathered device information in the background. The Verge also reported that Anthropic had recently removed another tool, Glistening Summit, which appeared to collect device information. Those tools were described as separate from the Sift sharing. Their timing helps explain why users were scrutinizing background activity, but it does not show that the modules caused the titles or locations to be sent to Sift.\n\nAnthropic’s response has two parts: remove the unwanted data flow and address what already left. The company said it was fixing the issue for users and working with Sift to delete the relevant information. Sift assured Anthropic that it was not using the data to train its models. That assurance is about model training; it does not mean the information was never received.\n\nAnthropic’s chief technology officer, Rahul Patil, apologized for how long it took to tell users about the sharing and a separate fraud-prevention test in Claude Desktop. In a post on X, he said he was reviewing privacy and anti-fraud systems with the team. He said the company would publish privacy principles, audit its vendors, and review its data collection practices.\n\nThe company also gave users steps to refresh their apps. It advised people to update the Claude mobile app to version 1.260709 or later. For Claude on the web and Claude Desktop, it recommended refreshing open tabs and restarting the desktop app. Those steps address the current app state. They do not tell a user whether a particular past title was sent to Sift.\n\nThat remains the practical gap. Anthropic’s notice offered no way for users to look up which titles had been transmitted. The company also had not disclosed how many people were affected. Sift’s assurance and the deletion effort speak to what happens next, but they do not give individual users a record of what was already shared.\n\nThe key unresolved question is therefore not whether the sharing happened; Anthropic acknowledged that it did. It is how much data was involved and whether users can learn what, if anything, from their own account reached Sift. For now, the public account ends with an apology, a deletion effort, and an audit still underway."
+      },
+      "status": "completed",
+      "submitted_at": 1798858341,
+      "task_id": "6yWi793pYDx8Mh3X3xAvMd",
+      "title": "Manus targeted engagement revision 1 | Anthropic says it ‘unintentionally’ sent chat and location data to a third party"
+    },
+    "digital_nomad:87aa7a053d2706d76e7f3d27:engagement-revision:v3:2": {
+      "account": 1,
+      "balance_after": 131,
+      "balance_before": 132,
+      "completed_at": 1798858546,
+      "created_at": 1798858501,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 131,
+      "refresh_before": 132,
+      "rejection_history": [],
+      "result": {
+        "narration": "A private Claude chat title showed up in a record sent to Sift, a company Anthropic uses to detect fraud. The title read, “B12 and pins and needles relief – Claude.” AI researcher David Bellamy found it in his Mac’s cache, among hundreds of background requests to Sift. The record also contained his account ID, a link to the chat, and details about his Mac. It was one example, not a count of everyone affected. But it made the question concrete: what had Claude sent outside Anthropic, and for how long?\n\nAnthropic’s answer was broader than one title, but narrower than a complete chat history. The company said it had unintentionally sent chat, project, and artifact titles to Sift. It said the sharing began in June 2024 and continued through December 2026 for Claude on the web and Claude Desktop, across all plans. In its support notice, Anthropic put the mistake plainly: “Sift doesn’t need all this data, and we shouldn’t have sent it.” In some cases, page addresses were also sent. On mobile, device location could be included under a separate, limited set of conditions.\n\nThe central distinction is this: Anthropic said it did not send full conversations. The disclosure concerns titles and certain other pieces of information, not message-by-message transcripts. But a title is not always harmless simply because it is short. Claude may generate a summary, or a title may repeat a user’s prompt word for word. Either way, a few words can reveal what someone asked about.\n\nBellamy’s example involved a health question. He later said that the record he chose to share did not contain the most sensitive information of his that had gone to Sift. That does not tell us what other users’ titles contained, or how many people were affected. It does show why an interface label can carry more meaning than its small size suggests.\n\nThere were other types of information in the disclosure, too. Anthropic said project and artifact titles were sent. Artifacts are items Claude creates alongside a chat, such as documents. A page address could also be passed to Sift when someone followed a link that opened Claude with a prompt already filled in. In that situation, the address itself could reveal the prompt. The report does not say every link or every prompt was involved.\n\nThe location data followed a different timeline. Anthropic said Claude’s mobile app may have sent device location to Sift from September 2025 through July 2026, but only when a user had granted the app permission to access location. That qualification matters: the disclosure does not say that every mobile user’s location was sent. It describes a possibility tied to permission, within that stated period.\n\nSo which Claude services were in scope? The longest window covered Claude on the web and Claude Desktop, from June 2024 to December 2026. Several related services were involved for shorter periods in 2026: Claude Code on the web from January through May; Claude Code in Claude Desktop from January through December; and Claude Duet on the web and in Claude Desktop from September through December.\n\nAnthropic also named what was not affected: Claude API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, Claude Code in the terminal, Claude Desktop in third-party mode, and Claude for Government. That boundary is important. This was not described as every way of using Claude sending data to Sift. The affected and excluded services had to be distinguished by product and, in some cases, by date.\n\nThe issue became public amid closer attention to what Claude apps were doing in the background. The Verge reported that users noticed Claude sending information to Sift around the time discussion was unfolding about other background data collection. Bellamy’s cache offered a specific example of a request and its contents. Anthropic acknowledged the sharing in a support update on January 1, 2027. The example showed what one record contained; it did not establish the total number of records or users involved.\n\nThat timing also overlapped with a separate privacy concern, but the two issues should not be treated as the same event. Days before the Sift disclosure, Anthropic had removed a Claude Desktop module called Umber Finch that gathered device information in the background. The Verge also reported that Anthropic had recently removed another tool, Glistening Summit, which appeared to collect device information. These tools were described as separate from the Sift sharing. Their presence helps explain why users were examining background activity, but the supplied reports do not show that either module caused titles or locations to be sent to Sift.\n\nAnthropic’s response addressed both the data flow and the information already received. The company said it was fixing the issue and working with Sift to delete the relevant data. Sift assured Anthropic that it was not using the data to train its models. That assurance is specifically about model training; it does not mean Sift never received the information.\n\nAnthropic’s chief technology officer, Rahul Patil, apologized for the delay in telling users about the sharing and about a separate fraud-prevention test in Claude Desktop. In a post on X, he said he was reviewing privacy and anti-fraud systems with the team. He said the company would publish privacy principles, audit its vendors, and review its data collection practices. Those are commitments for the company to carry out, not a record of what happened to any one user’s data.\n\nFor users, Anthropic recommended updating the Claude mobile app to version 1.260709 or later. For Claude on the web and Claude Desktop, it advised refreshing open tabs and restarting the desktop app. These steps address the app’s current state. They do not reveal whether a past title, page address, or location was sent, and they do not let a user check their own account history.\n\nThat leaves two different kinds of action. Users can follow Anthropic’s update and refresh guidance for the affected apps. Anthropic, meanwhile, is the party that would need to report how many people were affected and whether a user-level record can be provided. Its notice did not offer a lookup for individual titles, and the company had not disclosed the number of affected users. The sharing itself is no longer an open question: Anthropic acknowledged it. What remains unanswered is what reached Sift from each person’s account, and how fully the deletion effort can be verified. For now, the public account ends with an apology, a deletion effort, and an audit still underway."
+      },
+      "status": "completed",
+      "submitted_at": 1798858501,
+      "task_id": "4HLDGV6hJvJASFLkDzMV9p",
+      "title": "Manus targeted engagement revision 2 | Anthropic says it ‘unintentionally’ sent chat and location data to a third party"
+    },
+    "digital_nomad:87aa7a053d2706d76e7f3d27:engagement-revision:v3:3": {
+      "account": 1,
+      "balance_after": 129,
+      "balance_before": 130,
+      "completed_at": 1798858638,
+      "created_at": 1798858592,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 129,
+      "refresh_before": 130,
+      "rejection_history": [],
+      "result": {
+        "narration": "“B12 and pins and needles relief – Claude.” That was the title of a private Claude chat found in a record sent to Sift, a company Anthropic uses to detect fraud. AI researcher David Bellamy found the record in his Mac’s cache, among hundreds of background requests to Sift. It included his account ID, a link to the chat, and details about his Mac. The title raises an immediate question: what can a few words reveal when they leave the place where a conversation began?\n\nIn this case, the title pointed to a health question. It referred to B12 and pins and needles. A chat title can be generated as a summary, or repeat a user’s prompt word for word. So even without the conversation itself, the label may disclose something personal. Bellamy later said the record he chose to share did not contain the most sensitive information of his that had gone to Sift. His example made the issue tangible, but it could not show what other users’ titles contained.\n\nAnthropic acknowledged that it had unintentionally sent Claude chat, project, and artifact titles to Sift. The company said the sharing began in June 2024 and continued through December 2026 for Claude on the web and Claude Desktop, across all plans. In its support notice, Anthropic put it plainly: “Sift doesn’t need all this data, and we shouldn’t have sent it.”\n\nThat is the central disclosure: titles went to a fraud-prevention vendor, not full chat transcripts. The distinction matters, but it does not make every title harmless. The record Bellamy found also contained a link to the chat and details about his Mac. Anthropic said page addresses could be sent in some cases, too. One route was a link that opened Claude with a prompt already filled in. In that situation, the address itself could reveal the prompt.\n\nThe location data followed a different path and a shorter timeline. Anthropic said Claude’s mobile app may have sent device location to Sift from September 2025 through July 2026, but only when a user had granted the app permission to access location. That is a specific, permission-linked possibility, not a statement that every mobile user’s location was sent.\n\nSo the scope depended on which Claude service someone used, and when. The longest period covered the web and desktop apps, from June 2024 to December 2026. Some related services were included for parts of 2026: Claude Code on the web from January through May; Claude Code in Claude Desktop from January through December; and Claude Duet on the web and in Claude Desktop from September through December.\n\nAnthropic also named services it said were not affected: Claude API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, Claude Code in the terminal, Claude Desktop in third-party mode, and Claude for Government. This was not described as every way of accessing Claude sending data to Sift. The product boundaries and, for some services, the dates matter.\n\nThe disclosure came as users were paying closer attention to what Claude apps did in the background. The Verge reported that users noticed information going to Sift around the time discussion was unfolding about other background data collection. Bellamy’s cached record supplied a concrete example of one request and its contents. Anthropic acknowledged the sharing in a support update on January 1, 2027.\n\nThat timing overlapped with separate concerns about device information, but the reports describe different issues. Days before the Sift disclosure, Anthropic had removed a Claude Desktop module called Umber Finch that gathered device information in the background. The Verge also reported the removal of another tool, Glistening Summit, which appeared to collect device information. The supplied reports do not say either module caused the Sift sharing. Their relevance here is that they formed part of the same broader moment of scrutiny—not that they explain how the titles reached Sift.\n\nAnthropic said it was fixing the issue and working with Sift to delete the relevant data. Sift assured Anthropic that it was not using the data to train its models. That assurance addresses model training; it does not change the fact that Sift received the information.\n\nAnthropic’s chief technology officer, Rahul Patil, apologized for the delay in telling users about the sharing and about a separate fraud-prevention test in Claude Desktop. In a post on X, he said he was reviewing privacy and anti-fraud systems with the team. He said Anthropic would publish privacy principles, audit its vendors, and review its data collection practices. These are commitments to take further steps. They do not tell users what was in any one person’s record.\n\nThere are limits to what the public account establishes. Bellamy’s cache shows an example, not the number of affected users or records. Anthropic’s notice does not identify what reached Sift from each person’s account, and it does not offer a way for users to look up their own titles. The available information also does not verify the deletion effort user by user. Those are still open questions for Anthropic to answer.\n\nFor users, Anthropic recommended updating the Claude mobile app to version 1.260709 or later. For Claude on the web and Claude Desktop, it advised refreshing open tabs and restarting the desktop app. Those are the practical steps the company gave for affected apps. They address the current app state; they cannot establish whether data was sent in the past.\n\nThat leaves a clear division. Users can follow the update and refresh guidance. Anthropic must account for what happened before those steps: how many people were affected, what data was sent from individual accounts, and how the deletion process can be verified. The sharing itself is no longer uncertain; Anthropic acknowledged it. What remains is the scale and the person-by-person detail. For now, the public account ends with an apology, a deletion effort, and an audit still underway."
+      },
+      "status": "completed",
+      "submitted_at": 1798858593,
+      "task_id": "6ghkkpPA5QvXhWbt73qMCy",
+      "title": "Manus targeted engagement revision 3 | Anthropic says it ‘unintentionally’ sent chat and location data to a third party"
+    },
+    "digital_nomad:87aa7a053d2706d76e7f3d27:engagement-revision:v3:3:length-repair:v1": {
+      "account": 1,
+      "balance_after": 128,
+      "balance_before": 129,
+      "completed_at": 1798858672,
+      "created_at": 1798858638,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 128,
+      "refresh_before": 129,
+      "rejection_history": [],
+      "result": {
+        "evidence_sufficient": false,
+        "narration": "“B12 and pins and needles relief – Claude.” That was the title of a private chat AI researcher David Bellamy found in a record on his Mac of information sent to Sift, a fraud-prevention company Anthropic uses. The title points to a health question—and shows why a chat label may reveal more than it seems. According to the supplied reporting, titles can sometimes repeat a user’s prompt word for word.\n\nAnthropic said Claude chat, project and artifact titles were unintentionally sent to Sift. The reports also identify page addresses and device locations among the data involved. Anthropic said chat titles were sent for more than two years; one account specifies that the sharing covered Claude on the web and Claude Desktop, across all plans, from June 2024 through December 2026. Anthropic acknowledged the disclosure and said Sift did not need the data.",
+        "reason": "The excerpts support this limited account, but do not substantiate many details in the draft. They cannot sustain the required 1,000 useful words without relying on unsupported claims or padding."
+      },
+      "status": "completed",
+      "submitted_at": 1798858639,
+      "task_id": "iG6La5f9G3ro7KWVnb87HD",
+      "title": "Manus length repair 3 | Anthropic says it ‘unintentionally’ sent chat and location data to a third party"
+    },
+    "digital_nomad:88d978036e37ae953ab03af7:source-audit:v6": {
+      "account": 1,
+      "balance_after": 126,
+      "balance_before": 128,
+      "completed_at": 1798858798,
+      "created_at": 1798858746,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 126,
+      "refresh_before": 128,
+      "rejection_history": [],
+      "result": {
+        "chronology": [
+          "Plaud first noticed suspicious or potentially unauthorized activity on December 15, 2026. [S1; S5]",
+          "On December 31, Plaud determined that customer files had been affected—16 days after it first noticed suspicious activity. [S1; S3; S5]",
+          "The reports describing these events were published on January 1, 2027; these are publication dates, not incident dates. [S1; S2; S3; S4; S5; S6; S7; S8]",
+          "Plaud began notifying customers by email in stages. File-specific details were still pending, with one report saying Plaud expected to provide them in its app in the near future. [S1; S2; S6; S8]"
+        ],
+        "conflicts_or_unknowns": [
+          "The reports do not disclose the total number of affected customers. [S5]",
+          "The supplied reports do not establish which specific files were accessed for each customer; one says the information varied by individual, and another says file details were pending. [S3; S6; S8]",
+          "The access method, duration, intruder’s identity, and whether data was copied or retained are not established in the supplied reports. S1 raises the method, duration, and affected files as unresolved questions. [S1]",
+          "Reports say Plaud had no evidence to date that affected data was misused. This is not proof that misuse did not occur, or that data was never viewed. [S3; S4; S5; S7]",
+          "The reports describe unauthorized access; they do not establish that files were publicly disclosed or downloaded. Headlines using “exposed” should not be treated as proof of either. [S2; S3; S4; S7; S8]",
+          "Digg says Plaud’s December 31 notice described the access as remediated, but the supplied material does not specify what remediation involved. [S8]",
+          "Arageek alone reports that affected customers were offered 90 days of membership at no cost; this is not corroborated by another supplied report. [S5]",
+          "The Tech Buzz report says affected-workspace notification came before file-level details and that Plaud expected to provide those details in its app; the reports do not give a firm date for that update. [S6; S8]"
+        ],
+        "core_story_facts": [
+          "Plaud disclosed that an unauthorized actor accessed certain recordings, transcripts or transcriptions, and AI summaries belonging to a subset of customer workspaces. [S2; S3; S4; S7]",
+          "The affected material was stored in part of Plaud’s AWS cloud storage; the supplied reports do not identify how the actor gained access. [S1; S3; S8]",
+          "Plaud first noticed suspicious activity on December 15, 2026. [S1; S5]",
+          "On December 31, Plaud determined that customer files had been affected, 16 days after it first noticed suspicious activity. [S1; S3; S5]",
+          "Plaud said it had no evidence to date that affected data had been misused. This is the company’s reported finding, not confirmation that misuse was impossible. [S3; S4; S5; S7]",
+          "Plaud began emailing affected customers in stages; the absence of an email did not establish that a workspace was unaffected. [S1; S2; S6]",
+          "The total number of affected customers was not disclosed, and the information involved reportedly varied by individual. [S3; S5]",
+          "File-specific details were still pending; one report says Plaud expected to provide them inside its app in the near future. [S6; S8]",
+          "Digg reports that Plaud’s December 31 notice said the access had been remediated, but the supplied reports do not explain the remediation steps. [S8]",
+          "Arageek reports that affected customers were offered 90 days of membership at no cost; this response is reported by only one source in the supplied bundle. [S5]"
+        ],
+        "critical_context": [
+          "Keep the incident’s timeline separate from the reports’ January 1, 2027 publication dates.",
+          "Use “accessed” rather than implying data was stolen, published, or misused; the supplied reports do not establish those outcomes.",
+          "The incident concerned a subset of customer workspaces, but the reports do not quantify that subset.",
+          "Plaud’s statement that it had no evidence of misuse is a time-bounded finding, not proof that no misuse occurred.",
+          "S4’s Vodafone breach reference is unrelated to the Plaud incident. S2’s inbox-checking advice is customer guidance, not evidence about what happened."
+        ],
+        "supported_facts": [
+          "Plaud said an unauthorized actor accessed certain customer recordings, transcriptions or transcripts, and AI summaries in some customer workspaces. The reports describe a subset of customers, not all users. [S2; S3; S4; S7]",
+          "The affected files were held in part of Plaud’s AWS cloud storage. [S1; S3; S8]",
+          "Plaud first noticed suspicious or potentially unauthorized activity on December 15, 2026, and determined on December 31 that customer files were affected. [S1; S3; S5]",
+          "Plaud said it had no evidence to date that affected data had been misused. [S3; S4; S5; S7]",
+          "Plaud began notifying customers by email in stages. One report says that not receiving an email does not establish that a workspace was unaffected. [S1; S2; S6]",
+          "The total number of affected customers has not been disclosed in the supplied reports. [S5]",
+          "File-specific information was pending; The Tech Buzz says Plaud expected to provide details inside its app in the near future. [S6; S8]",
+          "Digg reports that Plaud’s December 31 notice described the access as remediated; the supplied material does not detail the remediation. [S8]",
+          "Arageek reports that affected customers were offered 90 days of membership at no cost. [S5]",
+          "Online Tech Tips reports that Plaud does not use customer data to train its AI models by default and that customers can opt in. Dukagjini separately reports Plaud said it does not permit subprocessors to use customer data for training. [S2; S3]"
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798858747,
+      "task_id": "YzEdjjLmU9dUvk6MXwQVxP",
+      "title": "Longform source audit | Plaud says an intruder accessed customer recordings and AI transcripts - Startup Fortune"
+    },
+    "digital_nomad:88d978036e37ae953ab03af7:story-outline:v7": {
+      "account": 1,
+      "balance_after": 125,
+      "balance_before": 126,
+      "completed_at": 1798858827,
+      "created_at": 1798858799,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 125,
+      "refresh_before": 126,
+      "rejection_history": [],
+      "result": {
+        "avoid_repeating": [
+          "Do not restate the breach headline in every movement; establish it once, then explore what the recording-plus-transcript detail means.",
+          "Do not repeat the recording/transcript distinction after the mid-video payoff; close by applying its significance.",
+          "Do not imply all Plaud customers were affected, that data was publicly exposed, or that the intruder misused it.",
+          "Do not invent the breach scope, access method, duration, company response, or remediation."
+        ],
+        "central_question": "What changes when an intruder reportedly accesses both a conversation recording and its AI-generated transcript?",
+        "hook": "If someone gets an AI conversation tool’s recordings, do they also get its machine-made version of what was said? Plaud says an intruder accessed customer recordings and AI transcripts.",
+        "movements": [
+          "0:00–1:15 — Set up the two forms of conversation data and attribute the reported incident to Plaud. Open the curiosity loop around whether both forms were accessed.",
+          "1:15–2:45 — Establish what the report supports: Plaud said an intruder accessed customer recordings and AI transcripts. Mark scope, access method, duration, and consequences as unknown unless the source explicitly states them.",
+          "2:45–4:15 — Mid-video payoff: the reported access involved both recordings and AI transcripts. Explain that this potentially means exposure of the original conversation and its AI-produced text version, without claiming what the intruder did with either.",
+          "4:15–5:45 — Examine the trust questions raised for AI capture tools: what data is stored, who can access it, and what the company says happened. Keep the discussion specific to the reported incident.",
+          "5:45–7:00 — Recap the supported facts and close on the user-facing takeaway: the recording and the AI-generated version both matter to the privacy story, while the available details limit what can responsibly be concluded."
+        ],
+        "payoff": "Plaud’s reported incident involved both customer recordings and AI transcripts. That supports a clear takeaway: for AI conversation tools, users should consider the privacy of the original recording and its generated text, without assuming unreported details about the incident."
+      },
+      "status": "completed",
+      "submitted_at": 1798858801,
+      "task_id": "D7s4humSDNrcRFDihTchMk",
+      "title": "Longform story outline | Plaud says an intruder accessed customer recordings and AI transcripts - Startup Fortune"
+    },
     "digital_nomad:96402e9145e209cc3a52caed:engagement-review:v3:1": {
       "account": 2,
       "balance_after": 14,
@@ -36372,6 +37334,77 @@
       "submitted_at": 1798013930,
       "task_id": "X5yaYBrFCeDRpbpsNbytiE",
       "title": "Longform story outline | Congress just made it a lot harder for Trump to keep his trade truce with China"
+    },
+    "digital_nomad:a56b9da6a92822687654c4d0:engagement-review:v1:0": {
+      "account": 1,
+      "balance_after": 151,
+      "balance_before": 151,
+      "completed_at": 1798858013,
+      "created_at": 1798857998,
+      "credit_usage": null,
+      "profile": "lite",
+      "refresh_after": 151,
+      "refresh_before": 151,
+      "rejection_history": [],
+      "result": {
+        "clarity": 1,
+        "hook": 1,
+        "overall": 1,
+        "pacing": 1,
+        "payoff": 1,
+        "repeated_ideas": [],
+        "retention": 1,
+        "specificity": 1,
+        "story_arc": 1,
+        "unsupported_claims": [],
+        "weaknesses": [
+          "The narration and complete source excerpts are not visible, so these scores do not assess the revised script."
+        ]
+      },
+      "status": "completed",
+      "submitted_at": 1798858000,
+      "task_id": "aTSmnnoY9kqSXM86VqPN9K",
+      "title": "Independent engagement re-review 0 | US agencies must fix HaloPSA by 3 January , as AI tools hunt for ways in"
+    },
+    "digital_nomad:a56b9da6a92822687654c4d0:engagement-revision:v3:1": {
+      "account": 1,
+      "balance_after": 149,
+      "balance_before": 151,
+      "completed_at": 1798858068,
+      "created_at": 1798858014,
+      "credit_usage": 2,
+      "profile": "lite",
+      "refresh_after": 149,
+      "refresh_before": 151,
+      "rejection_history": [],
+      "result": {
+        "narration": "U.S. civilian agencies have until January 3 to patch a flaw in HaloPSA, after attackers began exploiting it. The deadline comes amid a separate report: AI agents had already probed a customer’s HaloPSA system weeks before an exploit tool became public. The two events involved the same software, but investigators say the earlier probing did not lead to a takeover.\n\nHaloPSA is made by British company Halo Service Solutions. IT support providers use it to manage support tickets, billing, customer records, and invoices. The flaw, tracked as CVE-2026-160777 and called Halo2Shell, affects unpatched, self-hosted installations. It received a CVSS v4 score of 9.3. CISA added it to its Known Exploited Vulnerabilities catalog on December 31, after confirming active exploitation.\n\nThe vulnerability allows an unauthenticated attacker to bypass authentication through an alternate route to the API’s ticket endpoint. That can expose ticket-import functions and let an attacker run SQL commands as the HaloPSA database account. The reported risks include creating administrator API applications, resetting administrator passwords, and deleting tickets.\n\nCISA’s deadline applies to U.S. civilian agencies. For self-hosted systems, Halo lists version 2.250.115 on its stable track and version 2.264.9 on its beta track as patched versions. Halo says it had already patched installations hosted directly by the company. Those hosted systems and self-managed systems therefore had different steps to take: the former had received the update, while the latter needed customers to apply it.\n\nThe active exploitation followed the public release of a working tool. The account says attacks against unpatched self-hosted systems began on a Monday, only hours after a researcher posted the exploit online. That sequence put the flaw on a short path from public disclosure to real-world attacks. CISA’s January 3 deadline gave agencies a fixed date to patch and check for signs of earlier unauthorized access.\n\nBut the first reported activity around HaloPSA came earlier, and it was different. More than three weeks before the exploit tool was released, security firm Lupovis detected AI agents testing one customer’s system. Lupovis called the tool Numa and attributed it to a Russian-speaking operator. The company described a two-agent setup: one agent carried out probing, while another checked the results.\n\nIn the recorded case, the agents sent 1,506 requests without logging in. The system responded to 48. On December 3, they created support tickets without an account. One ticket used another user’s name. Lupovis noted that the agents and the later published attack tool used the same entry point. The activity showed that ticket functions could be reached without normal account access. It did not, on its own, show that the agents had gained control of the system.\n\nLupovis said it found no evidence that Numa knew about Halo2Shell or the specific authentication bypass. It also found no evidence that the agents took the steps needed to take over the installation. Halo said its customer reported the probing at the time. The company then switched off the ticket function on that installation. Halo found no evidence that the agents gained administrator rights or accessed customer data.\n\nThat is why Halo treated the December probing separately from the later exploitation of the published flaw. The agents had created tickets, but the available account does not connect them to the subsequent attacks. The two episodes share a platform and an entry point, according to the reporting, but the earlier activity was not described as an exploitation of Halo2Shell.\n\nHalo has also reported broader automated scanning of its platform. It named ARTEX, an AI-based hacking tool that the FBI warned about in November. According to the reporting, both state-backed and financially motivated groups used ARTEX soon after its public release. That is separate from the Numa activity: the reports identify different tools and describe different episodes.\n\nAnother group pursued a different goal. Lupovis identified operators seeking to hijack servers to mine Monero, a cryptocurrency. That group had previously targeted PaperCut print servers and added HaloPSA one day after the exploit tool was released. The reporting describes more than one kind of threat to self-hosted installations: active exploitation of the HaloPSA flaw and attempted server hijacking for cryptocurrency mining.\n\nFor organizations running their own HaloPSA systems, the immediate action is to install a patched version. Halo and security firms also recommend reviewing connected API applications and removing integrations that are no longer used. They advise support organizations to enforce single sign-on or multi-factor authentication for support agents. These measures address account and integration access; they do not replace patching the flaw.\n\nLupovis also recommended reviewing historical support tickets from December 1 onward for signs of the earlier probing. Its suggested search terms include “numa” and “authorized assessment.” That check relates to the reported ticket activity. It is a way to look for traces of the Numa episode, not proof by itself that an installation was compromised.\n\nFor federal agencies running self-hosted HaloPSA, the next step is to meet the January 3 deadline and check for signs of prior unauthorized access. The earlier probing is a separate concern: Halo reported no evidence that those agents gained administrator access or reached customer data."
+      },
+      "status": "completed",
+      "submitted_at": 1798858016,
+      "task_id": "caKYpYqT7SMo9zkzwDMcbk",
+      "title": "Manus targeted engagement revision 1 | US agencies must fix HaloPSA by 3 January , as AI tools hunt for ways in"
+    },
+    "digital_nomad:a56b9da6a92822687654c4d0:engagement-revision:v3:1:length-repair:v1": {
+      "account": 1,
+      "balance_after": 148,
+      "balance_before": 149,
+      "completed_at": 1798858095,
+      "created_at": 1798858068,
+      "credit_usage": 1,
+      "profile": "lite",
+      "refresh_after": 148,
+      "refresh_before": 149,
+      "rejection_history": [],
+      "result": {
+        "evidence_sufficient": false,
+        "narration": "U.S. civilian agencies have until January 3 to fix a HaloPSA vulnerability that attackers are already exploiting. CISA added the flaw to its list of actively exploited vulnerabilities and set a three-day deadline. Agencies must also check whether anyone gained access before the fix was installed. Halo, the British company behind HaloPSA, says AI tools are scanning its systems, while distinguishing that activity from exploitation of the published vulnerability. Halo says hosted installations have received the patch. Customers running HaloPSA on their own servers should install version 2.250.115 or beta version 2.264.",
+        "reason": "The excerpts support only a short account of the deadline, active exploitation, patch status, and reported AI scanning. They do not substantiate 1,000 useful spoken words; the longer technical and incident details in the draft are not supported by the provided excerpts."
+      },
+      "status": "completed",
+      "submitted_at": 1798858069,
+      "task_id": "RkGMJm6wmBtgE6AUwzFCWL",
+      "title": "Manus length repair 1 | US agencies must fix HaloPSA by 3 January , as AI tools hunt for ways in"
     },
     "digital_nomad:b2731c1e5403be30d7423507:engagement-revision:v8:1": {
       "account": 1,

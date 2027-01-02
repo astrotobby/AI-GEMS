@@ -181616,10 +181616,10 @@
       "lead": null,
       "sources": [],
       "package": null,
-      "status": "researching",
+      "status": "failed",
       "attempt_count": 2,
       "created_at": "2027-01-01T16:50:18.900377+00:00",
-      "updated_at": "2027-01-02T02:36:00.156017+00:00",
+      "updated_at": "2027-01-02T03:05:32.229913+00:00",
       "attempt_history": [
         {
           "stage": "researching",
@@ -181629,7 +181629,15 @@
           "retry_after": "2027-01-01T17:24:29.016712+00:00",
           "attempt_count": 1
         }
-      ]
+      ],
+      "failure": {
+        "stage": "researching",
+        "type": "NarrativeQualityGateError",
+        "message": "No candidate story cleared narration QA after 5 topic attempts. Rejected topics: Snap's $350 million settlement includes increased protections from online predators; Anthropic says some Claude user data was 'unintentionally' sent to a fraud detection vendor; US agencies must fix HaloPSA by 3 January , as AI tools hunt for ways in; Anthropic says it ‘unintentionally’ sent chat and location data to a third party; Plaud says an intruder accessed customer recordings and AI transcripts - Startup Fort",
+        "failed_at": "2027-01-02T03:05:30.582643+00:00",
+        "retry_after": "2027-01-02T03:35:30.582643+00:00",
+        "attempt_count": 2
+      }
     }
   },
   "recent_topics": [
